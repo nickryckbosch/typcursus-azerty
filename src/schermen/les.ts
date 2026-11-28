@@ -9,6 +9,7 @@ import { blokFunctie, titelVan } from "../blokken";
 import { slotscherm } from "../blokken/oefenscherm";
 import { maakExtraRegels } from "../logica/extraoefenen";
 import { verderBij, zetBezigBij } from "../logica/voortgang";
+import { bewaarTijd, Tijdmeter } from "../logica/tijden";
 import type { BlokContext, BlokInstantie } from "../blokken/context";
 import { kleurVanVinger, toetsVoorTeken } from "../logica/indeling";
 import { nauwkeurigheidVan, vatSamen, voegPogingToe } from "../logica/metingen";
@@ -107,6 +108,14 @@ export function lesScherm(app: App, les: Les, wortel: HTMLElement, opties: LesOp
   let timers: number[] = [];
   const sessie: BlokContext["sessie"] = {};
   const huidigType = () => blokken[index]?.type;
+
+  // Tijd per les (alleen voor de leerkracht, src/logica/tijden.ts). De meter start bij
+  // de eerste stap die het kind echt doet, dus pas na de vraag "verdergaan of opnieuw".
+  const meter = new Tijdmeter(les.id, extra);
+  const opActiviteit = () => meter.activiteit();
+  const opZichtbaarheid = () => meter.zichtbaarheid(document.hidden);
+  scherm.addEventListener("pointerdown", opActiviteit);
+  document.addEventListener("visibilitychange", opZichtbaarheid);
 
   // Controleer de indeling bij de start van elke les (stil, zonder het kind te storen).
   void vraagIndelingOp().then((indeling) => {
@@ -210,6 +219,14 @@ export function lesScherm(app: App, les: Les, wortel: HTMLElement, opties: LesOp
       return;
     }
     index = i;
+    if (meter.isGestart) meter.naarBlok(i);
+    else meter.start(blokken.map((b) => ({ type: b.type, titel: titelVan(b), geplandMin: b.duurMinuten })), i);
+    // Bij de afsluiter is de les doorlopen: bewaar de tijd. Komt het kind er na een
+    // nieuwe poging op de eindoefening opnieuw, dan vervangt de nieuwe stand de oude.
+    if (blokken[i].type === "afsluiter") {
+      bewaarTijd(app.voortgang, meter.stand());
+      app.bewaar();
+    }
     // Extra oefenen verandert niets aan waar het kind in de les zelf zat.
     if (!extra) {
       zetBezigBij(app.voortgang, les.id, i, blokken.length);
@@ -252,12 +269,15 @@ export function lesScherm(app: App, les: Les, wortel: HTMLElement, opties: LesOp
 
   return {
     opToets(e) {
+      meter.activiteit();
       instantie?.opToets?.(e);
       werkToetsenbordMeldingBij();
     },
     opruimen() {
       instantie?.opruimen?.();
       timers.forEach((id) => clearTimeout(id));
+      scherm.removeEventListener("pointerdown", opActiviteit);
+      document.removeEventListener("visibilitychange", opZichtbaarheid);
     },
   };
 }

@@ -123,6 +123,7 @@ Wil je een les bekijken zonder de vorige te doen: leerkrachtscherm (Ctrl + Shift
 - [ ] **Oefenbord, letters:** staat elke letter netjes in de kaart, ook de p, g en j, zonder de onderrand te raken? Houdt de kaart dezelfde maat bij "spatie"?
 - [ ] **Leerkrachtscherm (Ctrl + Shift + L):** zie je de voortgang per les? Kloppen de lesfiches?
 - [ ] **Leerkrachtscherm, tabel "Toetsen":** doe eerst de oefenregels van les 1 en typ expres een paar keer j waar f moet komen, en een paar keer g waar f moet komen. Staat er dan bij f: het aantal, het aantal fouten, en als meest getypte verkeerde toets "j ... (spiegelfout)" of "g ... (buurfout)"? Druk op een letter drie keer verkeerd: telt dat als een fout? Wacht bij een toets langer dan 4 seconden: komt er een lange pauze bij? Staat er een tijd (mediaan) in milliseconden?
+- [ ] **Leerkrachtscherm, tabel "Tijd per les (laatste keer)":** staat er na een les die tot het slotscherm gedaan is een rij met de actieve tijd, de stille tijd en per stap de tijd, naast de geplande tijd? Wacht eens langer dan een minuut in een stap: komt die tijd bij "Stil"? Past de tabel zonder schuiven op het scherm, zodat je er een foto van kan nemen?
 - [ ] Ziet het kind nergens cijfers per toets of een snelheid?
 - [ ] **90%-regel:** maak in de eindoefening van les 1 precies 4 fouten (een keer verkeerd drukken op 4 letters): 1 ster en les gelukt. Met 5 fouten: geen ster. Probeer de instelling "Toon de hulp pas na een fout": verschijnt de hulp in de oefenregels dan pas na een fout of na 3 seconden? Zet ze daarna terug.
 - [ ] Sluit het tabblad en open de link opnieuw: is de voortgang bewaard?
@@ -135,4 +136,4 @@ Wil je een les bekijken zonder de vorige te doen: leerkrachtscherm (Ctrl + Shift
 - [ ] Halen ze 90% op de eindoefening van les 1? Hoeveel pogingen hebben ze nodig?
 - [ ] Wat vinden ze van de spelletjes, nu er niets meer beweegt?
 - [ ] Begrijpen ze de tips van Fien en Jef naast de oefenregels?
-- [ ] Hoe lang duurt het online deel van les 0 en les 1 samen? En van les 2 tot 5, elk apart?
+- [ ] Hoe lang duurt het online deel van les 0 en les 1 samen? En van les 2 tot 5, elk apart? (Lees het af op het leerkrachtscherm, tabel "Tijd per les", en neem er een foto van.)

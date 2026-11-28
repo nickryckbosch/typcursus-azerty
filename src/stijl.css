@@ -2800,3 +2800,23 @@ html.als-dia #app {
 .met-naamtoetsen .toets-enter-boven.enter-wacht::after {
   border-bottom-color: var(--accent);
 }
+
+/* Tijd per les op het leerkrachtscherm: een brede tabel die op een klein scherm
+   zijwaarts schuift in plaats van de kolommen samen te drukken. */
+.scherm-leerkracht .tabel-scroll {
+  overflow-x: auto;
+}
+
+.scherm-leerkracht .tabel-scroll td,
+.scherm-leerkracht .tabel-scroll th {
+  white-space: nowrap;
+}
+
+.scherm-leerkracht .tabel-scroll table {
+  font-size: 0.85em;
+}
+
+.scherm-leerkracht .tabel-scroll td,
+.scherm-leerkracht .tabel-scroll th {
+  padding: 0.25rem 0.45rem;
+}
