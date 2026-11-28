@@ -1,6 +1,8 @@
-# Testlijst prototype (les 0 en les 1)
+# Testlijst prototype (les 0 tot 5)
 
-Test op een Chromebook in Chrome. Duur: ongeveer 25 minuten. Noteer bij elk punt: in orde, of wat er misliep.
+Test op een Chromebook in Chrome. Noteer bij elk punt: in orde, of wat er misliep.
+
+Duur: les 0 en les 1 samen ongeveer 30 minuten, met de punten over vormgeving, het startscherm en extra oefenen. Les 2 tot 5 duren online elk ongeveer 15 minuten. Wie niet alles op een dag doet: eerst les 0 en 1, daarna les 2 tot 5.
 
 ## Voor je begint
 
@@ -59,8 +61,6 @@ Les 0 volgt de oriëntatieles zonder scherm: dezelfde stappen, dezelfde volgorde
 - [ ] **Links, rechts, duim:** toont de kaart "Links", "Rechts" of "Duim", en toont de getekende hand die vinger in kleur en de andere lichter? Twaalf keer? Zegt de app "Andere hand!" bij de verkeerde wijsvinger en "Andere vinger. Kijk naar de hand." bij een andere toets, en wacht ze op de juiste toets?
 - [ ] **Links, rechts, duim, twee keer hetzelfde woord:** merkt het kind dat de eerste tik geteld is (de teller onderaan, de toets die oplicht)? Zo niet: noteer het.
 - [ ] **Een toets die je indrukt** licht in Toetsenjacht, Voel de bultjes en Links, rechts, duim een halve seconde op in de kleur van de vinger. Is dat duidelijk, en niet storend?
-- [ ] **Over de beek, doelzin en opdracht:** staat de opdracht bovenaan, even groot als op de andere schermen, en de doelzin in een tekstballon direct boven Fien en Jef in de strook, met het staartje naar hen? Kan iemand zonder uitleg zeggen wat hij moet doen, en waar hij naartoe werkt?
-- [ ] **Oefenbord:** staat elke letter netjes in de kaart, ook de p, g en j, zonder de onderrand te raken? Houdt de kaart dezelfde maat bij "spatie"?
 - [ ] **Goed gedaan:** staan Fien en Jef groot in het midden met hun duim omhoog, met drie sterren en de zin "Je kent ons huis, en je vingers vinden de bultjes. In les 1 leer je wie er op de bultjes woont." in een tekstballon erboven, en de knoppen even breed eronder? Kan je met de knop meteen naar les 1?
 
 ## Les 1
@@ -71,24 +71,42 @@ Les 0 volgt de oriëntatieles zonder scherm: dezelfde stappen, dezelfde volgorde
 - [ ] Is de toets die moet komen al zichtbaar voor je typt (hulp altijd zichtbaar)?
 - [ ] Typ expres een fout. Blijft de cursor staan, en lichten de juiste toets en vinger even sterker op, zonder dat er iets schudt?
 - [ ] Na een regel: staat de afgewerkte regel grijs met een vinkje boven de nieuwe regel?
+- [ ] **Over de beek, doelzin en opdracht:** staat de opdracht bovenaan, even groot als op de andere schermen, en de doelzin in een tekstballon direct boven Fien en Jef in de strook, met het staartje naar hen? Kan iemand zonder uitleg zeggen wat hij moet doen, en waar hij naartoe werkt?
 - [ ] **Over de beek (spelsjabloon):** staat de regel groot in het midden, zoals bij de oefenregels? Ligt er bij elke goede toets een stapsteen bij in de beek onderaan, en heeft de plaats van de volgende steen een donkere rand? Krijgt de letter bij een foute toets een stippelrand, zonder dat er iets schudt? Blijft alles op zijn plaats? Staan Fien en Jef na drie rijen stenen bij hun huis, met "Het is je gelukt! We zijn thuis." in een tekstballon boven hen, en de knop Verder in het midden?
 - [ ] **Over de beek, saai of leuk:** wat zegt het kind over het spel? Ziet het een verschil met de oefenregels?
 - [ ] **Eindoefening, met veel fouten:** 0 sterren, Fien en Jef moedigen aan, en de knop "Probeer de eindoefening opnieuw".
 - [ ] **Nog een keer met veel fouten:** daarna komt een aanmoediging van Fien en Jef, en is de eindoefening korter (1 regel).
 - [ ] **Eindoefening zonder fouten:** 3 sterren. Op het startscherm heeft les 1 een vinkje en sterren, en de knop "Opnieuw".
 
-## Extra oefenen (nieuw)
+## Les 2 tot 5 (voorlopig)
+
+Les 2 tot 5 staan open met al hun oefeningen. Alleen het spel is voorlopig: telkens de stapstenen van "Over de beek", met de letters of woorden van de les. Elk spel krijgt later een eigen strook. Zeg dat vooraf tegen wie test.
+
+Wil je een les bekijken zonder de vorige te doen: leerkrachtscherm (Ctrl + Shift + L), knop "Alle lessen openzetten". Zet het daarna terug met "Lessen weer normaal". Doe de volgorde zeker een keer gewoon, zonder die knop.
+
+- [ ] **Slot:** gaat les 2 pas open na 90% op de eindoefening van les 1 (en zo verder tot les 5)? Staat de volgende les daarna in de kaart "Verder waar je was"?
+- [ ] **Per les dezelfde stappen:** intro, zoek de toets, oefenregels 1, spel, oefenregels 2, eindoefening, afsluiter. Staan er bovenaan 7 balkjes?
+- [ ] **Intro:** lichten de twee nieuwe toetsen en de juiste vingers op? Les 2: d en k. Les 3: e en i (op de zolder). Les 4: s en l. Les 5: g en h. Zegt de laatste zin wat de les brengt?
+- [ ] **Zoek de toets:** komen de nieuwe letters vaak genoeg terug? Les 4 en 5 zijn korter (12 kaarten in plaats van 20).
+- [ ] **Oefenregels:** alleen letters die al geleerd zijn? Vanaf les 3 echte woorden, vanaf les 4 ook zinnen (in kleine letters, zonder punt).
+- [ ] **Spel (voorlopig):** staat bovenaan "Over de beek", met de doelzin over de stapstenen, en niet de doelzin van het echte spel (bal, keien, slee, egel)? Typt het kind de letters of woorden van de les? Eindigen Fien en Jef bij hun huis?
+- [ ] **Eindoefening:** begint ze pas na Start? Krijg je met veel fouten geen ster en de knop "Probeer de eindoefening opnieuw", en na twee keer een kortere versie?
+- [ ] **Afsluiter:** sterren, de zin van Fien en Jef, en een knop naar de volgende les?
+- [ ] **Extra oefenen** bij les 2 tot 5: tonen de tien kaarten vooral de nieuwe letters van de les? Komen de regels vooral uit de les zelf, met af en toe iets uit een vroegere les?
+- [ ] **Met een kind:** hoe lang duurt elke les? Merkt het kind dat het spel telkens hetzelfde is? Wat zegt het daarover?
+
+## Extra oefenen
 
 - [ ] Les 0 heeft geen "Extra oefenen".
 - [ ] Doe les 1 tot het einde, met veel fouten in de eindoefening (geen ster). Op het einde staat de knop "Extra oefenen". Op het startscherm blijft les 2 dicht, maar staat "Extra oefenen bij les 1" in de kaart en "Extra oefenen" in de rij van les 1.
-- [ ] Start extra oefenen: bovenaan staat "Les 1 · Extra oefenen". Je krijgt 4 regels van ongeveer 15 tot 25 tekens, met alleen f, j en de spatie.
-- [ ] Doe het nog eens ("Nog een keer extra oefenen"): zijn het andere regels?
-- [ ] Na de 4 regels: een korte afsluiter van Fien en Jef, zonder sterren: groot in het midden, met twee even brede knoppen.
+- [ ] Start extra oefenen: bovenaan staat "Les 1 · Extra oefenen". Je krijgt eerst tien kaarten "Druk op de toets die je ziet" (alleen f, j en de spatie), daarna 4 regels van ongeveer 15 tot 25 tekens, met alleen f, j en de spatie.
+- [ ] Doe het nog eens ("Nog een keer extra oefenen"): zijn het andere kaarten en andere regels?
+- [ ] Na de kaarten en de 4 regels: een korte afsluiter van Fien en Jef, zonder sterren: groot in het midden, met twee even brede knoppen.
 - [ ] Ga terug naar het startscherm: de sterren en het slot van les 2 zijn niet veranderd.
 - [ ] Leerkrachtscherm: is het aantal bij "Toetsen" gestegen na extra oefenen?
 - [ ] "Extra oefenen" staat alleen bij een les die je tot het einde gedaan hebt.
 
-## Schalen als een dia (nieuw)
+## Schalen als een dia
 
 - [ ] **Chromebook:** ziet alles eruit zoals voor het schalen (niets groter of kleiner dan verwacht), ook met de adresbalk en de tabbladen in beeld?
 - [ ] **Chromebook, volledig scherm (de toets met het vierkantje):** vult de app het scherm, zonder schuifbalk?
@@ -102,6 +120,7 @@ Les 0 volgt de oriëntatieles zonder scherm: dezelfde stappen, dezelfde volgorde
 - [ ] Kan je alles met het toetsenbord doen (Enter om verder te gaan, Tab om een andere knop te kiezen, Esc om terug te gaan)?
 - [ ] Zet de hoofdletters aan (Alt + zoektoets): verschijnt er een melding?
 - [ ] **Oefenbord** (kleine knop bovenaan het startscherm): toont het de gedrukte toets groot, in de kleur van de vinger, met de vinger op de hand?
+- [ ] **Oefenbord, letters:** staat elke letter netjes in de kaart, ook de p, g en j, zonder de onderrand te raken? Houdt de kaart dezelfde maat bij "spatie"?
 - [ ] **Leerkrachtscherm (Ctrl + Shift + L):** zie je de voortgang per les? Kloppen de lesfiches?
 - [ ] **Leerkrachtscherm, tabel "Toetsen":** doe eerst de oefenregels van les 1 en typ expres een paar keer j waar f moet komen, en een paar keer g waar f moet komen. Staat er dan bij f: het aantal, het aantal fouten, en als meest getypte verkeerde toets "j ... (spiegelfout)" of "g ... (buurfout)"? Druk op een letter drie keer verkeerd: telt dat als een fout? Wacht bij een toets langer dan 4 seconden: komt er een lange pauze bij? Staat er een tijd (mediaan) in milliseconden?
 - [ ] Ziet het kind nergens cijfers per toets of een snelheid?
@@ -116,4 +135,4 @@ Les 0 volgt de oriëntatieles zonder scherm: dezelfde stappen, dezelfde volgorde
 - [ ] Halen ze 90% op de eindoefening van les 1? Hoeveel pogingen hebben ze nodig?
 - [ ] Wat vinden ze van de spelletjes, nu er niets meer beweegt?
 - [ ] Begrijpen ze de tips van Fien en Jef naast de oefenregels?
-- [ ] Hoe lang duurt het online deel van les 0 en les 1 samen?
+- [ ] Hoe lang duurt het online deel van les 0 en les 1 samen? En van les 2 tot 5, elk apart?
