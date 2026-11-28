@@ -2,6 +2,7 @@
 // Opslaan en lezen gebeurt in opslag.ts.
 
 import type { MetingenOpslag } from "./metingen";
+import type { TijdenOpslag } from "./tijden";
 import { sterren } from "./typen";
 
 /**
@@ -39,7 +40,7 @@ export interface LesVoortgang {
 
 export type ToetsenbordStatus = "ok" | "fout" | "onbekend";
 
-export interface Voortgang extends MetingenOpslag {
+export interface Voortgang extends MetingenOpslag, TijdenOpslag {
   versie: number;
   lessen: Record<string, LesVoortgang>;
   instellingen: {
@@ -63,6 +64,7 @@ export function nieuweVoortgang(): Voortgang {
     lessen: {},
     metingen: [],
     metingenOuder: {},
+    tijden: [],
     instellingen: { voorlezen: false, hulpPasNaFout: false },
     toetsenbord: "onbekend",
     allesOpen: false,

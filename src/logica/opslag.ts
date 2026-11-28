@@ -5,6 +5,7 @@
 
 import { legeLesVoortgang, nieuweVoortgang, VERSIE, type Voortgang } from "./voortgang";
 import { leegTotaal, voegPogingToe, type PogingMeting } from "./metingen";
+import { leesTijden } from "./tijden";
 
 export const SLEUTEL = "typcursus-azerty";
 
@@ -163,5 +164,7 @@ export function zetOm(ruw: unknown): Voortgang {
   }
   if (ruw.toetsenbord === "ok" || ruw.toetsenbord === "fout") v.toetsenbord = ruw.toetsenbord;
   v.allesOpen = ruw.allesOpen === true;
+  // Tijd per les (28 november 2026): een veld dat erbij kwam. Oudere gegevens hebben het niet; dan blijft de lijst leeg.
+  v.tijden = leesTijden(ruw.tijden);
   return v;
 }

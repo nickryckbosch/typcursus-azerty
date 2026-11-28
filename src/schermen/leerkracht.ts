@@ -7,9 +7,16 @@ import { soortFout } from "../logica/foutsoort";
 import { foutAandeel, meestVerkeerd, overzichtPerToets } from "../logica/metingen";
 import { wisVoortgang } from "../logica/opslag";
 import { nieuweVoortgang } from "../logica/voortgang";
+import { minSec, tijdenVan } from "../logica/tijden";
+import { titelVan } from "../blokken";
 import { el } from "../weergave/dom";
 import { kop } from "../weergave/kop";
 import { tekenTonen } from "../weergave/tekens";
+
+/** 0.5 wordt "0,5" (een komma, zoals in het Nederlands). */
+function kommagetal(x: number): string {
+  return String(Math.round(x * 10) / 10).replace(".", ",");
+}
 
 function procent(x: number | null): string {
   return x === null ? "-" : `${Math.round(x * 100)}%`;
@@ -64,6 +71,67 @@ export function leerkrachtScherm(app: App, wortel: HTMLElement): Scherm {
         el("td", {}, String(s.langePauzes)),
       );
     });
+
+  // Tijd per les (src/logica/tijden.ts): de laatste doorloop van elke les, met de
+  // actieve tijd per stap naast de geplande tijd uit de lesdata. Een tabel, zodat
+  // de leerkracht er een foto van kan nemen.
+  const stappenMax = Math.max(0, ...app.lessen.map((les) => les.online.filter((b) => b.type !== "afsluiter").length));
+  const tijdRijen = app.lessen.map((les) => {
+    const metingen = tijdenVan(v, les.id, false);
+    const laatste = metingen[metingen.length - 1];
+    const extraMetingen = tijdenVan(v, les.id, true);
+    const extraLaatste = extraMetingen[extraMetingen.length - 1];
+    const gepland = les.online.reduce((som, b) => som + b.duurMinuten, 0);
+    const stappen = laatste ? laatste.blokken.filter((b) => b.type !== "afsluiter") : [];
+    const lesCel = el("td", {}, t("les.nummer", { nummer: les.id }));
+    if (laatste && laatste.vanafBlok > 0) lesCel.append(el("br"), el("span", { class: "klein" }, t("leerkracht.tijdVanaf", { nummer: laatste.vanafBlok + 1 })));
+    return el(
+      "tr",
+      {},
+      lesCel,
+      el("td", {}, String(metingen.length)),
+      el("td", {}, laatste ? minSec(laatste.actiefMs) : "-"),
+      el("td", {}, laatste ? minSec(laatste.stilMs) : "-"),
+      el("td", {}, t("leerkracht.tijdMinuten", { minuten: kommagetal(gepland) })),
+      ...Array.from({ length: stappenMax }, (_, i) => {
+        const b = stappen[i];
+        if (!b) return el("td", {}, laatste && i < les.online.length - 1 ? "-" : "");
+        return el(
+          "td",
+          { title: b.titel },
+          laatste && i < laatste.vanafBlok ? "-" : minSec(b.actiefMs),
+          el("br"),
+          el("span", { class: "klein" }, t("leerkracht.tijdMinuten", { minuten: kommagetal(b.geplandMin) })),
+        );
+      }),
+      el(
+        "td",
+        {},
+        extraLaatste ? minSec(extraLaatste.actiefMs) : "-",
+        ...(extraLaatste ? [el("br"), el("span", { class: "klein" }, t("leerkracht.tijdKeer", { aantal: extraMetingen.length }))] : []),
+      ),
+    );
+  });
+  // Welke stap is welke? Een regel per groep lessen na elkaar met dezelfde opbouw
+  // (les 0; les 1 tot 5). Verschilt de titel van een stap binnen de groep (het spel,
+  // de intro), dan staat er de soort stap in plaats van de titel.
+  const stappenVan = (les: (typeof app.lessen)[number]) => les.online.filter((b) => b.type !== "afsluiter");
+  const groepen: (typeof app.lessen)[] = [];
+  for (const les of app.lessen) {
+    const vorige = groepen[groepen.length - 1];
+    const opbouw = (l: (typeof app.lessen)[number]) => l.online.map((b) => b.type).join(",");
+    if (vorige && opbouw(vorige[0]) === opbouw(les)) vorige.push(les);
+    else groepen.push([les]);
+  }
+  const tijdLegende = groepen.map((groep) => {
+    const titels = stappenVan(groep[0]).map((b, i) => {
+      const allemaalGelijk = groep.every((l) => titelVan(stappenVan(l)[i]) === titelVan(b));
+      const naam = allemaalGelijk ? titelVan(b) : t(`leerkracht.stapSoort.${b.type}` as TekstSleutel);
+      return `${i + 1} ${naam}`;
+    });
+    const lessen = groep.length === 1 ? String(groep[0].id) : t("leerkracht.tijdLessen", { van: groep[0].id, tot: groep[groep.length - 1].id });
+    return el("p", { class: "klein" }, t("leerkracht.tijdStappen", { les: lessen, stappen: titels.join(", ") }));
+  });
 
   const tabel = (koppen: string[], rijen: HTMLElement[]) =>
     el("table", {}, el("thead", {}, el("tr", {}, ...koppen.map((k) => el("th", { scope: "col" }, k)))), el("tbody", {}, ...rijen));
@@ -158,6 +226,29 @@ export function leerkrachtScherm(app: App, wortel: HTMLElement): Scherm {
           [t("leerkracht.kolLes"), t("leerkracht.kolAf"), t("leerkracht.kolPogingen"), t("leerkracht.kolBeste"), t("leerkracht.kolSterren"), t("leerkracht.kolSnelheid")],
           lesRijen,
         ), el("p", { class: "klein" }, t("leerkracht.snelheidUitleg"))),
+        el(
+          "section",
+          {},
+          el("h2", {}, t("leerkracht.tijdTitel")),
+          el(
+            "div",
+            { class: "tabel-scroll" },
+            tabel(
+              [
+                t("leerkracht.kolLes"),
+                t("leerkracht.kolGemeten"),
+                t("leerkracht.kolActief"),
+                t("leerkracht.kolStil"),
+                t("leerkracht.kolGepland"),
+                ...Array.from({ length: stappenMax }, (_, i) => t("leerkracht.kolStap", { nummer: i + 1 })),
+                t("leerkracht.kolExtra"),
+              ],
+              tijdRijen,
+            ),
+          ),
+          ...tijdLegende,
+          el("p", { class: "klein" }, t("leerkracht.tijdUitleg")),
+        ),
         el("section", {}, el("h2", {}, t("leerkracht.toetsenTitel")), toetsRijen.length === 0
           ? el("p", {}, t("leerkracht.geenToetsen"))
           : tabel(
