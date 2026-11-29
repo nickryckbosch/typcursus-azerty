@@ -577,7 +577,12 @@ Beslist door Nick, kort na pull request 27: "Dit maakt het scherm veel te druk e
 - **Wat blijft uit 12w:** de korte opdracht bovenaan, de hulpzin boven het toetsenbord met "Dan terug naar de d." of "Dan terug naar het bultje.", en de vaste eerste kaarten in les 3 en 5 (d e d e d e d, k i k i k i k; f g f g f g f, j h j h j h j). Het teruggaan zelf wordt nu alleen in woorden gezegd, en ingeoefend met de vaste reeks.
 - **Wat weg is:** `toetsenbord.toonPlek`, de klasse `.toets.plek` en de animatie `plek-dooft`, en het onthouden van de toets met hulp in `src/schermen/les.ts`. `terugNaar` en `thuistoets` blijven: de hulpzin gebruikt ze.
 - **Tests:** in `tests/terug-naar-je-plek.test.ts` vervangt een test (geen `.toets.plek` in les 2, 3 en 5) de drie tests over de rand.
-- **Nog open:** het korte oplichten van een juist gedrukte toets in les 1 tot 5 (`flits`). Nick noemde het mee als oorzaak van de drukte; daarover beslist hij apart.
+- **Ook weg in les 1 tot 5: het korte oplichten van een juist gedrukte toets** (`flits`, 0,2 seconde de lichte vingerkleur), in "Zoek de toets", de oefenregels, de eindoefening, extra oefenen en "Over de beek". Beslist door Nick op voorstel van Claude; dit vervangt de keuze van 28 november om het oplichten in les 1 tot 5 te houden (12u). Waarom:
+  - Op het moment van het oplichten is de volgende toets al aangeduid: er stonden dus altijd twee toetsen tegelijk in het licht (K20).
+  - Het kind ziet op het scherm al dat de toets juist was: de kaart verandert, de regel schuift verder, er komt een steen bij.
+  - Elk lichtje op het toetsenbord trekt de ogen naar beneden, terwijl we willen dat kinderen naar de oefenregel kijken (projectdocument 13, B3).
+  - Les 0 houdt zijn oplichten in de vingerkleur (`lichtOp`) en de toetsenbordcheck zijn `flits`: daar is het oplichten de oefening zelf, er is geen letter om te lezen.
+  - Wat ons van mening zou doen veranderen: zeggen kinderen bij de test dat ze niet weten of hun toets telde.
 - **Waarop steunt dit? Eigen keuze** (vaststelling van Nick), toepassing van K20 en K27.
 
 ## 13. Privacy en veiligheid

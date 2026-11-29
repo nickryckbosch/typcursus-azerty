@@ -14,7 +14,10 @@ export interface ToetsenbordWeergave {
   markeer(codes: string[]): void;
   /** laat de gemarkeerde toets(en) even sterker oplichten (na een fout) */
   benadruk(): void;
-  /** laat een juist gedrukte toets kort oplichten */
+  /**
+   * laat een juist gedrukte toets kort oplichten; alleen nog in de
+   * toetsenbordcheck van les 0 (les 1 tot 5: niet, docs/beslissingen.md, 12x)
+   */
   flits(code: string, juist: boolean): void;
   /**
    * Laat een toets oplichten in de volle kleur van haar vinger. Na een halve

@@ -194,12 +194,13 @@ describe('"Zoek de toets" op het lesscherm', () => {
     scherm.opruimen?.();
   });
 
-  it("na een letter van de zolder krijgt de toets in de woonkamer geen rand: de hulpzin zegt het (12x)", () => {
+  it("na een letter krijgt geen toets een rand of een flits: alleen de volgende toets is aangeduid (12x)", () => {
     for (const id of [2, 3, 5]) {
       const { wortel, scherm, druk, kaart } = start(id);
       for (let i = 0; i < 12; i++) {
         druk(kaart());
         expect(wortel.querySelector(".toets.plek"), `les ${id}, kaart ${i}`).toBeNull();
+        expect(wortel.querySelector(".toets.ingedrukt"), `les ${id}, kaart ${i}`).toBeNull();
       }
       scherm.opruimen?.();
     }

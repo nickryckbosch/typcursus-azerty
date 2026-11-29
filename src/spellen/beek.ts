@@ -82,7 +82,6 @@ function stenenSpel(blok: SpelBlok, ctx: Parameters<BlokFunctie<SpelBlok>>[1], r
       }
       if (!teltAlsTeken(e)) return;
       const { juist, klaar: rijKlaar } = typ(oef, e.key, performance.now());
-      ctx.toetsenbord.flits(e.code, juist);
       if (!juist) {
         clearTimeout(hulpTimer);
         scherm.toonFout();

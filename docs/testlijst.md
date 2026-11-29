@@ -45,7 +45,7 @@ Zie `docs/beslissingen.md`, 12w en 12x.
 - [ ] **De opdracht:** staat in "Zoek de toets" van les 2, 3, 4 en 5 bovenaan alleen "Druk op de letter die je ziet."?
 - [ ] **Les 3, de vaste reeks:** komen eerst d e d e d e d en dan k i k i k i k, en daarna 10 kaarten door elkaar (24 in totaal)? Staat bij de e "Typ de e met je linkermiddelvinger. Dan terug naar de d.", en bij de d alleen "Typ de d met je linkermiddelvinger"? Gaat de middelvinger echt terug, of blijft hij op de zolder hangen?
 - [ ] **Les 5, de vaste reeks:** komen eerst f g f g f g f en dan j h j h j h j? Staat bij de g en de h "... Dan terug naar het bultje."?
-- [ ] **Geen rand:** krijgt na een juiste e de d geen rand meer (beslissingen 12x)? Alleen de toets die moet komen licht op.
+- [ ] **Geen rand, geen flits:** krijgt na een juiste e de d geen rand meer, en licht de toets die je indrukt niet op (beslissingen 12x)? Alleen de toets die moet komen is aangeduid. Weten de kinderen toch dat hun toets telde?
 - [ ] **Snel typen:** typ de reeks d e d e d e d zo snel als je kan. Telt elke toets?
 - [ ] **Duur:** hoe lang doen kinderen over de 24 kaarten (gepland: ongeveer 2 minuten)? Vinden ze de vaste reeks te lang of te saai?
 
