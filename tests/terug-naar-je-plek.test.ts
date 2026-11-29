@@ -194,39 +194,16 @@ describe('"Zoek de toets" op het lesscherm', () => {
     scherm.opruimen?.();
   });
 
-  it("na een juiste letter van de zolder krijgt de toets in de woonkamer een halve seconde een rand", () => {
-    const { scherm, druk, toetsEl } = start(3);
-    druk("d");
-    // Een letter van de woonkamer: geen rand.
-    expect(toetsEl("d").classList.contains("plek")).toBe(false);
-    druk("x"); // fout: geen rand
-    expect(toetsEl("d").classList.contains("plek")).toBe(false);
-    druk("e");
-    expect(toetsEl("d").classList.contains("plek")).toBe(true);
-    expect(toetsEl("e").classList.contains("plek")).toBe(false);
-    vi.advanceTimersByTime(499);
-    expect(toetsEl("d").classList.contains("plek")).toBe(true);
-    vi.advanceTimersByTime(1);
-    expect(toetsEl("d").classList.contains("plek")).toBe(false);
-    scherm.opruimen?.();
-  });
-
-  it("les 5: na de g krijgt de f (het bultje) de rand", () => {
-    const { scherm, druk, hulp, toetsEl } = start(5);
-    druk("f");
-    expect(hulp()).toBe("Typ de g met je linkerwijsvinger. Dan terug naar het bultje.");
-    druk("g");
-    expect(toetsEl("f").classList.contains("plek")).toBe(true);
-    scherm.opruimen?.();
-  });
-
-  it("les 2 en 4: geen rand, want geen vinger verlaat zijn plek (les 4: alleen bij de e en de i)", () => {
-    const { wortel, scherm, druk, kaart } = start(2);
-    for (let i = 0; i < 19; i++) {
-      druk(kaart());
-      expect(wortel.querySelector(".toets.plek")).toBeNull();
+  it("na een letter krijgt geen toets een rand of een flits: alleen de volgende toets is aangeduid (12x)", () => {
+    for (const id of [2, 3, 5]) {
+      const { wortel, scherm, druk, kaart } = start(id);
+      for (let i = 0; i < 12; i++) {
+        druk(kaart());
+        expect(wortel.querySelector(".toets.plek"), `les ${id}, kaart ${i}`).toBeNull();
+        expect(wortel.querySelector(".toets.ingedrukt"), `les ${id}, kaart ${i}`).toBeNull();
+      }
+      scherm.opruimen?.();
     }
-    scherm.opruimen?.();
   });
 
   it("een aanslag gaat nooit verloren, ook niet tijdens het oplichten", () => {

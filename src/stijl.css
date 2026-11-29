@@ -1089,37 +1089,6 @@ button {
   background: var(--licht);
 }
 
-/* Terug naar je plek (toetsenbord.toonPlek): na een juiste letter van de
-   zolder of de kelder krijgt de toets in de woonkamer een halve seconde een
-   rand in de vingerkleur, en dooft dan uit. De toets blijft wit: gevuld
-   betekent "druk hier", een rand betekent "hier woont je vinger". Is die toets
-   zelf de volgende, dan is ze al gevuld met een ring en verandert er niets
-   (docs/beslissingen.md, 12w). Er beweegt niets. */
-.toets.plek:not(.volgende) {
-  border-color: var(--vol);
-  box-shadow: 0 0 0 3px var(--vol);
-  z-index: 1;
-  animation: plek-dooft 500ms ease-out forwards;
-}
-
-@keyframes plek-dooft {
-  0%,
-  65% {
-    border-color: var(--vol);
-    box-shadow: 0 0 0 3px var(--vol);
-  }
-  100% {
-    border-color: var(--rand-knop);
-    box-shadow: 0 0 0 3px transparent;
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .toets.plek:not(.volgende) {
-    animation: none;
-  }
-}
-
 .spatiebalk {
   height: calc(var(--k) * 42 / 48);
   font-family: var(--kop);

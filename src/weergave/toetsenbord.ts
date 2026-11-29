@@ -14,7 +14,10 @@ export interface ToetsenbordWeergave {
   markeer(codes: string[]): void;
   /** laat de gemarkeerde toets(en) even sterker oplichten (na een fout) */
   benadruk(): void;
-  /** laat een juist gedrukte toets kort oplichten */
+  /**
+   * laat een juist gedrukte toets kort oplichten; alleen nog in de
+   * toetsenbordcheck van les 0 (les 1 tot 5: niet, docs/beslissingen.md, 12x)
+   */
   flits(code: string, juist: boolean): void;
   /**
    * Laat een toets oplichten in de volle kleur van haar vinger. Na een halve
@@ -22,12 +25,6 @@ export interface ToetsenbordWeergave {
    * "blijft" brandt ze tot doof() (de twee bultjes in les 0).
    */
   lichtOp(code: string, blijft?: boolean): void;
-  /**
-   * Terug naar je plek: geef een toets in de woonkamer een halve seconde een
-   * rand in de kleur van haar vinger. De toets blijft wit: een gevulde toets
-   * betekent "druk hier", een rand betekent "hier woont je vinger".
-   */
-  toonPlek(code: string): void;
   /** doof alle toetsen die met lichtOp branden */
   doof(): void;
   /**
@@ -160,7 +157,6 @@ export function maakToetsenbord(geleerd: string[]): ToetsenbordWeergave {
   let gemarkeerd: HTMLElement[] = [];
   let nadrukTimer: number | undefined;
   const doofTimers = new Map<string, number>();
-  const plekTimers = new Map<string, number>();
   const delen = (code: string) => perCode.get(code === "NumpadEnter" ? "Enter" : code) ?? [];
 
   return {
@@ -195,23 +191,6 @@ export function maakToetsenbord(geleerd: string[]): ToetsenbordWeergave {
           window.setTimeout(() => toets.forEach((deel) => deel.classList.remove("gedrukt")), 500),
         );
       }
-    },
-    toonPlek(code) {
-      const toets = delen(code);
-      for (const deel of toets) {
-        // Opnieuw beginnen als de rand er nog staat (twee keer kort na elkaar).
-        deel.classList.remove("plek");
-        void deel.offsetWidth;
-        deel.classList.add("plek");
-      }
-      clearTimeout(plekTimers.get(code));
-      plekTimers.set(
-        code,
-        window.setTimeout(() => {
-          plekTimers.delete(code);
-          toets.forEach((deel) => deel.classList.remove("plek"));
-        }, 500),
-      );
     },
     doof() {
       for (const id of doofTimers.values()) clearTimeout(id);

@@ -111,7 +111,6 @@ export function typRegels(
       // dat anders een ster (test van 28 november 2026).
       if (e.key === " " && oef.aanslagen.length === 0 && volgendTeken(oef) !== " ") return;
       const { juist, klaar: regelKlaar } = typ(oef, e.key, performance.now());
-      ctx.toetsenbord.flits(e.code, juist);
       if (!juist) {
         clearTimeout(hulpTimer);
         ctx.toonFout(volgendTeken(oef));
