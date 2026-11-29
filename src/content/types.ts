@@ -129,10 +129,19 @@ export interface BultjesBlok extends BlokBasis {
   type: "bultjes";
   /** hoe vaak het kind de twee bultjes zoekt */
   aantal: number;
-  /** tussen twee beurten, als beide bultjes gevonden zijn */
+  /** als beide bultjes gevonden zijn; blijft een seconde staan */
   gevonden: string;
+  /** tussen twee beurten, boven het cijfer dat aftelt: de handen gaan van het toetsenbord */
+  handenWeg: string;
+  /** de cijfers van het aftellen, elk een seconde in beeld ("3", "2", "1") */
+  aftellen: string[];
+  /** na het aftellen: de volgende beurt. Blijft staan tot beide bultjes gevonden zijn. */
+  opnieuw: string;
+  /** een toets tijdens het aftellen: ze telt niet, het aftellen loopt verder */
+  teVroeg: string;
   /** na een andere toets */
   fout: string;
+  /** de slotzin; de getekende handen tonen dan alle vingers in kleur */
   slot: string;
 }
 
@@ -142,6 +151,11 @@ export interface TikBlok extends BlokBasis {
   volgorde: ("links" | "rechts" | "duim")[];
   /** het woord op de kaart, per vinger */
   opKaart: { links: string; rechts: string; duim: string };
+  /**
+   * De hulpregel onder de kaart, per vinger: welke vinger, en waar ze ligt
+   * ("linkerwijsvinger, op het bultje"). Zonder letters: les 0 noemt de f en de j niet.
+   */
+  hulp: { links: string; rechts: string; duim: string };
   /** de wijsvinger van de verkeerde hand */
   foutHand: string;
   /** een andere verkeerde toets */

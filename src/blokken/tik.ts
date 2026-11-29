@@ -1,13 +1,18 @@
 // Links, rechts, duim (les 0, stap 7): droog tikken, zoals in de oriëntatieles.
-// Een kaart toont "Links", "Rechts" of "Duim". De getekende hand toont die
-// vinger in kleur, de andere vingers in een lichtere tint. Het kind tikt met
-// die vinger en legt hem terug.
+// Een kaart toont "Links", "Rechts" of "Duim". De getekende handen naast het
+// toetsenbord tonen die vinger in kleur, de andere vingers in een lichtere
+// tint. Het kind tikt met die vinger en legt hem terug.
+//
+// - De hulpregel tussen de kaart en het toetsenbord zegt welke vinger, en waar
+//   ze ligt: "linkerwijsvinger, op het bultje", "duim, op de spatiebalk".
+//   Zonder letters (docs/beslissingen.md, 12u en 12y). De regel heeft een
+//   vaste plek en hoogte: er verspringt niets als de kaart wisselt.
 //
 // - links = de toets met het bultje onder de linkerwijsvinger (KeyF), rechts =
 //   die onder de rechterwijsvinger (KeyJ), duim = de spatiebalk (Space). De app
 //   werkt met toetscodes, los van de indeling, en noemt geen letters.
 // - De wijsvinger van de verkeerde hand: "Andere hand!". Een andere toets:
-//   "Andere vinger. Kijk naar de hand.". De app wacht op de juiste toets en
+//   "Andere vinger. Kijk naar de getekende handen.". De app wacht op de juiste toets en
 //   het schermtoetsenbord wijst ze dan aan.
 // - Een aanslag gaat nooit verloren; een ingehouden toets telt een keer.
 
@@ -43,6 +48,7 @@ export const tik: BlokFunctie<TikBlok> = (blok, ctx) => {
     // Twee keer na elkaar hetzelfde woord: de teller onderaan ("7 van 12") en
     // de toets die oplicht tonen dat de vorige tik geteld is. Er beweegt niets (K16).
     ctx.handen.toon([VINGER[kant]]);
+    ctx.toonHulpzin(blok.hulp[kant], VINGER[kant]);
     ctx.toetsenbord.markeer([]);
     melding.verberg();
   }
@@ -77,6 +83,7 @@ export const tik: BlokFunctie<TikBlok> = (blok, ctx) => {
       kaart.className = "tik-kaart tik-klaar";
       woord.replaceChildren(vinkje(72));
       ctx.handen.toon([]);
+      ctx.toonHulpzin(null);
       ctx.toetsenbord.markeer([]);
       melding.verberg();
       scherm.zetFiguren("duim");
@@ -86,6 +93,7 @@ export const tik: BlokFunctie<TikBlok> = (blok, ctx) => {
       scherm.toonEnter();
     },
     opruimen() {
+      ctx.toonHulpzin(null);
       ctx.toetsenbord.doof();
     },
   };

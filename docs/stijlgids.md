@@ -188,7 +188,7 @@ Elke tekst die een kind leest, volgt deze regels. Ze gelden ook voor elke nieuwe
   - **het huis** is het hele toetsenbord;
   - **de woonkamer** is de rij met de bultjes (waar de F en de J liggen), **de zolder** de rij erboven, **de kelder** de rij eronder. De cijferrij is het dak. Schrijf niet "de bovenste, middelste of onderste rij": een toetsenbord heeft meer rijen (cijfers, F-toetsen), dus "bovenste" is niet duidelijk. De bultjes voel je zonder te kijken (test 28 november: een kind vroeg "Wat is de bovenste rij?");
   - **je plek**: elke vinger heeft een eigen plek in de woonkamer. Na elke toets gaat de vinger "terug naar zijn plek". Schrijf nooit "terug naar huis": wie op de zolder is, is nog altijd in het huis;
-  - **thuis** alleen in de startzin ("vingers thuis") en waar Fien en Jef uitleggen wat dat is ("Dan zijn Fien en Jef thuis", "Fien en Jef blijven thuis"): de wijsvingers op de F en de J, de andere vingers ernaast. In een verhaal (het dorp, de egel) betekent huis gewoon een huis.
+  - **thuis** alleen in de startzin ("vingers thuis") en waar Fien en Jef uitleggen wat dat is ("Dan zijn Fien en Jef thuis", "Fien en Jef blijven thuis", en in les 0 het slot van Voel de bultjes: "Zo liggen je vingers thuis."): de wijsvingers op de F en de J, de andere vingers ernaast, de duimen op de spatiebalk. Na die uitleg mag een opdracht het woord gebruiken ("Laat je vingers thuis liggen."). In een verhaal (het dorp, de egel) betekent huis gewoon een huis.
 - **De opdracht bovenaan is een handeling, de regel over de beweging staat in de hulpzin** (beslissingen 12w). "Zoek de toets" heeft overal dezelfde opdracht van een zin: "Druk op de letter die je ziet." Geen voorwaarde die het kind zelf moet nagaan ("Is het een letter van de zolder, ..."): de app zet de regel alleen in de hulpzin wanneer hij nodig is.
   - middelvinger, ringvinger of pink weg van zijn plek: "Typ de e met je linkermiddelvinger. Dan terug naar de d." (de toets van die vinger in de woonkamer);
   - wijsvinger weg van het bultje: "Typ de g met je linkerwijsvinger. Dan terug naar het bultje.";
@@ -196,6 +196,21 @@ Elke tekst die een kind leest, volgt deze regels. Ze gelden ook voor elke nieuwe
 - **Een rij krijgt de eerste keren in een les haar plaats erbij:** "de woonkamer, de rij met de bultjes".
 - **De laatste zin van een intro zegt wat de les brengt** ("Vandaag leer je de f en de j."), geen vraag zonder antwoord.
 - **Woorden die een kind van 9 kent**, korte zinnen, Vlaams Nederlands, zonder klemtoonaccenten.
+
+### De thuisregel (29 november 2026)
+
+**Elk kind moet thuis, zonder leerkracht, alle opdrachten in de app begrijpen. Dan begrijpt het ze in de klas ook zonder hulp van de juf.** Beslist door Nick; het waarom staat in beslissingen 12y. De regel breidt de schrijfregel (K26) uit:
+
+1. **Wat, waarmee, waar.** Elke opdracht zegt wat het kind doet, met welke vinger of hand, en op welke toets of plek. "Tik met de vinger op de kaart" in plaats van "Tik met de vinger die je ziet".
+2. **Verwijs alleen naar wat op het scherm staat en benoemd is.** "De getekende handen naast het toetsenbord", niet "de hand": het kind heeft zelf ook handen.
+3. **Een nieuw woord wordt uitgelegd de eerste keer dat het in de app valt** (thuis, woonkamer, oefenbord). "Zo liggen je vingers thuis." komt na de zin die zegt hoe ze liggen.
+4. **Geen tekst die het kind moet lezen terwijl het niet kijkt** (ogen dicht), tenzij voorlezen aan staat. Zeg het voor de ogen dichtgaan, of laat de zin staan tot het kind klaar is.
+5. **Een tijdelijke zin blijft lang genoeg staan, of het kind bepaalt zelf wanneer het verder gaat.** Een zin die na twee seconden vanzelf verdwijnt, mist een kind dat traag leest.
+6. **"Vraag het aan je juf of meester" is nooit de enige hulp.** Thuis is er geen juf.
+
+- **Waarover gaat de regel?** Over het begrijpen van de opdrachten in de app. De klassikale start en het oefenbord met de leerkracht blijven.
+- **Nakijken:** lees elke nieuwe of gewijzigde opdracht als "een kind van 9 dat alleen thuis zit". De testlijst heeft er een punt voor.
+- **Waar is hij al toegepast?** Op de vier bijsturingen van les 0 (Toetsenjacht, Voel de bultjes, het slot ervan, en Links, rechts, duim). De andere lessen volgen later.
 
 ### Eerst lezen, dan starten (K28)
 
@@ -205,7 +220,7 @@ Elke tekst die een kind leest, volgt deze regels. Ze gelden ook voor elke nieuwe
 - Oefeningen die op het kind wachten (oefenregels, "Zoek de toets", een spel waarin je typt), hebben geen startknop nodig: daar gebeurt niets voor het kind typt. De eindoefening had al een start.
 - **Waarom:** bij "Duim op de spatiebalk" ging de lamp na 0,9 seconde aan, terwijl het kind de opdracht nog moest lezen (Nick, 27 november 2026). Een kind dat traag leest of de voorleesstem afwacht, mist zo het signaal.
 
-**Controle:** `tests/inhoud.test.ts` faalt als een oefening geen opdracht heeft, als een spel geen doelzin heeft, als een opdracht of doelzin langer is dan drie zinnen, of als ergens "terug naar huis" staat. De testlijst vraagt bij elk spel: "Kan iemand zonder uitleg zeggen wat hij moet doen, en waar hij naartoe werkt?"
+**Controle:** `tests/inhoud.test.ts` faalt als een oefening geen opdracht heeft, als een spel geen doelzin heeft, als een opdracht of doelzin langer is dan drie zinnen, of als ergens "terug naar huis" staat. Voor de thuisregel kijkt de test alleen na dat les 0 nergens naar "de hand" verwijst; de rest is leeswerk. De testlijst vraagt bij elk spel: "Kan iemand zonder uitleg zeggen wat hij moet doen, en waar hij naartoe werkt?"
 
 **Waarop steunt dit? Eigen keuze**, na de vaststelling bij drie testers op 27 november 2026: Nick, zijn dochter van 11 en een volwassene zonder uitleg liepen vast op een opdracht. Die laatste vroeg bij "Over de beek": "Hoe ben ik aan het huis geraakt?" Het past bij K20 (woord en beeld kloppen). Uitwerking in projectdocument 21.
 
@@ -288,12 +303,14 @@ Elk spel in een les gebruikt dezelfde indeling (`src/spellen/sjabloon.ts`). Een 
 Goed zitten, Toetsenjacht, Voel de bultjes en Links, rechts, duim gebruiken dezelfde opbouw als "Licht aan in het huis" (deel 10): de opdracht bovenaan, Fien en Jef met hun tekstballon vlak links naast het voorwerp waar het om gaat, samen als een groep in het midden van de kaart. Op het einde komt de knop Verder op de plaats van de opdracht.
 
 - **De tekstballon van Fien en Jef** is altijd drie regels hoog en heeft zijn plaats van bij het begin. In Goed zitten staat er de startzin in, in Toetsenjacht de zin over de toets. In Voel de bultjes en Links, rechts, duim is hij onzichtbaar tot de slotzin.
-- **Een melding van de app** ("Nog niet. Kijk op het toetsenbord.", "Gevonden! ...", "Andere hand!") staat op een vaste regel onder het voorwerp, in dezelfde stijl als "Wacht op de lamp." (`maakMelding`). De regel is er van bij het begin; er verspringt niets.
+- **Een melding van de app** ("Nog niet. Kijk op het toetsenbord.", "Eerst je handen in je schoot.", "Andere hand!") staat op een vaste regel onder het voorwerp, in dezelfde stijl als "Wacht op de lamp." (`maakMelding`). De regel is er van bij het begin; er verspringt niets.
 - **Goed zitten:** drie kaartjes naast elkaar (wit, rand `--rand-knop`, titel in Nunito, uitleg in Andika), de knop Verder eronder.
 - **Toetsenjacht:** de toets groot getekend in een vak met een vaste maat (tekenvlak 360 op 150), wit met een donkere omtrek en onderaan de streep in de vingerkleur, zoals een toets van het schermtoetsenbord. Het teken op de toets is getekend, geen letterteken: zo is het op elk toestel hetzelfde. Enter heeft de vorm van een omgekeerde L, zoals op een Belgische Chromebook. De naam staat eronder (Nunito, vet).
 - **Voel de bultjes:** twee toetsen met een bultje, zonder letter. Ingedrukt: blauw (de wijsvinger) met een wit bultje.
-- **Links, rechts, duim:** een kaart met het woord (Nunito, vet), met de streep in de kleur van de vinger: blauw voor de wijsvingers, grijs voor de duim.
-- **Klaar:** in Toetsenjacht en Links, rechts, duim komt op de plaats van het voorwerp een vinkje. In Voel de bultjes blijven de bultjes blauw.
+- **Voel de bultjes, het aftellen tussen twee beurten:** onder de twee toetsen staat een zin (Nunito, vet) met daaronder een groot cijfer. Eerst "Gevonden!" (een seconde), dan "Handen in je schoot" met 3, 2, 1 (elk een seconde), dan "Ogen dicht. Zoek de bultjes." (blijft staan). De zin en het cijfer hebben elk een vaste plek en een vaste hoogte, ook als ze leeg zijn; het cijfer wisselt ter plaatse en er beweegt niets. De melding "Eerst je handen in je schoot." staat op haar gewone regel eronder.
+- **Voel de bultjes, de tekstballon** is in deze stap breder dan in de andere stappen, zodat de lange slotzin op drie regels past en Fien en Jef niet verschuiven.
+- **Links, rechts, duim:** een kaart met het woord (Nunito, vet), met de streep in de kleur van de vinger: blauw voor de wijsvingers, grijs voor de duim. De hulpregel tussen de kaart en het toetsenbord (deel 9, dezelfde regel als "Typ de k met je ...") zegt welke vinger en waar ze ligt, zonder letter: "linkerwijsvinger, op het bultje", met de stip in de kleur van de vinger.
+- **Klaar:** in Toetsenjacht en Links, rechts, duim komt op de plaats van het voorwerp een vinkje. In Voel de bultjes blijven de bultjes blauw, en tonen de getekende handen alle vingers in kleur: zo liggen je vingers thuis.
 - Er beweegt niets (deel 1). Twee keer na elkaar hetzelfde woord in Links, rechts, duim: de teller onderaan ("7 van 12") en de toets die oplicht tonen dat de tik geteld is.
 
 Waarop steunt dit? **Eigen keuze**, in de lijn van de bestaande schermen; de volgorde, de teksten en het gedrag komen uit de proefversie van Nick (beslissingen 12u).

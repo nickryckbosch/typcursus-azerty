@@ -3,14 +3,15 @@
 // Les 0, de oriëntatieles in het klein (docs/beslissingen.md, 12u): het gedrag
 // van de stappen Goed zitten, Toetsenjacht, Voel de bultjes en Links, rechts,
 // duim, en het einde van de les. De app werkt met toetscodes; een aanslag gaat
-// nooit verloren en een ingehouden toets telt een keer.
+// nooit verloren en een ingehouden toets telt een keer. Een bewuste
+// uitzondering: het aftellen tussen twee beurten van Voel de bultjes (12y).
 
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { LESSEN } from "../src/content";
 import type { Blok } from "../src/content/types";
 import type { BlokContext, BlokInstantie } from "../src/blokken/context";
 import { afsluiter } from "../src/blokken/afsluiter";
-import { bultjes } from "../src/blokken/bultjes";
+import { bultjes, STAP_MS } from "../src/blokken/bultjes";
 import { houding } from "../src/blokken/houding";
 import { tik } from "../src/blokken/tik";
 import { toetsenjacht } from "../src/blokken/toetsenjacht";
@@ -28,6 +29,8 @@ function maakContext() {
   document.body.replaceChildren(podium, toetsenbord.element, handen.links, handen.rechts);
   let volgende = 0;
   const hulp: (string | null)[] = [];
+  const hulpzinnen: (string | null)[] = [];
+  const gezegd: string[] = [];
   const app = { voortgang: nieuweVoortgang(), bewaar() {}, lessen: LESSEN, toonStart() {}, startLes() {} };
   const ctx: BlokContext = {
     app: app as unknown as BlokContext["app"],
@@ -37,11 +40,12 @@ function maakContext() {
     handen,
     toonHulp: (teken) => void hulp.push(teken),
     toonFout: (teken) => void hulp.push(teken),
+    toonHulpzin: (tekst) => void hulpzinnen.push(tekst),
     hulpAltijd: true,
     hulpNaMs: 3000,
     extra: false,
     blokNummer: () => 0,
-    zeg() {},
+    zeg: (tekst) => void gezegd.push(tekst),
     volgende: () => void volgende++,
     gaNaar() {},
     indexVan: () => 0,
@@ -56,6 +60,10 @@ function maakContext() {
     app,
     aantalVolgende: () => volgende,
     hulp,
+    /** de eigen zinnen in de hulpregel onder de kaart (zonder letters), in volgorde */
+    hulpzinnen,
+    /** wat de app voorleest als voorlezen aan staat, in volgorde */
+    gezegd,
     tekst: (selector: string) => podium.querySelector(selector)?.textContent ?? "",
     zichtbaar: (selector: string) => {
       const e = podium.querySelector(selector);
@@ -67,6 +75,7 @@ function maakContext() {
     brandt: () => toetsenbord.element.querySelectorAll(".toets.gedrukt").length,
     toets,
     actieveVingers: () => document.querySelectorAll(".vinger-vlak.actief").length,
+    alleVingers: () => document.querySelectorAll(".vinger-vlak").length,
   };
 }
 
@@ -120,7 +129,7 @@ describe("les 0, stap 5: Toetsenjacht", () => {
     expect(namen).toEqual(["De spatiebalk", "Enter", "Backspace", "Shift", "Backspace", "Enter", "De spatiebalk", "Shift"]);
     expect(zinnen.slice(0, 4)).toEqual([
       "De spatiebalk maakt een witruimte tussen twee woorden.",
-      "Enter begint een nieuwe regel.",
+      "Met Enter ga je verder. In een tekst begint Enter een nieuwe regel.",
       "Backspace wist het laatste teken: een stap terug.",
       "Shift maakt een hoofdletter.",
     ]);
@@ -230,8 +239,10 @@ describe("les 0, stap 6: Voel de bultjes", () => {
     expect(ctx.podium.textContent).not.toMatch(/\b[fj]\b/);
   });
 
-  it("de bultjes blijven branden tot ze allebei gevonden zijn", () => {
+  it("de bultjes blijven branden tot ze allebei gevonden zijn; dan staat er een seconde \"Gevonden!\"", () => {
     const { inst, blauw, brandt, tekst, zichtbaar } = start();
+    expect(zichtbaar(".bult-zin")).toBe(false);
+    expect(zichtbaar(".bult-cijfer")).toBe(false);
     druk(inst, "KeyF");
     expect(blauw()).toBe(1);
     vi.advanceTimersByTime(2000); // langer dan een halve seconde
@@ -241,14 +252,105 @@ describe("les 0, stap 6: Voel de bultjes", () => {
     druk(inst, "KeyJ");
     expect(blauw()).toBe(2);
     expect(brandt()).toBe(2);
-    expect(zichtbaar(".wachtzin")).toBe(true);
-    expect(tekst(".wachtzin")).toBe("Gevonden! Handen in je schoot, en zoek ze opnieuw.");
+    expect(zichtbaar(".bult-zin")).toBe(true);
+    expect(tekst(".bult-zin")).toBe("Gevonden!");
+    expect(zichtbaar(".bult-cijfer")).toBe(false);
     expect(tekst(".voortgang-teller")).toBe("2 van 3");
-    // na de pauze: alles gedoofd, de volgende beurt
-    vi.advanceTimersByTime(2300);
+  });
+
+  it("telt af tussen twee beurten: 3, 2, 1, elk een seconde, en dan \"Ogen dicht. Zoek de bultjes.\"", () => {
+    const { inst, blauw, brandt, tekst, zichtbaar } = start();
+    inst.opToets?.({ key: "f", code: "KeyF", repeat: false } as KeyboardEvent);
+    inst.opToets?.({ key: "j", code: "KeyJ", repeat: false } as KeyboardEvent);
+    const beeld = () => [tekst(".bult-zin"), zichtbaar(".bult-cijfer") ? tekst(".bult-cijfer") : ""];
+    expect(beeld()).toEqual(["Gevonden!", ""]);
+    vi.advanceTimersByTime(STAP_MS - 1);
+    expect(beeld()).toEqual(["Gevonden!", ""]);
+    vi.advanceTimersByTime(1);
+    // de handen gaan weg: de kaartjes en de toetsen doven
+    expect(beeld()).toEqual(["Handen in je schoot", "3"]);
     expect(blauw()).toBe(0);
     expect(brandt()).toBe(0);
+    vi.advanceTimersByTime(STAP_MS);
+    expect(beeld()).toEqual(["Handen in je schoot", "2"]);
+    vi.advanceTimersByTime(STAP_MS);
+    expect(beeld()).toEqual(["Handen in je schoot", "1"]);
+    vi.advanceTimersByTime(STAP_MS - 1);
+    expect(beeld()).toEqual(["Handen in je schoot", "1"]);
+    vi.advanceTimersByTime(1);
+    expect(beeld()).toEqual(["Ogen dicht. Zoek de bultjes.", ""]);
+    // die zin blijft staan tot het kind de twee bultjes gevonden heeft
+    vi.advanceTimersByTime(60_000);
+    expect(beeld()).toEqual(["Ogen dicht. Zoek de bultjes.", ""]);
+    expect(zichtbaar(".bult-zin")).toBe(true);
+    druk(inst, "KeyJ");
+    expect(beeld()).toEqual(["Ogen dicht. Zoek de bultjes.", ""]);
+    expect(blauw()).toBe(1);
+    druk(inst, "KeyF");
+    expect(beeld()).toEqual(["Gevonden!", ""]);
+    expect(tekst(".voortgang-teller")).toBe("3 van 3");
+  });
+
+  it("de zin en het cijfer staan er van bij het begin: er komt geen element bij of weg", () => {
+    const { inst, ctx } = start();
+    const zin = ctx.podium.querySelector(".bult-zin");
+    const cijfer = ctx.podium.querySelector(".bult-cijfer");
+    const aantal = ctx.podium.querySelectorAll("*").length;
+    expect(zin).not.toBeNull();
+    expect(cijfer).not.toBeNull();
+    druk(inst, "KeyF");
+    druk(inst, "KeyJ");
+    for (let i = 0; i < 5; i++) {
+      vi.advanceTimersByTime(STAP_MS);
+      expect(ctx.podium.querySelector(".bult-zin")).toBe(zin);
+      expect(ctx.podium.querySelector(".bult-cijfer")).toBe(cijfer);
+      expect(ctx.podium.querySelectorAll("*").length).toBe(aantal);
+    }
+  });
+
+  it("een toets tijdens \"Gevonden!\" of het aftellen telt niet, en het aftellen begint niet opnieuw", () => {
+    const { inst, blauw, brandt, tekst, zichtbaar, aangewezen } = start();
+    druk(inst, "KeyF");
+    druk(inst, "KeyJ"); // "Gevonden!" staat er 30 ms
+    expect(tekst(".bult-zin")).toBe("Gevonden!");
+    druk(inst, "KeyF"); // tijdens "Gevonden!": nu 60 ms
+    expect(tekst(".wachtzin")).toBe("Eerst je handen in je schoot.");
+    expect(zichtbaar(".wachtzin")).toBe(true);
+    expect(tekst(".bult-zin")).toBe("Gevonden!");
+    expect(tekst(".voortgang-teller")).toBe("2 van 3");
+    vi.advanceTimersByTime(STAP_MS - 60); // een seconde na "Gevonden!": het cijfer 3 verschijnt
+    expect(tekst(".bult-cijfer")).toBe("3");
+    vi.advanceTimersByTime(500);
+    druk(inst, "KeyJ"); // een bultje tijdens het aftellen
+    druk(inst, "KeyS"); // een andere toets tijdens het aftellen
+    expect(tekst(".wachtzin")).toBe("Eerst je handen in je schoot.");
+    expect(tekst(".bult-cijfer")).toBe("3"); // 560 ms: nog altijd de 3
+    expect(blauw()).toBe(0);
+    expect(brandt()).toBe(0);
+    expect(aangewezen()).toBe(0);
+    vi.advanceTimersByTime(STAP_MS - 561);
+    expect(tekst(".bult-cijfer")).toBe("3");
+    vi.advanceTimersByTime(1);
+    expect(tekst(".bult-cijfer")).toBe("2"); // precies een seconde na de 3: niet opnieuw begonnen
+    vi.advanceTimersByTime(STAP_MS);
+    expect(tekst(".bult-cijfer")).toBe("1");
+    vi.advanceTimersByTime(STAP_MS);
+    // de volgende beurt: de melding is weg, en geen van de toetsen van daarnet telde
+    expect(tekst(".bult-zin")).toBe("Ogen dicht. Zoek de bultjes.");
     expect(zichtbaar(".wachtzin")).toBe(false);
+    expect(blauw()).toBe(0);
+    expect(tekst(".voortgang-teller")).toBe("2 van 3");
+    druk(inst, "KeyF");
+    expect(blauw()).toBe(1);
+  });
+
+  it("leest het aftellen voor als voorlezen aan staat", () => {
+    const { inst, gezegd } = start();
+    gezegd.length = 0;
+    druk(inst, "KeyF");
+    druk(inst, "KeyJ");
+    vi.advanceTimersByTime(5 * STAP_MS);
+    expect(gezegd).toEqual(["Gevonden!", "Handen in je schoot", "3", "2", "1", "Ogen dicht. Zoek de bultjes."]);
   });
 
   it("een andere toets: de melding, en de twee toetsen lichten op het schermtoetsenbord op", () => {
@@ -263,25 +365,67 @@ describe("les 0, stap 6: Voel de bultjes", () => {
     expect(blauw()).toBe(1);
   });
 
-  it("drie keer; een toets tijdens de pauze begint meteen de volgende beurt (geen verloren aanslag)", () => {
-    const { inst, blauw, tekst, aantalVolgende, zichtbaar } = start();
-    // zes juiste toetsen 30 ms na elkaar
-    for (const code of ["KeyF", "KeyJ", "KeyJ", "KeyF", "KeyF", "KeyJ"]) druk(inst, code);
-    expect(tekst(".doel-ballon")).toBe("Daar is thuis. Leg je andere vingers ernaast, en je duimen op de spatiebalk.");
-    expect(blauw()).toBe(2); // op het einde blijven de bultjes blauw
+  /** een beurt: de twee bultjes, en dan wachten tot het aftellen voorbij is */
+  const beurt = (inst: BlokInstantie, wachten = true) => {
+    druk(inst, "KeyF");
+    druk(inst, "KeyJ");
+    if (wachten) vi.advanceTimersByTime(4 * STAP_MS);
+  };
+
+  it("na de derde keer komt het slot, zonder aftellen, met alle vingers in kleur", () => {
+    const { inst, blauw, brandt, tekst, aantalVolgende, zichtbaar, actieveVingers, alleVingers } = start();
+    beurt(inst);
+    beurt(inst);
+    expect(actieveVingers()).toBe(2); // tot het slot: alleen de twee wijsvingers
+    beurt(inst, false);
+    expect(tekst(".doel-ballon")).toBe(
+      "Je wijsvingers liggen op de bultjes. Leg je andere vingers ernaast, en je duimen op de spatiebalk. Zo liggen je vingers thuis.",
+    );
+    // geen "Gevonden!" en geen cijfer meer
+    expect(zichtbaar(".bult-zin")).toBe(false);
+    expect(zichtbaar(".bult-cijfer")).toBe(false);
+    // de getekende handen: alle tien de vingers in kleur (vier vingers en een duim per hand)
+    expect(alleVingers()).toBe(10);
+    expect(actieveVingers()).toBe(10);
+    // op het schermtoetsenbord licht niets extra op: de twee bultjes blijven blauw
+    expect(blauw()).toBe(2);
+    expect(brandt()).toBe(2);
     expect(zichtbaar(".enter-rij")).toBe(true);
     expect(aantalVolgende()).toBe(0);
+    // ook later komt er geen aftellen meer
+    vi.advanceTimersByTime(10 * STAP_MS);
+    expect(zichtbaar(".bult-cijfer")).toBe(false);
+    expect(blauw()).toBe(2);
     druk(inst, "Enter");
     expect(aantalVolgende()).toBe(1);
   });
 
-  it("een ingehouden toets telt een keer, ook over de pauze heen", () => {
-    const { inst, blauw, tekst } = start();
+  it("zes juiste toetsen 30 ms na elkaar: alleen de eerste beurt telt, de rest valt in het aftellen", () => {
+    const { inst, tekst, zichtbaar } = start();
+    for (const code of ["KeyF", "KeyJ", "KeyJ", "KeyF", "KeyF", "KeyJ"]) druk(inst, code);
+    expect(tekst(".voortgang-teller")).toBe("2 van 3");
+    expect(tekst(".wachtzin")).toBe("Eerst je handen in je schoot.");
+    expect(zichtbaar(".enter-rij")).toBe(false);
+  });
+
+  it("een ingehouden toets telt een keer, en geeft tijdens het aftellen geen melding", () => {
+    const { inst, blauw, tekst, zichtbaar } = start();
     druk(inst, "KeyF");
     druk(inst, "KeyJ");
     for (let i = 0; i < 5; i++) druk(inst, "KeyJ", true); // de vinger blijft liggen
     expect(blauw()).toBe(2);
     expect(tekst(".voortgang-teller")).toBe("2 van 3");
+    expect(zichtbaar(".wachtzin")).toBe(false);
+  });
+
+  it("opruimen stopt het aftellen", () => {
+    const { inst, tekst } = start();
+    druk(inst, "KeyF");
+    druk(inst, "KeyJ");
+    inst.opruimen?.();
+    vi.advanceTimersByTime(10 * STAP_MS);
+    expect(tekst(".bult-zin")).toBe("Gevonden!");
+    expect(vi.getTimerCount()).toBe(0);
   });
 });
 
@@ -292,22 +436,40 @@ describe("les 0, stap 7: Links, rechts, duim", () => {
     return { ...c, inst };
   };
   const CODE: Record<string, string> = { Links: "KeyF", Rechts: "KeyJ", Duim: "Space" };
+  const HULP: Record<string, string> = {
+    Links: "linkerwijsvinger, op het bultje",
+    Rechts: "rechterwijsvinger, op het bultje",
+    Duim: "duim, op de spatiebalk",
+  };
 
   it("twaalf keer, in de volgorde van de oriëntatieles; 30 ms na elkaar telt elke tik", () => {
-    const { inst, tekst, aantalVolgende, zichtbaar, hulp } = start();
+    const { inst, tekst, aantalVolgende, zichtbaar, hulp, hulpzinnen } = start();
     const reeks: string[] = [];
     for (let i = 0; i < 12; i++) {
       const woord = tekst(".tik-kaart");
       reeks.push(woord[0]);
+      // de hulpregel onder de kaart past bij de kaart
+      expect(hulpzinnen.at(-1)).toBe(HULP[woord]);
       druk(inst, CODE[woord]);
     }
     expect(reeks.join(" ")).toBe("L R D L D R R L D L R D");
+    // op het einde is de hulpregel leeg, en er stond nooit een letter in
+    expect(hulpzinnen.at(-1)).toBeNull();
+    expect(hulpzinnen.filter((z) => z !== null)).toHaveLength(12);
+    for (const z of hulpzinnen) expect(z ?? "").not.toMatch(/\b[fj]\b/);
     expect(tekst(".doel-ballon")).toBe("Goed zo! Je vingers vinden hun plek.");
     expect(zichtbaar(".enter-rij")).toBe(true);
-    expect(hulp).toEqual([]); // geen hulpregel met een letter
+    expect(hulp).toEqual([]); // nooit de hulpzin met een letter ("Typ de f met je ...")
     expect(aantalVolgende()).toBe(0);
     druk(inst, "Enter");
     expect(aantalVolgende()).toBe(1);
+  });
+
+  it("de opdracht zegt wat, waarmee en waar, en verwijst naar de getekende handen", () => {
+    const { tekst } = start();
+    expect(tekst(".opdracht-tekst")).toBe(
+      "Laat je vingers thuis liggen. Tik met de vinger op de kaart. In de getekende handen naast het toetsenbord heeft die vinger kleur.",
+    );
   });
 
   it("de getekende hand toont een vinger in kleur", () => {
@@ -316,7 +478,7 @@ describe("les 0, stap 7: Links, rechts, duim", () => {
     expect(document.querySelector(".hand-linker .vinger-vlak.actief")).not.toBeNull();
   });
 
-  it("de wijsvinger van de verkeerde hand: \"Andere hand!\"; een andere toets: \"Andere vinger. Kijk naar de hand.\"", () => {
+  it("de wijsvinger van de verkeerde hand: \"Andere hand!\"; een andere toets: \"Andere vinger. Kijk naar de getekende handen.\"", () => {
     const { inst, tekst, aangewezen, zichtbaar, toets } = start();
     expect(tekst(".tik-kaart")).toBe("Links");
     expect(zichtbaar(".wachtzin")).toBe(false);
@@ -328,9 +490,9 @@ describe("les 0, stap 7: Links, rechts, duim", () => {
     expect(aangewezen()).toBe(1);
     expect(toets("KeyF")[0].classList.contains("volgende")).toBe(true);
     druk(inst, "KeyK");
-    expect(tekst(".wachtzin")).toBe("Andere vinger. Kijk naar de hand.");
+    expect(tekst(".wachtzin")).toBe("Andere vinger. Kijk naar de getekende handen.");
     druk(inst, "Space");
-    expect(tekst(".wachtzin")).toBe("Andere vinger. Kijk naar de hand.");
+    expect(tekst(".wachtzin")).toBe("Andere vinger. Kijk naar de getekende handen.");
     druk(inst, "KeyF");
     expect(zichtbaar(".wachtzin")).toBe(false);
     expect(tekst(".tik-kaart")).toBe("Rechts");
@@ -343,7 +505,7 @@ describe("les 0, stap 7: Links, rechts, duim", () => {
     druk(inst, "KeyJ");
     expect(tekst(".tik-kaart")).toBe("Duim");
     druk(inst, "KeyF");
-    expect(tekst(".wachtzin")).toBe("Andere vinger. Kijk naar de hand.");
+    expect(tekst(".wachtzin")).toBe("Andere vinger. Kijk naar de getekende handen.");
   });
 
   it("een ingehouden toets telt een keer", () => {

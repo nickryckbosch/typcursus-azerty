@@ -147,6 +147,45 @@ describe("lesinhoud", () => {
       for (const kant of ["links", "rechts", "duim"]) expect(volgorde.filter((k) => k === kant)).toHaveLength(4);
     });
 
+    // De bijsturingen van 29 november (docs/beslissingen.md, 12y): de zinnen
+    // die Nick goedkeurde, staan woord voor woord in de lesdata.
+    it("Toetsenjacht: Enter gaat verder, en begint in een tekst een nieuwe regel", () => {
+      const enter = blok("toetsenjacht").naamtoetsen.find((x) => x.toets === "enter");
+      expect(enter?.zin).toBe("Met Enter ga je verder. In een tekst begint Enter een nieuwe regel.");
+    });
+
+    it("Voel de bultjes: de teksten van het aftellen en het slot", () => {
+      const b = blok("bultjes");
+      expect(b.gevonden).toBe("Gevonden!");
+      expect(b.handenWeg).toBe("Handen in je schoot");
+      expect(b.aftellen).toEqual(["3", "2", "1"]);
+      expect(b.opnieuw).toBe("Ogen dicht. Zoek de bultjes.");
+      expect(b.teVroeg).toBe("Eerst je handen in je schoot.");
+      expect(b.slot).toBe(
+        "Je wijsvingers liggen op de bultjes. Leg je andere vingers ernaast, en je duimen op de spatiebalk. Zo liggen je vingers thuis.",
+      );
+    });
+
+    it("Links, rechts, duim: de opdracht, de hulpregel per kaart en de foutmelding", () => {
+      const b = blok("tik");
+      expect(b.tekst).toBe(
+        "Laat je vingers thuis liggen. Tik met de vinger op de kaart. In de getekende handen naast het toetsenbord heeft die vinger kleur.",
+      );
+      expect(b.opKaart).toEqual({ links: "Links", rechts: "Rechts", duim: "Duim" });
+      expect(b.hulp).toEqual({
+        links: "linkerwijsvinger, op het bultje",
+        rechts: "rechterwijsvinger, op het bultje",
+        duim: "duim, op de spatiebalk",
+      });
+      expect(b.foutVinger).toBe("Andere vinger. Kijk naar de getekende handen.");
+    });
+
+    // De thuisregel (docs/stijlgids.md, deel 9): een opdracht verwijst alleen
+    // naar wat op het scherm staat en benoemd is.
+    it("verwijst naar \"de getekende handen\", nooit naar \"de hand\"", () => {
+      for (const b of [blok("bultjes"), blok("tik")]) expect(JSON.stringify(b)).not.toMatch(/naar de hand\b/i);
+    });
+
     it("noemt de letters f en j nog niet: dat doet les 1", () => {
       for (const b of [blok("bultjes"), blok("tik"), blok("afsluiter")]) {
         expect(JSON.stringify(b)).not.toMatch(/\b(de|een|letter) [fj]\b/i);

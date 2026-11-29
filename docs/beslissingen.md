@@ -224,6 +224,7 @@ De volledige uitleg staat in projectdocument 12 ("Metingen per toets") van het c
 **Bewuste uitzonderingen:**
 - In "Licht aan" telt na een **foute** toets 0,9 seconde niets, zodat rammen niet helpt (afspraak uit document 11).
 - In "Duim op de spatiebalk" en "Klaar voor de start" telt de spatiebalk alleen als de lamp brandt: dat is de oefening zelf. Wie te vroeg drukt, krijgt "Wacht op de lamp." te zien (zie 12f, punt 2).
+- In "Voel de bultjes" (les 0) telt een toets tijdens het aftellen tussen twee beurten niet: hier is het net de bedoeling dat de handen even van het toetsenbord gaan. Wie te vroeg drukt, krijgt "Eerst je handen in je schoot." te zien; het aftellen loopt verder (zie 12y, sinds 29 november 2026).
 
 **Test:** `tests/snel-typen.test.ts` stuurt juiste toetsen telkens 30 ms na elkaar, in "zoek de toets", de oefenregels (ook over de grens tussen twee regels), "Over de beek" (ook meteen na een beek) en "Licht aan", en kijkt na dat elke aanslag telt.
 
@@ -503,14 +504,14 @@ De volgorde, de teksten en het gedrag komen uit de proefversie van Nick. Het uit
 - **Elke stap is een beweging die de app kan nakijken, geen overhoring.** Voor: het kind doet wat het in de klas ook deed, en de app ziet of het lukt. Tegen: de app ziet alleen welke toets ingedrukt is, niet met welke vinger. Een kind kan de bultjes dus ook vinden door te kijken. Dat aanvaarden we: de opdracht zegt "Sluit je ogen", en de leerkracht ziet de rest.
 - **Er wordt niets gemeten.** Een verkeerde toets is geen fout die telt: de app zegt kort wat er scheelt en wacht op de juiste toets. Les 1 gaat open zodra les 0 af is. Iedereen krijgt drie sterren (zie 12t); dat gebeurt nu in het slotscherm, omdat de oefening met de lamp weg is.
 - **De app werkt hier met toetscodes** (de plaats van de toets), niet met het teken. De bultjes liggen op `KeyF` en `KeyJ`, de duim tikt op `Space`. Zo werkt de stap ook op een toetsenbord dat verkeerd ingesteld staat, en hoeft de app geen letter te noemen.
-- **De letters f en j worden in les 0 niet genoemd.** Les 1 vertelt wie er op de bultjes woont. Daarom tonen stap 6 en 7 geen hulpregel onder het toetsenbord ("Typ de f met je ..."). Op het schermtoetsenbord staan de letters wel op de toetsen, zoals op het echte toetsenbord.
+- **De letters f en j worden in les 0 niet genoemd.** Les 1 vertelt wie er op de bultjes woont. Daarom tonen stap 6 en 7 nooit de hulpzin met een letter ("Typ de f met je ..."). Stap 7 heeft sinds 29 november 2026 wel een hulpregel, zonder letters: "linkerwijsvinger, op het bultje", "rechterwijsvinger, op het bultje", "duim, op de spatiebalk" (zie 12y). Stap 6 heeft er geen. Op het schermtoetsenbord staan de letters wel op de toetsen, zoals op het echte toetsenbord.
 - **Enter is in Toetsenjacht geen "Verder".** Enter is daar een van de vier toetsen. Pas op het einde komt de knop Verder. De laatste gevraagde toets is nooit Enter: anders zou een Enter die nog bij de oefening hoorde het slot overslaan. Een test bewaakt dat.
 - **Linker en rechter Shift zijn allebei goed**, en de Enter van het cijferblok telt als Enter.
 - **Het schermtoetsenbord toont in Toetsenjacht de namen van Shift, Enter en Backspace.** De Backspace-toets ligt in de cijferrij, die het schermtoetsenbord niet heeft. Alleen in deze stap staat die ene toets erbij, rechts boven Enter. Voor: het kind vindt de toets op het scherm op dezelfde plaats als op de Chromebook. Tegen: de kaart is in deze stap een rij lager dan in de andere stappen. Binnen de stap verspringt er niets.
 - **De vier toetsen zijn getekend, niet getypt.** De pijl van Enter, Backspace en Shift is een tekening en geen letterteken: zo ziet ze er op elk toestel hetzelfde uit. Enter heeft de vorm van een omgekeerde L, zoals op een Belgische Chromebook.
 - **Een toets die het kind indrukt, licht een halve seconde op in de volle kleur van de vinger, en dooft dan.** Alleen de juiste toets licht op: bij een verkeerde toets wijst het schermtoetsenbord de gevraagde toets aan, en dan valt alleen die op. In "Voel de bultjes" blijven de twee toetsen branden tot ze allebei gevonden zijn. Dit geldt voor stap 4 tot 7.
 - **Les 1 tot 5 doen dat anders, en dat is niet veranderd:** daar krijgt een juiste toets 0,2 seconde de lichte vingerkleur (`flits`). Voor laten zoals het is: in les 1 typt het kind hele regels; kleurt elke toets een halve seconde fel, dan branden er bij een vlot kind meerdere toetsen tegelijk, naast de toets die het toetsenbord aanwijst. Tegen: twee regels in een app. **Beslissing van Nick (28 november 2026): we laten les 1 tot 5 zoals ze zijn.** We bekijken het opnieuw als de klastest toont dat kinderen het signaal in les 1 missen.
-- **Een aanslag gaat nooit verloren** (12d). Een ingehouden toets telt een keer. In "Voel de bultjes" staat tussen twee beurten 2,2 seconden "Gevonden! Handen in je schoot, en zoek ze opnieuw."; drukt het kind in die tijd al een toets in, dan begint de volgende beurt meteen en telt die toets mee.
+- **Een aanslag gaat nooit verloren** (12d). Een ingehouden toets telt een keer. ~~In "Voel de bultjes" staat tussen twee beurten 2,2 seconden "Gevonden! Handen in je schoot, en zoek ze opnieuw."; drukt het kind in die tijd al een toets in, dan begint de volgende beurt meteen en telt die toets mee.~~ Vervangen op 29 november 2026: tussen twee beurten telt de app af, en een toets tijdens het aftellen telt niet. Dat is een bewuste uitzondering op 12d (zie 12y).
 - **In "Licht aan" blijft de hulp ook na 3 seconden wachten komen**, naast de hulp na een verkeerde toets. Zo was het (12g), en de opdracht zei "zoals nu". Een kind dat twijfelt en niets durft te drukken, krijgt zo toch hulp. Makkelijk weg te halen als Nick alleen hulp na een fout wil.
 - **Twee keer na elkaar hetzelfde woord in "Links, rechts, duim"** (de volgorde heeft twee keer "Rechts" na elkaar). We laten de kaart niet knipperen (K16). De teller onderaan ("7 van 12") en de toets die oplicht tonen dat de tik geteld is. Dit is een punt voor de klastest (zie 12t: bij "Zoek de toets" merkten kinderen een herhaling niet op).
 - **De lamp verdwijnt uit les 0.** De bouwsteen blijft in de code (`src/weergave/lamp.ts`, `zoek-toets` met alleen de spatiebalk), met zijn tests. Geen enkele les gebruikt hem nu nog.
@@ -584,6 +585,56 @@ Beslist door Nick, kort na pull request 27: "Dit maakt het scherm veel te druk e
   - Les 0 houdt zijn oplichten in de vingerkleur (`lichtOp`) en de toetsenbordcheck zijn `flits`: daar is het oplichten de oefening zelf, er is geen letter om te lezen.
   - Wat ons van mening zou doen veranderen: zeggen kinderen bij de test dat ze niet weten of hun toets telde.
 - **Waarop steunt dit? Eigen keuze** (vaststelling van Nick), toepassing van K20 en K27.
+
+## 12y. De thuisregel, en vier bijsturingen aan les 0 (29 november 2026)
+
+Opmerkingen van Nick op les 0 (projectdocument 35, 29 november 2026). Hij keurde alle zinnen hieronder goed. De leerkracht van het vierde leerjaar gaat er op 30 november mee aan de slag.
+
+### De thuisregel
+
+- **Wat:** "Elk kind moet thuis, zonder leerkracht, alle opdrachten in de app begrijpen. Dan begrijpt het ze in de klas ook zonder hulp van de juf." De zes punten van de uitwerking staan in de stijlgids, deel 9: wat, waarmee, waar; alleen verwijzen naar wat op het scherm staat en benoemd is; een nieuw woord uitleggen de eerste keer; geen tekst lezen met de ogen dicht; een tijdelijke zin blijft lang genoeg staan; "vraag het aan je juf of meester" is nooit de enige hulp.
+- **Waarom (voor):**
+  - De cursus is er voor alle scholen, en kinderen oefenen ook thuis. Daar is geen leerkracht die een onduidelijke zin uitlegt.
+  - Het is de strengste lezer. Wat een kind alleen thuis begrijpt, begrijpt het in de klas ook. De leerkracht moet dan niet bij 25 kinderen dezelfde zin uitleggen.
+  - Les 0 beloofde het al (12u: "elke stap legt zichzelf uit"), maar niemand keek het na met die bril. De testers van 27 november liepen vast op opdrachten die voor de maker duidelijk waren (K26).
+  - De regel is na te kijken: lees elke nieuwe of gewijzigde opdracht als "een kind van 9 dat alleen thuis zit".
+- **Waarom niet (tegen):**
+  - De opdrachten worden langer. "Tik met de vinger die je ziet." was een zin van zeven woorden; de nieuwe opdracht telt drie zinnen. Een kind dat traag leest, heeft daar meer werk aan. K26 houdt de grens op drie korte zinnen.
+  - Meer tekst op het scherm botst met de rust van K27. Daarom staat wat bij een kaart hoort in de hulpregel, en niet in de opdracht.
+  - Een regel die je alleen door lezen kan nakijken, hangt af van wie leest. Een volwassene weet nooit zeker wat een kind van 9 begrijpt.
+- **Waar de regel over gaat:** het begrijpen van de opdrachten in de app. De klassikale start en het oefenbord met de leerkracht blijven: de regel zegt niet dat de leerkracht overbodig is.
+- **Toegepast op:** de vier bijsturingen hieronder, in les 0. De andere lessen zijn nog niet nagelezen met deze regel.
+- **Waarop steunt dit? Eigen keuze** (Nick), te toetsen in de klastest.
+- **Wat ons van mening zou doen veranderen:** lezen kinderen de langere opdrachten niet meer (ze drukken meteen en lopen dan vast), dan moet de uitleg uit het beeld komen in plaats van uit meer woorden. Vragen kinderen in de klas bij een opdracht even vaak hulp als voordien, dan helpt de regel niet en bekijken we die opdracht opnieuw.
+
+### De vier bijsturingen
+
+1. **Toetsenjacht, de zin bij Enter:** "Met Enter ga je verder. In een tekst begint Enter een nieuwe regel." (was: "Enter begint een nieuwe regel.").
+   - Waarom: het kind gebruikt Enter in de app al van het eerste scherm om verder te gaan. Een nieuwe regel heeft het in de app nog nooit gezien. De zin begint nu bij wat het kind kent, en zegt dan waar de andere betekenis geldt.
+   - De zin past op drie regels in de tekstballon (nagekeken op 1366 x 768): er verspringt niets.
+2. **Voel de bultjes, aftellen tussen twee beurten.** Na de twee bultjes staat er een seconde "Gevonden!". Dan op dezelfde plek "Handen in je schoot" met een groot cijfer eronder: 3, 2, 1, elk een seconde. Dan "Ogen dicht. Zoek de bultjes.", en die zin blijft staan tot het kind de twee bultjes gevonden heeft.
+   - Wat was er mis: "Gevonden! Handen in je schoot, en zoek ze opnieuw." stond er 2,2 seconden, en een toets brak die pauze meteen af. Een kind dat de handen op het toetsenbord liet, zag de zin dus amper en zocht de bultjes nooit echt opnieuw. Het wist ook niet wanneer het opnieuw mocht beginnen.
+   - Voor: het kind weet wat het doet (handen weg), hoe lang (het cijfer) en wanneer het opnieuw begint. "Ogen dicht. Zoek de bultjes." blijft staan: het kind bepaalt zelf wanneer het klaar is (thuisregel, punt 5).
+   - Tegen: de stap duurt ongeveer 4 seconden langer (twee keer 4 seconden wachten in plaats van twee keer 2,2). Een kind dat vlot is, moet wachten.
+   - **Een toets tijdens "Gevonden!" of het aftellen telt niet.** Er verschijnt "Eerst je handen in je schoot.", het aftellen loopt verder en begint niet opnieuw. **Dat is een bewuste uitzondering op 12d** ("een aanslag gaat nooit verloren"): hier is het net de bedoeling dat de handen even van het toetsenbord gaan. Telde de toets wel, dan was het aftellen zinloos. Het aftellen begint niet opnieuw, omdat een kind met een vinger op een toets anders nooit verder raakt.
+   - Vaste plek en vaste maat: de zin en het cijfer staan van bij het begin in de pagina, onder de twee kaartjes. Het cijfer wisselt ter plaatse; er knippert of verspringt niets (12c, K20).
+   - Bij het begin van het aftellen doven de twee kaartjes en de twee toetsen op het schermtoetsenbord: de handen zijn weg.
+   - Na de derde keer komt meteen het slot, zonder aftellen.
+   - Staat voorlezen aan, dan zegt de app ook "Handen in je schoot", de cijfers en "Ogen dicht. Zoek de bultjes." (thuisregel, punt 4). Die zinnen komen achter elkaar en breken elkaar niet af (`ctx.zeg(tekst, true)`).
+   - Alle teksten staan in `les-0.json`: `gevonden`, `handenWeg`, `aftellen`, `opnieuw`, `teVroeg`.
+3. **Het slot van Voel de bultjes:** "Je wijsvingers liggen op de bultjes. Leg je andere vingers ernaast, en je duimen op de spatiebalk. Zo liggen je vingers thuis." (was: "Daar is thuis. Leg je andere vingers ernaast, en je duimen op de spatiebalk.").
+   - Waarom: "Daar is thuis" verwees naar iets wat niet benoemd was, en gebruikte het woord thuis voor het uitgelegd was. Nu zegt de zin eerst hoe de vingers liggen, en geeft dat dan zijn naam (thuisregel, punt 2 en 3). Les 1 en de startzin ("vingers thuis") bouwen daarop.
+   - De getekende handen tonen bij het slot alle vingers in kleur, ook de duimen (voordien alleen de twee wijsvingers): het beeld toont wat de zin zegt (K20). Op het schermtoetsenbord licht niets extra op: de twee bultjes blijven blauw.
+   - De zin is lang. De tekstballon is daarom in deze stap breder, zodat hij op drie regels past en Fien en Jef niet verschuiven.
+4. **Links, rechts, duim.**
+   - De opdracht: "Laat je vingers thuis liggen. Tik met de vinger op de kaart. In de getekende handen naast het toetsenbord heeft die vinger kleur." (was: "Tik met de vinger die je ziet. Daarna ligt hij weer op zijn plek."). "De vinger die je ziet" zei niet waar je hem ziet. De opdracht gebruikt nu het woord thuis, dat het slot van de vorige stap net uitlegde.
+   - Een hulpregel tussen de kaart en het toetsenbord, zonder letters: "linkerwijsvinger, op het bultje", "rechterwijsvinger, op het bultje", "duim, op de spatiebalk". Het is dezelfde regel als de hulpzin van 12w ("Typ de k met je ..."), op dezelfde vaste plek en met de stip in de kleur van de vinger (`ctx.toonHulpzin`). Zo zegt de app bij elke kaart waarmee en waar (thuisregel, punt 1), en verspringt er niets als de kaart wisselt. De letters f en j blijven weg (12u).
+   - De grote woorden op de kaart (Links, Rechts, Duim) blijven: les 1 verwijst ernaar.
+   - De foutmelding: "Andere vinger. Kijk naar de getekende handen." (was: "Kijk naar de hand."). Een kind kijkt bij "de hand" naar zijn eigen hand.
+
+- **Tests:** `tests/les0.test.ts` (het aftellen 3, 2, 1 en dan "Ogen dicht. Zoek de bultjes."; een toets tijdens het aftellen telt niet en start niets opnieuw; na drie beurten het slot met alle vingers; de hulpregel past bij de kaart) en `tests/inhoud.test.ts` (de goedgekeurde zinnen staan woord voor woord in `les-0.json`).
+- **Waarop steunen de bijsturingen? Eigen keuze** (opmerkingen van Nick, projectdocument 35), toepassing van de thuisregel, K20 en K26. Te toetsen in de klastest.
+- **Wat ons van mening zou doen veranderen:** vinden kinderen het aftellen te traag (ze drukken er telkens doorheen en zien alleen "Eerst je handen in je schoot."), dan korten we het in tot 2, 1 of maken we de cijfers korter. Kijken kinderen bij Links, rechts, duim niet naar de hulpregel, of maakt hij het scherm te druk, dan gaat hij weer weg. Leggen kinderen bij het slot hun vingers niet goed, dan heeft de zin een prent nodig.
 
 ## 13. Privacy en veiligheid
 

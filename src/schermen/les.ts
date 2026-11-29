@@ -151,6 +151,11 @@ export function lesScherm(app: App, les: Les, wortel: HTMLElement, opties: LesOp
       hulpregel.classList.remove("leeg");
       hulpTekst.textContent = hulpzin(teken);
     },
+    toonHulpzin(tekst, vinger) {
+      hulpTekst.textContent = tekst ?? "";
+      hulpregel.classList.toggle("leeg", !tekst);
+      if (tekst && vinger) hulpStip.className = `hulp-stip kleur-${kleurVanVinger(vinger)}`;
+    },
     toonFout(teken) {
       ctx.toonHulp(teken);
       toetsenbord.benadruk();
@@ -162,9 +167,9 @@ export function lesScherm(app: App, les: Les, wortel: HTMLElement, opties: LesOp
     blokNummer() {
       return index;
     },
-    zeg(tekst) {
+    zeg(tekst, erbij = false) {
       laatsteTekst = zonderOpmaak(tekst);
-      spreek(laatsteTekst);
+      spreek(laatsteTekst, erbij);
     },
     volgende() {
       toonBlok(index + 1);
