@@ -541,6 +541,34 @@ De volgorde, de teksten en het gedrag komen uit de proefversie van Nick. Het uit
 - **Waarop steunt dit? Eigen keuze** (vraag van Nick). Het is een meting, geen didactische keuze.
 - **Wat ons van mening zou doen veranderen:** blijken de stille tijden in de klas vaak net boven of onder een minuut te liggen, dan passen we de grens aan.
 
+## 12w. Een opdracht bovenaan, "terug naar je plek" bij het toetsenbord (29 november 2026)
+
+Opdracht: `docs/opdrachten/2026-11-29-terug-naar-je-plek.md`. Mockup die Nick zag en goedkeurde: https://claude.ai/artifact/YE4EWJA59W4u5dmeifG93B . Te testen op een Chromebook op maandag 30 november.
+
+- **Wat was er mis?** In "Zoek op de zolder" (les 3) stond bovenaan: "Druk op de letter die je ziet. Is het een letter van de zolder, ga dan meteen terug naar je plek." Nick vond dat te veel; de regel ging verloren. Twee soorten informatie op een plek (wat je doet, en hoe je vinger beweegt), een voorwaarde die het kind bij elke letter moet nagaan, en een zin die er ook staat bij letters waar niets terug moet. De hulpzin onder het toetsenbord zag Nick zelfs niet.
+- **De opdracht bovenaan is een handeling, kort en overal dezelfde.** In "Zoek de toets" van les 2, 3, 4 en 5 staat alleen: "Druk op de letter die je ziet." Les 1 verandert niet (stopregel).
+- **De hulpzin staat boven het toetsenbord, vlak onder de kaart** (voorstel B in de mockup, beslist door Nick), vet (Andika 700) en op een regel. Dat geldt voor elk scherm met de hulpzin, in alle lessen. De regel houdt altijd zijn hoogte, ook als hij leeg is: niets verspringt (K20). De witte kaart is daardoor op een Chromebook 8 px lager dan vroeger.
+- **De regel staat in de hulpzin, alleen wanneer hij nodig is.** De app beslist, niet het kind:
+  - middelvinger, ringvinger of pink op de zolder of in de kelder: "Typ de e met je linkermiddelvinger. Dan terug naar de d." (de toets van die vinger in de woonkamer);
+  - wijsvinger weg van het bultje (g en h, later r, t, y, u, v, b, n): "Typ de g met je linkerwijsvinger. Dan terug naar het bultje.";
+  - een toets waar de vinger woont (q, s, d, f, j, k, l, m) en de spatiebalk krijgen niets extra.
+- **Vaste eerste kaarten** (beslist door Nick: na het oefenbord in de klas nog eens inoefenen, om het teruggaan te automatiseren). Het veld `begin` in de lesdata:
+  - les 3: d e d e d e d, dan k i k i k i k;
+  - les 5: f g f g f g f, dan j h j h j h j;
+  - daarna 10 willekeurige kaarten zoals vroeger; samen 24 kaarten, ongeveer 2 minuten (les 3 had er 20, les 5 had er 12 en stond op 1 minuut).
+  - Waarom eindigen op de toets in de woonkamer: de laatste beweging is dan de terugkeer. Waarom eerst apart en dan gemengd: projectdocument 29. Les 2 en 4 krijgen geen vaste reeks: daar verlaat geen vinger zijn plek.
+- **Na een juiste letter waarbij de vinger zijn plek verliet, krijgt zijn toets in de woonkamer kort een rand** in de vingerkleur (`toetsenbord.toonPlek`, klasse `plek`). De toets blijft wit; na ongeveer een halve seconde is de rand uitgedoofd. Er beweegt niets.
+  - Gevuld betekent "druk hier" (de volgende toets, blijft tot het kind drukt), een rand betekent "hier woont je vinger". Zo zijn er nooit twee gevulde toetsen tegelijk (K20).
+  - Is de toets in de woonkamer zelf de volgende kaart (in de vaste reeks is dat altijd zo: na de e komt de d), dan is ze al gevuld met een ring. Er komt dan niets bij. De losse rand zie je dus alleen in het willekeurige deel en in de oefenregels.
+  - Alleen als de hulp voor die letter in beeld stond toen het kind drukte. Staat de hulp uit (instelling "hulp pas na een fout"), of bouwt ze later per toets af (K17), dan verdwijnt ook de rand.
+  - Het geldt overal waar de hulpzin staat: ook in de oefenregels, de eindoefening en "Over de beek".
+- **Een aanslag gaat nooit verloren:** de rand is alleen beeld. De volgende toets telt meteen, ook terwijl de rand er nog staat.
+- **Technisch:** `terugNaar` en `thuistoets` in `src/logica/indeling.ts` (de regel), `src/weergave/hulpzin.ts` (de zin), `zoekReeks(..., begin)` in `src/logica/reeksen.ts`, `toonPlek` in `src/weergave/toetsenbord.ts`, de klasse `.toets.plek` in `src/stijl.css`. Het lesscherm (`src/schermen/les.ts`) onthoudt voor welke toets de hulp in beeld staat en toont de rand bij elke juiste toets.
+- **Tests:** `tests/terug-naar-je-plek.test.ts`.
+- **Waarop steunt dit? Eigen keuze**, toepassing van K16 (rust), K20 (woord en beeld kloppen, niets verspringt) en K26 (opdrachten). Kanttekening: onderzoek naar motorisch leren raadt aan de aandacht op een doel buiten het lichaam te richten (projectdocument 13, B5); "terug naar de d" doet dat (een toets), "terug naar je plek" minder. Niet opgezocht voor typen bij kinderen.
+- **Wat ons van mening zou doen veranderen:** drukken kinderen na een letter van de zolder vaker de toets van de woonkamer terwijl er een andere letter gevraagd was (te zien in de metingen per toets: de verkeerd gedrukte toets), dan laten we de rand weg.
+- **Niet in deze opdracht:** de tekstballon van Fien en Jef bij de oefenregels blijft de plek voor tips ("Je middelvinger gaat naar de zolder en komt meteen terug."). Les 6 tot 16 volgen dezelfde regel als ze gebouwd worden; de code is er al klaar voor.
+
 ## 13. Privacy en veiligheid
 
 - Geen externe bronnen: geen CDN, geen analytics, geen Google Fonts.

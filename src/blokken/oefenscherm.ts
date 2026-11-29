@@ -8,7 +8,7 @@
 //   +-----------+-----------------------+-----------+
 //   |  ______________________________   10 van 12  |   voortgang (onderrand)
 //   +-----------------------------------------------+
-//   (onder de kaart: de handen, het toetsenbord en de hulpregel)
+//   (onder de kaart: de hulpregel, en daaronder de handen en het toetsenbord)
 //
 // Regels (docs/stijlgids.md, deel 1 en 6; docs/beslissingen.md, 12c):
 // - De zones hebben een vaste plaats en hoogte.

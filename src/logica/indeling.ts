@@ -127,6 +127,28 @@ export function toetsVoorTeken(teken: string): { toets: Toets; shift: boolean } 
   return undefined;
 }
 
+/**
+ * De plek van een vinger: zijn toets in de woonkamer. Een wijsvinger heeft er
+ * twee (f en g, j en h); zijn plek is de toets met het bultje. De rechterpink
+ * heeft er drie; zijn plek is de eerste (de m). De duim heeft geen plek.
+ */
+export function thuistoets(vinger: Vinger): Toets | undefined {
+  const inWoonkamer = ALLE_TOETSEN.filter((t) => t.rij === "woonkamer" && t.vinger === vinger);
+  return inWoonkamer.find((t) => t.bultje) ?? inWoonkamer[0];
+}
+
+/**
+ * Moet de vinger na deze toets terug naar zijn plek? Ja als de toets niet zijn
+ * plek is: een letter van de zolder of de kelder, of de g en de h (de
+ * wijsvinger schuift opzij). Geeft de toets waar de vinger woont, anders
+ * undefined (de plek zelf, de spatiebalk). De app beslist, niet het kind
+ * (docs/beslissingen.md, 12w).
+ */
+export function terugNaar(toets: Toets): Toets | undefined {
+  const thuis = thuistoets(toets.vinger);
+  return thuis && thuis.code !== toets.code ? thuis : undefined;
+}
+
 export function kleurVanVinger(vinger: Vinger): Kleur {
   if (vinger === "duim") return "grijs";
   if (vinger.endsWith("wijs")) return "blauw";

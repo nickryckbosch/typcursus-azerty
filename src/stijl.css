@@ -827,14 +827,23 @@ button {
   gap: calc(var(--k) * 0.6);
 }
 
-/* "Typ de k met je rechtermiddelvinger", met een stip in de vingerkleur */
+/* "Typ de k met je rechtermiddelvinger", met een stip in de vingerkleur.
+   De zin staat tussen de kaart en het toetsenbord, op een regel en iets vetter
+   (onder het toetsenbord zag Nick hem niet; docs/beslissingen.md, 12w). De
+   regel houdt altijd zijn hoogte, ook leeg: niets verspringt (K20). */
 .hulpregel {
+  flex: none;
   display: flex;
   align-items: center;
   justify-content: center;
   gap: 10px;
-  min-height: 1.5em;
-  font-size: clamp(15px, calc(2.4 * var(--vh)), 18px);
+  margin: 0;
+  height: 1.5em;
+  font-family: var(--lees);
+  font-size: clamp(16px, calc(2.6 * var(--vh)), 20px);
+  font-weight: 700;
+  line-height: 1.5;
+  white-space: nowrap;
 }
 
 .hulp-stip {
@@ -853,7 +862,8 @@ button {
    gaan): het toetsenbord is weg en de kaart vult het scherm, zodat Fien en Jef
    groot in het midden staan (K27 fase 2; docs/beslissingen.md, 12p). Een
    slotscherm is een nieuw scherm: er verspringt niets tijdens een oefening. */
-.zonder-toetsenbord .typzone {
+.zonder-toetsenbord .typzone,
+.zonder-toetsenbord .hulpregel {
   display: none;
 }
 
@@ -1077,6 +1087,37 @@ button {
 
 .toets.ingedrukt {
   background: var(--licht);
+}
+
+/* Terug naar je plek (toetsenbord.toonPlek): na een juiste letter van de
+   zolder of de kelder krijgt de toets in de woonkamer een halve seconde een
+   rand in de vingerkleur, en dooft dan uit. De toets blijft wit: gevuld
+   betekent "druk hier", een rand betekent "hier woont je vinger". Is die toets
+   zelf de volgende, dan is ze al gevuld met een ring en verandert er niets
+   (docs/beslissingen.md, 12w). Er beweegt niets. */
+.toets.plek:not(.volgende) {
+  border-color: var(--vol);
+  box-shadow: 0 0 0 3px var(--vol);
+  z-index: 1;
+  animation: plek-dooft 500ms ease-out forwards;
+}
+
+@keyframes plek-dooft {
+  0%,
+  65% {
+    border-color: var(--vol);
+    box-shadow: 0 0 0 3px var(--vol);
+  }
+  100% {
+    border-color: var(--rand-knop);
+    box-shadow: 0 0 0 3px transparent;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .toets.plek:not(.volgende) {
+    animation: none;
+  }
 }
 
 .spatiebalk {

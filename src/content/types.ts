@@ -49,7 +49,15 @@ export interface ZoekToetsBlok extends BlokBasis {
   type: "zoek-toets";
   toetsen: string[];
   nadruk?: string[];
+  /** het totale aantal kaarten, de vaste kaarten van `begin` meegeteld */
   aantal: number;
+  /**
+   * Vaste eerste kaarten, om een beweging in te oefenen: weg van je plek en
+   * terug (les 3: d e d e d e d, dan k i k i k i k). Elke reeks eindigt op de
+   * toets in de woonkamer, zodat de laatste beweging de terugkeer is. Daarna
+   * komen de willekeurige kaarten (docs/beslissingen.md, 12w).
+   */
+  begin?: string[];
 }
 
 export interface ReeksBlok extends BlokBasis {

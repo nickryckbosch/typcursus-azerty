@@ -34,8 +34,21 @@ Duur: les 0 en les 1 samen ongeveer 30 minuten, met de punten over vormgeving, h
 - [ ] Drie letterrijen en de spatiebalk, geen cijferrij. Kleine letters op de toetsen. Bultjes op f en j.
 - [ ] Geleerde toetsen zijn wit, niet geleerde toetsen vaag. Elke toets heeft onderaan een streep in de vingerkleur.
 - [ ] De toets die moet komen heeft een lichte kleur en een ring. De juiste vinger op de getekende hand is donker gekleurd, met een dikkere omtrek.
-- [ ] Onder het toetsenbord staat de zin, bijvoorbeeld "Typ de j met je rechterwijsvinger" of "Druk de spatiebalk in met je duim".
+- [ ] Boven het toetsenbord, vlak onder de witte kaart, staat de hulpzin, bijvoorbeeld "Typ de j met je rechterwijsvinger" of "Druk de spatiebalk in met je duim".
 - [ ] Zien de handen er als handen uit (vier vingers, een handpalm, een duim die schuin naar de spatiebalk wijst)?
+
+## Terug naar je plek (nieuw, test van maandag 30 november)
+
+Zie `docs/beslissingen.md`, 12w.
+
+- [ ] **De hulpzin:** zien de kinderen de zin tussen de kaart en het toetsenbord? Lezen ze hem (vraag achteraf: "Wat stond er boven het toetsenbord?")? Past hij op een regel, en verspringt er niets als hij langer of korter wordt?
+- [ ] **De opdracht:** staat in "Zoek de toets" van les 2, 3, 4 en 5 bovenaan alleen "Druk op de letter die je ziet."?
+- [ ] **Les 3, de vaste reeks:** komen eerst d e d e d e d en dan k i k i k i k, en daarna 10 kaarten door elkaar (24 in totaal)? Staat bij de e "Typ de e met je linkermiddelvinger. Dan terug naar de d.", en bij de d alleen "Typ de d met je linkermiddelvinger"? Gaat de middelvinger echt terug, of blijft hij op de zolder hangen?
+- [ ] **Les 5, de vaste reeks:** komen eerst f g f g f g f en dan j h j h j h j? Staat bij de g en de h "... Dan terug naar het bultje."?
+- [ ] **De rand:** krijgt na een juiste e de d kort een rand in de kleur van de vinger (de toets blijft wit), en na de g de f? Je ziet de losse rand het best in het deel door elkaar (als na de e niet de d komt) en in de oefenregels. Merken de kinderen hem op? Stoort hij?
+- [ ] **Drukken ze op de rand?** Drukt een kind na de e de d terwijl er een andere letter gevraagd was? Noteer het, en kijk achteraf op het leerkrachtscherm (Ctrl + Shift + L) naar de verkeerd gedrukte toetsen. Gebeurt het vaak, dan laten we de rand weg.
+- [ ] **Snel typen:** typ de reeks d e d e d e d zo snel als je kan. Telt elke toets, ook terwijl de rand er nog staat?
+- [ ] **Duur:** hoe lang doen kinderen over de 24 kaarten (gepland: ongeveer 2 minuten)? Vinden ze de vaste reeks te lang of te saai?
 
 ## Les 0 (de oriëntatieles in het klein, ongeveer 7 minuten)
 
@@ -87,7 +100,7 @@ Wil je een les bekijken zonder de vorige te doen: leerkrachtscherm (Ctrl + Shift
 - [ ] **Slot:** gaat les 2 pas open na 90% op de eindoefening van les 1 (en zo verder tot les 5)? Staat de volgende les daarna in de kaart "Verder waar je was"?
 - [ ] **Per les dezelfde stappen:** intro, zoek de toets, oefenregels 1, spel, oefenregels 2, eindoefening, afsluiter. Staan er bovenaan 7 balkjes?
 - [ ] **Intro:** lichten de twee nieuwe toetsen en de juiste vingers op? Les 2: d en k. Les 3: e en i (op de zolder). Les 4: s en l. Les 5: g en h. Zegt de laatste zin wat de les brengt?
-- [ ] **Zoek de toets:** komen de nieuwe letters vaak genoeg terug? Les 4 en 5 zijn korter (12 kaarten in plaats van 20).
+- [ ] **Zoek de toets:** komen de nieuwe letters vaak genoeg terug? Les 2 heeft 20 kaarten, les 4 heeft er 12; les 3 en 5 hebben er 24, met eerst een vaste reeks (zie "Terug naar je plek").
 - [ ] **Oefenregels:** alleen letters die al geleerd zijn? Vanaf les 3 echte woorden, vanaf les 4 ook zinnen (in kleine letters, zonder punt).
 - [ ] **Spel (voorlopig):** staat bovenaan "Over de beek", met de doelzin over de stapstenen, en niet de doelzin van het echte spel (bal, keien, slee, egel)? Typt het kind de letters of woorden van de les? Eindigen Fien en Jef bij hun huis?
 - [ ] **Eindoefening:** begint ze pas na Start? Krijg je met veel fouten geen ster en de knop "Probeer de eindoefening opnieuw", en na twee keer een kortere versie?
