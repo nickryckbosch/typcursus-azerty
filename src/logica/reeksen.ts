@@ -33,12 +33,22 @@ function kiesZonderDrieOpRij(lijst: string[], vorige: string[], rnd: Toeval): st
  * andere toetsen. Nooit twee keer na elkaar dezelfde toets (als er keuze is):
  * een kaart die niet verandert, lijkt een toets die niet telde (test van 28
  * november 2026: een kind en een volwassene merkten de herhaling niet op).
+ *
+ * Met `begin` start de reeks met vaste kaarten (bijvoorbeeld d e d e d e d),
+ * om een beweging in te oefenen; daarna willekeurig tot er `aantal` kaarten
+ * zijn. De eerste willekeurige kaart is nooit de laatste vaste kaart.
  */
-export function zoekReeks(toetsen: string[], nadruk: string[] | undefined, aantal: number, rnd: Toeval = Math.random): string[] {
+export function zoekReeks(
+  toetsen: string[],
+  nadruk: string[] | undefined,
+  aantal: number,
+  rnd: Toeval = Math.random,
+  begin: string[] = [],
+): string[] {
   const veel = nadruk && nadruk.length > 0 ? nadruk : toetsen;
   const rest = toetsen.filter((t) => !veel.includes(t));
-  const uit: string[] = [];
-  for (let i = 0; i < aantal; i++) {
+  const uit: string[] = begin.slice(0, aantal);
+  for (let i = uit.length; i < aantal; i++) {
     const vorige = uit[uit.length - 1];
     const uitNadruk = rest.length === 0 || rnd() < 2 / 3;
     const eerst = (uitNadruk ? veel : rest).filter((t) => t !== vorige);

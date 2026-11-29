@@ -26,7 +26,7 @@ import type { BlokFunctie } from "./context";
 import { oefenscherm } from "./oefenscherm";
 
 export const zoekToets: BlokFunctie<ZoekToetsBlok> = (blok, ctx) => {
-  const reeks = zoekReeks(blok.toetsen, blok.nadruk, blok.aantal);
+  const reeks = zoekReeks(blok.toetsen, blok.nadruk, blok.aantal, Math.random, blok.begin);
   const oef = nieuweOefening(reeks.join(""));
   const metLamp = blok.toetsen.every((x) => x === " ");
   let lampAan = !metLamp;

@@ -63,7 +63,7 @@ Waarop steunt dit? **Eigen keuze** (een rustige, warme achtergrond met donkere t
 
 - de plaats van de vinger op de getekende hand;
 - vol tegenover licht, en een dikkere omtrek rond de vinger die moet typen (de volle pinkkleur is licht, dus kleur alleen is daar te weinig);
-- de zin in woorden onder het toetsenbord ("Typ de k met je rechtermiddelvinger").
+- de zin in woorden boven het toetsenbord ("Typ de k met je rechtermiddelvinger").
 
 ## 3. Lettertypes
 
@@ -103,7 +103,8 @@ Waarop steunt dit? **Eigen keuze.**
 - **Een toets die het kind indrukt (les 0):** ze licht een halve seconde op in de volle kleur van de vinger, met een wit opschrift, en dooft dan (`lichtOp`). In "Voel de bultjes" blijven de twee toetsen branden tot ze allebei gevonden zijn. In les 1 tot 5 is dat anders: daar krijgt een juiste toets 0,2 seconde de lichte vingerkleur (`flits`). Zie beslissingen 12u.
 - Links en rechts een getekende hand: vier afgeronde vingers, een handpalm die naar onder smaller wordt en een duim die schuin naar de spatiebalk wijst. Eerst alle vormen met alleen een omtrek, daarna dezelfde vormen gevuld erbovenop, zodat er geen lijnen door de hand lopen.
 - De vinger die moet typen krijgt de volle vingerkleur en een dikkere omtrek, de andere de lichte kleur.
-- Onder het toetsenbord staat een zin: "Typ de k met je rechtermiddelvinger" of "Druk de spatiebalk in met je duim".
+- **De hulpzin** staat boven het toetsenbord, vlak onder de witte kaart: "Typ de k met je rechtermiddelvinger" of "Druk de spatiebalk in met je duim". Andika vet (700), op een regel, met een stip in de vingerkleur. De regel houdt altijd zijn hoogte, ook leeg. Onder het toetsenbord zag Nick de zin niet (beslissingen 12w).
+- **Terug naar je plek:** na een juiste toets waarbij de vinger zijn plek verliet (zolder, kelder, de g en de h), krijgt zijn toets in de woonkamer een halve seconde een rand in de vingerkleur (`toonPlek`). De toets blijft wit. Gevuld betekent "druk hier", een rand betekent "hier woont je vinger"; er zijn nooit twee gevulde toetsen tegelijk. Alleen als de hulp voor die letter in beeld stond (beslissingen 12w).
 - **In les 0 tot 5 is de hulp altijd zichtbaar:** de doeltoets en de vinger lichten op voor het kind typt. Later bouwen we dat traag af, met een hulpknop (K17, nog niet gebouwd).
 
 **Waarop steunt de zichtbare hulp? Onderzoek, met een eigen keuze erbovenop.** Bij volwassenen leert minder feedback soms beter; bij kinderen is daar geen steun voor:
@@ -188,6 +189,10 @@ Elke tekst die een kind leest, volgt deze regels. Ze gelden ook voor elke nieuwe
   - **de woonkamer** is de rij met de bultjes (waar de F en de J liggen), **de zolder** de rij erboven, **de kelder** de rij eronder. De cijferrij is het dak. Schrijf niet "de bovenste, middelste of onderste rij": een toetsenbord heeft meer rijen (cijfers, F-toetsen), dus "bovenste" is niet duidelijk. De bultjes voel je zonder te kijken (test 28 november: een kind vroeg "Wat is de bovenste rij?");
   - **je plek**: elke vinger heeft een eigen plek in de woonkamer. Na elke toets gaat de vinger "terug naar zijn plek". Schrijf nooit "terug naar huis": wie op de zolder is, is nog altijd in het huis;
   - **thuis** alleen in de startzin ("vingers thuis") en waar Fien en Jef uitleggen wat dat is ("Dan zijn Fien en Jef thuis", "Fien en Jef blijven thuis"): de wijsvingers op de F en de J, de andere vingers ernaast. In een verhaal (het dorp, de egel) betekent huis gewoon een huis.
+- **De opdracht bovenaan is een handeling, de regel over de beweging staat in de hulpzin** (beslissingen 12w). "Zoek de toets" heeft overal dezelfde opdracht van een zin: "Druk op de letter die je ziet." Geen voorwaarde die het kind zelf moet nagaan ("Is het een letter van de zolder, ..."): de app zet de regel alleen in de hulpzin wanneer hij nodig is.
+  - middelvinger, ringvinger of pink weg van zijn plek: "Typ de e met je linkermiddelvinger. Dan terug naar de d." (de toets van die vinger in de woonkamer);
+  - wijsvinger weg van het bultje: "Typ de g met je linkerwijsvinger. Dan terug naar het bultje.";
+  - een toets waar de vinger woont: niets extra.
 - **Een rij krijgt de eerste keren in een les haar plaats erbij:** "de woonkamer, de rij met de bultjes".
 - **De laatste zin van een intro zegt wat de les brengt** ("Vandaag leer je de f en de j."), geen vraag zonder antwoord.
 - **Woorden die een kind van 9 kent**, korte zinnen, Vlaams Nederlands, zonder klemtoonaccenten.

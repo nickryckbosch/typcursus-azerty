@@ -97,6 +97,8 @@
   "rij.spatie": "spatiebalk",
 
   "hulp.teken": "Typ de {teken} met je {vinger}",
+  "hulp.tekenTerug": "Typ de {teken} met je {vinger}. Dan terug naar de {plek}.",
+  "hulp.tekenBultje": "Typ de {teken} met je {vinger}. Dan terug naar het bultje.",
   "hulp.spatie": "Druk de spatiebalk in met je duim",
 
   "melding.hoofdletters": "De hoofdletters staan aan. Zet ze uit (op een Chromebook: Alt en de zoektoets samen), of vraag hulp aan je juf of meester.",

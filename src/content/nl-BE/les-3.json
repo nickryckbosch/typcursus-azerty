@@ -79,8 +79,24 @@
         "e",
         "i"
       ],
-      "aantal": 20,
-      "tekst": "Druk op de letter die je ziet. Is het een letter van de zolder, ga dan meteen terug naar je plek."
+      "begin": [
+        "d",
+        "e",
+        "d",
+        "e",
+        "d",
+        "e",
+        "d",
+        "k",
+        "i",
+        "k",
+        "i",
+        "k",
+        "i",
+        "k"
+      ],
+      "aantal": 24,
+      "tekst": "Druk op de letter die je ziet."
     },
     {
       "type": "reeks",

@@ -70,7 +70,7 @@
     {
       "type": "zoek-toets",
       "titel": "Zoek de G en de H",
-      "duurMinuten": 1,
+      "duurMinuten": 2,
       "toetsen": [
         "g",
         "h",
@@ -83,8 +83,24 @@
         "g",
         "h"
       ],
-      "aantal": 12,
-      "tekst": "Druk op de letter die je ziet. Voel daarna het bultje."
+      "begin": [
+        "f",
+        "g",
+        "f",
+        "g",
+        "f",
+        "g",
+        "f",
+        "j",
+        "h",
+        "j",
+        "h",
+        "j",
+        "h",
+        "j"
+      ],
+      "aantal": 24,
+      "tekst": "Druk op de letter die je ziet."
     },
     {
       "type": "reeks",
