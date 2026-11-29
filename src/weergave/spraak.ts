@@ -20,10 +20,14 @@ function kiesStem(): SpeechSynthesisVoice | undefined {
   );
 }
 
-export function spreek(tekst: string): void {
+/**
+ * Lees voor. Een nieuwe tekst breekt de vorige af. Met erbij = true niet: de
+ * tekst komt achter wat nog bezig is (het aftellen in "Voel de bultjes").
+ */
+export function spreek(tekst: string, erbij = false): void {
   if (!aan || !kanVoorlezen() || !tekst) return;
   try {
-    window.speechSynthesis.cancel();
+    if (!erbij) window.speechSynthesis.cancel();
     const u = new SpeechSynthesisUtterance(tekst);
     u.lang = "nl-BE";
     u.rate = 0.95;

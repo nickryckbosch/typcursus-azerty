@@ -23,8 +23,8 @@ Het formaat volgt het voorbeeld uit de opdracht. Deze velden zijn **erbij gekome
 | `eindoefening.regelsKort` | les 1 tot 5 | kortere versie na twee mislukte pogingen |
 | type `houding` | les 0 | Goed zitten: `tekst` (opdracht), `zegt` (tekstballon), `kaartjes[]` met `titel` en `tekst`. Er wordt niets nagekeken |
 | type `toetsenjacht` | les 0 | vier toetsen bij naam: `naamtoetsen[]` met `toets` (spatie, enter, backspace, shift), `naam` en `zin`; `herhaling[]` (de tweede ronde, nooit eindigend op enter); `fout`, `slot` |
-| type `bultjes` | les 0 | de twee bultjes voelen: `aantal` (keren), `gevonden`, `fout`, `slot` |
-| type `tik` | les 0 | links, rechts, duim: `volgorde[]`, `opKaart` (het woord per vinger), `foutHand`, `foutVinger`, `slot` |
+| type `bultjes` | les 0 | de twee bultjes voelen: `aantal` (keren); tussen twee beurten `gevonden` (een seconde), `handenWeg` met de cijfers van `aftellen[]` (elk een seconde) en dan `opnieuw` (blijft staan); `teVroeg` (een toets tijdens het aftellen), `fout`, `slot` |
+| type `tik` | les 0 | links, rechts, duim: `volgorde[]`, `opKaart` (het woord per vinger), `hulp` (de hulpregel onder de kaart per vinger, zonder letters), `foutHand`, `foutVinger`, `slot` |
 | `groepjes` | les 1 en 2 | lettergroepjes zonder betekenis, voor herstel-oefeningen; nooit als woord tonen |
 | type `toetsenbordcheck` | les 0 | controle van de toetsenbordindeling, met `blokkeert: false` |
 
@@ -135,7 +135,7 @@ Extra afspraken uit document 10 die de app raken:
         {
           "toets": "enter",
           "naam": "Enter",
-          "zin": "Enter begint een nieuwe regel."
+          "zin": "Met Enter ga je verder. In een tekst begint Enter een nieuwe regel."
         },
         {
           "toets": "backspace",
@@ -163,15 +163,23 @@ Extra afspraken uit document 10 die de app raken:
       "duurMinuten": 1,
       "tekst": "Sluit je ogen. Voel met je wijsvingers de twee bultjes. Druk ze allebei in.",
       "aantal": 3,
-      "gevonden": "Gevonden! Handen in je schoot, en zoek ze opnieuw.",
+      "gevonden": "Gevonden!",
+      "handenWeg": "Handen in je schoot",
+      "aftellen": [
+        "3",
+        "2",
+        "1"
+      ],
+      "opnieuw": "Ogen dicht. Zoek de bultjes.",
+      "teVroeg": "Eerst je handen in je schoot.",
       "fout": "Nog niet. Voel verder over de woonkamer.",
-      "slot": "Daar is thuis. Leg je andere vingers ernaast, en je duimen op de spatiebalk."
+      "slot": "Je wijsvingers liggen op de bultjes. Leg je andere vingers ernaast, en je duimen op de spatiebalk. Zo liggen je vingers thuis."
     },
     {
       "type": "tik",
       "titel": "Links, rechts, duim",
       "duurMinuten": 1.5,
-      "tekst": "Tik met de vinger die je ziet. Daarna ligt hij weer op zijn plek.",
+      "tekst": "Laat je vingers thuis liggen. Tik met de vinger op de kaart. In de getekende handen naast het toetsenbord heeft die vinger kleur.",
       "volgorde": [
         "links",
         "rechts",
@@ -187,12 +195,17 @@ Extra afspraken uit document 10 die de app raken:
         "duim"
       ],
       "foutHand": "Andere hand!",
-      "foutVinger": "Andere vinger. Kijk naar de hand.",
+      "foutVinger": "Andere vinger. Kijk naar de getekende handen.",
       "slot": "Goed zo! Je vingers vinden hun plek.",
       "opKaart": {
         "links": "Links",
         "rechts": "Rechts",
         "duim": "Duim"
+      },
+      "hulp": {
+        "links": "linkerwijsvinger, op het bultje",
+        "rechts": "rechterwijsvinger, op het bultje",
+        "duim": "duim, op de spatiebalk"
       }
     },
     {

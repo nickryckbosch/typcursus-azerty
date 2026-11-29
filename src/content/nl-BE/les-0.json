@@ -87,7 +87,7 @@
         {
           "toets": "enter",
           "naam": "Enter",
-          "zin": "Enter begint een nieuwe regel."
+          "zin": "Met Enter ga je verder. In een tekst begint Enter een nieuwe regel."
         },
         {
           "toets": "backspace",
@@ -115,15 +115,23 @@
       "duurMinuten": 1,
       "tekst": "Sluit je ogen. Voel met je wijsvingers de twee bultjes. Druk ze allebei in.",
       "aantal": 3,
-      "gevonden": "Gevonden! Handen in je schoot, en zoek ze opnieuw.",
+      "gevonden": "Gevonden!",
+      "handenWeg": "Handen in je schoot",
+      "aftellen": [
+        "3",
+        "2",
+        "1"
+      ],
+      "opnieuw": "Ogen dicht. Zoek de bultjes.",
+      "teVroeg": "Eerst je handen in je schoot.",
       "fout": "Nog niet. Voel verder over de woonkamer.",
-      "slot": "Daar is thuis. Leg je andere vingers ernaast, en je duimen op de spatiebalk."
+      "slot": "Je wijsvingers liggen op de bultjes. Leg je andere vingers ernaast, en je duimen op de spatiebalk. Zo liggen je vingers thuis."
     },
     {
       "type": "tik",
       "titel": "Links, rechts, duim",
       "duurMinuten": 1.5,
-      "tekst": "Tik met de vinger die je ziet. Daarna ligt hij weer op zijn plek.",
+      "tekst": "Laat je vingers thuis liggen. Tik met de vinger op de kaart. In de getekende handen naast het toetsenbord heeft die vinger kleur.",
       "volgorde": [
         "links",
         "rechts",
@@ -139,12 +147,17 @@
         "duim"
       ],
       "foutHand": "Andere hand!",
-      "foutVinger": "Andere vinger. Kijk naar de hand.",
+      "foutVinger": "Andere vinger. Kijk naar de getekende handen.",
       "slot": "Goed zo! Je vingers vinden hun plek.",
       "opKaart": {
         "links": "Links",
         "rechts": "Rechts",
         "duim": "Duim"
+      },
+      "hulp": {
+        "links": "linkerwijsvinger, op het bultje",
+        "rechts": "rechterwijsvinger, op het bultje",
+        "duim": "duim, op de spatiebalk"
       }
     },
     {

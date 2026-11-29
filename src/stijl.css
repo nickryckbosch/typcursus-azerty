@@ -2704,6 +2704,56 @@ html.als-dia #app {
   color: #fff;
 }
 
+/* De slotzin van Voel de bultjes is lang (drie zinnen). De tekstballon is hier
+   breder, zodat ook die zin op drie regels past: Fien en Jef verschuiven niet
+   als hij verschijnt (K20). */
+.blok-bultjes .zone-figuren.met-doel {
+  width: clamp(300px, 38cqw, 490px);
+}
+
+.blok-bultjes .zone-figuren.met-doel > .doel-ballon {
+  width: 100%;
+}
+
+/* Tussen twee beurten: de zin ("Gevonden!", "Handen in je schoot", "Ogen dicht.
+   Zoek de bultjes.") met het cijfer van het aftellen eronder. De zin en het
+   cijfer hebben elk een vaste plek en een vaste hoogte, ook als ze leeg zijn:
+   er verspringt niets als de tekst wisselt (K20; docs/beslissingen.md, 12y). */
+.bult-beurt {
+  flex: none;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: clamp(0px, 1cqh, 4px);
+  width: 100%;
+}
+
+.bult-zin {
+  margin: 0;
+  width: 100%;
+  height: 1.3em;
+  font-family: var(--kop);
+  font-size: clamp(16px, 8cqh, 26px);
+  font-weight: 800;
+  line-height: 1.3;
+  text-align: center;
+  white-space: nowrap;
+  color: var(--tekst);
+}
+
+.bult-cijfer {
+  margin: 0;
+  width: 2ch;
+  height: 1em;
+  font-family: var(--kop);
+  font-size: clamp(30px, 20cqh, 64px);
+  font-weight: 800;
+  line-height: 1;
+  text-align: center;
+  font-variant-numeric: tabular-nums;
+  color: var(--tekst);
+}
+
 /* Links, rechts, duim: een kaart met een woord. */
 .tik-kaart {
   flex: none;

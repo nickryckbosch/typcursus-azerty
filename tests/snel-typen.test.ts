@@ -33,6 +33,7 @@ function maakContext(les: Les) {
     handen: { toon() {}, benadruk() {} } as unknown as BlokContext["handen"],
     toonHulp() {},
     toonFout() {},
+    toonHulpzin() {},
     hulpAltijd: true,
     hulpNaMs: 3000,
     extra: false,

@@ -2,6 +2,7 @@
 
 import type { App } from "../app";
 import type { Blok, Les } from "../content/types";
+import type { Vinger } from "../logica/indeling";
 import type { TypOefening } from "../logica/typen";
 import type { HandenWeergave } from "../weergave/handen";
 import type { ToetsenbordWeergave } from "../weergave/toetsenbord";
@@ -33,8 +34,18 @@ export interface BlokContext {
   extra: boolean;
   /** het nummer van dit blok in de les (vanaf 0) */
   blokNummer(): number;
-  /** lees voor (als voorlezen aan staat) en onthoud voor "lees nog eens" */
-  zeg(tekst: string): void;
+  /**
+   * Zet een eigen zin in de hulpregel tussen de kaart en het toetsenbord, met
+   * de stip in de kleur van de vinger ("linkerwijsvinger, op het bultje").
+   * Voor een stap die geen letter noemt (les 0). null: de regel is leeg; hij
+   * houdt zijn plaats en hoogte.
+   */
+  toonHulpzin(tekst: string | null, vinger?: Vinger): void;
+  /**
+   * Lees voor (als voorlezen aan staat) en onthoud voor "lees nog eens".
+   * Met erbij = true breekt de zin de vorige niet af, maar komt hij erachter.
+   */
+  zeg(tekst: string, erbij?: boolean): void;
   /** naar het volgende blok */
   volgende(): void;
   /** naar een bepaald blok (bv. eindoefening opnieuw) */
