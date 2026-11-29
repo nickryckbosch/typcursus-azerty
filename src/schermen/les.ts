@@ -11,7 +11,7 @@ import { maakExtraRegels } from "../logica/extraoefenen";
 import { verderBij, zetBezigBij } from "../logica/voortgang";
 import { bewaarTijd, Tijdmeter } from "../logica/tijden";
 import type { BlokContext, BlokInstantie } from "../blokken/context";
-import { kleurVanVinger, terugNaar, toetsVoorTeken, type Toets } from "../logica/indeling";
+import { kleurVanVinger, toetsVoorTeken } from "../logica/indeling";
 import { nauwkeurigheidVan, vatSamen, voegPogingToe } from "../logica/metingen";
 import { vraagIndelingOp } from "../logica/toetsenbordcheck";
 import { el } from "../weergave/dom";
@@ -129,30 +129,15 @@ export function lesScherm(app: App, les: Les, wortel: HTMLElement, opties: LesOp
     werkToetsenbordMeldingBij();
   });
 
-  // De toets waarvoor de hulp nu zichtbaar is (null: geen hulp in beeld).
-  let hulpToets: Toets | null = null;
-
   const ctx: BlokContext = {
     app,
     les,
     podium,
-    toetsenbord: {
-      ...toetsenbord,
-      // Terug naar je plek: is een toets juist gedrukt terwijl de hulp ervoor in
-      // beeld stond, en verliet de vinger daarvoor zijn plek, dan krijgt zijn
-      // toets in de woonkamer kort een rand. Geen hulp in beeld, geen rand
-      // (docs/beslissingen.md, 12w).
-      flits(code, juist) {
-        toetsenbord.flits(code, juist);
-        const plek = juist && hulpToets ? terugNaar(hulpToets) : undefined;
-        if (plek) toetsenbord.toonPlek(plek.code);
-      },
-    },
+    toetsenbord,
     handen,
     sessie,
     toonHulp(teken) {
       const gevonden = teken === null ? undefined : toetsVoorTeken(teken);
-      hulpToets = gevonden?.toets ?? null;
       if (!gevonden || teken === null) {
         toetsenbord.markeer([]);
         handen.toon([]);

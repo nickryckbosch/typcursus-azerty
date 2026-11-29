@@ -104,7 +104,7 @@ Waarop steunt dit? **Eigen keuze.**
 - Links en rechts een getekende hand: vier afgeronde vingers, een handpalm die naar onder smaller wordt en een duim die schuin naar de spatiebalk wijst. Eerst alle vormen met alleen een omtrek, daarna dezelfde vormen gevuld erbovenop, zodat er geen lijnen door de hand lopen.
 - De vinger die moet typen krijgt de volle vingerkleur en een dikkere omtrek, de andere de lichte kleur.
 - **De hulpzin** staat boven het toetsenbord, vlak onder de witte kaart: "Typ de k met je rechtermiddelvinger" of "Druk de spatiebalk in met je duim". Andika vet (700), op een regel, met een stip in de vingerkleur. De regel houdt altijd zijn hoogte, ook leeg. Onder het toetsenbord zag Nick de zin niet (beslissingen 12w).
-- **Terug naar je plek:** na een juiste toets waarbij de vinger zijn plek verliet (zolder, kelder, de g en de h), krijgt zijn toets in de woonkamer een halve seconde een rand in de vingerkleur (`toonPlek`). De toets blijft wit. Gevuld betekent "druk hier", een rand betekent "hier woont je vinger"; er zijn nooit twee gevulde toetsen tegelijk. Alleen als de hulp voor die letter in beeld stond (beslissingen 12w).
+- **Terug naar je plek** staat alleen in de hulpzin ("Dan terug naar de d."). De toets in de woonkamer krijgt geen rand: op het toetsenbord licht alleen de toets op die moet komen (beslissingen 12x).
 - **In les 0 tot 5 is de hulp altijd zichtbaar:** de doeltoets en de vinger lichten op voor het kind typt. Later bouwen we dat traag af, met een hulpknop (K17, nog niet gebouwd).
 
 **Waarop steunt de zichtbare hulp? Onderzoek, met een eigen keuze erbovenop.** Bij volwassenen leert minder feedback soms beter; bij kinderen is daar geen steun voor:

@@ -39,15 +39,14 @@ Duur: les 0 en les 1 samen ongeveer 30 minuten, met de punten over vormgeving, h
 
 ## Terug naar je plek (nieuw, test van maandag 30 november)
 
-Zie `docs/beslissingen.md`, 12w.
+Zie `docs/beslissingen.md`, 12w en 12x.
 
 - [ ] **De hulpzin:** zien de kinderen de zin tussen de kaart en het toetsenbord? Lezen ze hem (vraag achteraf: "Wat stond er boven het toetsenbord?")? Past hij op een regel, en verspringt er niets als hij langer of korter wordt?
 - [ ] **De opdracht:** staat in "Zoek de toets" van les 2, 3, 4 en 5 bovenaan alleen "Druk op de letter die je ziet."?
 - [ ] **Les 3, de vaste reeks:** komen eerst d e d e d e d en dan k i k i k i k, en daarna 10 kaarten door elkaar (24 in totaal)? Staat bij de e "Typ de e met je linkermiddelvinger. Dan terug naar de d.", en bij de d alleen "Typ de d met je linkermiddelvinger"? Gaat de middelvinger echt terug, of blijft hij op de zolder hangen?
 - [ ] **Les 5, de vaste reeks:** komen eerst f g f g f g f en dan j h j h j h j? Staat bij de g en de h "... Dan terug naar het bultje."?
-- [ ] **De rand:** krijgt na een juiste e de d kort een rand in de kleur van de vinger (de toets blijft wit), en na de g de f? Je ziet de losse rand het best in het deel door elkaar (als na de e niet de d komt) en in de oefenregels. Merken de kinderen hem op? Stoort hij?
-- [ ] **Drukken ze op de rand?** Drukt een kind na de e de d terwijl er een andere letter gevraagd was? Noteer het, en kijk achteraf op het leerkrachtscherm (Ctrl + Shift + L) naar de verkeerd gedrukte toetsen. Gebeurt het vaak, dan laten we de rand weg.
-- [ ] **Snel typen:** typ de reeks d e d e d e d zo snel als je kan. Telt elke toets, ook terwijl de rand er nog staat?
+- [ ] **Geen rand:** krijgt na een juiste e de d geen rand meer (beslissingen 12x)? Alleen de toets die moet komen licht op.
+- [ ] **Snel typen:** typ de reeks d e d e d e d zo snel als je kan. Telt elke toets?
 - [ ] **Duur:** hoe lang doen kinderen over de 24 kaarten (gepland: ongeveer 2 minuten)? Vinden ze de vaste reeks te lang of te saai?
 
 ## Les 0 (de oriëntatieles in het klein, ongeveer 7 minuten)

@@ -557,7 +557,7 @@ Opdracht: `docs/opdrachten/2026-11-29-terug-naar-je-plek.md`. Mockup die Nick za
   - les 5: f g f g f g f, dan j h j h j h j;
   - daarna 10 willekeurige kaarten zoals vroeger; samen 24 kaarten, ongeveer 2 minuten (les 3 had er 20, les 5 had er 12 en stond op 1 minuut).
   - Waarom eindigen op de toets in de woonkamer: de laatste beweging is dan de terugkeer. Waarom eerst apart en dan gemengd: projectdocument 29. Les 2 en 4 krijgen geen vaste reeks: daar verlaat geen vinger zijn plek.
-- **Na een juiste letter waarbij de vinger zijn plek verliet, krijgt zijn toets in de woonkamer kort een rand** in de vingerkleur (`toetsenbord.toonPlek`, klasse `plek`). De toets blijft wit; na ongeveer een halve seconde is de rand uitgedoofd. Er beweegt niets.
+- **Vervallen op 29 november 2026, zie 12x.** ~~Na een juiste letter waarbij de vinger zijn plek verliet, krijgt zijn toets in de woonkamer kort een rand~~ in de vingerkleur (`toetsenbord.toonPlek`, klasse `plek`). De toets blijft wit; na ongeveer een halve seconde is de rand uitgedoofd. Er beweegt niets.
   - Gevuld betekent "druk hier" (de volgende toets, blijft tot het kind drukt), een rand betekent "hier woont je vinger". Zo zijn er nooit twee gevulde toetsen tegelijk (K20).
   - Is de toets in de woonkamer zelf de volgende kaart (in de vaste reeks is dat altijd zo: na de e komt de d), dan is ze al gevuld met een ring. Er komt dan niets bij. De losse rand zie je dus alleen in het willekeurige deel en in de oefenregels.
   - Alleen als de hulp voor die letter in beeld stond toen het kind drukte. Staat de hulp uit (instelling "hulp pas na een fout"), of bouwt ze later per toets af (K17), dan verdwijnt ook de rand.
@@ -568,6 +568,17 @@ Opdracht: `docs/opdrachten/2026-11-29-terug-naar-je-plek.md`. Mockup die Nick za
 - **Waarop steunt dit? Eigen keuze**, toepassing van K16 (rust), K20 (woord en beeld kloppen, niets verspringt) en K26 (opdrachten). Kanttekening: onderzoek naar motorisch leren raadt aan de aandacht op een doel buiten het lichaam te richten (projectdocument 13, B5); "terug naar de d" doet dat (een toets), "terug naar je plek" minder. Niet opgezocht voor typen bij kinderen.
 - **Wat ons van mening zou doen veranderen:** drukken kinderen na een letter van de zolder vaker de toets van de woonkamer terwijl er een andere letter gevraagd was (te zien in de metingen per toets: de verkeerd gedrukte toets), dan laten we de rand weg.
 - **Niet in deze opdracht:** de tekstballon van Fien en Jef bij de oefenregels blijft de plek voor tips ("Je middelvinger gaat naar de zolder en komt meteen terug."). Les 6 tot 16 volgen dezelfde regel als ze gebouwd worden; de code is er al klaar voor.
+
+## 12x. Geen rand meer op de toets in de woonkamer (29 november 2026)
+
+Beslist door Nick, kort na pull request 27: "Dit maakt het scherm veel te druk en er geven te veel toetsen licht." De rand uit 12w is weg.
+
+- **Wat was er mis?** Na een juiste letter van de zolder kon het toetsenbord drie dingen tegelijk tonen: de nieuwe toets die moet komen (gevuld, met een ring), de toets die het kind net indrukte (kort licht, `flits`) en de toets in de woonkamer (de rand). Nick: "Dat is teveel en neemt weg van de eenvoud en duidelijkheid." Dat botst met K20: een signaal tegelijk.
+- **Wat blijft uit 12w:** de korte opdracht bovenaan, de hulpzin boven het toetsenbord met "Dan terug naar de d." of "Dan terug naar het bultje.", en de vaste eerste kaarten in les 3 en 5 (d e d e d e d, k i k i k i k; f g f g f g f, j h j h j h j). Het teruggaan zelf wordt nu alleen in woorden gezegd, en ingeoefend met de vaste reeks.
+- **Wat weg is:** `toetsenbord.toonPlek`, de klasse `.toets.plek` en de animatie `plek-dooft`, en het onthouden van de toets met hulp in `src/schermen/les.ts`. `terugNaar` en `thuistoets` blijven: de hulpzin gebruikt ze.
+- **Tests:** in `tests/terug-naar-je-plek.test.ts` vervangt een test (geen `.toets.plek` in les 2, 3 en 5) de drie tests over de rand.
+- **Nog open:** het korte oplichten van een juist gedrukte toets in les 1 tot 5 (`flits`). Nick noemde het mee als oorzaak van de drukte; daarover beslist hij apart.
+- **Waarop steunt dit? Eigen keuze** (vaststelling van Nick), toepassing van K20 en K27.
 
 ## 13. Privacy en veiligheid
 
