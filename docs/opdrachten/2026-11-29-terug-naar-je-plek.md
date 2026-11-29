@@ -2,7 +2,7 @@
 
 Opgesteld door de projectchat op 29 november 2026, na een mockup die Nick zag en goedkeurde ("Je mag het zo laten uitwerken allemaal"). Mockup met schermen voor en na: https://claude.ai/artifact/YE4EWJA59W4u5dmeifG93B . **Met Fable**: het is een regel voor alle lessen waarin een vinger zijn plek verlaat.
 
-Uitvoeren **na de test op een Chromebook van maandag 30 november**. Vraag Nick eerst wat die test opleverde, en vooral of kinderen de hulpzin onder het toetsenbord zagen. Staan de opdrachten `2026-11-28-vormgeving-na-test.md` of `2026-11-28-placeholders-en-prentenlijst.md` nog open, vraag dan welke eerst komt: een chat tegelijk aan de code (projectdocument 07).
+Uitvoeren **nu, voor de test op een Chromebook van maandag 30 november**: Nick wil het oplichten van de toetsen daar al testen (29 november, 14.26 uur). Dit is de eerste opdracht in de rij; `2026-11-28-vormgeving-na-test.md`, `2026-11-28-placeholders-en-prentenlijst.md` en de opdracht over het openen van de lessen komen daarna, elk in een eigen sessie (een chat tegelijk aan de code, projectdocument 07). Houd het klein en veilig: de hoofdversie moet maandagochtend werken. Voeg samen na het ja van Nick, ten laatste zondagavond, zodat GitHub Pages de nieuwe versie op tijd toont.
 
 Kijk eerst na of je tak de hoofdversie bevat. Maak een nieuwe tak vanaf main. De stopregel voor les 0 en 1 geldt (projectdocument 07): les 1 verandert hier niet.
 
