@@ -337,3 +337,40 @@ De redenering staat in projectdocument 39 (V6 tot V9); de beslissingen in punt 2
 - **Het slot** is het gewone slotscherm (deel 10): Fien en Jef met hun zin in de tekstballon, de machine ernaast, de knoppen eronder.
 
 Waarop steunt dit? **Eigen keuze**, in de lijn van deel 1, 10 en 11; de mock-ups zijn door Nick goedgekeurd ("Ik vind je mockup zeer goed").
+
+## 14. De oefenpagina en de tijdbalk (30 november 2026)
+
+De beslissingen staan in punt 26; de redenering in projectdocument 41.
+
+**De oefenpagina**
+
+- **Dezelfde bovenbalk, ballon en figuren als het startscherm.** De tabbladen Lessen · Oefenen · Verhaal staan op dezelfde plaats: wisselen van tabblad verschuift ze niet. Het gekozen tabblad is wit met een blauwe rand.
+- **Van boven naar onder:** de grote kaart "Mijn oefening van vandaag" (het label in hoofdletters en blauw, zoals "Verder waar je was"; de titel in Nunito; een korte zin in Andika), het label "Of kies zelf", drie kaarten naast elkaar in een raster van drie even brede vakken, en onderaan een witte balk met "Wat typ je?", "Hoe lang?" en rechts de blauwe knop "Start · 10 min".
+- **Een gekozen kaart** heeft een blauwe rand van 3 pixels (`--accent`) en een heel licht blauwe achtergrond (`#f4f8fe`). De rand groeit naar binnen: de kaart houdt haar maat.
+- **Een gekozen knop** (een les, wat je typt, hoe lang) heeft een blauwe rand en `--accent-licht` als achtergrond. **Een grijze knop** (`#f1ede6`, tekst `--vaag`) kan nu niet en is niet te kiezen.
+- **Er is een hoofdknop:** Start, vol blauw, rechts onderaan. Het getal op de knop volgt de gekozen tijd; de knop is altijd even breed.
+- **Niets verspringt.** Elke kaart en knop staat er van bij het begin. Kiezen verandert alleen een rand, een kleur of een woord, zonder overgang.
+  - Is er geen kaart "Mijn moeilijke letters", dan blijft haar vak leeg.
+  - "Woorden" en "Groepjes" staan op dezelfde knop, die altijd even breed is.
+  - De drie knoppen van "Wat typ je?" en de zin "Van alles een beetje" staan op dezelfde plaats; een van de twee is zichtbaar.
+  - De ballon van Fien en Jef groeit naar boven; de figuren blijven staan.
+- **De letters op een kaart** zijn de kleine toetsen met de streep van hun vinger, zoals in de lessenlijst.
+- Op een lager scherm krimpen de kaarten mee; de balk met Start blijft onderaan in beeld. Nagekeken op 1366 x 768 en 1280 x 600.
+
+**De tijdbalk (een beurt van de oefenpagina)**
+
+- **Waar:** in de bovenbalk, in het midden, onder de titel "Oefenen · [keuze]", op de plaats van de balkjes van een les. Links staat "Stoppen", rechts "Voorlezen".
+- **Hoe:** ongeveer 320 pixels breed, 10 pixels hoog, afgerond; de grond in `#ddd4c6` (zoals de balkjes), de vulling in `--goed`. Eronder in kleine letters (13 pixels, `--zacht`) "Nog ongeveer 6 minuten"; in de laatste minuut "Nog even".
+- **Geen tijdsdruk:** geen seconden, geen cijfers die aftellen, geen klok, geen geluid, geen kleur die verandert als de tijd bijna om is. De balk zegt hoe lang het kind nog oefent, niet hoe snel het moet gaan.
+- **Geen beweging:** de balk heeft geen overgang en loopt niet vanzelf. Hij groeit in kleine stappen (een honderdste) terwijl het kind typt, en gaat nooit achteruit.
+- **De regel onder de balk houdt haar hoogte,** ook op het slotscherm, waar ze leeg is: de bovenbalk verspringt niet.
+- De rest van het scherm is het gewone oefenscherm (deel 6): de kaart, de hulpzin, het toetsenbord en de handen. De eerste kaart is leeg tot het kind op Start drukt (deel 9, K28).
+
+**Het slotscherm van een beurt**
+
+- Links de prent "samen trots" (Fien en Jef met een duim), rechts de tekst, links uitgelijnd: "Goed geoefend!" (Nunito, groot), een zin in Andika, "Deze week extra geoefend" met drie bolletjes, en twee knoppen naast elkaar: "Nog 5 minuten" (vol blauw, de hoofdknop) en "Terug naar oefenen" (licht blauw).
+- **Een bolletje** is 26 pixels groot: vol in `--goed`, of leeg met een grijze rand (`#b9c0cc`). Er staan er altijd drie. Voor wie de bolletjes niet ziet, staat er "1 van de 3 dagen".
+- Geen sterren en geen cijfers over fouten of snelheid. Een zin over een letter komt er alleen als die letter beter ging.
+- Zoals op elk slotscherm (deel 10) komt de focus pas na 0,7 seconde op de hoofdknop, en kiest een spatie of een ingehouden Enter niets.
+
+Waarop steunt dit? **Eigen keuze**, in de lijn van deel 1 (rust), deel 6 (vaste zones) en deel 10 (overzicht); de mock-up is door Nick goedgekeurd op 30 november 2026.

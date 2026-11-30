@@ -11,6 +11,10 @@
 // Bij de spatie staat in de kaart een getekende spatiebalk in plaats van het
 // woord "spatie": de spatie is geen letter.
 //
+// Met `metStart` (de eerste kaarten van een beurt op de oefenpagina, K28): de
+// kaart is leeg tot het kind op Start drukt. Daarna loopt de tijd van de beurt.
+// Een toets voor de start geeft in de hulpregel "Druk eerst op Start."
+//
 // Een aanslag gaat nooit verloren: de volgende letter is geldig vanaf het
 // moment dat de vorige juist getypt is, en op het einde gaat het blok meteen
 // verder (geen wachttijd waarin toetsen genegeerd worden).
@@ -29,6 +33,7 @@ export const zoekToets: BlokFunctie<ZoekToetsBlok> = (blok, ctx) => {
   const reeks = zoekReeks(blok.toetsen, blok.nadruk, blok.aantal, Math.random, blok.begin);
   const oef = nieuweOefening(reeks.join(""));
   const metLamp = blok.toetsen.every((x) => x === " ");
+  const metStart = blok.metStart === true;
   let lampAan = !metLamp;
 
   const scherm = oefenscherm(ctx, { klasse: "blok-zoek" });
@@ -45,6 +50,12 @@ export const zoekToets: BlokFunctie<ZoekToetsBlok> = (blok, ctx) => {
     const teken = volgendTeken(oef);
     scherm.voortgang.zetBalk(oef.positie, reeks.length);
     if (teken === null) return;
+    if (!gestart && metStart) {
+      // Voor de start: de kaart staat er, leeg. Er licht nog niets op.
+      letter.textContent = "";
+      ctx.toonHulp(null);
+      return;
+    }
     const isSpatie = teken === " ";
     letter.textContent = isSpatie ? "" : tekenTonen(teken);
     letter.hidden = isSpatie;
@@ -60,24 +71,36 @@ export const zoekToets: BlokFunctie<ZoekToetsBlok> = (blok, ctx) => {
 
   // Eerst lezen, dan starten (K28): de lamp gaat pas aan nadat het kind op
   // Start drukt (Enter of de knop). Zo kan het de opdracht eerst rustig lezen.
-  let gestart = !metLamp;
+  let gestart = !metLamp && !metStart;
   function start(): void {
     if (gestart) return;
     gestart = true;
     scherm.verbergEnter();
+    ctx.opStart?.();
+    if (!metLamp) {
+      ctx.toonHulpzin(null);
+      toonHuidig();
+      return;
+    }
     // Na Start wacht de lamp twee seconden: tijd om de duimen klaar te leggen
     // (test van 28 november: 0,9 seconde was te kort).
     ctx.later(zetLampAan, 1900);
   }
-  if (metLamp) scherm.toonEnter(start, "start");
+  if (metLamp || metStart) scherm.toonEnter(start, "start");
   toonHuidig();
 
   return {
     opToets(e) {
       if (!gestart) {
-        if (e.key === "Enter") start();
+        // Een ingehouden Enter (nog van het vorige scherm) start een beurt met een tijd niet.
+        if (e.key === "Enter") {
+          if (!(metStart && e.repeat)) start();
+        }
         // De spatiebalk voor de start: wel een reactie, maar de lamp komt pas na Start.
-        else if (teltAlsTeken(e)) lamp.teVroeg(t("lamp.eerstStart"));
+        else if (teltAlsTeken(e)) {
+          if (metLamp) lamp.teVroeg(t("lamp.eerstStart"));
+          else ctx.toonHulpzin(t("oefenen.eerstStart"));
+        }
         return;
       }
       if (!teltAlsTeken(e)) return;
@@ -92,7 +115,8 @@ export const zoekToets: BlokFunctie<ZoekToetsBlok> = (blok, ctx) => {
         ctx.toonFout(volgendTeken(oef), e.key);
         return;
       }
-      if (klaar) {
+      // Een beurt met een tijd: is de tijd om, dan was dit de laatste kaart.
+      if (klaar || ctx.tijdOm?.()) {
         ctx.bewaarPoging([oef]);
         ctx.volgende();
         return;

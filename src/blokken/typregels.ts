@@ -125,7 +125,8 @@ export function typRegels(
         toonOfWacht();
         return;
       }
-      if (r + 1 < regels.length) {
+      // Een beurt met een tijd (de oefenpagina): is de tijd om, dan was dit de laatste regel.
+      if (r + 1 < regels.length && !ctx.tijdOm?.()) {
         r++;
         tekenRegel();
         toonOfWacht();
@@ -134,7 +135,7 @@ export function typRegels(
         klaar = true;
         clearTimeout(hulpTimer);
         ctx.toonHulp(null);
-        opKlaar(oefeningen);
+        opKlaar(oefeningen.slice(0, r + 1));
       }
     },
     opruimen() {

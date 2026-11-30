@@ -7,12 +7,17 @@ import { t } from "../content";
 import type { Blok, Hoofdstuk, Les, ZoekToetsBlok } from "../content/types";
 import { blokFunctie, titelVan } from "../blokken";
 import { slotscherm } from "../blokken/oefenscherm";
+import { oefenSlot } from "../blokken/oefenslot";
+import { beterDanVorige, bolletjesDezeWeek, voegBeurtToe, type Beurt } from "../logica/beurten";
 import { maakExtraRegels } from "../logica/extraoefenen";
-import { verderBij, zetBezigBij } from "../logica/voortgang";
-import { bewaarTijd, Tijdmeter } from "../logica/tijden";
+import { OEFENEN } from "../logica/instellingen";
+import { volgendStuk, type OefenPlan } from "../logica/oefenen";
+import { markeerLesdag, verderBij, zetBezigBij } from "../logica/voortgang";
+import { ActieveTijd, bewaarTijd, dagVan, Tijdmeter } from "../logica/tijden";
 import type { BlokContext, BlokInstantie } from "../blokken/context";
 import { kleurVanVinger, toetsVoorTeken } from "../logica/indeling";
-import { nauwkeurigheidVan, vatSamen, voegPogingToe } from "../logica/metingen";
+import { nauwkeurigheidVan, vatSamen, voegPogingToe, type PogingMeting } from "../logica/metingen";
+import type { TypOefening } from "../logica/typen";
 import { vraagIndelingOp } from "../logica/toetsenbordcheck";
 import { el } from "../weergave/dom";
 import { maakHanden } from "../weergave/handen";
@@ -41,6 +46,24 @@ export interface LesOpties {
     terug(): void;
     /** het hoofdstuk is uit: naar het verhaaloverzicht, bij het hoofdstuk dat nu aan de beurt is */
     einde(): void;
+  };
+  /**
+   * Een beurt van de oefenpagina (docs/beslissingen.md, punt 26) in plaats van
+   * de les: een lus van kaarten en oefenregels tot de gekozen tijd om is, met
+   * bovenaan de tijdbalk in plaats van de balkjes. Er telt niets mee voor de
+   * les; de metingen per toets worden wel bewaard.
+   */
+  oefenen?: {
+    /** wat de beurt typt en hoe lang (plan.keuze.minuten) */
+    plan: OefenPlan;
+    /** de moeilijke letters van het kind nu: hun fouten worden per beurt geteld, voor "ging al beter" */
+    moeilijk: string[];
+    /** de titel van de keuze, voor in de bovenbalk */
+    titel: string;
+    /** de knop Stoppen en "Terug naar oefenen": naar de oefenpagina */
+    terug(): void;
+    /** "Nog 5 minuten": een nieuwe, korte beurt met dezelfde keuze */
+    nogEens(): void;
   };
 }
 
@@ -80,7 +103,11 @@ export function lesScherm(app: App, les: Les, wortel: HTMLElement, opties: LesOp
   const { startBlok } = opties;
   const extra = opties.extra === true;
   const verhaal = opties.verhaal;
-  const blokken: Blok[] = verhaal ? verhaal.blokken : extra ? extraBlokken(app, les) : les.online;
+  const oefenen = opties.oefenen;
+  // Bij een beurt van de oefenpagina komen de blokken er een voor een bij (zie oefenBlok).
+  const blokken: Blok[] = verhaal ? verhaal.blokken : oefenen ? [] : extra ? extraBlokken(app, les) : les.online;
+  /** Telt dit scherm mee voor de les zelf? Niet bij extra oefenen, het verhaal of de oefenpagina. */
+  const teltVoorLes = !extra && !verhaal && !oefenen;
   const toetsenbord = maakToetsenbord(les.geleerdeToetsen);
   const handen = maakHanden(t("hand.links"), t("hand.rechts"));
   const podium = el("main", { class: "podium", "aria-live": "polite" });
@@ -110,7 +137,12 @@ export function lesScherm(app: App, les: Les, wortel: HTMLElement, opties: LesOp
 
   const scherm = el("div", { class: "scherm scherm-les" });
   wortel.append(scherm);
-  const kopMidden = el("div", { class: "kop-les" }, titel, stapjes);
+  // De oefenpagina: geen balkjes, maar een smalle balk die volloopt, met eronder
+  // "Nog ongeveer 6 minuten". Geen seconden en geen klok (zie werkTijdBij).
+  const tijdVulling = el("div", { class: "tijdbalk-vulling" });
+  const tijdBalk = el("div", { class: "tijdbalk", role: "progressbar", "aria-label": t("oefenen.tijdbalk"), "aria-valuemin": 0, "aria-valuemax": 100, "aria-valuenow": 0 }, tijdVulling);
+  const tijdTekst = el("p", { class: "tijdbalk-tekst" });
+  const kopMidden = oefenen ? el("div", { class: "kop-les kop-oefenen" }, titel, tijdBalk, tijdTekst) : el("div", { class: "kop-les" }, titel, stapjes);
   const kopRechts = [
     leesNogEens,
     voorleesKnop(app, () => {
@@ -121,7 +153,9 @@ export function lesScherm(app: App, les: Les, wortel: HTMLElement, opties: LesOp
   scherm.append(
     verhaal
       ? kopMetTerug({ tekst: t("knop.verhaal"), titel: t("knop.verhaalTitel"), actie: () => verhaal.terug() }, kopMidden, ...kopRechts)
-      : kop(app, kopMidden, ...kopRechts),
+      : oefenen
+        ? kopMetTerug({ tekst: t("oefenen.stoppen"), titel: t("oefenen.stoppenTitel"), actie: () => oefenen.terug() }, kopMidden, ...kopRechts)
+        : kop(app, kopMidden, ...kopRechts),
     toetsenbordMelding,
     podium,
     // De hulpzin staat tussen de kaart en het toetsenbord, op een vaste plek:
@@ -139,8 +173,140 @@ export function lesScherm(app: App, les: Les, wortel: HTMLElement, opties: LesOp
   // Tijd per les (alleen voor de leerkracht, src/logica/tijden.ts). De meter start bij
   // de eerste stap die het kind echt doet, dus pas na de vraag "verdergaan of opnieuw".
   const meter = new Tijdmeter(les.id, extra);
-  const opActiviteit = () => meter.activiteit();
-  const opZichtbaarheid = () => meter.zichtbaarheid(document.hidden);
+
+  // ---------- een beurt van de oefenpagina: de tijd, de beurt en de metingen ----------
+
+  // De tijd van de beurt telt alleen actieve tijd en loopt pas na Start. Er
+  // loopt geen klok: de balk groeit bij een toets of een klik, in stapjes van
+  // een honderdste, zonder animatie. Zo tikt er niets en springt er niets terug.
+  const tijd = new ActieveTijd();
+  const geplandMs = (oefenen?.plan.keuze.minuten ?? 0) * 60_000;
+  const tijdOm = () => oefenen !== undefined && tijd.actiefMs >= geplandMs;
+  function werkTijdBij(): void {
+    if (!oefenen) return;
+    const procent = Math.min(100, Math.floor((100 * tijd.actiefMs) / geplandMs));
+    tijdVulling.style.width = `${procent}%`;
+    tijdBalk.setAttribute("aria-valuenow", String(procent));
+    const restMs = geplandMs - tijd.actiefMs;
+    // Afgerond naar boven op hele minuten; in de laatste minuut: "Nog even".
+    tijdTekst.textContent = restMs <= 60_000 ? t("oefenen.nogEven") : t("oefenen.nog", { minuten: Math.ceil(restMs / 60_000) });
+  }
+  werkTijdBij();
+
+  /** Wat de app van deze beurt bewaart (oefenpagina of "Extra"); null: nog niet begonnen. */
+  let beurt: Beurt | null = null;
+  function beginBeurt(): Beurt {
+    const id = Date.now();
+    const nieuw: Beurt = oefenen
+      ? {
+          id,
+          datum: dagVan(id),
+          bron: oefenen.plan.keuze.bron,
+          soort: oefenen.plan.keuze.bron === "vandaag" ? "gemengd" : oefenen.plan.keuze.soort,
+          lessen: oefenen.plan.lessen,
+          letters: oefenen.plan.gericht,
+          geplandMin: oefenen.plan.keuze.minuten,
+          actiefMs: 0,
+          af: false,
+          toetsen: {},
+        }
+      : {
+          id,
+          datum: dagVan(id),
+          bron: "extra",
+          soort: "gemengd",
+          lessen: [les.id],
+          letters: [],
+          geplandMin: blokken.filter((b) => b.type !== "afsluiter").reduce((som, b) => som + b.duurMinuten, 0),
+          actiefMs: 0,
+          af: false,
+          toetsen: {},
+        };
+    voegBeurtToe(app.voortgang, nieuw);
+    return nieuw;
+  }
+
+  // De metingen van een beurt op de oefenpagina: een samenvatting voor de hele
+  // beurt, niet een per kaartenreeks. Anders duwt een kwartier oefenen de
+  // metingen van de lessen uit de lijst (METING.maxPogingen). Na elk stuk
+  // vervangt de nieuwe samenvatting de vorige: stopt het kind of sluit het
+  // het tabblad, dan is alles tot het laatste stuk bewaard.
+  let oefenRegels: TypOefening[] = [];
+  let oefenPoging: PogingMeting | null = null;
+  function bewaarOefenPoging(regels: TypOefening[]): void {
+    if (!oefenen) return;
+    const plaats = oefenPoging ? app.voortgang.metingen.indexOf(oefenPoging) : -1;
+    if (oefenPoging && plaats < 0) oefenRegels = [];
+    oefenRegels.push(...regels);
+    const poging = vatSamen(oefenRegels, { les: les.id, blok: "oefenen", datum: oefenPoging?.datum });
+    if (plaats >= 0) app.voortgang.metingen[plaats] = poging;
+    else voegPogingToe(app.voortgang, poging);
+    oefenPoging = poging;
+    if (beurt) {
+      beurt.actiefMs = tijd.actiefMs;
+      // Telkens opnieuw, in de volgorde van de moeilijke letters (de moeilijkste eerst).
+      beurt.toetsen = {};
+      for (const letter of oefenen.moeilijk) {
+        const m = poging.toetsen[letter];
+        if (m) beurt.toetsen[letter] = { aantal: m.aantal, fouten: m.fouten };
+      }
+    }
+  }
+
+  /** Het laatste item of de laatste kaart van het vorige stuk: het volgende begint er niet mee. */
+  let laatsteItem: string | null = null;
+  /** Het volgende blok van de lus: 5 kaarten, 2 oefenregels, 5 kaarten ... (dezelfde blokken als in een les). */
+  function oefenBlok(nummer: number): Blok {
+    const stuk = volgendStuk(oefenen!.plan, nummer, Math.random, laatsteItem);
+    if (stuk.soort === "kaarten") {
+      laatsteItem = stuk.toetsen[stuk.toetsen.length - 1] ?? null;
+      return {
+        type: "zoek-toets",
+        titel: t("oefenen.kaartenTitel"),
+        duurMinuten: 1,
+        tekst: t("oefenen.kaarten"),
+        toetsen: oefenen!.plan.kaartToetsen,
+        begin: stuk.toetsen,
+        aantal: stuk.toetsen.length,
+        // Eerst lezen, dan starten (K28): de beurt wacht op Start; de tijd loopt pas daarna.
+        metStart: nummer === 0,
+      };
+    }
+    laatsteItem = stuk.items[stuk.items.length - 1]?.at(-1)?.tekst ?? null;
+    return { type: "reeks", titel: t("oefenen.regelsTitel"), duurMinuten: 1, tekst: t("oefenen.regels"), tip: t("oefenen.tip"), regels: stuk.regels };
+  }
+
+  /** De tijd is om en de regel of kaart is af: het slotscherm. */
+  function toonOefenSlot(): void {
+    if (!oefenen) return;
+    beurt ??= beginBeurt();
+    beurt.af = true;
+    beurt.actiefMs = tijd.actiefMs;
+    app.bewaar();
+    instantie = null;
+    tijdVulling.style.width = "100%";
+    tijdBalk.setAttribute("aria-valuenow", "100");
+    // De regel houdt haar hoogte: er verspringt niets in de bovenbalk.
+    tijdTekst.textContent = "\u00A0";
+    oefenSlot(ctx, {
+      minuten: Math.max(1, Math.round(beurt.actiefMs / 60_000)),
+      beter: beterDanVorige(app.voortgang.beurten, beurt),
+      bolletjes: bolletjesDezeWeek(app.voortgang),
+      nogMinuten: OEFENEN.nogMinuten,
+      opNog: () => oefenen.nogEens(),
+      opTerug: () => oefenen.terug(),
+    });
+  }
+
+  const opActiviteit = () => {
+    meter.activiteit();
+    tijd.moment();
+    if (!tijdOm()) werkTijdBij();
+  };
+  const opZichtbaarheid = () => {
+    meter.zichtbaarheid(document.hidden);
+    tijd.zichtbaarheid(document.hidden);
+  };
   scherm.addEventListener("pointerdown", opActiviteit);
   document.addEventListener("visibilitychange", opZichtbaarheid);
 
@@ -185,7 +351,15 @@ export function lesScherm(app: App, les: Les, wortel: HTMLElement, opties: LesOp
       toetsenbord.benadruk();
       handen.benadruk();
     },
-    extra,
+    // Ook op de oefenpagina telt niets mee voor de voortgang.
+    extra: extra || oefenen !== undefined,
+    opStart() {
+      if (!oefenen) return;
+      tijd.start();
+      beurt ??= beginBeurt();
+      app.bewaar();
+    },
+    tijdOm,
     hulpAltijd: !app.voortgang.instellingen.hulpPasNaFout,
     hulpNaMs: 3000,
     blokNummer() {
@@ -205,6 +379,11 @@ export function lesScherm(app: App, les: Les, wortel: HTMLElement, opties: LesOp
       return blokken.findIndex((b) => b.type === type);
     },
     bewaarPoging(regels) {
+      if (oefenen) {
+        bewaarOefenPoging(regels);
+        app.bewaar();
+        return nauwkeurigheidVan(vatSamen(regels, { les: les.id, blok: "oefenen" }));
+      }
       // Extra oefenen bewaart ook (blok "extra"), maar verandert niets aan sterren of slot.
       // Het verhaal bewaart ook (blok "machine"): de metingen per toets tellen mee, de les verandert niet.
       const poging = vatSamen(regels, { les: les.id, blok: extra ? "extra" : (blokken[index]?.type ?? "") });
@@ -247,29 +426,51 @@ export function lesScherm(app: App, les: Les, wortel: HTMLElement, opties: LesOp
     (document.activeElement as HTMLElement | null)?.blur?.();
     // In een hoofdstuk: de stroken zijn gelezen zodra het kind bij de machine is of op het einde.
     if (verhaal && (i >= blokken.length || blokken[i].type === "machine")) verhaal.opGelezen();
+    // De oefenpagina: is de tijd om, dan komt het slotscherm; anders het volgende stuk van de lus.
+    if (oefenen && i >= blokken.length) {
+      if (tijdOm()) {
+        index = i;
+        toonOefenSlot();
+        return;
+      }
+      blokken.push(oefenBlok(i));
+    }
     if (i >= blokken.length) {
       if (verhaal) verhaal.einde();
       else app.naarStart();
       return;
     }
     index = i;
-    if (meter.isGestart) meter.naarBlok(i);
+    // De lesdag (voor de bolletjes "extra geoefend"): de dag waarop het kind de les voor het eerst opent.
+    if (teltVoorLes) markeerLesdag(app.voortgang, les.id, dagVan(Date.now()));
+    if (oefenen) {
+      // De oefenpagina meet haar eigen tijd (ActieveTijd), niet de tijd per stap van een les.
+    } else if (meter.isGestart) meter.naarBlok(i);
     else meter.start(blokken.map((b) => ({ type: b.type, titel: titelVan(b), geplandMin: b.duurMinuten })), i);
     // Bij de afsluiter is de les doorlopen: bewaar de tijd. Komt het kind er na een
     // nieuwe poging op de eindoefening opnieuw, dan vervangt de nieuwe stand de oude.
     if (blokken[i].type === "afsluiter") {
-      bewaarTijd(app.voortgang, meter.stand());
+      const stand = meter.stand();
+      bewaarTijd(app.voortgang, stand);
+      // "Extra" bij een les: de beurt is af (ze telt voor de bolletjes "extra geoefend").
+      if (extra) {
+        beurt ??= beginBeurt();
+        beurt.af = true;
+        beurt.actiefMs = stand.actiefMs;
+      }
       app.bewaar();
     }
-    // Extra oefenen en het verhaal veranderen niets aan waar het kind in de les zelf zat.
-    if (!extra && !verhaal) {
+    // Extra oefenen, het verhaal en de oefenpagina veranderen niets aan waar het kind in de les zelf zat.
+    if (teltVoorLes) {
       zetBezigBij(app.voortgang, les.id, i, blokken.length);
       app.bewaar();
     }
-    werkStapjesBij();
+    if (!oefenen) werkStapjesBij();
     werkToetsenbordMeldingBij();
     const blok = blokken[i];
-    titel.textContent = verhaal
+    titel.textContent = oefenen
+      ? oefenen.titel
+      : verhaal
       ? blok.type === "machine"
         ? titelVan(blok)
         : t("verhaal.kop", { nummer: verhaal.hoofdstuk.id, titel: verhaal.hoofdstuk.titel })
@@ -279,7 +480,7 @@ export function lesScherm(app: App, les: Les, wortel: HTMLElement, opties: LesOp
   }
 
   // Was het kind al bezig met deze les? Dan eerst vragen: verdergaan of opnieuw beginnen.
-  const bezig = startBlok === undefined && !extra && !verhaal ? verderBij(app.voortgang, les.id) : null;
+  const bezig = startBlok === undefined && teltVoorLes ? verderBij(app.voortgang, les.id) : null;
   if (bezig !== null && bezig < blokken.length) {
     toonVerderVraag(bezig);
   } else {
@@ -308,11 +509,23 @@ export function lesScherm(app: App, les: Les, wortel: HTMLElement, opties: LesOp
   return {
     opToets(e) {
       meter.activiteit();
+      tijd.moment();
+      // "Extra" bij een les: de beurt begint bij de eerste toets.
+      if (extra && !beurt) beurt = beginBeurt();
       instantie?.opToets?.(e);
+      // De balk groeit alleen terwijl het kind oefent; op het slotscherm blijft hij vol.
+      if (instantie) werkTijdBij();
       werkToetsenbordMeldingBij();
     },
     opruimen() {
       instantie?.opruimen?.();
+      // Stoppen kan altijd, zonder dat er iets verloren gaat: wat het kind al
+      // oefende, blijft bewaard. Een gestopte beurt telt niet als "af".
+      if (beurt && !beurt.af) {
+        if (oefenen) tijd.moment();
+        beurt.actiefMs = oefenen ? tijd.actiefMs : meter.stand().actiefMs;
+        app.bewaar();
+      }
       timers.forEach((id) => clearTimeout(id));
       scherm.removeEventListener("pointerdown", opActiviteit);
       document.removeEventListener("visibilitychange", opZichtbaarheid);

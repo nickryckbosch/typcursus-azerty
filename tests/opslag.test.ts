@@ -23,7 +23,7 @@ describe("opslag", () => {
   it("bewaart en leest dezelfde voortgang", () => {
     const o = geheugen();
     const v = nieuweVoortgang();
-    v.lessen["1"] = { afgewerkt: true, pogingen: 2, mislukt: 0, besteNauwkeurigheid: 0.95, sterren: 2, snelheden: [6.5], bezigBij: 3, eindeBereikt: true };
+    v.lessen["1"] = { afgewerkt: true, pogingen: 2, mislukt: 0, besteNauwkeurigheid: 0.95, sterren: 2, snelheden: [6.5], bezigBij: 3, eindeBereikt: true, eersteDag: "2026-11-24" };
     v.metingen.push({
       les: 1,
       blok: "eindoefening",
@@ -129,7 +129,7 @@ describe("opslag", () => {
     const v = zetOm(oud);
     expect(v.versie).toBe(2);
     expect(v.lessen["0"].afgewerkt).toBe(true);
-    expect(v.lessen["1"]).toEqual({ afgewerkt: true, pogingen: 3, mislukt: 0, besteNauwkeurigheid: 0.96, sterren: 2, snelheden: [6.5, 7], bezigBij: 4, eindeBereikt: true });
+    expect(v.lessen["1"]).toEqual({ afgewerkt: true, pogingen: 3, mislukt: 0, besteNauwkeurigheid: 0.96, sterren: 2, snelheden: [6.5, 7], bezigBij: 4, eindeBereikt: true, eersteDag: null });
     expect(v.instellingen).toEqual({ voorlezen: true, hulpPasNaFout: false, verhaalProef: false });
     expect(v.toetsenbord).toBe("ok");
     expect(v.allesOpen).toBe(true);
@@ -167,5 +167,68 @@ describe("opslag", () => {
     bewaarVoortgang(nieuweVoortgang(), o);
     expect(wisVoortgang(o)).toBe(true);
     expect(o.data.has(SLEUTEL)).toBe(false);
+  });
+  describe("de oefenpagina: nieuwe velden, zonder nieuw versienummer", () => {
+    // Zo zag de voortgang eruit voor de oefenpagina bestond (versie 2, 30 november 2026).
+    const OUD = {
+      versie: 2,
+      lessen: {
+        "0": { afgewerkt: true, pogingen: 0, mislukt: 0, besteNauwkeurigheid: null, sterren: 0, snelheden: [], bezigBij: null, eindeBereikt: true },
+        "1": { afgewerkt: true, pogingen: 2, mislukt: 0, besteNauwkeurigheid: 0.975, sterren: 2, snelheden: [5.5, 6], bezigBij: null, eindeBereikt: true },
+        "2": { afgewerkt: false, pogingen: 1, mislukt: 1, besteNauwkeurigheid: 0.8, sterren: 0, snelheden: [4], bezigBij: 3, eindeBereikt: true },
+      },
+      metingen: [
+        { les: 1, blok: "extra", datum: "2026-11-29T10:00:00", posities: 5, meteenJuist: 4, toetsen: { f: { aantal: 5, fouten: 1, verkeerd: { j: 1 }, tijdMediaanMs: 700, tijdMetingen: 3, langePauzes: 0 } } },
+      ],
+      metingenOuder: { j: { aantal: 50, fouten: 4, verkeerd: { f: 4 }, langePauzes: 1 } },
+      tijden: [{ id: 5, les: 1, extra: true, datum: "2026-11-29", vanafBlok: 0, totaalMs: 9000, actiefMs: 9000, stilMs: 0, blokken: [] }],
+      instellingen: { voorlezen: true, hulpPasNaFout: false, verhaalProef: true },
+      verhaal: { gelezen: [1], machines: { speurhond: 2 } },
+      toetsenbord: "ok",
+      allesOpen: false,
+    };
+
+    it("oude gegevens blijven helemaal bewaard; de nieuwe velden krijgen hun standaardwaarde", () => {
+      const v = zetOm(JSON.parse(JSON.stringify(OUD)));
+      expect(v.versie).toBe(VERSIE);
+      expect(VERSIE).toBe(2);
+      // Alles wat er was, is er nog, veld per veld.
+      for (const [id, les] of Object.entries(OUD.lessen)) expect(v.lessen[id]).toEqual({ ...les, eersteDag: null });
+      expect(v.metingen).toEqual(OUD.metingen);
+      expect(v.metingenOuder).toEqual(OUD.metingenOuder);
+      expect(v.tijden).toEqual(OUD.tijden);
+      expect(v.instellingen).toEqual(OUD.instellingen);
+      expect(v.verhaal).toEqual(OUD.verhaal);
+      expect(v.toetsenbord).toBe("ok");
+      // De nieuwe velden.
+      expect(v.beurten).toEqual([]);
+      expect(v.oefenkeuze).toBeNull();
+    });
+
+    it("gegevens van versie 1 krijgen de nieuwe velden ook", () => {
+      const v = zetOm({ versie: 1, lessen: { "1": { afgewerkt: true, sterren: 3 } }, toetsen: { f: { aanslagen: 30, fouten: 3 } } });
+      expect(v.lessen["1"]).toMatchObject({ afgewerkt: true, sterren: 3, eindeBereikt: true, eersteDag: null });
+      expect(v.metingenOuder.f.aantal).toBe(27);
+      expect(v.beurten).toEqual([]);
+      expect(v.oefenkeuze).toBeNull();
+    });
+
+    it("bewaart en leest de beurten, de laatste keuze en de lesdag", () => {
+      const o = geheugen();
+      const v = zetOm(JSON.parse(JSON.stringify(OUD)));
+      v.lessen["3"] = { afgewerkt: false, pogingen: 0, mislukt: 0, besteNauwkeurigheid: null, sterren: 0, snelheden: [], bezigBij: 1, eindeBereikt: false, eersteDag: "2026-12-01" };
+      v.beurten.push({ id: 7, datum: "2026-12-02", bron: "moeilijk", soort: "woorden", lessen: [1, 2], letters: ["f"], geplandMin: 10, actiefMs: 601_000, af: true, toetsen: { f: { aantal: 40, fouten: 2 } } });
+      v.oefenkeuze = { bron: "les", les: 2, soort: "toetsen", minuten: 15 };
+      bewaarVoortgang(v, o);
+      expect(leesVoortgang(o)).toEqual(v);
+    });
+
+    it("kapotte nieuwe velden kosten geen oude voortgang", () => {
+      const v = zetOm({ ...JSON.parse(JSON.stringify(OUD)), beurten: "kapot", oefenkeuze: 12, lessen: { ...OUD.lessen, "1": { ...OUD.lessen["1"], eersteDag: "morgen" } } });
+      expect(v.beurten).toEqual([]);
+      expect(v.oefenkeuze).toBeNull();
+      expect(v.lessen["1"]).toEqual({ ...OUD.lessen["1"], eersteDag: null });
+      expect(v.metingen).toEqual(OUD.metingen);
+    });
   });
 });

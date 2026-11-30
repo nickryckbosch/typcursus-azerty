@@ -22,3 +22,39 @@ export const METING = {
    */
   maxPogingen: 300,
 } as const;
+
+/**
+ * De oefenpagina (docs/beslissingen.md, punt 26). Ook hier: alles op een plaats,
+ * bij te sturen na de klastest.
+ */
+export const OEFENEN = {
+  /** een beurt is een lus: zoveel kaarten "druk op de toets die je ziet" ... */
+  kaarten: 5,
+  /** ... en dan zoveel oefenregels */
+  regels: 2,
+  /** hoe lang een beurt kan duren, in minuten */
+  minuten: [5, 10, 15],
+  standaardMinuten: 10,
+  /** "Nog 5 minuten" op het slotscherm */
+  nogMinuten: 5,
+  // Moeilijke letters: de regel voor probleemtoetsen van projectdocument 12
+  // (hoofdstuk 5), met de startwaarden van daar. Bij te sturen na de klastest.
+  /** we kijken naar de laatste zoveel oefeningen waarin de toets voorkomt */
+  laatsteOefeningen: 5,
+  /** een toets kan pas een moeilijke letter zijn als ze daarin minstens zo vaak getypt is */
+  minAantal: 20,
+  /** fouten: minstens zoveel keer het eigen gemiddelde foutpercentage over alle geleerde toetsen ... */
+  foutFactor: 2,
+  /** ... met minstens zoveel fouten */
+  minFouten: 3,
+  /** of tijd: de tijdmediaan minstens zoveel keer de eigen mediaan over alle geleerde toetsen ... */
+  tijdFactor: 1.5,
+  /** ... met minstens zoveel tijdmetingen */
+  minTijdMetingen: 10,
+  /** hoogstens zoveel moeilijke letters tegelijk */
+  maxMoeilijk: 2,
+  /** "ging al beter dan vorige keer": alleen als de letter in beide beurten minstens zo vaak kwam */
+  minVoorBeter: 5,
+  /** zoveel bolletjes "deze week extra geoefend" */
+  bolletjes: 3,
+} as const;

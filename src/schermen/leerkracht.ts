@@ -4,8 +4,10 @@
 import type { App, Scherm } from "../app";
 import { t, type TekstSleutel } from "../content";
 import { soortFout } from "../logica/foutsoort";
+import { OEFENEN } from "../logica/instellingen";
 import { foutAandeel, meestVerkeerd, overzichtPerToets } from "../logica/metingen";
 import { wisVoortgang } from "../logica/opslag";
+import { bolletjesDezeWeek, weekTelling } from "../logica/beurten";
 import { nieuweVoortgang } from "../logica/voortgang";
 import { minSec, tijdenVan } from "../logica/tijden";
 import { titelVan } from "../blokken";
@@ -131,6 +133,21 @@ export function leerkrachtScherm(app: App, wortel: HTMLElement): Scherm {
     });
     const lessen = groep.length === 1 ? String(groep[0].id) : t("leerkracht.tijdLessen", { van: groep[0].id, tot: groep[groep.length - 1].id });
     return el("p", { class: "klein" }, t("leerkracht.tijdStappen", { les: lessen, stappen: titels.join(", ") }));
+  });
+
+  // Extra oefenen deze week (docs/beslissingen.md, punt 26): een regel voor de
+  // oefenpagina en een voor "Extra" bij een les. Klein gehouden; de echte
+  // leerkrachtpagina komt later (projectdocument 36).
+  const oefenRijen = ([false, true] as const).map((extra) => {
+    const telling = weekTelling(v, extra);
+    return el(
+      "tr",
+      {},
+      el("td", {}, t(extra ? "leerkracht.oefenExtra" : "leerkracht.oefenPagina")),
+      el("td", {}, String(telling.af)),
+      el("td", {}, String(telling.gestopt)),
+      el("td", {}, minSec(telling.actiefMs)),
+    );
   });
 
   const tabel = (koppen: string[], rijen: HTMLElement[]) =>
@@ -264,6 +281,14 @@ export function leerkrachtScherm(app: App, wortel: HTMLElement): Scherm {
           ),
           ...tijdLegende,
           el("p", { class: "klein" }, t("leerkracht.tijdUitleg")),
+        ),
+        el(
+          "section",
+          { class: "oefenen-week" },
+          el("h2", {}, t("leerkracht.oefenTitel")),
+          tabel([t("leerkracht.kolWaar"), t("leerkracht.kolBeurtenAf"), t("leerkracht.kolBeurtenGestopt"), t("leerkracht.kolOefenMinuten")], oefenRijen),
+          el("p", {}, `${t("leerkracht.kolBolletjes")}: ${t("oefenen.weekTeller", { aantal: bolletjesDezeWeek(v), totaal: OEFENEN.bolletjes })}`),
+          el("p", { class: "klein" }, t("leerkracht.oefenUitleg")),
         ),
         el("section", {}, el("h2", {}, t("leerkracht.toetsenTitel")), toetsRijen.length === 0
           ? el("p", {}, t("leerkracht.geenToetsen"))

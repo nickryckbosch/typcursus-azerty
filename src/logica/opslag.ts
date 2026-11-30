@@ -6,6 +6,8 @@
 import { legeLesVoortgang, nieuweVoortgang, VERSIE, type Voortgang } from "./voortgang";
 import { leegTotaal, voegPogingToe, type PogingMeting } from "./metingen";
 import { leesTijden } from "./tijden";
+import { isDag, leesBeurten } from "./beurten";
+import { leesKeuze } from "./oefenen";
 
 export const SLEUTEL = "typcursus-azerty";
 
@@ -123,6 +125,8 @@ export function zetOm(ruw: unknown): Voortgang {
         bezigBij: typeof l.bezigBij === "number" && l.bezigBij > 0 ? l.bezigBij : null,
         // Oudere gegevens zonder dit veld: een les die gelukt is, is ook tot het einde gedaan.
         eindeBereikt: l.eindeBereikt === true || l.afgewerkt === true,
+        // Oudere gegevens kennen de lesdag niet: dan blijft ze onbekend.
+        eersteDag: isDag(l.eersteDag) ? l.eersteDag : null,
       };
     }
   }
@@ -178,5 +182,8 @@ export function zetOm(ruw: unknown): Voortgang {
   v.allesOpen = ruw.allesOpen === true;
   // Tijd per les (28 november 2026): een veld dat erbij kwam. Oudere gegevens hebben het niet; dan blijft de lijst leeg.
   v.tijden = leesTijden(ruw.tijden);
+  // De oefenpagina (30 november 2026): de beurten en de laatste keuze kwamen erbij. Oudere gegevens hebben ze niet.
+  v.beurten = leesBeurten(ruw.beurten);
+  v.oefenkeuze = leesKeuze(ruw.oefenkeuze);
   return v;
 }

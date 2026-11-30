@@ -7,6 +7,8 @@ import { bewaarVoortgang, leesVoortgang } from "./logica/opslag";
 import { verraadtVerkeerdeIndeling } from "./logica/toetsenbordcheck";
 import { teltAlsTeken } from "./logica/typen";
 import { blokkenVan, lesVan, markeerGelezen, staatVan } from "./logica/verhaal";
+import { geldigeKeuze, geleerdeLetters, maakPlan, moeilijkeLetters, oefenLessen, type OefenKeuze } from "./logica/oefenen";
+import { OEFENEN } from "./logica/instellingen";
 import type { Voortgang } from "./logica/voortgang";
 import { el } from "./weergave/dom";
 import { stopVoorlezen, zetVoorlezen } from "./weergave/spraak";
@@ -15,6 +17,7 @@ import { lesScherm } from "./schermen/les";
 import { oefenbordScherm } from "./schermen/oefenbord";
 import { leerkrachtScherm } from "./schermen/leerkracht";
 import { verhaalScherm } from "./schermen/verhaal";
+import { keuzeTitel, oefenScherm } from "./schermen/oefenen";
 
 export interface Scherm {
   opToets?(e: KeyboardEvent): void;
@@ -22,7 +25,11 @@ export interface Scherm {
 }
 
 // "hoofdstuk": een hoofdstuk van het verhaal, in het lesscherm (de strip en de machine).
-type SchermNaam = "start" | "les" | "oefenbord" | "leerkracht" | "verhaal" | "hoofdstuk";
+// "oefenen": de oefenpagina (kiezen); "oefenbeurt": een beurt van de oefenpagina, in het lesscherm.
+type SchermNaam = "start" | "les" | "oefenbord" | "leerkracht" | "verhaal" | "hoofdstuk" | "oefenen" | "oefenbeurt";
+
+/** Op deze schermen typt het kind: een spatie of Enter is daar een getypt teken. */
+const TYPSCHERMEN: SchermNaam[] = ["les", "oefenbord", "hoofdstuk", "oefenbeurt"];
 
 export class App {
   voortgang: Voortgang = leesVoortgang();
@@ -66,6 +73,36 @@ export class App {
   /** Extra oefenen bij een les (K15): 4 nieuwe oefenregels, telt niet mee voor de voortgang. */
   naarExtra(les: Les): void {
     this.toon("les", (w) => lesScherm(this, les, w, { extra: true }));
+  }
+
+  /** De oefenpagina (tabblad Oefenen). Is extra oefenen nog nergens open, dan is er geen oefenpagina: naar de lessen. */
+  naarOefenen(): void {
+    if (oefenLessen(this.voortgang, this.lessen).length === 0) return this.naarStart();
+    this.toon("oefenen", (w) => oefenScherm(this, w));
+  }
+
+  /**
+   * Een beurt van de oefenpagina: een lus van kaarten en oefenregels tot de
+   * gekozen tijd om is. Het lesscherm tekent ze, met de tijdbalk bovenaan.
+   * Er telt niets mee voor de lessen.
+   */
+  naarOefenbeurt(gevraagd: OefenKeuze): void {
+    const open = oefenLessen(this.voortgang, this.lessen);
+    const moeilijk = moeilijkeLetters(this.voortgang, geleerdeLetters(open), open[open.length - 1]?.nieuweToetsen ?? []);
+    const keuze = geldigeKeuze(gevraagd, open, this.lessen, moeilijk);
+    const plan = maakPlan(keuze, open, this.lessen, moeilijk);
+    if (!plan) return this.naarStart();
+    this.toon("oefenbeurt", (w) =>
+      lesScherm(this, plan.les, w, {
+        oefenen: {
+          plan,
+          moeilijk,
+          titel: keuzeTitel(keuze),
+          terug: () => this.naarOefenen(),
+          nogEens: () => this.naarOefenbeurt({ ...keuze, minuten: OEFENEN.nogMinuten }),
+        },
+      }),
+    );
   }
 
   naarOefenbord(): void {
@@ -123,7 +160,7 @@ export class App {
     // Een knop reageert op de spatie bij het loslaten: ook dan niet op een slotscherm.
     if (e.type === "keyup" && e.key === " " && document.activeElement?.closest?.(".blok-slot")) e.preventDefault();
     const aan = e.getModifierState?.("CapsLock") ?? false;
-    this.hoofdletterMelding.hidden = !aan || this.schermNaam === "start" || this.schermNaam === "leerkracht";
+    this.hoofdletterMelding.hidden = !aan || this.schermNaam === "start" || this.schermNaam === "oefenen" || this.schermNaam === "leerkracht";
   }
 
   private opToets(e: KeyboardEvent): void {
@@ -139,6 +176,8 @@ export class App {
       e.preventDefault();
       // Uit een hoofdstuk ga je terug naar het verhaal, niet naar de lessen.
       if (this.schermNaam === "hoofdstuk") this.naarVerhaal(this.hoofdstukNu);
+      // Uit een beurt van de oefenpagina ga je terug naar de oefenpagina (zoals de knop Stoppen).
+      else if (this.schermNaam === "oefenbeurt") this.naarOefenen();
       else this.naarStart();
       return;
     }
@@ -159,7 +198,7 @@ export class App {
       // aangeklikt met de muis) mag geen spatie of Enter opslokken. Een spatie is
       // dan een getypt teken; een Enter ook, tenzij het kind bewust met Tab naar
       // die knop ging.
-      const typscherm = this.schermNaam === "les" || this.schermNaam === "oefenbord" || this.schermNaam === "hoofdstuk";
+      const typscherm = TYPSCHERMEN.includes(this.schermNaam);
       const kopKnop = actief.closest(".kop") !== null;
       const bewustGekozen = e.key === "Enter" && actief.matches(":focus-visible");
       if (!typscherm || !kopKnop || bewustGekozen) return;
@@ -172,7 +211,7 @@ export class App {
     }
 
     // Tijdens het typen: geen scrollen bij spatie, geen snelzoeken van Chrome.
-    if ((this.schermNaam === "les" || this.schermNaam === "oefenbord" || this.schermNaam === "hoofdstuk") && (teltAlsTeken(e) || e.key === "Enter")) {
+    if (TYPSCHERMEN.includes(this.schermNaam) && (teltAlsTeken(e) || e.key === "Enter")) {
       e.preventDefault();
     }
     this.scherm?.opToets?.(e);

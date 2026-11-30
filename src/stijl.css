@@ -3853,3 +3853,268 @@ html.als-dia #app {
 .slot-stukje .meter-vak {
   height: clamp(36px, 8cqh, 56px);
 }
+
+/* ---------- De oefenpagina (tabblad Oefenen; docs/stijlgids.md, deel 14) ----------
+   Dezelfde bovenbalk, ballon en figuren als het startscherm. Rechts: de
+   tabbladen, de kaart "Mijn oefening van vandaag", drie kaarten "Of kies zelf"
+   en onderaan de balk met wat, hoe lang en Start.
+   Rust: elke kaart en knop heeft van bij het begin zijn plaats en maat. Kiezen
+   verandert alleen een rand, een kleur of een woord; er zijn geen overgangen. */
+
+/* Een kaart om te kiezen. De rand is altijd 1 px; de gekozen kaart krijgt
+   daarbinnen 2 px blauw erbij (samen 3 px), zodat haar maat niet verandert. */
+.kies-kaart {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: clamp(3px, calc(0.9 * var(--vh)), 8px);
+  padding: clamp(8px, calc(2 * var(--vh)), 16px) 20px;
+  color: var(--tekst);
+  font-family: var(--kop);
+  font-weight: 700;
+  text-align: left;
+  cursor: pointer;
+}
+
+.kies-kaart.is-gekozen {
+  border-color: var(--accent);
+  box-shadow: inset 0 0 0 2px var(--accent);
+  background: #f4f8fe;
+}
+
+.kies-kaart:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+
+.kies-vandaag {
+  padding: clamp(10px, calc(2.4 * var(--vh)), 20px) 26px;
+}
+
+.kies-titel {
+  font-size: 19px;
+  font-weight: 800;
+  line-height: 1.2;
+}
+
+.kies-titel-groot {
+  font-size: clamp(20px, calc(3.4 * var(--vh)), 26px);
+}
+
+/* Een korte zin om te lezen: Andika, gewone dikte (stijlgids, deel 3). */
+.kies-zin,
+.van-alles {
+  font-family: var(--lees);
+  font-size: 16px;
+  font-weight: 400;
+  color: var(--zacht);
+}
+
+.oefen-label {
+  font-size: 15px;
+  font-weight: 800;
+  color: var(--zacht);
+}
+
+/* Altijd drie even brede vakken, ook als er maar twee kaarten zijn: het derde
+   vak blijft dan leeg, en de andere kaarten houden hun breedte. */
+.kies-raster {
+  flex: 0 1 clamp(104px, calc(28 * var(--vh)), 230px);
+  min-height: 0;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(8px, calc(1 * var(--vw)), 14px);
+}
+
+
+.kies-letters,
+.les-knoppen {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: auto;
+}
+
+/* Een knop om te kiezen (een les, wat je typt, hoe lang). Gekozen: blauwe rand
+   en lichtblauw. Grijs: kan nu niet, en is niet te kiezen. */
+.keuze-knop {
+  min-height: clamp(34px, calc(5.4 * var(--vh)), 42px);
+  padding: 0 14px;
+  border: 2px solid var(--rand-knop);
+  border-radius: 10px;
+  background: var(--vlak);
+  color: var(--tekst);
+  font-family: var(--kop);
+  font-size: 15px;
+  font-weight: 800;
+  cursor: pointer;
+}
+
+.keuze-knop.is-gekozen {
+  border-color: var(--accent);
+  background: var(--accent-licht);
+  color: var(--accent-donker);
+}
+
+.keuze-knop:disabled {
+  border-color: var(--rand);
+  background: #f1ede6;
+  color: var(--vaag);
+  cursor: default;
+}
+
+.keuze-knop:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+
+.keuze-les {
+  min-width: clamp(34px, calc(5.4 * var(--vh)), 42px);
+  padding: 0 6px;
+}
+
+/* De balk onderaan: hij staat altijd tegen de onderrand van de kolom. */
+.oefen-balk {
+  margin-top: auto;
+  display: flex;
+  align-items: flex-end;
+  gap: clamp(14px, calc(2 * var(--vw)), 28px);
+  padding: clamp(8px, calc(1.8 * var(--vh)), 14px) 20px;
+}
+
+.balk-groep {
+  display: flex;
+  flex-direction: column;
+  gap: clamp(3px, calc(0.8 * var(--vh)), 6px);
+}
+
+.balk-label {
+  font-size: 14px;
+  font-weight: 800;
+  color: var(--zacht);
+}
+
+.keuze-rij {
+  display: flex;
+  gap: 6px;
+}
+
+/* "Woorden" of "Groepjes": de knop is altijd even breed, zodat er niets verschuift. */
+.keuze-knop[data-soort="woorden"] {
+  min-width: 104px;
+}
+
+/* De drie knoppen en "Van alles een beetje" staan op dezelfde plaats; een van de twee is zichtbaar. */
+.keuze-stapel {
+  display: grid;
+  align-items: center;
+}
+
+.keuze-stapel > * {
+  grid-area: 1 / 1;
+}
+
+.oefen-start {
+  margin-left: auto;
+  min-width: 196px;
+  min-height: clamp(42px, calc(7 * var(--vh)), 54px);
+  font-size: 19px;
+}
+
+/* ---------- Een beurt van de oefenpagina: de tijdbalk in de bovenbalk ----------
+   Een smalle balk die volloopt in het groen, met eronder "Nog ongeveer 6
+   minuten". Geen seconden, geen klok, geen overgang: de balk groeit in kleine
+   stappen terwijl het kind typt. Hij zegt hoe lang nog, niet hoe snel. */
+.kop-oefenen {
+  gap: 5px;
+}
+
+.tijdbalk {
+  width: min(320px, calc(36 * var(--vw)));
+  height: 10px;
+  border-radius: 5px;
+  background: #ddd4c6;
+  overflow: hidden;
+}
+
+.tijdbalk-vulling {
+  width: 0;
+  height: 100%;
+  border-radius: 5px;
+  background: var(--goed);
+}
+
+.tijdbalk-tekst {
+  min-height: 1.25em;
+  font-size: 13px;
+  line-height: 1.25;
+  color: var(--zacht);
+}
+
+/* ---------- Het slotscherm van een beurt (src/blokken/oefenslot.ts) ----------
+   Links Fien en Jef samen, rechts de tekst, de bolletjes en de knoppen. */
+.podium .blok.oefenslot {
+  flex-direction: row;
+  justify-content: center;
+  gap: clamp(20px, 5cqw, 70px);
+  padding: 0 clamp(16px, 4cqw, 60px);
+  text-align: left;
+}
+
+.oefenslot-prent {
+  flex: none;
+}
+
+.podium .oefenslot-prent .figuur {
+  height: min(var(--h), 80cqh);
+}
+
+.oefenslot-tekst {
+  max-width: 540px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: clamp(8px, 2.8cqh, 20px);
+}
+
+.oefenslot-titel {
+  font-size: clamp(26px, 7cqh, 42px);
+}
+
+.oefenslot-zin {
+  font-family: var(--lees);
+  font-size: clamp(16px, 3.6cqh, 21px);
+  font-weight: 400;
+  text-wrap: pretty;
+}
+
+.oefenslot-week {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.week-bolletjes {
+  display: flex;
+  gap: 10px;
+}
+
+/* Een leeg bolletje heeft een grijze rand; een vol bolletje is groen. */
+.week-bolletje {
+  width: 26px;
+  height: 26px;
+  border: 2px solid #b9c0cc;
+  border-radius: 50%;
+}
+
+.week-bolletje.vol {
+  border-color: var(--goed);
+  background: var(--goed);
+}
+
+.oefenslot-knoppen .knop {
+  min-height: clamp(38px, 8cqh, 52px);
+  padding: 0 24px;
+  font-size: clamp(15px, 3.2cqh, 18px);
+}

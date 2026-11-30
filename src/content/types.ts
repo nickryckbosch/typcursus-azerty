@@ -103,6 +103,11 @@ export interface ZoekToetsBlok extends BlokBasis {
    * komen de willekeurige kaarten (docs/beslissingen.md, 12w).
    */
   begin?: string[];
+  /**
+   * Wacht op Start (K28): voor de eerste kaarten van een beurt met een tijd
+   * (de oefenpagina). De app zet dit zelf; de lesdata gebruikt het niet.
+   */
+  metStart?: boolean;
 }
 
 export interface ReeksBlok extends BlokBasis {

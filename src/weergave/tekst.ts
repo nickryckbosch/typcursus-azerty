@@ -4,6 +4,7 @@
 //   ((Start)) wordt een klein getekend knopje, zoals de echte knop op het scherm
 // Zo kan een opdracht in de JSON-bestanden de toets tonen die het kind moet indrukken.
 
+import { t } from "../content";
 import { el } from "./dom";
 
 const PATROON = /\[([^\]]+)\]|\*\*([^*]+)\*\*|\(\(([^)]+)\)\)/g;
@@ -45,4 +46,13 @@ function voegBeeldenToe(node: Node, beelden: Record<string, () => Node>): Node[]
 /** Dezelfde tekst zonder opmaak, om voor te lezen. */
 export function zonderOpmaak(tekst: string): string {
   return tekst.replace(PATROON, (_, toets: string | undefined, vet: string | undefined, knop: string | undefined) => (toets ?? vet ?? knop ?? "").replace("↵", "").trim());
+}
+
+/**
+ * Letters in een zin: ["s"] wordt "s", ["s", "l"] wordt "s en de l". De zin
+ * zelf begint met "de": "De s en de l willen nog even met je spelen."
+ */
+export function opsomming(letters: string[]): string {
+  if (letters.length <= 1) return letters[0] ?? "";
+  return t("opsomming.twee", { a: letters.slice(0, -1).join(", de "), b: letters[letters.length - 1] });
 }
