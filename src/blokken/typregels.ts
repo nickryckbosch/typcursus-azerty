@@ -113,7 +113,7 @@ export function typRegels(
       const { juist, klaar: regelKlaar } = typ(oef, e.key, performance.now());
       if (!juist) {
         clearTimeout(hulpTimer);
-        ctx.toonFout(volgendTeken(oef));
+        ctx.toonFout(volgendTeken(oef), e.key);
         return;
       }
       if (!regelKlaar) {

@@ -89,7 +89,7 @@ export const zoekToets: BlokFunctie<ZoekToetsBlok> = (blok, ctx) => {
       const { juist, klaar } = typ(oef, e.key, performance.now());
       if (!juist) {
         // Niets schudt: alleen de juiste toets en vinger lichten sterker op.
-        ctx.toonFout(volgendTeken(oef));
+        ctx.toonFout(volgendTeken(oef), e.key);
         return;
       }
       if (klaar) {
