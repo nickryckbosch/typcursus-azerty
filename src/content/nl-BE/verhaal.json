@@ -32,6 +32,22 @@
               "ballonnen": [{ "tekst": "Kijk! Het beweegt niet meer.", "wie": "links" }]
             },
             {
+              "beschrijving": "Dichtbij: de speurhond van koper. Op zijn rug staat een opwindsleutel stil. Fien links, Jef rechts, ze buigen zich over de hond.",
+              "ballonnen": [
+                { "tekst": "Zijn veer is leeg.", "wie": "rechts" },
+                { "tekst": "Kunnen we hem opwinden?", "wie": "links" }
+              ]
+            }
+          ]
+        },
+        {
+          "prenten": [
+            {
+              "beschrijving": "Jef heeft de typemachine in de bolderkar meegebracht. Fien typt een letter. Er komt een muzieknoot uit, en de sleutel op de rug van de speurhond draait een tandje.",
+              "vertel": "Elke juiste letter wordt een noot.",
+              "ballonnen": [{ "tekst": "En elke noot windt zijn veer op!", "wie": "rechts" }]
+            },
+            {
               "machine": "speurhond",
               "beschrijving": "De speurhond, een machine uit de stad."
             }
@@ -50,13 +66,13 @@
       "naam": "De speurhond",
       "prent": "speurhond",
       "stil": "De speurhond staat stil.",
-      "vraag": "Typ jij hem weer op gang?",
+      "vraag": "Wind jij zijn veer op met je vingers?",
       "slaapt": "De speurhond slaapt nog",
       "wakker": "De speurhond is wakker",
-      "uitleg": "Typ de woorden juist. Dan komt de speurhond weer op gang.",
+      "uitleg": "Elk juist woord windt de veer van de speurhond een stuk op.",
       "stukje": "Het stukje van de speurhond",
       "slot": "Hij doet het weer! Dat is een stukje van het lied van de stad.",
-      "verloren": "De veer is afgelopen. De speurhond slaapt nog even verder."
+      "verloren": "Je papier is op. De speurhond slaapt nog even verder."
     }
   ]
 }

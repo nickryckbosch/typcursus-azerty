@@ -6,10 +6,11 @@
 // 2. Wekken. Het woord staat groot in het midden, op dezelfde plek en in dezelfde
 //    vorm als bij de oefenregels (K22). Links de machine: grijs, en met elk juist
 //    woord komt er wat kleur terug. Onder het woord de noten van haar stukje van
-//    het lied (een noot per juist woord) en de veer (een tandje per fout).
+//    het lied (een noot per juist woord) en de vellen papier (een vel per fout).
+//    Elk juist woord windt de veer van de machine op (projectdocument 47, R17).
 //    Er is geen klok: wat telt, is juist typen (K14).
 // 3. Het slot. Wakker: de machine staat in kleur en het kind krijgt het stukje van
-//    het lied. Veer afgelopen: de machine slaapt verder, het kind mag opnieuw
+//    het lied. Papier op: de machine slaapt verder, het kind mag opnieuw
 //    proberen. Er gaat nooit iets verloren dat het kind al had.
 //
 // Tijdens het typen beweegt er niets (K16): na een woord verandert alleen de
@@ -21,7 +22,7 @@ import { kleurVanVinger, toetsVoorTeken } from "../logica/indeling";
 import { nieuweOefening, teltAlsTeken, typ, volgendTeken, type TypOefening } from "../logica/typen";
 import {
   aantalStukjes,
-  kostTandje,
+  kostVel,
   machineVan,
   markeerWakker,
   nieuweBeurt,
@@ -36,7 +37,7 @@ import {
 import { el } from "../weergave/dom";
 import { vinkje } from "../weergave/figuren";
 import { machineprent } from "../weergave/prenten";
-import { notenbalk, tandwielen, veer as maakVeer } from "../weergave/verhaal";
+import { notenbalk, papier as maakPapier, tandwielen } from "../weergave/verhaal";
 import type { BlokFunctie } from "./context";
 import { slotscherm } from "./oefenscherm";
 
@@ -60,7 +61,7 @@ export const machine: BlokFunctie<MachineBlok> = (blok, ctx) => {
   let beurt: Wekbeurt | null = null;
   let oefening: TypOefening | null = null;
   let gedaan: TypOefening[] = [];
-  /** op deze letter is al een fout gemaakt: ze kost maar een tandje */
+  /** op deze letter is al een fout gemaakt: ze kost maar een vel */
   let foutHier = false;
   let opToetsWekken: ((e: KeyboardEvent) => void) | null = null;
 
@@ -138,9 +139,9 @@ export const machine: BlokFunctie<MachineBlok> = (blok, ctx) => {
     const regel = el("div", { class: "typregel spel-regel", "aria-hidden": "true" });
     const voorlezer = el("p", { class: "verborgen" });
     const noten = notenbalk(regels.woorden, 0, 0, 62);
-    const tandjes = maakVeer(regels.tandjes);
+    const vellen = maakPapier(regels.vellen);
     const woordTeller = el("span", {});
-    const tandTeller = el("span", {});
+    const velTeller = el("span", {});
 
     function tekenRegel(): void {
       const oef = oefening!;
@@ -157,10 +158,10 @@ export const machine: BlokFunctie<MachineBlok> = (blok, ctx) => {
     function tekenStand(): void {
       const b = beurt!;
       noten.zet(b.woord);
-      tandjes.zet(b.tandjes);
+      vellen.zet(b.vellen);
       figuur.style.setProperty("--grijs", String(1 - b.woord / b.woorden.length));
       woordTeller.textContent = t("machine.woorden", { nummer: b.woord, totaal: b.woorden.length });
-      tandTeller.textContent = t("machine.tandjes", { nummer: b.tandjes, totaal: regels.tandjes });
+      velTeller.textContent = t("machine.vellen", { nummer: b.vellen, totaal: regels.vellen });
     }
 
     function volgendWoord(): void {
@@ -185,7 +186,7 @@ export const machine: BlokFunctie<MachineBlok> = (blok, ctx) => {
             "div",
             { class: "wek-meters" },
             el("div", { class: "meter meter-stukje" }, el("p", { class: "meter-kop" }, el("strong", {}, m!.stukje), " · ", woordTeller), el("div", { class: "meter-vak" }, noten.element)),
-            el("div", { class: "meter meter-veer" }, el("p", { class: "meter-kop" }, el("strong", {}, t("machine.veer")), " · ", tandTeller), el("div", { class: "meter-vak" }, tandjes.element)),
+            el("div", { class: "meter meter-papier" }, el("p", { class: "meter-kop" }, el("strong", {}, t("machine.papier")), " · ", velTeller), el("div", { class: "meter-vak" }, vellen.element)),
           ),
         ),
       ),
@@ -204,10 +205,10 @@ export const machine: BlokFunctie<MachineBlok> = (blok, ctx) => {
       if (!juist) {
         regel.querySelector(".cursor")?.classList.add("fout");
         if (regels.toetsenbord) ctx.toonFout(volgendTeken(oef), e.key);
-        // Een letter kost hoogstens een tandje, hoe vaak het kind er ook naast typt.
+        // Een letter kost hoogstens een vel, hoe vaak het kind er ook naast typt.
         if (!foutHier) {
           foutHier = true;
-          const afgelopen = kostTandje(beurt);
+          const afgelopen = kostVel(beurt);
           tekenStand();
           if (afgelopen) {
             gedaan.push(oef);
@@ -235,7 +236,7 @@ export const machine: BlokFunctie<MachineBlok> = (blok, ctx) => {
     const niveau = beurt!.niveau;
     fase = "slot";
     opToetsWekken = null;
-    // De metingen per toets tellen mee, ook als de veer afliep. De les verandert niet.
+    // De metingen per toets tellen mee, ook als het papier op was. De les verandert niet.
     if (gedaan.some((o) => o.aanslagen.length > 0)) ctx.bewaarPoging(gedaan);
     if (wakker) {
       markeerWakker(v, m!.id, niveau);
@@ -260,7 +261,7 @@ export const machine: BlokFunctie<MachineBlok> = (blok, ctx) => {
     slotscherm(ctx, {
       figuren: wakker ? "trots" : "aanmoedigend",
       // Was ze al wakker (het kind probeerde een moeilijker niveau), dan slaapt ze niet opnieuw in.
-      zin: wakker ? m!.slot : wakkerOp(v, m!.id) > 0 ? t("machine.veerAf") : m!.verloren,
+      zin: wakker ? m!.slot : wakkerOp(v, m!.id) > 0 ? t("machine.papierOp") : m!.verloren,
       klasse: `machine-einde ${wakker ? "is-wakker" : "is-slaapt"}`,
       naast,
       knoppen: wakker

@@ -1,5 +1,5 @@
 // Kleine tekeningen voor het verhaal (projectdocument 39, V7 en V9): het
-// tandwiel, de notenbalk van het lied van de stad en de veer van de typemachine.
+// tandwiel, de notenbalk van het lied van de stad en de vellen papier in de typemachine.
 // Alles is SVG of HTML in de kleuren van de stijlgids; er beweegt niets.
 
 import { el, svg } from "./dom";
@@ -66,15 +66,19 @@ export function notenbalk(aantal: number, gevuld = 0, begin = 0, tussen = 44): N
   return balk;
 }
 
-export interface Veer {
+export interface Papier {
   element: HTMLElement;
   zet(over: number): void;
 }
 
-/** De veer van de typemachine: een blokje per tandje. Een tandje dat weg is, blijft als stippellijn staan. */
-export function veer(tandjes: number): Veer {
-  const blokjes = Array.from({ length: tandjes }, () => el("span", { class: "tandje" }));
-  const element = el("div", { class: "veer", "aria-hidden": "true" }, ...blokjes);
+/**
+ * De vellen papier in de typemachine: de kansen van het kind (projectdocument 47,
+ * R17). Een vel dat weg is, blijft als stippellijn staan, zodat er niets verspringt.
+ * Eerst was dit een veer met tandjes; de veer is nu van de machine.
+ */
+export function papier(vellen: number): Papier {
+  const blokjes = Array.from({ length: vellen }, () => el("span", { class: "vel" }));
+  const element = el("div", { class: "papier", "aria-hidden": "true" }, ...blokjes);
   return {
     element,
     zet(over) {

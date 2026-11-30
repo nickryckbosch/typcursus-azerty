@@ -8,6 +8,10 @@
 // slaapt, is ze grijs en staat de knop "Wek de machine" in de prent: Enter gaat
 // dan naar het spel. Is ze wakker, dan staat ze in kleur en gaat Enter gewoon
 // verder; "Wek nog eens" blijft een tweede knop.
+//
+// Een vak zonder prent: in het verhaal staat daar de beschrijving van wat er
+// moet komen, zodat het verhaal al te lezen is voor de prenten er zijn
+// (projectdocument 47). In een les blijft zo'n vak leeg (projectdocument 07).
 
 import { VERHAAL, t } from "../content";
 import type { StripBlok, StripPrent } from "../content/types";
@@ -17,15 +21,16 @@ import { machineprent, stripprent } from "../weergave/prenten";
 import type { BlokContext, BlokFunctie } from "./context";
 import { oefenscherm } from "./oefenscherm";
 
-function maakPrent(prent: StripPrent): HTMLElement {
+function maakPrent(prent: StripPrent, schets: boolean): HTMLElement {
   const beeld = stripprent(prent.prent, prent.beschrijving);
+  const beschrijving = !beeld && schets ? el("p", { class: "strip-schets" }, prent.beschrijving) : null;
   const teksten = el(
     "div",
     { class: "strip-teksten" },
     prent.vertel ? el("p", { class: "strip-vertel" }, prent.vertel) : null,
     ...(prent.ballonnen ?? []).map((b) => el("p", { class: `strip-ballon strip-ballon-${b.wie}` }, b.tekst)),
   );
-  return el("figure", { class: beeld ? "strip-prent" : "strip-prent is-leeg" }, beeld ?? null, teksten);
+  return el("figure", { class: beeld ? "strip-prent" : "strip-prent is-leeg" }, beeld ?? beschrijving, teksten);
 }
 
 /** Het wek-vak: de machine, grijs of in kleur, met eronder wat er aan de hand is en de knop. */
@@ -71,7 +76,7 @@ export const strip: BlokFunctie<StripBlok> = (blok, ctx) => {
   ctx.toonToetsenbord(false);
   const scherm = oefenscherm(ctx, { opbouw: "midden", klasse: "blok-strip" });
   scherm.veld.append(
-    el("div", { class: `stripstrook stripstrook-${blok.prenten.length}` }, ...blok.prenten.map((p) => (p.machine ? maakWekvak(p, ctx) : null) ?? maakPrent(p))),
+    el("div", { class: `stripstrook stripstrook-${blok.prenten.length}` }, ...blok.prenten.map((p) => (p.machine ? maakWekvak(p, ctx) : null) ?? maakPrent(p, blok.schets === true))),
   );
   // Slaapt de machine van deze strook nog, dan is "Wek de machine" de enige knop:
   // Enter gaat naar het spel. Anders: de gewone knop Verder, die het spel overslaat.

@@ -97,6 +97,13 @@ describe("een hoofdstuk met een machine", () => {
     return { app, scherm, gelezen, einde };
   }
 
+  /** Lees de stroken tot aan de strook met het wek-vak (de laatste van het hoofdstuk). */
+  function openBijWekvak(v: Voortgang) {
+    const geopend = open(v);
+    while (!wortel.querySelector(".wek-vak") && wortel.querySelector(".blok-strip")) geopend.scherm.opToets!(toets("Enter"));
+    return geopend;
+  }
+
   const woord = () => wortel.querySelector(".machine-wek .verborgen")!.textContent!;
   function typWoord(scherm: ReturnType<typeof open>["scherm"]) {
     for (const letter of woord()) scherm.opToets!(toets(letter));
@@ -106,8 +113,16 @@ describe("een hoofdstuk met een machine", () => {
     scherm.opToets!(toets(juist === "x" ? "q" : "x"));
   }
 
+  it("een vak zonder prent toont in het verhaal wat er moet komen; de tekst staat er al", () => {
+    open(nieuweVoortgang());
+    const leeg = wortel.querySelector(".strip-prent.is-leeg");
+    expect(leeg).not.toBeNull();
+    expect(leeg!.querySelector(".strip-schets")?.textContent).toContain("opwindsleutel");
+    expect(leeg!.querySelectorAll(".strip-ballon").length).toBe(2);
+  });
+
   it("de strook toont het wek-vak; Enter gaat naar 'Hoe moeilijk?' en er start niets vanzelf", () => {
-    const { scherm, gelezen } = open(nieuweVoortgang());
+    const { scherm, gelezen } = openBijWekvak(nieuweVoortgang());
     expect(wortel.querySelector(".wek-vak.is-slaapt")).not.toBeNull();
     expect(wortel.querySelector(".kop-titel")?.textContent).toBe("Hoofdstuk 3 · Iets op de weg");
     expect(gelezen).not.toHaveBeenCalled();
@@ -122,7 +137,7 @@ describe("een hoofdstuk met een machine", () => {
 
   it("alle woorden juist: de machine is wakker, en aan de lessen verandert niets", () => {
     const v = nieuweVoortgang();
-    const { scherm, einde } = open(v);
+    const { scherm, einde } = openBijWekvak(v);
     scherm.opToets!(toets("Enter"));
     wortel.querySelector<HTMLButtonElement>('.niveau-kaart[data-niveau="1"]')!.click();
     expect(wortel.classList.contains("zonder-toetsenbord") || wortel.querySelector(".zonder-toetsenbord")).toBeFalsy();
@@ -143,42 +158,42 @@ describe("een hoofdstuk met een machine", () => {
     expect(einde).toHaveBeenCalled();
   });
 
-  it("een fout kost een tandje, maar een letter kost er hoogstens een", () => {
-    const { scherm } = open(nieuweVoortgang());
+  it("een fout kost een vel papier, maar een letter kost er hoogstens een", () => {
+    const { scherm } = openBijWekvak(nieuweVoortgang());
     scherm.opToets!(toets("Enter"));
     wortel.querySelector<HTMLButtonElement>('.niveau-kaart[data-niveau="1"]')!.click();
-    const over = () => wortel.querySelectorAll(".tandje:not(.is-weg)").length;
-    expect(over()).toBe(NIVEAUS[1].tandjes);
+    const over = () => wortel.querySelectorAll(".vel:not(.is-weg)").length;
+    expect(over()).toBe(NIVEAUS[1].vellen);
     maakFout(scherm);
     maakFout(scherm);
     maakFout(scherm);
-    expect(over()).toBe(NIVEAUS[1].tandjes - 1);
+    expect(over()).toBe(NIVEAUS[1].vellen - 1);
     expect(wortel.querySelector(".machine-wek .cursor.fout")).not.toBeNull();
   });
 
-  it("veer afgelopen: de machine slaapt verder, er wordt niets afgenomen, en het kind mag opnieuw", () => {
+  it("papier op: de machine slaapt verder, er wordt niets afgenomen, en het kind mag opnieuw", () => {
     const v = nieuweVoortgang();
-    const { scherm } = open(v);
+    const { scherm } = openBijWekvak(v);
     scherm.opToets!(toets("Enter"));
     wortel.querySelector<HTMLButtonElement>('.niveau-kaart[data-niveau="3"]')!.click();
     // moeilijk: zonder schermtoetsenbord
     expect(wortel.querySelector(".scherm-les")?.classList.contains("zonder-toetsenbord")).toBe(true);
-    for (let i = 0; i < NIVEAUS[3].tandjes; i++) {
+    for (let i = 0; i < NIVEAUS[3].vellen; i++) {
       maakFout(scherm);
-      if (i < NIVEAUS[3].tandjes - 1) scherm.opToets!(toets(wortel.querySelector(".machine-wek .cursor")!.textContent!));
+      if (i < NIVEAUS[3].vellen - 1) scherm.opToets!(toets(wortel.querySelector(".machine-wek .cursor")!.textContent!));
     }
     expect(wortel.querySelector(".machine-einde.is-slaapt")).not.toBeNull();
     expect(v.verhaal.machines).toEqual({});
     const knoppen = [...wortel.querySelectorAll<HTMLButtonElement>(".machine-einde .knop")];
     expect(knoppen.map((k) => k.firstChild?.textContent)).toEqual(["Probeer opnieuw", "Kies opnieuw hoe moeilijk", "Naar het verhaal"]);
     knoppen[0].click();
-    expect(wortel.querySelectorAll(".tandje:not(.is-weg)").length).toBe(NIVEAUS[3].tandjes);
+    expect(wortel.querySelectorAll(".vel:not(.is-weg)").length).toBe(NIVEAUS[3].vellen);
   });
 
   it("is de machine al wakker, dan staat ze in kleur in de strook en slaat Enter het spel over", () => {
     const v = nieuweVoortgang();
     v.verhaal.machines.speurhond = 2;
-    const { scherm, einde } = open(v);
+    const { scherm, einde } = openBijWekvak(v);
     expect(wortel.querySelector(".wek-vak.is-wakker")).not.toBeNull();
     scherm.opToets!(toets("Enter"));
     expect(einde).toHaveBeenCalled();

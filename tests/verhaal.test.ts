@@ -12,7 +12,7 @@ import {
   aantalStukjes,
   blokkenVan,
   hoofdstukAanDeBeurt,
-  kostTandje,
+  kostVel,
   lesVan,
   machineVan,
   markeerGelezen,
@@ -55,8 +55,8 @@ describe("de inhoud van het verhaal", () => {
 
   it("een hoofdstuk met een machine eindigt met het spel, na de stroken", () => {
     const blokken = blokkenVan(hoofdstuk(3), VERHAAL, LESSEN);
-    expect(blokken.map((b) => b.type)).toEqual(["strip", "machine"]);
-    const strook = blokken[0];
+    expect(blokken.map((b) => b.type)).toEqual(["strip", "strip", "machine"]);
+    const strook = blokken[blokken.length - 2];
     expect(strook.type === "strip" && strook.prenten.some((p) => p.machine === "speurhond")).toBe(true);
   });
 
@@ -142,9 +142,9 @@ describe("de woorden van een machine", () => {
     }
   });
 
-  it("moeilijker is: langere woorden, een kortere veer", () => {
-    expect(NIVEAUS[1].tandjes).toBeGreaterThan(NIVEAUS[2].tandjes);
-    expect(NIVEAUS[2].tandjes).toBeGreaterThan(NIVEAUS[3].tandjes);
+  it("moeilijker is: langere woorden, minder papier", () => {
+    expect(NIVEAUS[1].vellen).toBeGreaterThan(NIVEAUS[2].vellen);
+    expect(NIVEAUS[2].vellen).toBeGreaterThan(NIVEAUS[3].vellen);
     expect(NIVEAUS[3].minLengte).toBeGreaterThan(NIVEAUS[1].minLengte);
     expect(NIVEAUS[3].toetsenbord).toBe(false);
   });
@@ -155,13 +155,13 @@ describe("de woorden van een machine", () => {
 });
 
 describe("een beurt wekken", () => {
-  it("elke fout kost een tandje; is de veer afgelopen, dan slaapt de machine verder", () => {
+  it("elke fout kost een vel papier; is het papier op, dan slaapt de machine verder", () => {
     const beurt = nieuweBeurt(3, ["held", "kegel"]);
-    expect(beurt.tandjes).toBe(NIVEAUS[3].tandjes);
-    expect(kostTandje(beurt)).toBe(false);
-    expect(kostTandje(beurt)).toBe(false);
-    expect(kostTandje(beurt)).toBe(true);
-    expect(beurt.tandjes).toBe(0);
+    expect(beurt.vellen).toBe(NIVEAUS[3].vellen);
+    expect(kostVel(beurt)).toBe(false);
+    expect(kostVel(beurt)).toBe(false);
+    expect(kostVel(beurt)).toBe(true);
+    expect(beurt.vellen).toBe(0);
   });
 
   it("de machine is wakker na het laatste woord", () => {

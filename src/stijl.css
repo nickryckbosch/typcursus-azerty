@@ -3090,6 +3090,20 @@ html.als-dia #app {
   display: block;
 }
 
+/* een vak zonder prent in het verhaal: wat er moet komen, klein en grijs onderaan (projectdocument 47) */
+.strip-schets {
+  position: absolute;
+  left: 6%;
+  right: 6%;
+  bottom: 5%;
+  margin: 0;
+  font-family: var(--lees);
+  font-size: clamp(11px, 2.2cqh, 15px);
+  font-style: italic;
+  line-height: 1.35;
+  color: #7d7666;
+}
+
 .strip-teksten {
   position: absolute;
   inset: 0;
@@ -3810,20 +3824,25 @@ html.als-dia #app {
   height: clamp(40px, 15cqh, 72px);
 }
 
-.veer {
+/* de vellen papier in de typemachine: kleine staande blaadjes met twee regeltjes */
+.papier {
   display: flex;
   gap: 6px;
 }
 
-.tandje {
+.vel {
   box-sizing: border-box;
-  width: clamp(14px, 1.7cqw, 22px);
-  height: clamp(20px, 8cqh, 32px);
-  border-radius: 5px;
-  background: var(--zacht);
+  width: clamp(16px, 1.9cqw, 24px);
+  height: clamp(22px, 8cqh, 32px);
+  border: 2px solid #8a8f9c;
+  border-radius: 2px;
+  background:
+    linear-gradient(#c4c8d0, #c4c8d0) 50% 38% / 60% 2px no-repeat,
+    linear-gradient(#c4c8d0, #c4c8d0) 50% 62% / 60% 2px no-repeat,
+    #fffdf6;
 }
 
-.tandje.is-weg {
+.vel.is-weg {
   border: 2px dashed #aab1c0;
   background: none;
 }
