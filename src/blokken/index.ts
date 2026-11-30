@@ -13,11 +13,13 @@ import { toetsenjacht } from "./toetsenjacht";
 import { eindoefening } from "./eindoefening";
 import { intro } from "./intro";
 import { reeks } from "./reeks";
+import { strip } from "./strip";
 import { toetsenbordcheck } from "./toetsenbordcheck";
 import { zoekToets } from "./zoektoets";
 
 const BLOKKEN: Partial<Record<Blok["type"], BlokFunctie<never>>> = {
   intro,
+  strip,
   houding,
   toetsenjacht,
   bultjes,

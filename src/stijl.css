@@ -2922,3 +2922,225 @@ html.als-dia #app {
 .scherm-leerkracht .tabel-scroll th {
   padding: 0.25rem 0.45rem;
 }
+
+/* ---------- De titelprent op de intro (projectdocument 39, V2) ----------
+   Links een vast vak van 3 op 2 met eronder de titel van de les en de nieuwe
+   toetsen, rechts de tekstballon met de knop. Het vak, de titelstrook en de
+   regel voor de openingszin hebben altijd dezelfde plek en maat, met en zonder
+   prent: als de prent later komt, verspringt er niets (K20). */
+.blok-intro.met-titelprent .zone-veld {
+  align-items: center;
+  gap: clamp(16px, 3cqw, 40px);
+}
+
+.blok-intro.met-titelprent .zone-voet {
+  display: none; /* de knop staat onder de tekstballon */
+}
+
+.titelprent {
+  flex: none;
+  /* 405 op 270 op een Chromebook; kleiner als het podium lager is */
+  width: min(405px, calc((100cqh - 130px) * 1.5), 34cqw);
+  display: flex;
+  flex-direction: column;
+  gap: clamp(4px, 2.4cqh, 10px);
+}
+
+.titelprent-vak {
+  position: relative;
+  aspect-ratio: 3 / 2;
+  border: 1px solid var(--rand-knop);
+  border-radius: 14px;
+  overflow: hidden;
+  background: var(--vlak);
+}
+
+/* Nog geen prent: lucht en gras, met Fien en Jef erin. Geen tekst in het vak. */
+.titelprent-vak.is-leeg {
+  background: linear-gradient(#dfeaf4 0 62%, #d5dfba 62% 100%);
+}
+
+.titelprent-beeld {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.podium .titelprent-vak .figuur {
+  position: absolute;
+  left: 11%;
+  bottom: 4.5%;
+  height: 87%;
+  width: auto;
+  max-height: none;
+}
+
+.titelprent-strook {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+}
+
+.titelprent-les {
+  flex: none;
+  font-family: var(--kop);
+  font-weight: 700;
+  font-size: clamp(12px, 4.2cqh, 16px);
+  color: var(--zacht);
+}
+
+.titelprent-titel {
+  min-width: 0;
+  font-family: var(--kop);
+  font-weight: 800;
+  font-size: clamp(11px, 4.1cqh, 18px);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.titelprent-toetsen {
+  flex: none;
+  margin-left: auto;
+  display: flex;
+  gap: 6px;
+}
+
+/* De openingszin van het verhaal: de regel is er altijd, ook leeg. */
+.titelprent-zin {
+  margin: 0;
+  min-height: 1.5em;
+  font-family: var(--lees);
+  font-size: clamp(12px, 4.2cqh, 17px);
+  line-height: 1.5;
+  color: var(--zacht);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.titelprent-rechts {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: clamp(8px, 5cqh, 22px);
+}
+
+.blok-intro.met-titelprent .zone-veld .ballon {
+  max-width: 600px;
+}
+
+/* ---------- Een strook van de strip (projectdocument 39, V8 en V11) ----------
+   Twee of drie prenten naast elkaar op albumpapier, zonder toetsenbord. De
+   prenten hebben zelf geen tekst: het vertelkader en de ballonnen zet de app
+   erbij (projectdocument 37, T7). Er beweegt niets. */
+.podium .blok.oefenkaart.blok-strip {
+  background: #f5eedd;
+  border-color: #e0d3b5;
+  padding-left: 24px;
+  padding-right: 24px;
+}
+
+/* De strook houdt haar maat: de knop Verder staat er altijd onder, nooit erachter. */
+.blok-strip .zone-groep,
+.blok-strip .zone-veld {
+  flex: none;
+}
+
+.stripstrook {
+  /* de zijde van een vierkante prent: drie passen naast elkaar, met de knop eronder */
+  --prent: min(392px, calc((100cqw - 48px - 42px) / 3), calc(100cqh - 150px));
+  display: flex;
+  gap: 21px;
+}
+
+.strip-prent {
+  position: relative;
+  flex: none;
+  margin: 0;
+  box-sizing: border-box;
+  width: var(--prent);
+  height: var(--prent);
+  border: 2px solid #1f1f1f;
+  border-radius: 3px;
+  overflow: hidden;
+  background: #ece3cc;
+}
+
+/* Twee liggende prenten (3 op 2) in plaats van drie vierkante. */
+.stripstrook-2 .strip-prent {
+  width: min(598px, calc((100cqw - 48px - 21px) / 2), calc((100cqh - 150px) * 1.5));
+  height: auto;
+  aspect-ratio: 3 / 2;
+}
+
+.strip-beeld {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.strip-teksten {
+  position: absolute;
+  inset: 0;
+  padding: 3%;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 3%;
+}
+
+.strip-vertel,
+.strip-ballon {
+  margin: 0;
+  font-family: var(--lees);
+  font-weight: 400;
+  line-height: 1.38;
+  color: var(--tekst);
+  border: 2px solid #1f1f1f;
+}
+
+.strip-vertel {
+  background: #fff3bf;
+  padding: 0.25em 0.65em;
+  font-size: clamp(12px, 2.7cqh, 18px);
+}
+
+.strip-ballon {
+  position: relative;
+  max-width: 74%;
+  background: #fff;
+  border-radius: 1.1em;
+  padding: 0.38em 0.8em;
+  font-size: clamp(12px, 2.8cqh, 19px);
+}
+
+.strip-ballon-rechts {
+  align-self: flex-end;
+}
+
+.strip-ballon::after {
+  content: "";
+  position: absolute;
+  bottom: -9px;
+  width: 14px;
+  height: 14px;
+  background: #fff;
+  border-right: 2px solid #1f1f1f;
+  border-bottom: 2px solid #1f1f1f;
+  transform: rotate(45deg);
+}
+
+.strip-ballon-links::after {
+  left: 1.5em;
+}
+
+.strip-ballon-rechts::after {
+  right: 1.5em;
+}

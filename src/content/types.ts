@@ -39,6 +39,34 @@ export interface IntroBlok extends BlokBasis {
   rijnamen?: boolean;
 }
 
+/** Een tekstballon in een stripprent. De app zet hem boven de prent (projectdocument 37, T7). */
+export interface StripBallon {
+  tekst: string;
+  /** wie spreekt: het figuurtje links of rechts in de prent; daar staat de ballon, met het staartje naar beneden */
+  wie: "links" | "rechts";
+}
+
+/** Een prent van een strook. De prent zelf heeft geen tekst; vertelkader en ballonnen zet de app erbij. */
+export interface StripPrent {
+  /** de naam van het bestand in src/beelden/strip/ (zonder extensie); leeg: een leeg stripvak */
+  prent?: string;
+  /** wat er op de prent te zien is, voor wie de prent niet ziet (alt-tekst) */
+  beschrijving: string;
+  /** een korte vertelzin in een lichtgeel kader linksboven */
+  vertel?: string;
+  /** hoogstens twee ballonnen per prent, hoogstens twee korte zinnen per ballon */
+  ballonnen?: StripBallon[];
+}
+
+/**
+ * Een strook van de strip (projectdocument 39, V8 en V11): twee of drie prenten
+ * naast elkaar op een scherm zonder toetsenbord, met de knop Verder eronder.
+ */
+export interface StripBlok extends BlokBasis {
+  type: "strip";
+  prenten: StripPrent[];
+}
+
 export interface ToetsenbordcheckBlok extends BlokBasis {
   type: "toetsenbordcheck";
   blokkeert: boolean;
@@ -165,6 +193,7 @@ export interface TikBlok extends BlokBasis {
 
 export type Blok =
   | IntroBlok
+  | StripBlok
   | ToetsenbordcheckBlok
   | ZoekToetsBlok
   | ReeksBlok
@@ -181,6 +210,14 @@ export interface Les {
   titel: string;
   /** wat Fien en Jef op het startscherm zeggen als deze les aan de beurt is */
   begroeting?: string;
+  /**
+   * De titelprent op de intro (projectdocument 39, V2): de naam van een bestand
+   * in src/beelden/titelprenten/ (zonder extensie). Leeg: het vak toont lucht en
+   * gras, met Fien en Jef erin. Het vak heeft altijd dezelfde plek en maat.
+   */
+  titelprent?: string;
+  /** De openingszin van het verhaal (projectdocument 31, R7), onder de titelprent. Mag leeg zijn; de regel houdt zijn hoogte. */
+  openingszin?: string;
   nieuweToetsen: string[];
   geleerdeToetsen: string[];
   doelen: string[];
