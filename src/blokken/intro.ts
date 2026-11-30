@@ -67,8 +67,8 @@ export const intro: BlokFunctie<IntroBlok> = (blok, ctx) => {
     // Alles in de middenkolom: de zinnen, Fien en Jef met elk hun tekstballon
     // er vlak naast (het staartje wijst naar wie spreekt), de zin over vandaag
     // en de knop Verder. Fien en Jef staan samen op een prent (projectdocument
-    // 37, T13): Jef links, Fien rechts. Daarom staat de ballon van Jef links en
-    // die van Fien rechts.
+    // 37, T13): Fien links, Jef rechts, zoals de F links en de J rechts op het
+    // toetsenbord. Daarom staat de ballon van Fien links en die van Jef rechts.
     const scherm = oefenscherm(ctx, { opbouw: "midden", klasse: "blok-intro in-stukken" });
     const boven = blok.tekstBoven ?? [];
     scherm.veld.append(
@@ -76,9 +76,9 @@ export const intro: BlokFunctie<IntroBlok> = (blok, ctx) => {
       el(
         "div",
         { class: "intro-duo" },
-        el("p", { class: "ballon staart-rechts" }, blok.jef),
+        el("p", { class: "ballon staart-rechts" }, blok.fien),
         el("div", { class: "figuren" }, samen("wijzen", 210)),
-        el("p", { class: "ballon" }, blok.fien),
+        el("p", { class: "ballon" }, blok.jef),
       ),
       ...(blok.tekstOnder ? [el("p", { class: "intro-onder" }, blok.tekstOnder)] : []),
     );

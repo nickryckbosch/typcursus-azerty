@@ -4,10 +4,10 @@ Elke plek waar een prent staat of later komt (afspraak in projectdocument 07; de
 
 | Nr | Soort | Les | Plek | Wat er op de prent moet | Formaat | Wat de app erbij zet | Stand |
 |---|---|---|---|---|---|---|---|
-| S1 | stripprent | 0 | strook voor de intro, prent 1 | Het huis recht van voren; Jef links en Fien rechts zwaaien; bovenaan lege lucht | 1 op 1 (392 x 392) | vertelkader, twee ballonnen | prent klaar (`les0-1-huis`) |
-| S2 | stripprent | 0 | strook voor de intro, prent 2 | Jef en Fien gooien een bal over in de wei bij de beek | 1 op 1 | vertelkader | prent klaar (`les0-2-wei`) |
-| S3 | stripprent | 0 | strook voor de intro, prent 3 | Jef en Fien op de zandweg, van achteren; Fien wijst naar de grijze stad aan de horizon | 1 op 1 | een ballon | prent klaar (`les0-3-torens`) |
-| O1 | omslag | verhaal, hoofdstuk 1 | verhaaloverzicht | Jef en Fien van achteren op de zandweg; Fien wijst naar de stad | 3 op 2 (600 x 400) | de titel en de toestand eronder | voorlopig (`omslag-1-torens`, uitsnede van S3) |
+| S1 | stripprent | 0 | strook voor de intro, prent 1 | Het huis recht van voren; Fien links en Jef rechts zwaaien, elk met de buitenste arm; bovenaan lege lucht | 1 op 1 (392 x 392) | vertelkader, twee ballonnen | prent klaar (`les0-1-huis`) |
+| S2 | stripprent | 0 | strook voor de intro, prent 2 | Fien (links) en Jef (rechts) gooien een bal over in de wei bij de beek | 1 op 1 | vertelkader | prent klaar (`les0-2-wei`) |
+| S3 | stripprent | 0 | strook voor de intro, prent 3 | Fien (links) en Jef (rechts) op de zandweg, van achteren; Fien wijst hoog boven Jef uit naar de grijze stad aan de horizon rechts | 1 op 1 | een ballon | prent klaar (`les0-3-torens`) |
+| O1 | omslag | verhaal, hoofdstuk 1 | verhaaloverzicht | Fien en Jef van achteren op de zandweg; Fien wijst naar de stad | 3 op 2 (600 x 400) | de titel en de toestand eronder | voorlopig (`omslag-1-torens`, uitsnede van S3) |
 | O2 | omslag | verhaal, hoofdstuk 2 | verhaaloverzicht | De zolder met het open raam | 3 op 2 | de titel en de toestand eronder | voorlopig (`omslag-2-zolder`, uit de verkenning); nog niet getoond: het hoofdstuk komt later |
 | O3 | omslag | verhaal, hoofdstuk 3 | verhaaloverzicht | De boomgaard met de machine | 3 op 2 | de titel en de toestand eronder | voorlopig (`omslag-3-boomgaard`, verkleinde S4) |
 | S4 | stripprent | verhaal, hoofdstuk 3 | strook 1, prent 1 | In de boomgaard staat een machine in de vorm van een hond; kinderen en een hond kijken toe | 3 op 2 (598 x 399) | vertelkader, een ballon | voorlopig (`h3-1-boomgaard`, uit de verkenning: de kinderen zijn nog niet Fien en Jef) |

@@ -28,31 +28,31 @@
       "prenten": [
         {
           "prent": "les0-1-huis",
-          "beschrijving": "Jef en Fien staan voor hun huis in het dorp en zwaaien.",
+          "beschrijving": "Fien en Jef staan voor hun huis in het dorp en zwaaien.",
           "vertel": "Dit is Tokkeldorp.",
           "ballonnen": [
             {
-              "tekst": "Hoi! Ik ben Jef.",
+              "tekst": "Hoi! Ik ben Fien.",
               "wie": "links"
             },
             {
-              "tekst": "En ik ben Fien.",
+              "tekst": "En ik ben Jef.",
               "wie": "rechts"
             }
           ]
         },
         {
           "prent": "les0-2-wei",
-          "beschrijving": "Jef en Fien gooien een bal over in de wei bij de beek.",
+          "beschrijving": "Fien en Jef gooien een bal over in de wei bij de beek.",
           "vertel": "Ze spelen het liefst buiten."
         },
         {
           "prent": "les0-3-torens",
-          "beschrijving": "Jef en Fien kijken vanop de heuvel naar een stad met torens, ver weg.",
+          "beschrijving": "Fien en Jef kijken vanop de heuvel naar een stad met torens, ver weg. Fien wijst.",
           "ballonnen": [
             {
               "tekst": "Zie je die torens daar? Wat zou daar zijn?",
-              "wie": "rechts"
+              "wie": "links"
             }
           ]
         }
