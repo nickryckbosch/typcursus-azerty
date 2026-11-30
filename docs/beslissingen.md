@@ -715,3 +715,19 @@ Opdracht: `docs/opdrachten/2026-11-30-nieuwe-figuren-en-logo.md`. De redenering 
 - **Nagekeken:** de tests slagen; schermafbeeldingen van het startscherm (ook op 1920 x 1080), de intro van les 0 en les 1, "Je was al bezig" en een nagebootst slotscherm na een geslaagde les, voor en na. Niet getest op een echte Chromebook.
 - **Waarop steunt dit? Eigen keuze (Nick).**
 
+
+## 21. De titelprent op de intro en een strook van de strip in les 0 (30 november 2026)
+
+Opdracht: `docs/opdrachten/2026-11-30-titelprent-en-strook-les0.md`. De redenering staat in projectdocument 39 (V1, V2, V8, V11). Gebouwd door de projectchat (Fable), met het akkoord van Nick, omdat de test met de klas dezelfde dag om 11.50 uur begon.
+
+- **De titelprent (V2, beslist door Nick: vanaf les 2):** de intro van een les zonder huis en zonder eigen ballonnen krijgt links een vast vak van 405 x 270 (3 op 2), met eronder de titel van de les en de nieuwe toetsen, en rechts de tekstballon met de knop "Tokkelen maar!" er vlak onder. Fien en Jef staan in het vak, niet meer los ernaast (K27: er komt iets bij, er gaat iets weg).
+- **In de les, niet achter een knop:** een prent achter een knop ziet bijna niemand. In de intro kost ze geen tijd: daar wordt nog niet getypt.
+- **Zonder prent:** het vak toont lucht en gras met de prent "samen wijzen" erin, zonder tekst. De lesdata krijgt twee velden die leeg mogen zijn: `titelprent` (een bestand in `src/beelden/titelprenten/`) en `openingszin` (de zin van het verhaal, projectdocument 31, R7). Het vak, de titelstrook en de regel voor de zin hebben altijd dezelfde plek en maat: komt de prent of de zin later, dan verspringt er niets (12c). `tests/titelprent.test.ts` kijkt dat na.
+- **Het etiket "Les 2":** staat als gewone tekst voor de titel, niet als knopvormig etiket: zo past ook de langste titel ("De ringvingers worden wakker") op een regel.
+- **Les 0 en les 1** houden hun eigen intro (het huis, de twee ballonnen): de stopregel.
+- **De strook in les 0 (V11, idee van Nick):** les 0 begint met een strook van drie vierkante prenten die Fien, Jef, hun huis en de stad in de verte voorstelt, voor de bestaande intro. Waarom: een kind dat thuis alleen werkt, weet zo wie Fien en Jef zijn (thuisregel), en de klas test meteen of een strip werkt, voor er meer prenten getekend worden. De bestaande schermen van les 0 zijn niet veranderd. Dit wijkt bewust af van de stopregel voor les 0 en van M6 (tekenwerk na de klastest): het gaat om een scherm en drie prenten.
+- **Het nieuwe blok `strip`:** twee of drie prenten naast elkaar op albumpapier, zonder toetsenbord, met de knop Verder eronder (`src/blokken/strip.ts`). De prenten hebben zelf geen tekst: het vertelkader en de ballonnen zijn gewone tekst van de app (projectdocument 37, T7), dus leesbaar, aanpasbaar en voor te lezen. Hoogstens twee ballonnen per prent en 60 tekens per tekst (`tests/inhoud.test.ts`). Er beweegt niets.
+- **"Tokkelen maar!"** staat op de eerste intro van de les, ook als er een strook voor komt.
+- **De drie prenten:** gemaakt in het ChatGPT-project "Fien en Jef - tekenwerk" (chat "Decorblad ontwerpen"), met het modelblad, het familieblad en het decorblad van het dorp als referentie, en nagekeken op de stijl (T11). In de app staan verkleinde kopieën van 720 x 720 (`src/beelden/strip/`), overgenomen via het scherm; de originelen van 1254 x 1254 staan in die chat en bij de downloads van Nick. Bij het definitieve tekenwerk vervangen we ze door de originelen.
+- **Nagekeken:** de tests slagen; schermafbeeldingen op 1366 x 768 en op een lager venster van de strook, de intro van les 0, 1, 2, 4 en 5. Niet getest op een echte Chromebook.
+- **Waarop steunt dit? Eigen keuze (Nick)**, met voor de plaats van het verhaal (rond de les, niet tijdens het typen) het onderzoek naar afleidende details in deel 1 van de stijlgids.

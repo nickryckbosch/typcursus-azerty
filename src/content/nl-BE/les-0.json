@@ -22,6 +22,43 @@
   },
   "online": [
     {
+      "type": "strip",
+      "titel": "Dit zijn Fien en Jef",
+      "duurMinuten": 0.5,
+      "prenten": [
+        {
+          "prent": "les0-1-huis",
+          "beschrijving": "Jef en Fien staan voor hun huis in het dorp en zwaaien.",
+          "vertel": "Dit is Tokkeldorp.",
+          "ballonnen": [
+            {
+              "tekst": "Hoi! Ik ben Jef.",
+              "wie": "links"
+            },
+            {
+              "tekst": "En ik ben Fien.",
+              "wie": "rechts"
+            }
+          ]
+        },
+        {
+          "prent": "les0-2-wei",
+          "beschrijving": "Jef en Fien gooien een bal over in de wei bij de beek.",
+          "vertel": "Ze spelen het liefst buiten."
+        },
+        {
+          "prent": "les0-3-torens",
+          "beschrijving": "Jef en Fien kijken vanop de heuvel naar een stad met torens, ver weg.",
+          "ballonnen": [
+            {
+              "tekst": "Zie je die torens daar? Wat zou daar zijn?",
+              "wie": "rechts"
+            }
+          ]
+        }
+      ]
+    },
+    {
       "type": "intro",
       "titel": "Welkom in het toetsenbordhuis",
       "prent": "huis",

@@ -95,6 +95,28 @@ describe("lesinhoud", () => {
     }
   });
 
+  // Een strook van de strip (projectdocument 39, V8): twee of drie prenten,
+  // hoogstens twee ballonnen per prent en korte zinnen, zonder tekst in de prent.
+  it("heeft in elke strook twee of drie prenten met korte teksten", () => {
+    for (const les of LESSEN) {
+      for (const blok of les.online) {
+        if (blok.type !== "strip") continue;
+        const waar = `les ${les.id}: ${blok.titel}`;
+        expect(blok.prenten.length, `${waar}: aantal prenten`).toBeGreaterThanOrEqual(2);
+        expect(blok.prenten.length, `${waar}: aantal prenten`).toBeLessThanOrEqual(3);
+        for (const prent of blok.prenten) {
+          expect(prent.beschrijving.trim(), `${waar}: een prent zonder beschrijving`).toBeTruthy();
+          expect((prent.ballonnen ?? []).length, `${waar}: hoogstens twee ballonnen per prent`).toBeLessThanOrEqual(2);
+          for (const tekst of [prent.vertel, ...(prent.ballonnen ?? []).map((b) => b.tekst)]) {
+            if (tekst === undefined) continue;
+            expect(tekst.trim(), `${waar}: lege tekst`).toBeTruthy();
+            expect(tekst.length, `${waar}: "${tekst}" is te lang voor een stripprent`).toBeLessThanOrEqual(60);
+          }
+        }
+      }
+    }
+  });
+
   it("heeft een eindoefening met doel 90% in les 1 tot 5", () => {
     for (const les of LESSEN.filter((l) => l.id > 0)) {
       const eind = les.online.find((b) => b.type === "eindoefening");
@@ -108,11 +130,11 @@ describe("lesinhoud", () => {
     const les0 = LESSEN[0];
     const blok = <T extends Blok["type"]>(type: T) => les0.online.find((b) => b.type === type) as Extract<Blok, { type: T }>;
 
-    it("heeft acht stappen in de volgorde van de oriëntatieles, samen ongeveer 7 minuten", () => {
-      expect(les0.online.map((b) => b.type)).toEqual(["intro", "houding", "toetsenbordcheck", "spel", "toetsenjacht", "bultjes", "tik", "afsluiter"]);
+    it("begint met een strook van de strip en heeft dan de acht stappen van de oriëntatieles, samen ongeveer 7 minuten", () => {
+      expect(les0.online.map((b) => b.type)).toEqual(["strip", "intro", "houding", "toetsenbordcheck", "spel", "toetsenjacht", "bultjes", "tik", "afsluiter"]);
       const duur = les0.online.reduce((som, b) => som + b.duurMinuten, 0);
       expect(duur).toBeGreaterThanOrEqual(6.5);
-      expect(duur).toBeLessThanOrEqual(7.5);
+      expect(duur).toBeLessThanOrEqual(8);
     });
 
     it("meet niets: geen eindoefening, geen lamp", () => {

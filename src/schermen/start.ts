@@ -14,19 +14,9 @@ import { isExtraOpen, isLesOpen, legeLesVoortgang, lesAanDeBeurt } from "../logi
 import { el, svg } from "../weergave/dom";
 import { samen, slotje, sterIcoon, vinkje } from "../weergave/figuren";
 import { voorleesKnop } from "../weergave/kop";
-import { tekenTonen } from "../weergave/tekens";
+import { toetsChip } from "../weergave/chip";
 
 type Toestand = "klaar" | "nu" | "slot" | "binnenkort";
-
-/** Een kleine toets met de streep van zijn vinger, zoals op het schermtoetsenbord. */
-function toetsChip(teken: string, klasse = ""): HTMLElement {
-  const vinger = toetsVoorTeken(teken)?.toets.vinger;
-  return el(
-    "span",
-    { class: `chip ${vinger ? `kleur-${kleurVanVinger(vinger)}` : ""} ${teken === " " ? "chip-spatie" : ""} ${klasse}` },
-    tekenTonen(teken),
-  );
-}
 
 /** "Nieuwe letters voor je middelvingers": afgeleid uit de vingers van de nieuwe toetsen. */
 function nieuwVoor(les: Les): string {
