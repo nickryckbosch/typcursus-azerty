@@ -13,7 +13,7 @@
 import type { IntroBlok } from "../content/types";
 import { toetsVoorTeken } from "../logica/indeling";
 import { el } from "../weergave/dom";
-import { fien, jef } from "../weergave/figuren";
+import { samen } from "../weergave/figuren";
 import { t } from "../content";
 import { maakHuis } from "../spellen/lichtaan";
 import type { BlokFunctie } from "./context";
@@ -36,7 +36,9 @@ export const intro: BlokFunctie<IntroBlok> = (blok, ctx) => {
   if (inStukken) {
     // Alles in de middenkolom: de zinnen, Fien en Jef met elk hun tekstballon
     // er vlak naast (het staartje wijst naar wie spreekt), de zin over vandaag
-    // en de knop Verder.
+    // en de knop Verder. Fien en Jef staan samen op een prent (projectdocument
+    // 37, T13): Jef links, Fien rechts. Daarom staat de ballon van Jef links en
+    // die van Fien rechts.
     const scherm = oefenscherm(ctx, { opbouw: "midden", klasse: "blok-intro in-stukken" });
     const boven = blok.tekstBoven ?? [];
     scherm.veld.append(
@@ -44,9 +46,9 @@ export const intro: BlokFunctie<IntroBlok> = (blok, ctx) => {
       el(
         "div",
         { class: "intro-duo" },
-        el("p", { class: "ballon staart-rechts" }, blok.fien),
-        el("div", { class: "figuren" }, fien("zwaai", 210), jef("zwaai", 210)),
-        el("p", { class: "ballon" }, blok.jef),
+        el("p", { class: "ballon staart-rechts" }, blok.jef),
+        el("div", { class: "figuren" }, samen("wijzen", 210)),
+        el("p", { class: "ballon" }, blok.fien),
       ),
       ...(blok.tekstOnder ? [el("p", { class: "intro-onder" }, blok.tekstOnder)] : []),
     );

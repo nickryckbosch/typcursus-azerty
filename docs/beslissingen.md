@@ -459,8 +459,8 @@ Beslist door Nick; de volledige redenering staat in projectdocument 27 (M1 tot M
 
 - **Waarom een andere naam:** "Tokkel" is een ingeschreven Benelux-merk voor educatieve software voor kinderen en cursussen (projectdocument 26). Tokkelaar bevat dat hele merk.
 - **Naam:** de methode heet **Fien en Jef**, voluit met "en". In de app: `app.titel` is "Fien en Jef" en het tabblad toont "Fien en Jef · typcursus op Belgisch AZERTY". De delen blijven Tokkeldorp en Tokkelstad (keuze van Nick); de ondertitel onder het logo begint dus nog met "Tokkeldorp".
-- **Logo in de bovenbalk:** `src/beelden/logo-fien-en-jef.webp` (640 px breed, doorzichtig), de liggende versie: Fien en Jef leunen op twee schuine witte toetsen F en J, met ernaast de naam en in het blauw "fijn en juist". Geen huis meer. Waarom: een witte f op een blauw vlak leek op het icoon van Facebook, en twee kinderen onder een dak deden aan kinderopvang denken (projectdocumenten 25 en 27).
-- **Icoon:** `src/beelden/icoon-fien-en-jef.png` (192 px): de twee toetsen met de hoofden erboven.
+- **Logo in de bovenbalk (tot 30 november 2026, zie punt 20):** `src/beelden/logo-fien-en-jef.webp` (640 px breed, doorzichtig), de liggende versie: Fien en Jef leunen op twee schuine witte toetsen F en J, met ernaast de naam en in het blauw "fijn en juist". Geen huis meer. Waarom: een witte f op een blauw vlak leek op het icoon van Facebook, en twee kinderen onder een dak deden aan kinderopvang denken (projectdocumenten 25 en 27).
+- **Icoon (tot 30 november 2026, zie punt 20):** `src/beelden/icoon-fien-en-jef.png` (192 px): de twee toetsen met de hoofden erboven.
 - **Bronbestanden:** `docs/beelden/logo/` bevat het hoofdlogo (naam onder de groep), de liggende versie en het icoon op volle grootte. De beelden van Tokkelaar blijven er als geschiedenis; uit `src/beelden/` zijn ze verwijderd.
 - **"fijn en juist"** staat alleen in het logo zelf, niet als losse tekst in de app. De regel onder de startzin blijft "Klaar? Tokkelen maar!".
 - **Tegen:** de kinderen in het logo zijn ouder getekend (11 tot 12 jaar) dan de twaalf prenten in de app; het logo staat klein in de bovenbalk.
@@ -701,3 +701,17 @@ Opmerkingen van Nick op les 0 (projectdocument 35, 29 november 2026). Hij keurde
 - **Uitzondering:** de lettertypes Andika en Nunito houden hun eigen licentie (SIL Open Font License 1.1).
 - **Nog na te gaan (buiten de code):** of de werkgever rechten heeft op software die deels tijdens het werk gemaakt is, en hoe sterk AI-prenten beschermd zijn. Zie projectdocument 01.
 - **Waarop steunt dit? Eigen keuze.**
+
+
+## 20. De nieuwe Fien en Jef, Fien en Jef samen, en het eenvoudige logo (30 november 2026)
+
+Opdracht: `docs/opdrachten/2026-11-30-nieuwe-figuren-en-logo.md`. De redenering staat in projectdocument 37 (T1, T4, T9, T10, T12, T13).
+
+- **Nieuwe figuren:** Nick koos een nieuwe Fien en Jef in de klassieke Belgische klare lijn en wil ze al voor de klastest in de app, zodat de klastest ook meet of de kinderen de figuren leuk vinden die ze echt gaan zien. Dit stelt M6 bij (projectdocument 27-merk): alleen de figuren komen nu; de prenten, spelprenten en verhaalprenten blijven voor na de klastest. Fien draagt in het vierde leerjaar twee staartjes (T9).
+- **Hoe:** `scripts/knip-houdingen.py` knipt de twee houdingenbladen (transparante achtergrond) in losse bronprenten; er wordt niets weggeknipt op kleur, zodat de randen glad blijven. Een zwakke waas (alfa onder 16) gaat eerst op nul. Daarna maakt `scripts/maak-figuren.py` de prenten zoals voorheen. De snede van het bovenlijf (SNEDE = 0,50) en de verhouding van Fien tegenover Jef zijn nagekeken en bleven gelijk: de snede valt onder de handen bij duim, nadenkend en aanmoedigend.
+- **Fien en Jef samen:** waar ze als groep in het midden staan, staan ze nu samen op een prent: het startscherm (zwaaien), de intro (wijzen) en het slotscherm (zwaaien bij "wil je verdergaan?", het bovenlijf met een duim bij een geslaagde les). Waarom (Nick): twee kinderen samen ogen mooier dan twee losse figuren naast elkaar. In `oefenscherm()` beslist `samenPrent()` waar dat gebeurt; in de vaste zone naast een oefening en bij aanmoedigen blijven de losse figuren. Op de prenten staat Jef links en Fien rechts; in de intro van les 1 staat de tekstballon van Jef daarom links en die van Fien rechts.
+- **Logo:** het logo met de oude figuren is vervangen door het eenvoudige logo uit de mockup van de leerkrachtpagina: twee toetsen F en J met "Fien en Jef" en "fijn en juist", in HTML en CSS met de kleuren van de stijlgids (`logo()` in `src/schermen/start.ts`). Waarom (Nick): het oude logo toonde de oude figuren; het eenvoudige logo vond hij mooier, en het kost geen tekenwerk zolang het merk nog herbekeken wordt. De toetsen zijn versiering (`aria-hidden`); de naam is gewone tekst in de kop.
+- **Icoon:** `src/beelden/icoon-fien-en-jef.svg`, de twee toetsen, zonder figuren. De oude bestanden blijven als geschiedenis in `docs/beelden/logo`.
+- **Nagekeken:** de tests slagen; schermafbeeldingen van het startscherm (ook op 1920 x 1080), de intro van les 0 en les 1, "Je was al bezig" en een nagebootst slotscherm na een geslaagde les, voor en na. Niet getest op een echte Chromebook.
+- **Waarop steunt dit? Eigen keuze (Nick).**
+

@@ -36,6 +36,25 @@ export function jef(uitdrukking: Uitdrukking = "zwaai", hoogte = standaardHoogte
   return figuur("jef", uitdrukking, hoogte);
 }
 
+/**
+ * Fien en Jef samen op een prent (projectdocument 37, T13): twee kinderen samen
+ * ogen rustiger dan twee losse figuren naast elkaar. Op de prenten staat Jef
+ * links en Fien rechts. "zwaaien": welkom (startscherm); "wijzen": Fien wijst
+ * naar rechts (intro); "trots": een duim omhoog (slotscherm). Met lijf = true
+ * het bovenlijf, zoals de gezichtjes op een slotscherm.
+ */
+export type Samen = "zwaaien" | "wijzen" | "trots";
+
+export function samen(soort: Samen, hoogte: number, lijf = false): HTMLImageElement {
+  const img = document.createElement("img");
+  img.src = BEELDEN[`../beelden/samen-${soort}${lijf ? "-lijf" : ""}.png`];
+  img.alt = "Fien en Jef";
+  img.className = `figuur figuur-samen ${lijf ? "figuur-gezicht" : "figuur-heel"}`;
+  img.style.setProperty("--h", `${hoogte}px`);
+  img.draggable = false;
+  return img;
+}
+
 /** Een van de twee, om af te wisselen (bv. per blok): even = Jef, oneven = Fien. */
 export function fienOfJef(nummer: number, uitdrukking: Uitdrukking, hoogte?: number): HTMLImageElement {
   return nummer % 2 === 0 ? jef(uitdrukking, hoogte) : fien(uitdrukking, hoogte);
