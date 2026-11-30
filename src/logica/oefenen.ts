@@ -16,7 +16,7 @@ import type { Les, ZoekToetsBlok } from "../content/types";
 import { EXTRA, heeftExtraOefenen, maakOefenRegels, type ExtraItem, type RegelBron, type RegelSoort } from "./extraoefenen";
 import { soortFout } from "./foutsoort";
 import { OEFENEN } from "./instellingen";
-import { foutAandeel, meestVerkeerd, overzichtPerToets, type MetingenOpslag } from "./metingen";
+import { mediaan, meestVerkeerd, type MetingenOpslag } from "./metingen";
 import { zoekReeks, type Toeval } from "./reeksen";
 import { isExtraOpen, type Voortgang } from "./voortgang";
 
@@ -45,30 +45,76 @@ export function geleerdeLetters(lessen: Les[]): string[] {
   return [...new Set(lessen.flatMap((les) => les.geleerdeToetsen))].filter((x) => x !== " ");
 }
 
+/** Wat de laatste oefeningen zeggen over een toets (projectdocument 12, hoofdstuk 5). */
+interface ToetsVenster {
+  aantal: number;
+  fouten: number;
+  verkeerd: Record<string, number>;
+  /** mediaan van de tijdmedianen van die oefeningen */
+  tijdMediaanMs: number | null;
+  tijdMetingen: number;
+}
+
+/** Tel een toets op over de laatste oefeningen waarin hij voorkomt (de nieuwste eerst). */
+function venster(metingen: MetingenOpslag, toets: string): ToetsVenster {
+  const uit: ToetsVenster = { aantal: 0, fouten: 0, verkeerd: {}, tijdMediaanMs: null, tijdMetingen: 0 };
+  const medianen: number[] = [];
+  let oefeningen = 0;
+  for (let i = metingen.metingen.length - 1; i >= 0 && oefeningen < OEFENEN.laatsteOefeningen; i--) {
+    const m = metingen.metingen[i].toetsen[toets];
+    if (!m || m.aantal === 0) continue;
+    oefeningen++;
+    uit.aantal += m.aantal;
+    uit.fouten += m.fouten;
+    uit.tijdMetingen += m.tijdMetingen;
+    for (const [k, n] of Object.entries(m.verkeerd)) uit.verkeerd[k] = (uit.verkeerd[k] ?? 0) + n;
+    if (m.tijdMediaanMs !== null) medianen.push(m.tijdMediaanMs);
+  }
+  uit.tijdMediaanMs = mediaan(medianen);
+  return uit;
+}
+
 /**
  * De moeilijke letters van dit kind: hoogstens twee.
  *
- * Een letter is moeilijk als ze minstens 20 keer getypt is en het kind bij
- * minstens een op de tien keren een fout maakte. De letter met het grootste
- * aandeel fouten komt eerst. Is haar meest getypte verkeerde toets haar
- * spiegelbeeld (zelfde vinger, andere hand, zoals s en l), dan is die de
- * tweede letter: spiegelfouten oefen je samen. Anders is de tweede letter de
- * volgende moeilijke letter.
+ * De regel voor probleemtoetsen van projectdocument 12 (hoofdstuk 5),
+ * berekend over de laatste 5 oefeningen waarin de letter voorkomt:
+ * 1. de letter moest daarin minstens 20 keer getypt worden;
+ * 2. ze is geen nieuwe letter van de huidige les (`nieuw`): die zijn vanzelf
+ *    trager en krijgen al de meeste oefening;
+ * 3. en een van deze twee: het foutpercentage is minstens dubbel zo hoog als
+ *    het eigen gemiddelde over alle geleerde letters, met minstens 3 fouten;
+ *    of de tijdmediaan is minstens anderhalve keer de eigen mediaan, met
+ *    minstens 10 tijdmetingen.
+ * De letter met het grootste foutpercentage komt eerst. Is haar meest
+ * getypte verkeerde toets haar spiegelbeeld (zelfde vinger, andere hand,
+ * zoals s en l), dan is die de tweede letter: spiegelfouten oefen je samen.
+ * Anders is de tweede letter de volgende moeilijke letter.
  *
  * Te weinig metingen of geen moeilijke letter: een lege lijst (de kaart "Mijn
  * moeilijke letters" staat er dan niet).
  */
-export function moeilijkeLetters(metingen: MetingenOpslag, geleerd: string[]): string[] {
-  const overzicht = overzichtPerToets(metingen);
+export function moeilijkeLetters(metingen: MetingenOpslag, geleerd: string[], nieuw: string[] = []): string[] {
+  const v = new Map(geleerd.map((letter) => [letter, venster(metingen, letter)]));
+  const gemeten = [...v.values()].filter((x) => x.aantal > 0);
+  const totaal = gemeten.reduce((s, x) => s + x.aantal, 0);
+  if (totaal === 0) return [];
+  const gemFout = gemeten.reduce((s, x) => s + x.fouten, 0) / totaal;
+  const eigenTijd = mediaan(gemeten.map((x) => x.tijdMediaanMs).filter((x): x is number => x !== null));
+  const pct = (x: ToetsVenster) => x.fouten / x.aantal;
   const kandidaten = geleerd
     .filter((letter) => {
-      const o = overzicht[letter];
-      return o !== undefined && o.aantal >= OEFENEN.minAantal && foutAandeel(o) >= OEFENEN.minFoutAandeel;
+      const x = v.get(letter)!;
+      if (x.aantal < OEFENEN.minAantal || nieuw.includes(letter)) return false;
+      const fout = x.fouten >= OEFENEN.minFouten && pct(x) >= OEFENEN.foutFactor * gemFout;
+      const traag =
+        eigenTijd !== null && x.tijdMediaanMs !== null && x.tijdMetingen >= OEFENEN.minTijdMetingen && x.tijdMediaanMs >= OEFENEN.tijdFactor * eigenTijd;
+      return fout || traag;
     })
-    .sort((a, b) => foutAandeel(overzicht[b]) - foutAandeel(overzicht[a]) || overzicht[b].aantal - overzicht[a].aantal);
+    .sort((a, b) => pct(v.get(b)!) - pct(v.get(a)!) || (v.get(b)!.tijdMediaanMs ?? 0) - (v.get(a)!.tijdMediaanMs ?? 0));
   if (kandidaten.length === 0) return [];
   const eerste = kandidaten[0];
-  const vaakst = meestVerkeerd(overzicht[eerste].verkeerd)?.toets.toLowerCase();
+  const vaakst = meestVerkeerd(v.get(eerste)!.verkeerd)?.toets.toLowerCase();
   const soort = vaakst ? soortFout(eerste, vaakst) : "ander";
   const spiegel = vaakst && vaakst !== eerste && geleerd.includes(vaakst) && (soort === "spiegel" || soort === "spiegel-en-buur") ? vaakst : undefined;
   return [eerste, spiegel ?? kandidaten[1]].filter((x): x is string => x !== undefined).slice(0, OEFENEN.maxMoeilijk);

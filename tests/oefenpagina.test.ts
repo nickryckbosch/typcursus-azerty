@@ -9,7 +9,6 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { LESSEN } from "../src/content";
 import { geleerdeLetters, maakPlan, moeilijkeLetters, oefenLessen, standaardKeuze, type OefenKeuze } from "../src/logica/oefenen";
-import { leegTotaal } from "../src/logica/metingen";
 import { markeerAfgewerkt, markeerEindeBereikt, nieuweVoortgang, type Voortgang } from "../src/logica/voortgang";
 import { lesScherm } from "../src/schermen/les";
 import { keuzeTitel, oefenScherm } from "../src/schermen/oefenen";
@@ -40,8 +39,11 @@ function gedaanTot(n: number): Voortgang {
   return v;
 }
 
+/** Een oefening waarin de s veel fouten heeft (vaak l in plaats van s) en de andere letters weinig (regel van projectdocument 12). */
 function metMoeilijkeS(v: Voortgang): Voortgang {
-  v.metingenOuder.s = { ...leegTotaal(), aantal: 40, fouten: 10, verkeerd: { l: 8 } };
+  const meting = (aantal: number, fouten: number, verkeerd: Record<string, number> = {}) => ({ aantal, fouten, verkeerd, tijdMediaanMs: 400, tijdMetingen: 20, langePauzes: 0 });
+  const toetsen = Object.fromEntries(["f", "j", "d", "k", "e", "i", "l"].map((x) => [x, meting(40, 1)]));
+  v.metingen.push({ les: 4, blok: "extra", datum: "2026-11-30T10:00:00", posities: 320, meteenJuist: 303, toetsen: { ...toetsen, s: meting(40, 10, { l: 8 }) } });
   return v;
 }
 
@@ -122,7 +124,7 @@ describe("de oefenpagina", () => {
   });
 
   it("met een moeilijke letter: de kaart toont de letters, en de zin van vandaag noemt ze", () => {
-    oefenScherm(maakApp(metMoeilijkeS(gedaanTot(4))) as never, wortel);
+    oefenScherm(maakApp(metMoeilijkeS(gedaanTot(5))) as never, wortel);
     expect(wortel.querySelector(".kies-raster")?.children.length).toBe(3);
     expect([...wortel.querySelectorAll(".kies-moeilijk .chip")].map((c) => c.textContent)).toEqual(["s", "l"]);
     expect(knop(".kies-vandaag").textContent).toContain("de s en de l");

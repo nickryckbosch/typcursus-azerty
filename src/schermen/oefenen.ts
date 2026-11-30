@@ -38,7 +38,7 @@ export function keuzeTitel(keuze: OefenKeuze): string {
 export function oefenScherm(app: App, wortel: HTMLElement): Scherm {
   const open = oefenLessen(app.voortgang, app.lessen);
   const letters = geleerdeLetters(open);
-  const moeilijk = moeilijkeLetters(app.voortgang, letters);
+  const moeilijk = moeilijkeLetters(app.voortgang, letters, open[open.length - 1]?.nieuweToetsen ?? []);
   let keuze = geldigeKeuze(app.voortgang.oefenkeuze, open, app.lessen, moeilijk);
   /** de les die de kaart "Een les" kiest als het kind op de kaart zelf klikt */
   let lesNummer = keuze.les ?? open[open.length - 1]?.id ?? null;

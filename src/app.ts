@@ -88,7 +88,7 @@ export class App {
    */
   naarOefenbeurt(gevraagd: OefenKeuze): void {
     const open = oefenLessen(this.voortgang, this.lessen);
-    const moeilijk = moeilijkeLetters(this.voortgang, geleerdeLetters(open));
+    const moeilijk = moeilijkeLetters(this.voortgang, geleerdeLetters(open), open[open.length - 1]?.nieuweToetsen ?? []);
     const keuze = geldigeKeuze(gevraagd, open, this.lessen, moeilijk);
     const plan = maakPlan(keuze, open, this.lessen, moeilijk);
     if (!plan) return this.naarStart();

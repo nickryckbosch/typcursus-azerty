@@ -37,10 +37,20 @@ export const OEFENEN = {
   standaardMinuten: 10,
   /** "Nog 5 minuten" op het slotscherm */
   nogMinuten: 5,
-  /** een toets kan pas een moeilijke letter zijn als ze minstens zo vaak getypt is */
+  // Moeilijke letters: de regel voor probleemtoetsen van projectdocument 12
+  // (hoofdstuk 5), met de startwaarden van daar. Bij te sturen na de klastest.
+  /** we kijken naar de laatste zoveel oefeningen waarin de toets voorkomt */
+  laatsteOefeningen: 5,
+  /** een toets kan pas een moeilijke letter zijn als ze daarin minstens zo vaak getypt is */
   minAantal: 20,
-  /** ... en als het kind bij minstens dit aandeel van de keren een fout maakte (het spiegelbeeld van de 90%-regel) */
-  minFoutAandeel: 0.1,
+  /** fouten: minstens zoveel keer het eigen gemiddelde foutpercentage over alle geleerde toetsen ... */
+  foutFactor: 2,
+  /** ... met minstens zoveel fouten */
+  minFouten: 3,
+  /** of tijd: de tijdmediaan minstens zoveel keer de eigen mediaan over alle geleerde toetsen ... */
+  tijdFactor: 1.5,
+  /** ... met minstens zoveel tijdmetingen */
+  minTijdMetingen: 10,
   /** hoogstens zoveel moeilijke letters tegelijk */
   maxMoeilijk: 2,
   /** "ging al beter dan vorige keer": alleen als de letter in beide beurten minstens zo vaak kwam */
