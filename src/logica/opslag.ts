@@ -161,6 +161,18 @@ export function zetOm(ruw: unknown): Voortgang {
   if (isObject(ruw.instellingen)) {
     v.instellingen.voorlezen = ruw.instellingen.voorlezen === true;
     v.instellingen.hulpPasNaFout = ruw.instellingen.hulpPasNaFout === true;
+    v.instellingen.verhaalProef = ruw.instellingen.verhaalProef === true;
+  }
+  // Het verhaal (30 november 2026): een veld dat erbij kwam. Oudere gegevens hebben het niet.
+  if (isObject(ruw.verhaal)) {
+    if (Array.isArray(ruw.verhaal.gelezen)) {
+      v.verhaal.gelezen = [...new Set(ruw.verhaal.gelezen.filter((n): n is number => Number.isInteger(n)))];
+    }
+    if (isObject(ruw.verhaal.machines)) {
+      for (const [id, niveau] of Object.entries(ruw.verhaal.machines)) {
+        if (niveau === 1 || niveau === 2 || niveau === 3) v.verhaal.machines[id] = niveau;
+      }
+    }
   }
   if (ruw.toetsenbord === "ok" || ruw.toetsenbord === "fout") v.toetsenbord = ruw.toetsenbord;
   v.allesOpen = ruw.allesOpen === true;

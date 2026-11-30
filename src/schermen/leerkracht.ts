@@ -190,6 +190,22 @@ export function leerkrachtScherm(app: App, wortel: HTMLElement): Scherm {
     t(v.instellingen.hulpPasNaFout ? "leerkracht.hulpAltijdKnop" : "leerkracht.hulpNaFoutKnop"),
   );
 
+  // De proef van het verhaal (projectdocument 39): uit tot de leerkracht ze aanzet.
+  const verhaalKnop = el(
+    "button",
+    {
+      class: "knop",
+      type: "button",
+      "aria-pressed": String(v.instellingen.verhaalProef),
+      onclick: () => {
+        v.instellingen.verhaalProef = !v.instellingen.verhaalProef;
+        app.bewaar();
+        app.naarLeerkracht();
+      },
+    },
+    t(v.instellingen.verhaalProef ? "leerkracht.verhaalUit" : "leerkracht.verhaalAan"),
+  );
+
   const bevestig = el("input", { type: "text", id: "wis-bevestig", autocomplete: "off", class: "invoer" });
   const wisMelding = el("p", { "aria-live": "polite" });
   const wisKnop = el(
@@ -265,6 +281,14 @@ export function leerkrachtScherm(app: App, wortel: HTMLElement): Scherm {
           hulpKnop,
         ),
         el("section", {}, el("h2", {}, t("leerkracht.testTitel")), el("p", {}, t("leerkracht.testUitleg")), allesOpenKnop),
+        el(
+          "section",
+          { class: "proef-verhaal" },
+          el("h2", {}, t("leerkracht.verhaalTitel")),
+          el("p", {}, t("leerkracht.verhaalUitleg")),
+          el("p", {}, el("strong", {}, t(v.instellingen.verhaalProef ? "leerkracht.verhaalStaatAan" : "leerkracht.verhaalStaatUit"))),
+          verhaalKnop,
+        ),
         el(
           "section",
           { class: "gevaar" },

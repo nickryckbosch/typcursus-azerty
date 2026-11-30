@@ -33,16 +33,28 @@ export function voorleesKnop(app: App, opAan?: () => void): HTMLButtonElement {
   return knop;
 }
 
+/** Waar de knop links in de balk naartoe gaat. Standaard: naar de lessen. */
+export interface Terug {
+  tekst: string;
+  titel: string;
+  actie: () => void;
+}
+
 /** midden: een titel (tekst) of een eigen element (titel met balkjes). */
 export function kop(app: App, midden: string | Node, ...rechts: (Node | null)[]): HTMLElement {
+  return kopMetTerug({ tekst: t("knop.lessen"), titel: t("knop.terugTitel"), actie: () => app.naarStart() }, midden, ...rechts);
+}
+
+/** Dezelfde balk, met een eigen knop links (in een hoofdstuk: terug naar het verhaal). */
+export function kopMetTerug(terug: Terug, midden: string | Node, ...rechts: (Node | null)[]): HTMLElement {
   return el(
     "header",
     { class: "kop" },
     el(
       "button",
-      { class: "knop knop-klein knop-terug", type: "button", title: t("knop.terugTitel"), onclick: () => app.naarStart() },
+      { class: "knop knop-klein knop-terug", type: "button", title: terug.titel, onclick: terug.actie },
       svg("svg", { class: "icoon", viewBox: "0 0 24 24", width: 18, height: 18, "aria-hidden": "true" }, svg("path", { d: "M15 18l-6-6 6-6" })),
-      t("knop.lessen"),
+      terug.tekst,
     ),
     el("div", { class: "kop-midden" }, typeof midden === "string" ? el("h1", { class: "kop-titel" }, midden) : midden),
     el("div", { class: "kop-rechts" }, ...rechts),

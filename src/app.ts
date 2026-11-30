@@ -1,11 +1,12 @@
 // De app: houdt de voortgang bij, wisselt tussen schermen en verdeelt de
 // toetsaanslagen. Er is altijd precies een scherm actief.
 
-import { LESSEN, t } from "./content";
-import type { Les } from "./content/types";
+import { LESSEN, VERHAAL, t } from "./content";
+import type { Hoofdstuk, Les } from "./content/types";
 import { bewaarVoortgang, leesVoortgang } from "./logica/opslag";
 import { verraadtVerkeerdeIndeling } from "./logica/toetsenbordcheck";
 import { teltAlsTeken } from "./logica/typen";
+import { blokkenVan, lesVan, markeerGelezen, staatVan } from "./logica/verhaal";
 import type { Voortgang } from "./logica/voortgang";
 import { el } from "./weergave/dom";
 import { stopVoorlezen, zetVoorlezen } from "./weergave/spraak";
@@ -13,13 +14,15 @@ import { startScherm } from "./schermen/start";
 import { lesScherm } from "./schermen/les";
 import { oefenbordScherm } from "./schermen/oefenbord";
 import { leerkrachtScherm } from "./schermen/leerkracht";
+import { verhaalScherm } from "./schermen/verhaal";
 
 export interface Scherm {
   opToets?(e: KeyboardEvent): void;
   opruimen?(): void;
 }
 
-type SchermNaam = "start" | "les" | "oefenbord" | "leerkracht";
+// "hoofdstuk": een hoofdstuk van het verhaal, in het lesscherm (de strip en de machine).
+type SchermNaam = "start" | "les" | "oefenbord" | "leerkracht" | "verhaal" | "hoofdstuk";
 
 export class App {
   voortgang: Voortgang = leesVoortgang();
@@ -29,6 +32,8 @@ export class App {
   private readonly hoofdletterMelding: HTMLElement;
   private scherm: Scherm | null = null;
   private schermNaam: SchermNaam = "start";
+  /** het hoofdstuk dat open is (voor Esc: terug naar het verhaal, bij dat hoofdstuk) */
+  private hoofdstukNu: number | undefined;
 
   constructor(wortel: HTMLElement) {
     this.hoofdletterMelding = el("div", { class: "melding melding-hoofdletters", role: "alert", hidden: true }, t("melding.hoofdletters"));
@@ -71,6 +76,38 @@ export class App {
     this.toon("leerkracht", (w) => leerkrachtScherm(this, w));
   }
 
+  /** Het verhaaloverzicht (proef, projectdocument 39, V7). Met een nummer: dat hoofdstuk is gekozen. */
+  naarVerhaal(hoofdstuk?: number): void {
+    this.toon("verhaal", (w) => verhaalScherm(this, w, hoofdstuk));
+  }
+
+  /**
+   * Lees een hoofdstuk: de stroken van de strip en, als er een is, de machine.
+   * Het lesscherm tekent het, met de letters van de les waarna het hoofdstuk
+   * opengaat. Er telt niets mee voor de lessen.
+   */
+  naarHoofdstuk(hoofdstuk: Hoofdstuk, blok = 0): void {
+    const blokken = blokkenVan(hoofdstuk, VERHAAL, this.lessen);
+    if (blokken.length === 0) return this.naarVerhaal(hoofdstuk.id);
+    this.hoofdstukNu = hoofdstuk.id;
+    this.toon("hoofdstuk", (w) =>
+      lesScherm(this, lesVan(hoofdstuk, this.lessen), w, {
+        startBlok: blok,
+        verhaal: {
+          hoofdstuk,
+          blokken,
+          opGelezen: () => {
+            markeerGelezen(this.voortgang, hoofdstuk.id);
+            this.bewaar();
+          },
+          terug: () => this.naarVerhaal(hoofdstuk.id),
+          // Is er nog een nieuw hoofdstuk, dan staat dat klaar; anders het hoofdstuk dat het kind net las.
+          einde: () => this.naarVerhaal(VERHAAL.hoofdstukken.some((h) => staatVan(h, this.voortgang) === "nieuw") ? undefined : hoofdstuk.id),
+        },
+      }),
+    );
+  }
+
   private toon(naam: SchermNaam, maak: (wortel: HTMLElement) => Scherm): void {
     this.scherm?.opruimen?.();
     stopVoorlezen();
@@ -100,7 +137,9 @@ export class App {
     }
     if (e.key === "Escape" && this.schermNaam !== "start") {
       e.preventDefault();
-      this.naarStart();
+      // Uit een hoofdstuk ga je terug naar het verhaal, niet naar de lessen.
+      if (this.schermNaam === "hoofdstuk") this.naarVerhaal(this.hoofdstukNu);
+      else this.naarStart();
       return;
     }
 
@@ -120,7 +159,7 @@ export class App {
       // aangeklikt met de muis) mag geen spatie of Enter opslokken. Een spatie is
       // dan een getypt teken; een Enter ook, tenzij het kind bewust met Tab naar
       // die knop ging.
-      const typscherm = this.schermNaam === "les" || this.schermNaam === "oefenbord";
+      const typscherm = this.schermNaam === "les" || this.schermNaam === "oefenbord" || this.schermNaam === "hoofdstuk";
       const kopKnop = actief.closest(".kop") !== null;
       const bewustGekozen = e.key === "Enter" && actief.matches(":focus-visible");
       if (!typscherm || !kopKnop || bewustGekozen) return;
@@ -133,7 +172,7 @@ export class App {
     }
 
     // Tijdens het typen: geen scrollen bij spatie, geen snelzoeken van Chrome.
-    if ((this.schermNaam === "les" || this.schermNaam === "oefenbord") && (teltAlsTeken(e) || e.key === "Enter")) {
+    if ((this.schermNaam === "les" || this.schermNaam === "oefenbord" || this.schermNaam === "hoofdstuk") && (teltAlsTeken(e) || e.key === "Enter")) {
       e.preventDefault();
     }
     this.scherm?.opToets?.(e);

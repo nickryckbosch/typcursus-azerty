@@ -5,11 +5,12 @@
 // toevoegen is daar een stukje tekst, geen code.
 
 import type { App, Scherm } from "../app";
-import { DELEN, t, type TekstSleutel } from "../content";
+import { DELEN, VERHAAL, t, type TekstSleutel } from "../content";
 import type { Deel, Les } from "../content/types";
 import { isBeschikbaar } from "../blokken";
 import { heeftExtraOefenen } from "../logica/extraoefenen";
 import { kleurVanVinger, toetsVoorTeken } from "../logica/indeling";
+import { staatVan } from "../logica/verhaal";
 import { isExtraOpen, isLesOpen, legeLesVoortgang, lesAanDeBeurt } from "../logica/voortgang";
 import { el, svg } from "../weergave/dom";
 import { samen, slotje, sterIcoon, vinkje } from "../weergave/figuren";
@@ -180,6 +181,26 @@ export function startScherm(app: App, wortel: HTMLElement): Scherm {
   }
   if (startDeel) kiesDeel(startDeel);
 
+  // ---------- Lessen of Verhaal (proef, projectdocument 39, V6) ----------
+  // Alleen als de leerkracht de proef aanzette. De volgorde is afgesproken:
+  // Lessen, Verhaal, en later Spelletjes rechts ernaast (Nick, 30 november 2026).
+
+  function modusTabs(): HTMLElement | null {
+    if (!app.voortgang.instellingen.verhaalProef) return null;
+    const nieuw = VERHAAL.hoofdstukken.some((h) => staatVan(h, app.voortgang) === "nieuw");
+    return el(
+      "nav",
+      { class: "modus-tabs", "aria-label": t("start.tabs") },
+      el("button", { class: "modus-tab", type: "button", "aria-current": "page" }, t("start.tabLessen")),
+      el(
+        "button",
+        { class: "modus-tab", type: "button", onclick: () => app.naarVerhaal() },
+        t("start.tabVerhaal"),
+        nieuw ? el("span", { class: "merkje-nieuw" }, t("verhaal.nieuw")) : null,
+      ),
+    );
+  }
+
   // ---------- Fien en Jef met een tekstballon ----------
 
   const begroeting = !beurt
@@ -224,6 +245,7 @@ export function startScherm(app: App, wortel: HTMLElement): Scherm {
         el(
           "div",
           { class: "start-kolom" },
+          modusTabs(),
           verderKaart(),
           el(
             "section",

@@ -6,6 +6,9 @@
 const TITELPRENTEN = import.meta.glob("../beelden/titelprenten/*.{png,webp,jpg}", { eager: true, import: "default" }) as Record<string, string>;
 const STRIPPRENTEN = import.meta.glob("../beelden/strip/*.{png,webp,jpg}", { eager: true, import: "default" }) as Record<string, string>;
 
+const OMSLAGEN = import.meta.glob("../beelden/verhaal/*.{png,webp,jpg}", { eager: true, import: "default" }) as Record<string, string>;
+const MACHINES = import.meta.glob("../beelden/machines/*.{png,webp,jpg}", { eager: true, import: "default" }) as Record<string, string>;
+
 function zoek(lijst: Record<string, string>, map: string, naam: string | undefined): string | undefined {
   if (!naam) return undefined;
   for (const ext of ["webp", "png", "jpg"]) {
@@ -34,4 +37,20 @@ export function titelprent(naam: string | undefined, alt: string): HTMLImageElem
 export function stripprent(naam: string | undefined, alt: string): HTMLImageElement | undefined {
   const bron = zoek(STRIPPRENTEN, "strip", naam);
   return bron ? beeld(bron, alt, "strip-beeld") : undefined;
+}
+
+/** De omslag van een hoofdstuk op het verhaaloverzicht, of undefined als er (nog) geen is. */
+export function omslagprent(naam: string | undefined, alt: string): HTMLImageElement | undefined {
+  const bron = zoek(OMSLAGEN, "verhaal", naam);
+  return bron ? beeld(bron, alt, "omslag-beeld") : undefined;
+}
+
+/**
+ * De prent van een machine, in kleur. Zolang de machine slaapt, maakt de app ze
+ * grijs (CSS): er is dus maar een prent per machine nodig, en grijs en kleur
+ * passen altijd precies op elkaar.
+ */
+export function machineprent(naam: string | undefined, alt: string): HTMLImageElement | undefined {
+  const bron = zoek(MACHINES, "machines", naam);
+  return bron ? beeld(bron, alt, "machine-beeld") : undefined;
 }

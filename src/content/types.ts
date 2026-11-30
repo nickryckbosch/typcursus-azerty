@@ -50,6 +50,12 @@ export interface StripBallon {
 export interface StripPrent {
   /** de naam van het bestand in src/beelden/strip/ (zonder extensie); leeg: een leeg stripvak */
   prent?: string;
+  /**
+   * Het wek-vak (projectdocument 39, V9): deze prent toont een machine uit het
+   * verhaal (de id uit verhaal.json), in grijs zolang ze slaapt en in kleur als
+   * het kind ze wakker typte. De knop "Wek de machine" staat erin.
+   */
+  machine?: string;
   /** wat er op de prent te zien is, voor wie de prent niet ziet (alt-tekst) */
   beschrijving: string;
   /** een korte vertelzin in een lichtgeel kader linksboven */
@@ -65,6 +71,17 @@ export interface StripPrent {
 export interface StripBlok extends BlokBasis {
   type: "strip";
   prenten: StripPrent[];
+}
+
+/**
+ * Een machine wakker typen (projectdocument 31, R10 en R11; projectdocument 39, V9):
+ * het kind kiest hoe moeilijk, typt woorden, en elke fout kost een tandje van de veer.
+ * Alleen in het verhaal, nooit in een les.
+ */
+export interface MachineBlok extends BlokBasis {
+  type: "machine";
+  /** de id van de machine in verhaal.json */
+  machine: string;
 }
 
 export interface ToetsenbordcheckBlok extends BlokBasis {
@@ -194,6 +211,7 @@ export interface TikBlok extends BlokBasis {
 export type Blok =
   | IntroBlok
   | StripBlok
+  | MachineBlok
   | ToetsenbordcheckBlok
   | ZoekToetsBlok
   | ReeksBlok
@@ -235,4 +253,43 @@ export interface Deel {
   titel: string;
   /** de nummers (id) van de lessen in dit deel, in volgorde */
   lessen: number[];
+}
+
+/** Een machine uit de stad die het kind wakker typt. De zinnen staan hier, zodat elke machine haar eigen woorden heeft. */
+export interface VerhaalMachine {
+  id: string;
+  /** met het lidwoord: "De speurhond" */
+  naam: string;
+  /** de naam van het bestand in src/beelden/machines/ (zonder extensie), in kleur; grijs maakt de app */
+  prent: string;
+  stil: string;
+  vraag: string;
+  slaapt: string;
+  wakker: string;
+  uitleg: string;
+  stukje: string;
+  slot: string;
+  verloren: string;
+}
+
+/** Een hoofdstuk van de strip (projectdocument 39, V7 en V8). */
+export interface Hoofdstuk {
+  id: number;
+  titel: string;
+  /** een zin op het verhaaloverzicht */
+  zin?: string;
+  /** de naam van het bestand in src/beelden/verhaal/ (zonder extensie) */
+  omslag?: string;
+  /** het hoofdstuk gaat open als deze les tot het einde gedaan is */
+  naLes: number;
+  /** de stroken zijn de strip-blokken van deze les (hoofdstuk 1 is de strook van les 0) */
+  uitLes?: number;
+  /** de id van de machine van dit hoofdstuk; een machine die nog niet in verhaal.json staat, is alleen een merkteken */
+  machine?: string;
+  stroken?: { prenten: StripPrent[] }[];
+}
+
+export interface Verhaal {
+  hoofdstukken: Hoofdstuk[];
+  machines: VerhaalMachine[];
 }

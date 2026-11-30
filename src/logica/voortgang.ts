@@ -38,6 +38,13 @@ export interface LesVoortgang {
   eindeBereikt: boolean;
 }
 
+export interface VerhaalVoortgang {
+  /** de nummers van de hoofdstukken die het kind tot het einde las */
+  gelezen: number[];
+  /** per machine (de id uit verhaal.json): het hoogste niveau waarop het kind ze wekte, 1 tot 3 */
+  machines: Record<string, number>;
+}
+
 export type ToetsenbordStatus = "ok" | "fout" | "onbekend";
 
 export interface Voortgang extends MetingenOpslag, TijdenOpslag {
@@ -52,7 +59,15 @@ export interface Voortgang extends MetingenOpslag, TijdenOpslag {
      * afbouwen zonder dat er code terug moet komen.
      */
     hulpPasNaFout: boolean;
+    /**
+     * De proef van de verhaalmodus (projectdocument 39, V7 tot V9). Uit
+     * (standaard): de klas ziet er niets van. Aan: op het startscherm staat het
+     * tabblad Verhaal. De schakelaar staat op het leerkrachtscherm.
+     */
+    verhaalProef: boolean;
   };
+  /** Het verhaal: welke hoofdstukken gelezen zijn en welke machines wakker zijn. */
+  verhaal: VerhaalVoortgang;
   toetsenbord: ToetsenbordStatus;
   /** leerkracht heeft alle lessen opengezet (om te testen) */
   allesOpen: boolean;
@@ -65,7 +80,8 @@ export function nieuweVoortgang(): Voortgang {
     metingen: [],
     metingenOuder: {},
     tijden: [],
-    instellingen: { voorlezen: false, hulpPasNaFout: false },
+    instellingen: { voorlezen: false, hulpPasNaFout: false, verhaalProef: false },
+    verhaal: { gelezen: [], machines: {} },
     toetsenbord: "onbekend",
     allesOpen: false,
   };

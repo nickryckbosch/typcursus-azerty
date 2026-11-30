@@ -731,3 +731,27 @@ Opdracht: `docs/opdrachten/2026-11-30-titelprent-en-strook-les0.md`. De redeneri
 - **De drie prenten:** gemaakt in het ChatGPT-project "Fien en Jef - tekenwerk" (chat "Decorblad ontwerpen"), met het modelblad, het familieblad en het decorblad van het dorp als referentie, en nagekeken op de stijl (T11). In de app staan verkleinde kopieën van 720 x 720 (`src/beelden/strip/`), overgenomen via het scherm; de originelen van 1254 x 1254 staan in die chat en bij de downloads van Nick. Bij het definitieve tekenwerk vervangen we ze door de originelen.
 - **Nagekeken:** de tests slagen; schermafbeeldingen op 1366 x 768 en op een lager venster van de strook, de intro van les 0, 1, 2, 4 en 5. Niet getest op een echte Chromebook.
 - **Waarop steunt dit? Eigen keuze (Nick)**, met voor de plaats van het verhaal (rond de les, niet tijdens het typen) het onderzoek naar afleidende details in deel 1 van de stijlgids.
+
+## 22. Een werkende proef van de verhaalmodus, achter een schakelaar (30 november 2026)
+
+Opdracht: `docs/opdrachten/2026-11-30-proef-verhaalmodus.md`. De redenering staat in projectdocument 39 (V6 tot V9) en 40. Gebouwd door de projectchat (Fable), met het akkoord van Nick.
+
+- **Een proef in de app, niet ernaast.** Voor: het typen, het toetsenbord, de handen en de strook bestaan al, dus er is weinig dubbel werk, en Nick ziet het zoals een kind het ziet. Tegen: er komt code in de app die de klas nog niet mag zien. Daarom de schakelaar.
+- **De schakelaar staat standaard uit** (`instellingen.verhaalProef`, leerkrachtscherm). Uit: op het startscherm staat niets van het verhaal en er is geen andere weg naartoe. `tests/verhaal-scherm.test.ts` kijkt dat na. De schakelaar geldt per toestel, zoals alle voortgang.
+- **De volgorde van de tabbladen: Lessen, Verhaal, later Spelletjes** (beslist door Nick). In de proef staan er twee: een knop zonder scherm erachter tonen we niet.
+- **De machines horen bij het verhaal, niet bij de spelletjes** (beslist door Nick). Dit stelt R9 in projectdocument 31 bij. Een machine staat in haar hoofdstuk, in het wek-vak van de laatste strook.
+- **Het verhaal telt niet mee voor de lessen.** Een hoofdstuk gebruikt het lesscherm (dezelfde bovenbalk, hetzelfde toetsenbord), maar verandert niets aan "bezig bij", de sterren of de tijd per les. Alleen de metingen per toets tellen mee (blok "machine"), zoals bij extra oefenen.
+- **Een hoofdstuk gaat open als zijn les een keer tot het einde gedaan is** (dezelfde regel als "Extra oefenen"). Een hoofdstuk zonder prenten staat er als "komt later". "Alle lessen openzetten" zet ook de hoofdstukken open.
+- **Hoofdstuk 1 is de strook van les 0:** het hoofdstuk verwijst naar de les (`uitLes`), de prenten en teksten staan maar op een plaats.
+- **Hoe moeilijk: een, twee of drie tandwielen** (idee van Nick), met de naam erbij (makkelijk, gewoon, moeilijk). Het tandwiel is het merkteken van de stad (projectdocument 31, R2). Op het verhaaloverzicht tonen drie tandwielen hoe moeilijk het kind de machine al wekte, zoals de sterren bij een les.
+- **Het kind kiest zelf, en er start niets vanzelf (K28).** De focus komt pas na 0,7 seconde op een kaart of knop, zodat een Enter van het vorige scherm niets kiest.
+- **Geen klok; juist typen telt (K14).** Een juist woord geeft een noot en brengt wat kleur terug in de prent. Een fout kost een tandje van de veer; een letter kost hoogstens een tandje, hoe vaak het kind er ook naast typt (zelfde regel als de nauwkeurigheid: een fout per positie). Een spatie voor de eerste letter van een woord is geen fout.
+- **De getallen** (8 woorden; 6, 4 en 3 tandjes; woorden van 2 tot 4, 3 tot 5 en 4 tot 7 letters) staan op een plaats (`NIVEAUS` in `src/logica/verhaal.ts`). Ze zijn een eerste voorstel om uit te proberen, geen beslissing.
+- **De woorden** komen uit de woordenlijsten van de lessen tot en met de les van het hoofdstuk, alleen met geleerde letters. Nooit twee keer hetzelfde woord na elkaar.
+- **Moeilijk is zonder schermtoetsenbord** en zonder hulpzin: het kind typt uit het hoofd.
+- **Veer afgelopen:** de machine slaapt verder en het kind mag meteen opnieuw. Wat het al had (een machine die wakker is, een hoger niveau) gaat nooit verloren.
+- **Een prent per machine, in kleur.** Grijs maakt de app (CSS). Zo passen grijs en kleur altijd precies op elkaar en is er maar een prent te tekenen.
+- **Er beweegt niets (K16):** na een woord verandert alleen de stand. Geen geluid in de proef.
+- **Nagekeken:** de tests slagen (225); de hele weg gelopen in de gebouwde app (schakelaar uit en aan, overzicht, strook, wek-vak, de drie niveaus, winnen, verliezen, Esc) op 1366 x 768 en op een lager venster, zonder fouten in de console. Niet getest op een echte Chromebook en niet met kinderen.
+- **Waarop steunt dit? Eigen keuze (Nick en de projectchat)**, binnen de afspraken die er al waren: het verhaal rond de les en niet erin (projectdocument 39, V1, met het onderzoek naar afleidende details), juist voor snel (K14), eerst lezen dan starten (K28), niets dat beweegt (K16). Voor de drie niveaus, de veer en de getallen is er geen onderzoek gezocht: dat is ontwerp.
+- **Wat ons van mening zou doen veranderen:** kinderen die het verhaal kiezen in plaats van de les (dan moet het na de les komen, niet ernaast); kinderen die de veer als straf ervaren of afhaken na "veer afgelopen"; of een niveau dat te makkelijk of te moeilijk blijkt (dan passen we de getallen aan).

@@ -12,6 +12,7 @@ import { tik } from "./tik";
 import { toetsenjacht } from "./toetsenjacht";
 import { eindoefening } from "./eindoefening";
 import { intro } from "./intro";
+import { machine } from "./machine";
 import { reeks } from "./reeks";
 import { strip } from "./strip";
 import { toetsenbordcheck } from "./toetsenbordcheck";
@@ -20,6 +21,7 @@ import { zoekToets } from "./zoektoets";
 const BLOKKEN: Partial<Record<Blok["type"], BlokFunctie<never>>> = {
   intro,
   strip,
+  machine,
   houding,
   toetsenjacht,
   bultjes,

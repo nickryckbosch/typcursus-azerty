@@ -146,6 +146,19 @@ Wil je een les bekijken zonder de vorige te doen: leerkrachtscherm (Ctrl + Shift
 - [ ] Sluit het tabblad en open de link opnieuw: is de voortgang bewaard?
 - [ ] Stop midden in les 1 (knop "Lessen") en open de les opnieuw: vraagt de app of je wil verdergaan?
 
+## De proef van het verhaal (alleen voor de leerkracht)
+
+- [ ] **Schakelaar uit (standaard):** staat er op het startscherm niets van het verhaal?
+- [ ] Zet op het leerkrachtscherm (Ctrl + Shift + L), onderaan, de proef aan, en zet ook "Alle lessen openzetten" aan. Staan er op het startscherm twee tabbladen, Lessen en Verhaal?
+- [ ] **Het verhaal:** zie je de weg met zeven omslagen, het gekozen hoofdstuk en het lied? Kies je met de pijltjes een ander hoofdstuk? Leest Enter de strip?
+- [ ] **Hoofdstuk 3:** staat de speurhond grijs in het wek-vak? Gaat "Wek de machine" naar "Hoe moeilijk wil je het?", zonder dat er iets vanzelf start?
+- [ ] **Wekken:** komt er per juist woord een noot bij en wat kleur in de prent? Kost een fout een tandje, en een tweede fout op dezelfde letter niet? Is er nergens een klok?
+- [ ] **Veer afgelopen** (typ expres fout): mag je opnieuw proberen, en blijft wat je al had?
+- [ ] **Wakker:** staat de machine in kleur, in het slot, in de strook en op het overzicht? Telt het lied een stukje meer?
+- [ ] **Moeilijk:** is het schermtoetsenbord weg?
+- [ ] **Na het verhaal:** is er aan de lessen niets veranderd (geen "Je was al bezig", dezelfde sterren)?
+- [ ] Zet de proef weer uit: is het tabblad weg?
+
 ## Met kinderen (als dat al kan)
 
 - [ ] Begrijpen ze zonder uitleg wat ze moeten doen?
