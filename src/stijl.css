@@ -3144,3 +3144,708 @@ html.als-dia #app {
 .strip-ballon-rechts::after {
   right: 1.5em;
 }
+
+/* ---------- Het verhaal (proef; projectdocument 39, V6 tot V9) ----------
+   Een scherm naast de lessen: de weg naar de stad met een omslag per hoofdstuk,
+   het gekozen hoofdstuk en het lied van de stad. Rustig: er beweegt niets, en
+   de kleuren van het verhaal (albumpapier, zwarte kaders) blijven binnen de
+   prenten en het paneel. De knoppen zijn de gewone knoppen van de app. */
+
+/* Startscherm: Lessen | Verhaal (alleen als de leerkracht de proef aanzette). */
+.modus-tabs {
+  display: flex;
+  gap: 8px;
+}
+
+.modus-tab {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  min-height: clamp(36px, calc(5.8 * var(--vh)), 46px);
+  padding: 0 20px;
+  border: 1px solid var(--rand-knop);
+  border-radius: 14px;
+  background: #f8f5f0;
+  color: var(--tekst);
+  font-family: var(--kop);
+  font-size: 17px;
+  font-weight: 800;
+  cursor: pointer;
+}
+
+.modus-tab[aria-current="page"] {
+  border: 2px solid var(--accent);
+  background: var(--vlak);
+  cursor: default;
+}
+
+.modus-tab:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+
+.merkje-nieuw {
+  display: inline-block;
+  padding: 1px 9px;
+  border: 1px solid #e5c64a;
+  border-radius: 999px;
+  background: #fff3bf;
+  color: #6b4e00;
+  font-family: var(--kop);
+  font-size: 12px;
+  font-weight: 800;
+  line-height: 1.5;
+}
+
+.tandwiel-rad {
+  fill: currentColor;
+}
+
+.tandwiel-as {
+  fill: var(--vlak);
+}
+
+.tandwielen {
+  display: inline-flex;
+  gap: 3px;
+  color: var(--tekst);
+}
+
+.scherm-verhaal {
+  height: calc(100 * var(--vh));
+  overflow: hidden;
+  max-width: 1366px;
+  margin: 0 auto;
+  padding: clamp(8px, calc(2 * var(--vh)), 18px) clamp(14px, calc(3.5 * var(--vw)), 48px) clamp(8px, calc(2 * var(--vh)), 16px);
+  display: flex;
+  flex-direction: column;
+  gap: clamp(6px, calc(1.6 * var(--vh)), 14px);
+}
+
+.verhaal-kaart {
+  flex: 1;
+  min-height: 0;
+  overflow: auto;
+  padding: clamp(12px, calc(3.4 * var(--vh)), 28px) clamp(18px, calc(2.8 * var(--vw)), 38px);
+  display: flex;
+  flex-direction: column;
+  gap: clamp(8px, calc(2.2 * var(--vh)), 18px);
+}
+
+.verhaal-weg-titel {
+  font-size: 20px;
+}
+
+.weg {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: clamp(12px, calc(1.6 * var(--vw)), 22px);
+}
+
+.weg-knop {
+  width: 100%;
+  padding: 0;
+  border: 0;
+  background: none;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 5px;
+  color: var(--tekst);
+  font-family: var(--kop);
+  text-align: left;
+  cursor: pointer;
+}
+
+.weg-omslag {
+  position: relative;
+  display: block;
+  width: 100%;
+  aspect-ratio: 3 / 2;
+  box-sizing: border-box;
+  border: 2px solid #1f1f1f;
+  border-radius: 3px;
+  background: #ece3cc;
+  margin-bottom: 4px;
+}
+
+.weg-omslag.is-leeg {
+  background: #eee9df;
+  border-color: #b9b1a2;
+}
+
+.omslag-beeld {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* de stippellijn van de weg, tussen twee omslagen */
+.weg-stap + .weg-stap .weg-omslag::before {
+  content: "";
+  position: absolute;
+  right: calc(100% + 4px);
+  top: 50%;
+  width: clamp(6px, calc(1.6 * var(--vw) - 6px), 16px);
+  border-top: 3px dotted #cbbf9f;
+}
+
+.weg-knop[aria-pressed="true"] .weg-omslag {
+  outline: 3px solid var(--accent);
+  outline-offset: 3px;
+}
+
+.weg-knop:focus-visible {
+  outline: none;
+}
+
+.weg-knop:focus-visible .weg-omslag {
+  outline: 3px solid var(--accent-donker);
+  outline-offset: 3px;
+}
+
+/* het tandwiel: in dit hoofdstuk staat een machine */
+.weg-machine {
+  position: absolute;
+  right: -9px;
+  bottom: -9px;
+  width: 34px;
+  height: 34px;
+  border: 2px solid #1f1f1f;
+  border-radius: 50%;
+  background: var(--vlak);
+  display: grid;
+  place-items: center;
+  color: #8b8b8b;
+}
+
+.weg-machine.is-wakker {
+  color: var(--tekst);
+}
+
+.weg-omslag.is-leeg .weg-machine {
+  border-color: #b9b1a2;
+  color: #b9b1a2;
+}
+
+.weg-titel {
+  font-size: 14px;
+  font-weight: 800;
+  line-height: 1.25;
+  min-height: 2.5em;
+}
+
+.weg-staat {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  min-height: 22px;
+  color: var(--zacht);
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.weg-staat.is-gelezen {
+  color: #1e7a4a;
+}
+
+.weg-staat .vinkje {
+  stroke: currentColor;
+}
+
+/* het gekozen hoofdstuk, op albumpapier */
+.hoofdstuk-paneel {
+  flex: none;
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: clamp(16px, calc(2 * var(--vw)), 28px);
+  padding: clamp(12px, calc(2.8 * var(--vh)), 22px) clamp(14px, calc(1.8 * var(--vw)), 24px);
+  border: 1px solid #e2d6b8;
+  border-radius: 18px;
+  background: #f5eedd;
+}
+
+.paneel-prent {
+  width: clamp(200px, calc(21 * var(--vw)), 288px);
+  aspect-ratio: 3 / 2;
+  box-sizing: border-box;
+  border: 2px solid #1f1f1f;
+  border-radius: 3px;
+  overflow: hidden;
+  background: #ece3cc;
+  display: grid;
+  place-items: center;
+  color: #a39b8c;
+}
+
+.paneel-prent.is-leeg {
+  background: #eee9df;
+  border-color: #b9b1a2;
+}
+
+.paneel-label {
+  margin: 0 0 4px;
+  color: #6b4e00;
+  font-family: var(--kop);
+  font-size: 12.5px;
+  font-weight: 800;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.paneel-tekst h2 {
+  font-size: clamp(24px, calc(4.4 * var(--vh)), 34px);
+  line-height: 1.15;
+}
+
+.paneel-zin {
+  max-width: 26em;
+  margin: 8px 0 0;
+  font-family: var(--lees);
+  font-weight: 400;
+  font-size: clamp(16px, calc(2.5 * var(--vh)), 19px);
+  line-height: 1.4;
+  min-height: 2.8em;
+  text-wrap: pretty;
+}
+
+.knop-lees {
+  margin-top: clamp(8px, calc(1.8 * var(--vh)), 14px);
+}
+
+.machine-kaart {
+  width: clamp(230px, calc(22 * var(--vw)), 300px);
+  box-sizing: border-box;
+  padding: 16px 18px 12px;
+  border: 1px solid var(--rand);
+  border-radius: 16px;
+  background: var(--vlak);
+}
+
+.machine-kaart-boven {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.machine-kaart h3 {
+  font-size: 17px;
+  line-height: 1.25;
+}
+
+.machine-kaart p {
+  margin: 4px 0 0;
+  color: var(--zacht);
+  font-family: var(--lees);
+  font-weight: 400;
+  font-size: 14.5px;
+  line-height: 1.35;
+}
+
+.machine-rond {
+  flex: none;
+  width: 76px;
+  height: 76px;
+  border: 2px solid #1f1f1f;
+  border-radius: 50%;
+  overflow: hidden;
+  background: #ece3cc;
+}
+
+.machine-beeld {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* Een machine die slaapt, is grijs. De prent zelf is altijd in kleur. */
+.machine-kaart.is-slaapt .machine-beeld,
+.wek-vak.is-slaapt .machine-beeld {
+  filter: grayscale(1);
+}
+
+.machine-kaart-onder {
+  display: flex;
+  gap: 6px;
+  margin-top: 12px;
+  padding-top: 10px;
+  border-top: 1px solid var(--rand);
+}
+
+.tandwiel.is-vol {
+  color: var(--tekst);
+}
+
+.tandwiel.is-leeg {
+  color: #d3ccbe;
+}
+
+/* het lied van de stad: een stukje per machine */
+.lied {
+  flex: none;
+  display: grid;
+  grid-template-columns: clamp(150px, calc(15 * var(--vw)), 200px) minmax(0, 1fr) clamp(160px, calc(16 * var(--vw)), 220px);
+  align-items: center;
+  gap: clamp(14px, calc(1.8 * var(--vw)), 24px);
+}
+
+.lied-titel h2 {
+  font-size: 18px;
+}
+
+.lied-titel p {
+  margin: 2px 0 0;
+  color: var(--zacht);
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.lied-balk,
+.meter-vak {
+  box-sizing: border-box;
+  border: 1px solid var(--rand);
+  border-radius: 12px;
+  background: var(--vlak);
+  padding: 4px 10px;
+  display: flex;
+  align-items: center;
+}
+
+.lied-balk {
+  height: clamp(48px, calc(9 * var(--vh)), 72px);
+}
+
+.notenbalk {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.notenlijn {
+  stroke: #aab1c0;
+  stroke-width: 1.4;
+}
+
+.noot {
+  fill: var(--vlak);
+  stroke: #9aa3b5;
+  stroke-width: 1.6;
+  stroke-dasharray: 4 3;
+}
+
+.noot.is-gevuld {
+  fill: var(--tekst);
+  stroke: var(--tekst);
+  stroke-dasharray: none;
+}
+
+.lied-uitleg {
+  margin: 0;
+  color: var(--zacht);
+  font-family: var(--lees);
+  font-weight: 400;
+  font-size: 15px;
+  line-height: 1.4;
+}
+
+/* ---------- Het wek-vak in een strook (V9) ---------- */
+
+/* De achtergrond heeft de kleur van het papier in de machineprent (in kleur en in grijs). */
+.wek-vak {
+  display: flex;
+  flex-direction: column;
+  background: #fad5a2;
+}
+
+.wek-vak.is-slaapt {
+  background: #dadada;
+}
+
+.wek-beeld {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  justify-content: center;
+}
+
+/* De prent van de machine is vierkant, het vak is breder: links en rechts loopt
+   de prent zacht over in de achtergrond, zodat er geen rand te zien is. */
+.wek-vak .machine-beeld {
+  width: auto;
+  height: 100%;
+  aspect-ratio: 1;
+  -webkit-mask-image: linear-gradient(to right, transparent, #000 16%, #000 84%, transparent);
+  mask-image: linear-gradient(to right, transparent, #000 16%, #000 84%, transparent);
+}
+
+.wek-balk {
+  flex: none;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: clamp(6px, 1.6cqh, 12px) clamp(10px, 1.2cqw, 16px);
+  border-top: 2px solid #1f1f1f;
+  background: var(--vlak);
+  text-align: left;
+}
+
+.wek-tekst strong {
+  display: block;
+  font-family: var(--kop);
+  font-size: clamp(15px, 3.2cqh, 20px);
+  font-weight: 800;
+}
+
+.wek-tekst span {
+  font-family: var(--lees);
+  font-weight: 400;
+  font-size: clamp(13px, 2.7cqh, 17px);
+}
+
+.wek-balk .knop {
+  flex: none;
+}
+
+/* ---------- Een machine wakker typen (V9) ---------- */
+
+.podium .blok.machine-blok {
+  flex-direction: row;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(18px, 4cqw, 52px);
+  padding: clamp(8px, 4cqh, 30px) clamp(14px, 3cqw, 40px);
+  text-align: left;
+  overflow: hidden;
+}
+
+.machine-links {
+  flex: none;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: clamp(6px, 2cqh, 12px);
+}
+
+.machine-prent {
+  margin: 0;
+  height: min(360px, 74cqh);
+  aspect-ratio: 1;
+  box-sizing: border-box;
+  border: 2px solid #1f1f1f;
+  border-radius: 3px;
+  overflow: hidden;
+  background: #ece3cc;
+}
+
+/* --grijs: 1 = ze slaapt (helemaal grijs), 0 = wakker (in kleur). Elk juist woord
+   brengt wat kleur terug: de stand verandert, er beweegt niets. */
+.machine-prent .machine-beeld {
+  filter: grayscale(var(--grijs, 0));
+}
+
+.machine-onderschrift {
+  margin: 0;
+  padding: 3px 14px;
+  border: 2px solid #1f1f1f;
+  background: #fff3bf;
+  font-family: var(--lees);
+  font-size: clamp(13px, 3cqh, 17px);
+}
+
+.machine-rechts {
+  flex: 1;
+  min-width: 0;
+  max-width: 740px;
+  display: flex;
+  flex-direction: column;
+  gap: clamp(6px, 2.6cqh, 16px);
+}
+
+.machine-vraag {
+  font-size: clamp(20px, 5.4cqh, 32px);
+}
+
+.machine-uitleg {
+  margin: 0;
+  font-family: var(--lees);
+  font-weight: 400;
+  font-size: clamp(14px, 3.4cqh, 20px);
+  line-height: 1.45;
+  text-wrap: pretty;
+}
+
+.niveaus {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(8px, 1.2cqw, 14px);
+}
+
+.niveau-kaart {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: clamp(4px, 1.4cqh, 9px);
+  min-height: clamp(120px, 32cqh, 216px);
+  padding: clamp(8px, 2.6cqh, 16px) clamp(10px, 1.4cqw, 18px);
+  border: 1px solid var(--rand-knop);
+  border-radius: 16px;
+  background: var(--vlak);
+  color: var(--tekst);
+  font-family: var(--kop);
+  text-align: left;
+  cursor: pointer;
+}
+
+.niveau-kaart:hover {
+  background: #faf8f4;
+}
+
+.niveau-kaart:focus {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.niveau-kop {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+}
+
+.niveau-kop strong {
+  font-size: clamp(17px, 4cqh, 22px);
+  font-weight: 800;
+}
+
+/* De Enter-toets staat alleen in de kaart die de focus heeft: die kiest Enter. */
+.niveau-kaart .toets-in-tekst {
+  visibility: hidden;
+  margin: 0;
+  border-bottom-width: 3px;
+  font-size: 12.5px;
+}
+
+.niveau-kaart:focus .toets-in-tekst {
+  visibility: visible;
+}
+
+.niveau-uitleg {
+  font-family: var(--lees);
+  font-weight: 400;
+  font-size: clamp(13px, 3cqh, 16px);
+  line-height: 1.4;
+}
+
+.niveau-gewekt {
+  margin-top: auto;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  color: #1e7a4a;
+  font-size: 13px;
+  font-weight: 800;
+}
+
+.niveau-gewekt .vinkje {
+  stroke: currentColor;
+}
+
+.machine-wek .machine-rechts {
+  align-items: center;
+  text-align: center;
+}
+
+.wek-niveau {
+  align-self: flex-end;
+  margin: 0;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--zacht);
+  font-family: var(--kop);
+  font-size: 14px;
+  font-weight: 800;
+}
+
+.wek-niveau .tandwielen {
+  color: var(--zacht);
+}
+
+.wek-meters {
+  width: 100%;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: end;
+  gap: clamp(12px, 2cqw, 26px);
+  margin-top: clamp(2px, 2cqh, 14px);
+}
+
+.meter-kop {
+  margin: 0 0 5px;
+  color: var(--zacht);
+  font-family: var(--kop);
+  font-size: clamp(12px, 3.2cqh, 14.5px);
+  font-weight: 600;
+  text-align: left;
+}
+
+.meter-kop strong {
+  color: var(--tekst);
+  font-weight: 800;
+}
+
+.meter-vak {
+  height: clamp(40px, 15cqh, 72px);
+}
+
+.veer {
+  display: flex;
+  gap: 6px;
+}
+
+.tandje {
+  box-sizing: border-box;
+  width: clamp(14px, 1.7cqw, 22px);
+  height: clamp(20px, 8cqh, 32px);
+  border-radius: 5px;
+  background: var(--zacht);
+}
+
+.tandje.is-weg {
+  border: 2px dashed #aab1c0;
+  background: none;
+}
+
+/* het slot: de machine naast Fien en Jef, met haar stukje van het lied eronder */
+.machine-slot {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: clamp(6px, 1.6cqh, 12px);
+}
+
+.machine-slot .machine-prent {
+  height: min(260px, 36cqh);
+}
+
+.slot-stukje {
+  width: clamp(200px, 22cqw, 280px);
+}
+
+.slot-stukje .meter-kop {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.slot-stukje .meter-vak {
+  height: clamp(36px, 8cqh, 56px);
+}

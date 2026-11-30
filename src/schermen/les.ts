@@ -4,7 +4,7 @@
 
 import type { App, Scherm } from "../app";
 import { t } from "../content";
-import type { Blok, Les, ZoekToetsBlok } from "../content/types";
+import type { Blok, Hoofdstuk, Les, ZoekToetsBlok } from "../content/types";
 import { blokFunctie, titelVan } from "../blokken";
 import { slotscherm } from "../blokken/oefenscherm";
 import { maakExtraRegels } from "../logica/extraoefenen";
@@ -17,7 +17,7 @@ import { vraagIndelingOp } from "../logica/toetsenbordcheck";
 import { el } from "../weergave/dom";
 import { maakHanden } from "../weergave/handen";
 import { hulpzin } from "../weergave/hulpzin";
-import { kop, voorleesKnop } from "../weergave/kop";
+import { kop, kopMetTerug, voorleesKnop } from "../weergave/kop";
 import { spreek } from "../weergave/spraak";
 import { zonderOpmaak } from "../weergave/tekst";
 import { maakToetsenbord } from "../weergave/toetsenbord";
@@ -27,6 +27,21 @@ export interface LesOpties {
   startBlok?: number;
   /** extra oefenen (K15) in plaats van de les zelf */
   extra?: boolean;
+  /**
+   * Een hoofdstuk van het verhaal in plaats van de les (projectdocument 39): het
+   * lesscherm tekent dan de stroken en de machine, met het toetsenbord van deze
+   * les. Er telt niets mee voor de les: geen "bezig bij", geen sterren, geen tijd.
+   */
+  verhaal?: {
+    hoofdstuk: Hoofdstuk;
+    blokken: Blok[];
+    /** de stroken zijn gelezen (het kind is bij de machine, of op het einde) */
+    opGelezen(): void;
+    /** terug naar het verhaaloverzicht, bij dit hoofdstuk: de knop links */
+    terug(): void;
+    /** het hoofdstuk is uit: naar het verhaaloverzicht, bij het hoofdstuk dat nu aan de beurt is */
+    einde(): void;
+  };
 }
 
 /** Zoveel kaarten "druk op de toets die je ziet" aan het begin van een beurt extra oefenen. */
@@ -64,7 +79,8 @@ function extraBlokken(app: App, les: Les): Blok[] {
 export function lesScherm(app: App, les: Les, wortel: HTMLElement, opties: LesOpties = {}): Scherm {
   const { startBlok } = opties;
   const extra = opties.extra === true;
-  const blokken: Blok[] = extra ? extraBlokken(app, les) : les.online;
+  const verhaal = opties.verhaal;
+  const blokken: Blok[] = verhaal ? verhaal.blokken : extra ? extraBlokken(app, les) : les.online;
   const toetsenbord = maakToetsenbord(les.geleerdeToetsen);
   const handen = maakHanden(t("hand.links"), t("hand.rechts"));
   const podium = el("main", { class: "podium", "aria-live": "polite" });
@@ -94,11 +110,18 @@ export function lesScherm(app: App, les: Les, wortel: HTMLElement, opties: LesOp
 
   const scherm = el("div", { class: "scherm scherm-les" });
   wortel.append(scherm);
-  scherm.append(
-    kop(app, el("div", { class: "kop-les" }, titel, stapjes), leesNogEens, voorleesKnop(app, () => {
+  const kopMidden = el("div", { class: "kop-les" }, titel, stapjes);
+  const kopRechts = [
+    leesNogEens,
+    voorleesKnop(app, () => {
       werkLeesKnopBij();
       spreek(laatsteTekst);
-    })),
+    }),
+  ];
+  scherm.append(
+    verhaal
+      ? kopMetTerug({ tekst: t("knop.verhaal"), titel: t("knop.verhaalTitel"), actie: () => verhaal.terug() }, kopMidden, ...kopRechts)
+      : kop(app, kopMidden, ...kopRechts),
     toetsenbordMelding,
     podium,
     // De hulpzin staat tussen de kaart en het toetsenbord, op een vaste plek:
@@ -182,6 +205,7 @@ export function lesScherm(app: App, les: Les, wortel: HTMLElement, opties: LesOp
     },
     bewaarPoging(regels) {
       // Extra oefenen bewaart ook (blok "extra"), maar verandert niets aan sterren of slot.
+      // Het verhaal bewaart ook (blok "machine"): de metingen per toets tellen mee, de les verandert niet.
       const poging = vatSamen(regels, { les: les.id, blok: extra ? "extra" : (blokken[index]?.type ?? "") });
       voegPogingToe(app.voortgang, poging);
       app.bewaar();
@@ -220,8 +244,11 @@ export function lesScherm(app: App, les: Les, wortel: HTMLElement, opties: LesOp
     ctx.toonToetsenbord(true);
     podium.replaceChildren();
     (document.activeElement as HTMLElement | null)?.blur?.();
+    // In een hoofdstuk: de stroken zijn gelezen zodra het kind bij de machine is of op het einde.
+    if (verhaal && (i >= blokken.length || blokken[i].type === "machine")) verhaal.opGelezen();
     if (i >= blokken.length) {
-      app.naarStart();
+      if (verhaal) verhaal.einde();
+      else app.naarStart();
       return;
     }
     index = i;
@@ -233,21 +260,25 @@ export function lesScherm(app: App, les: Les, wortel: HTMLElement, opties: LesOp
       bewaarTijd(app.voortgang, meter.stand());
       app.bewaar();
     }
-    // Extra oefenen verandert niets aan waar het kind in de les zelf zat.
-    if (!extra) {
+    // Extra oefenen en het verhaal veranderen niets aan waar het kind in de les zelf zat.
+    if (!extra && !verhaal) {
       zetBezigBij(app.voortgang, les.id, i, blokken.length);
       app.bewaar();
     }
     werkStapjesBij();
     werkToetsenbordMeldingBij();
     const blok = blokken[i];
-    titel.textContent = t("les.kop", { nummer: les.id, titel: titelVan(blok) });
+    titel.textContent = verhaal
+      ? blok.type === "machine"
+        ? titelVan(blok)
+        : t("verhaal.kop", { nummer: verhaal.hoofdstuk.id, titel: verhaal.hoofdstuk.titel })
+      : t("les.kop", { nummer: les.id, titel: titelVan(blok) });
     const functie = blokFunctie(blok);
     instantie = functie ? functie(blok, ctx) : null;
   }
 
   // Was het kind al bezig met deze les? Dan eerst vragen: verdergaan of opnieuw beginnen.
-  const bezig = startBlok === undefined && !extra ? verderBij(app.voortgang, les.id) : null;
+  const bezig = startBlok === undefined && !extra && !verhaal ? verderBij(app.voortgang, les.id) : null;
   if (bezig !== null && bezig < blokken.length) {
     toonVerderVraag(bezig);
   } else {

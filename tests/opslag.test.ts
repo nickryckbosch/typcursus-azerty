@@ -52,7 +52,7 @@ describe("opslag", () => {
     expect(leesVoortgang(o).instellingen.hulpPasNaFout).toBe(true);
     // Oudere gegevens zonder dit veld: de hulp blijft altijd zichtbaar.
     o.setItem(SLEUTEL, JSON.stringify({ versie: VERSIE, instellingen: { voorlezen: true } }));
-    expect(leesVoortgang(o).instellingen).toEqual({ voorlezen: true, hulpPasNaFout: false });
+    expect(leesVoortgang(o).instellingen).toEqual({ voorlezen: true, hulpPasNaFout: false, verhaalProef: false });
   });
 
   it("oudere gegevens zonder eindeBereikt: een gelukte les telt als tot het einde gedaan", () => {
@@ -130,7 +130,7 @@ describe("opslag", () => {
     expect(v.versie).toBe(2);
     expect(v.lessen["0"].afgewerkt).toBe(true);
     expect(v.lessen["1"]).toEqual({ afgewerkt: true, pogingen: 3, mislukt: 0, besteNauwkeurigheid: 0.96, sterren: 2, snelheden: [6.5, 7], bezigBij: 4, eindeBereikt: true });
-    expect(v.instellingen).toEqual({ voorlezen: true, hulpPasNaFout: false });
+    expect(v.instellingen).toEqual({ voorlezen: true, hulpPasNaFout: false, verhaalProef: false });
     expect(v.toetsenbord).toBe("ok");
     expect(v.allesOpen).toBe(true);
     // 44 posities (de juiste aanslagen), 6 fouten; de tijd en de verkeerde toetsen beginnen opnieuw.

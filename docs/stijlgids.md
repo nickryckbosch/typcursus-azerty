@@ -321,3 +321,19 @@ Goed zitten, Toetsenjacht, Voel de bultjes en Links, rechts, duim gebruiken deze
 - Er beweegt niets (deel 1). Twee keer na elkaar hetzelfde woord in Links, rechts, duim: de teller onderaan ("7 van 12") en de toets die oplicht tonen dat de tik geteld is.
 
 Waarop steunt dit? **Eigen keuze**, in de lijn van de bestaande schermen; de volgorde, de teksten en het gedrag komen uit de proefversie van Nick (beslissingen 12u).
+
+## 13. Het verhaal (proef, 30 november 2026)
+
+De redenering staat in projectdocument 39 (V6 tot V9); de beslissingen in punt 22.
+
+- **Twee soorten vlakken.** De schermen van de app blijven wit en rustig. Wat bij de strip hoort (een prent, een omslag, het paneel van het gekozen hoofdstuk) staat op albumpapier (`#f5eedd`) of heeft een zwart kader van 2 pixels met hoeken van 3 pixels. Zo zie je meteen wat verhaal is en wat app is.
+- **Het verhaaloverzicht** heeft drie zones onder elkaar: de weg naar de stad (zeven omslagen van 3 op 2, met een stippellijn ertussen), het gekozen hoofdstuk (prent, titel, een zin, de knop "Lees de strip") en het lied van de stad. Er is een hoofdknop: "Lees de strip". Enter kiest hem; de pijltjes kiezen een ander hoofdstuk.
+- **De toestand van een hoofdstuk** staat onder zijn omslag, in woorden en met een teken, nooit alleen met kleur: een vinkje en "gelezen", het merkje "nieuw", een slotje en "na les 6", of "komt later". Een hoofdstuk dat dicht is of later komt, toont geen prent.
+- **Het merkje "nieuw":** geel (`#fff3bf`, rand `#e5c64a`, tekst `#6b4e00`), klein, in Nunito. Alleen voor iets dat het kind nog niet las.
+- **Het tandwiel** is het merkteken van een machine: op de omslag van een hoofdstuk met een machine (grijs als ze slaapt, donker als ze wakker is), en als maat voor hoe moeilijk (een, twee of drie). Bij een maat staat altijd ook het woord: makkelijk, gewoon, moeilijk.
+- **Een machine die slaapt, is grijs; wakker is ze in kleur.** Dezelfde prent, grijs gemaakt door de app. Bij het wekken komt de kleur per juist woord terug: de stand verandert, er beweegt niets.
+- **Het wek-vak** is de laatste prent van een strook: de machine met eronder een witte balk met wat er aan de hand is en de knop "Wek de machine". De balk bedekt de prent niet. Is de prent vierkant en het vak breder, dan loopt ze links en rechts zacht over in de kleur van haar papier.
+- **Het wekken** gebruikt de vaste plek en vorm van een typopdracht (deel 11): het woord groot in het midden, getypte letters grijs, de volgende letter in de lichte vingerkleur met de streep. Links de machine, onder het woord twee meters met elk een korte kop: de noten van haar stukje ("3 van de 8 woorden") en de veer ("4 van de 6 tandjes"). Een noot of tandje dat er nog niet of niet meer is, blijft als stippellijn staan: zo verspringt er niets.
+- **Het slot** is het gewone slotscherm (deel 10): Fien en Jef met hun zin in de tekstballon, de machine ernaast, de knoppen eronder.
+
+Waarop steunt dit? **Eigen keuze**, in de lijn van deel 1, 10 en 11; de mock-ups zijn door Nick goedgekeurd ("Ik vind je mockup zeer goed").

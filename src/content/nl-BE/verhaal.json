@@ -1,0 +1,62 @@
+{
+  "hoofdstukken": [
+    {
+      "id": 1,
+      "titel": "De torens in de verte",
+      "zin": "Fien en Jef zien een stad in de verte. Wat zou daar zijn?",
+      "omslag": "omslag-1-torens",
+      "naLes": 0,
+      "uitLes": 0
+    },
+    {
+      "id": 2,
+      "titel": "Onder het laken",
+      "zin": "Op zolder staat iets onder een laken.",
+      "omslag": "omslag-2-zolder",
+      "naLes": 6
+    },
+    {
+      "id": 3,
+      "titel": "Iets op de weg",
+      "zin": "In de boomgaard staat een machine uit de stad. Ze beweegt niet. Wat nu?",
+      "omslag": "omslag-3-boomgaard",
+      "naLes": 5,
+      "machine": "speurhond",
+      "stroken": [
+        {
+          "prenten": [
+            {
+              "prent": "h3-1-boomgaard",
+              "beschrijving": "In de boomgaard staat een machine in de vorm van een hond. Twee jongens en een hond kijken toe.",
+              "vertel": "In de boomgaard staat iets vreemds.",
+              "ballonnen": [{ "tekst": "Kijk! Het beweegt niet meer.", "wie": "links" }]
+            },
+            {
+              "machine": "speurhond",
+              "beschrijving": "De speurhond, een machine uit de stad."
+            }
+          ]
+        }
+      ]
+    },
+    { "id": 4, "titel": "Verder langs de zandweg", "naLes": 9, "machine": "machine-2" },
+    { "id": 5, "titel": "Voor de wegwijzer", "naLes": 13, "machine": "machine-3" },
+    { "id": 6, "titel": "Het kaartje", "naLes": 14 },
+    { "id": 7, "titel": "De brug", "naLes": 16, "machine": "machine-4" }
+  ],
+  "machines": [
+    {
+      "id": "speurhond",
+      "naam": "De speurhond",
+      "prent": "speurhond",
+      "stil": "De speurhond staat stil.",
+      "vraag": "Typ jij hem weer op gang?",
+      "slaapt": "De speurhond slaapt nog",
+      "wakker": "De speurhond is wakker",
+      "uitleg": "Typ de woorden juist. Dan komt de speurhond weer op gang.",
+      "stukje": "Het stukje van de speurhond",
+      "slot": "Hij doet het weer! Dat is een stukje van het lied van de stad.",
+      "verloren": "De veer is afgelopen. De speurhond slaapt nog even verder."
+    }
+  ]
+}
