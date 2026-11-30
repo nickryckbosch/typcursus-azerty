@@ -4,9 +4,11 @@ Gebruik (vanuit de hoofdmap van het project, Python 3 met Pillow):
     python3 scripts/maak-figuren.py
 
 Invoer:  docs/beelden/figuren/<kind>-<houding>.webp
-         (twaalf prenten uit ChatGPT, elk een hele figuur op een doorzichtige
-         achtergrond, 1024 x 1536)
-Uitvoer: src/beelden/<kind>-<houding>.png
+         (twaalf bronprenten, elk een hele figuur op een doorzichtige
+         achtergrond; sinds 30 november geknipt uit de houdingenbladen met
+         scripts/knip-houdingen.py, strak bijgesneden)
+         docs/beelden/samen/samen-<soort>.png (Fien en Jef samen, zie samen())
+Uitvoer: src/beelden/<kind>-<houding>.png en src/beelden/samen-<soort>.png
 
 Dit script vervangt scripts/knip-figuren.py, dat de figuren uit een blad met
 zes houdingen knipte. De bronprenten zijn nu los en al doorzichtig, dus er
@@ -33,10 +35,13 @@ from statistics import median
 from PIL import Image
 
 BRON = Path("docs/beelden/figuren")
+BRON_SAMEN = Path("docs/beelden/samen")
 DOEL = Path("src/beelden")
 
 KINDEREN = ["fien", "jef"]
 HOUDINGEN = ["zwaai", "duim", "blij", "trots", "aanmoedigend", "nadenkend"]
+SAMEN = ["zwaaien", "wijzen", "trots"]
+SAMEN_LIJF = ["trots"]
 
 VERHOUDING_FIEN = 350 / 360  # lichaamslengte van Fien tegenover Jef, zoals in de vorige reeks
 HOOGTE_HEEL = 720  # hele figuur: hoogte van de prent
@@ -69,8 +74,32 @@ def bewaar(prent, naam):
     print(f"{naam}: {klein.width} x {klein.height}")
 
 
+def samen():
+    """Fien en Jef samen op een prent (projectdocument 37, T13).
+
+    Bron: docs/beelden/samen/samen-<soort>.png (1024 x 1536, transparant).
+    Uitvoer: src/beelden/samen-<soort>.png, de hele prent, 720 pixels hoog,
+    en voor "trots" ook samen-trots-lijf.png: het bovenlijf, op dezelfde
+    manier gesneden als de losse figuren, voor het slotscherm (waar Fien en Jef
+    achter een rand staan).
+    """
+    for soort in SAMEN:
+        prent = Image.open(BRON_SAMEN / f"samen-{soort}.png").convert("RGBA")
+        prent.putalpha(prent.getchannel("A").point(lambda a: 0 if a < 16 else a))
+        prent = prent.crop(prent.getchannel("A").point(lambda a: 255 if a > MIN_ALFA else 0).getbbox())
+        breedte = round(prent.width * HOOGTE_HEEL / prent.height)
+        bewaar(prent.resize((breedte, HOOGTE_HEEL), Image.LANCZOS), f"samen-{soort}")
+        if soort in SAMEN_LIJF:
+            breedte = round(prent.width * HOOGTE_LIJF / prent.height)
+            groot = prent.resize((breedte, HOOGTE_LIJF), Image.LANCZOS)
+            lijf = groot.crop((0, 0, groot.width, round(HOOGTE_LIJF * SNEDE)))
+            kader = lijf.getbbox()
+            bewaar(lijf.crop((kader[0], 0, kader[2], lijf.height)), f"samen-{soort}-lijf")
+
+
 def main():
     DOEL.mkdir(parents=True, exist_ok=True)
+    samen()
     for kind in KINDEREN:
         verhouding = VERHOUDING_FIEN if kind == "fien" else 1.0
         prenten = {h: figuur(f"{kind}-{h}") for h in HOUDINGEN}

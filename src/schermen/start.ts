@@ -12,10 +12,9 @@ import { heeftExtraOefenen } from "../logica/extraoefenen";
 import { kleurVanVinger, toetsVoorTeken } from "../logica/indeling";
 import { isExtraOpen, isLesOpen, legeLesVoortgang, lesAanDeBeurt } from "../logica/voortgang";
 import { el, svg } from "../weergave/dom";
-import { fien, jef, slotje, sterIcoon, vinkje } from "../weergave/figuren";
+import { samen, slotje, sterIcoon, vinkje } from "../weergave/figuren";
 import { voorleesKnop } from "../weergave/kop";
 import { tekenTonen } from "../weergave/tekens";
-import logoUrl from "../beelden/logo-fien-en-jef.webp";
 
 type Toestand = "klaar" | "nu" | "slot" | "binnenkort";
 
@@ -208,12 +207,12 @@ export function startScherm(app: App, wortel: HTMLElement): Scherm {
         { class: "start-kop" },
         // Links het merk (het logo van Fien en Jef, met eronder het deel: Tokkeldorp),
         // in het midden de startzin met de slogan, rechts de twee knoppen: drie
-        // rustige blokken. Het logo is een prent (projectdocument 25, N2); de naam
-        // staat als alt-tekst in de kop, voor schermlezers.
+        // rustige blokken. Het logo is sinds 30 november geen prent meer maar
+        // HTML: twee toetsen F en J met de naam (projectdocument 37, T12).
         el(
           "div",
           { class: "start-merk" },
-          el("div", { class: "start-titel" }, el("h1", {}, el("img", { class: "logo", src: logoUrl, alt: t("app.titel") })), el("p", {}, t("app.ondertitel"))),
+          el("div", { class: "start-titel" }, logo(), el("p", {}, t("app.ondertitel"))),
         ),
         el("p", { class: "startzin" }, t("startzin"), " ", el("strong", { class: "slogan" }, t("slogan"))),
         el(
@@ -230,7 +229,7 @@ export function startScherm(app: App, wortel: HTMLElement): Scherm {
           "aside",
           { class: "start-figuren" },
           el("p", { class: "ballon staart-onder" }, begroeting),
-          el("div", { class: "figuren" }, fien("zwaai", 320), jef("zwaai", 320)),
+          el("div", { class: "figuren" }, samen("zwaaien", 320)),
         ),
         el(
           "div",
@@ -252,4 +251,20 @@ export function startScherm(app: App, wortel: HTMLElement): Scherm {
   // Zet de focus op "Start de les": Enter start ze meteen.
   (wortel.querySelector<HTMLButtonElement>(".knop-start") ?? wortel.querySelector<HTMLButtonElement>(".les-rij-nu .knop"))?.focus();
   return {};
+}
+
+/**
+ * Het eenvoudige logo (projectdocument 37, T12; gekozen door Nick op 30 november):
+ * twee toetsen F en J, met "Fien en Jef" en "fijn en juist" ernaast. In HTML en
+ * CSS, in de kleuren van de stijlgids: geen prent met figuren meer, zodat het
+ * logo niet botst met de nieuwe Fien en Jef. De toetsen zijn versiering; de
+ * naam is gewone tekst in de kop, ook voor een schermlezer.
+ */
+function logo(): HTMLElement {
+  return el(
+    "h1",
+    { class: "logo" },
+    el("span", { class: "logo-toetsen", "aria-hidden": "true" }, el("span", { class: "logo-toets" }, "F"), el("span", { class: "logo-toets" }, "J")),
+    el("span", { class: "logo-tekst" }, el("span", { class: "logo-naam" }, t("app.titel")), el("span", { class: "logo-slogan" }, t("app.slogan"))),
+  );
 }

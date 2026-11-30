@@ -44,7 +44,7 @@
 
 import { t } from "../content";
 import { el } from "../weergave/dom";
-import { fien, jef, type Uitdrukking } from "../weergave/figuren";
+import { fien, jef, samen, type Samen, type Uitdrukking } from "../weergave/figuren";
 import { tekstMetToetsen } from "../weergave/tekst";
 import type { BlokContext } from "./context";
 
@@ -233,6 +233,11 @@ export function oefenscherm(ctx: BlokContext, opties: OefenschermOpties = {}): O
     },
     zetFiguren(uitdrukking) {
       const wie = opties.wie ?? "beide";
+      const prent = wie === "beide" ? samenPrent(opbouw, uitdrukking) : undefined;
+      if (prent) {
+        figurenRij.replaceChildren(samen(prent.soort, opties.figuurHoogte ?? (prent.lijf ? 110 : 170), prent.lijf));
+        return;
+      }
       figurenRij.replaceChildren(
         ...(wie !== "jef" ? [fien(uitdrukking, opties.figuurHoogte)] : []),
         ...(wie !== "fien" ? [jef(uitdrukking, opties.figuurHoogte)] : []),
@@ -263,6 +268,21 @@ export function oefenscherm(ctx: BlokContext, opties: OefenschermOpties = {}): O
   };
   if (opties.figuren) scherm.zetFiguren(opties.figuren);
   return scherm;
+}
+
+/**
+ * Fien en Jef samen op een prent (projectdocument 37, T13), alleen waar ze als
+ * groep in het midden staan: de intro ("midden", zwaai: Fien wijst naar de
+ * tekstballon rechts) en een slotscherm ("toren": zwaaien bij een vraag, een
+ * duim bij een geslaagde les, als bovenlijf achter de rand). In de vaste zone
+ * links naast een oefening blijven de losse gezichtjes: daar is geen plaats
+ * voor een prent van twee kinderen. Aanmoedigen blijft voorlopig met losse figuren.
+ */
+function samenPrent(opbouw: string, uitdrukking: Uitdrukking): { soort: Samen; lijf: boolean } | undefined {
+  if (opbouw === "midden" && uitdrukking === "zwaai") return { soort: "wijzen", lijf: false };
+  if (opbouw === "toren" && uitdrukking === "zwaai") return { soort: "zwaaien", lijf: false };
+  if (opbouw === "toren" && (uitdrukking === "duim" || uitdrukking === "trots")) return { soort: "trots", lijf: true };
+  return undefined;
 }
 
 export interface SlotKnop {

@@ -444,16 +444,58 @@ button {
   gap: 14px;
 }
 
-/* Het logo van Fien en Jef (een prent met doorzichtige achtergrond). De hoogte
-   volgt het scherm; de breedte volgt vanzelf. */
-.start-titel h1 {
-  line-height: 0;
+/* Het logo van Fien en Jef (projectdocument 37, T12): twee toetsen F en J
+   met de naam ernaast, in HTML. De maat volgt het scherm, zoals de prent
+   van vroeger (hoogstens even hoog). */
+.logo {
+  display: flex;
+  align-items: center;
+  gap: clamp(8px, calc(1.4 * var(--vh)), 14px);
+  margin: 0;
+  line-height: 1;
 }
 
-.logo {
-  display: block;
-  height: clamp(62px, calc(11.5 * var(--vh)), 92px);
-  width: auto;
+.logo-toetsen {
+  display: flex;
+  gap: clamp(4px, calc(0.7 * var(--vh)), 6px);
+}
+
+.logo-toets {
+  --t: clamp(36px, calc(6.4 * var(--vh)), 48px);
+  width: var(--t);
+  height: var(--t);
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--vlak);
+  border: 2px solid var(--tekst);
+  border-bottom: calc(var(--t) / 8) solid var(--accent);
+  border-radius: calc(var(--t) / 4);
+  font-family: var(--kop);
+  font-weight: 800;
+  font-size: calc(var(--t) / 2);
+  color: var(--tekst);
+}
+
+.logo-tekst {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.logo-naam {
+  font-family: var(--kop);
+  font-weight: 800;
+  font-size: clamp(22px, calc(3.7 * var(--vh)), 28px);
+  color: var(--tekst);
+}
+
+.logo-slogan {
+  font-family: var(--lees);
+  font-weight: 400;
+  font-size: clamp(13px, calc(2 * var(--vh)), 15px);
+  color: var(--accent);
 }
 
 .start-titel p {
