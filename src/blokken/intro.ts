@@ -20,7 +20,7 @@ import { el } from "../weergave/dom";
 import { toetsChip } from "../weergave/chip";
 import { samen } from "../weergave/figuren";
 import { titelprent } from "../weergave/prenten";
-import { t } from "../content";
+import { lesNaam, t } from "../content";
 import { maakHuis } from "../spellen/lichtaan";
 import type { BlokFunctie } from "./context";
 import { oefenscherm } from "./oefenscherm";
@@ -39,7 +39,7 @@ export function maakTitelprent(les: Les): HTMLElement {
     el(
       "div",
       { class: "titelprent-strook" },
-      el("span", { class: "titelprent-les" }, t("les.nummer", { nummer: les.id })),
+      el("span", { class: "titelprent-les" }, lesNaam(les.id)),
       el("span", { class: "titelprent-titel" }, les.titel),
       el("span", { class: "titelprent-toetsen" }, ...les.nieuweToetsen.map((x) => toetsChip(x))),
     ),

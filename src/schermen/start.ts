@@ -5,7 +5,7 @@
 // toevoegen is daar een stukje tekst, geen code.
 
 import type { App, Scherm } from "../app";
-import { DELEN, VERHAAL, t, type TekstSleutel } from "../content";
+import { DELEN, VERHAAL, lesNaam, t, type TekstSleutel } from "../content";
 import type { Deel, Les } from "../content/types";
 import { isBeschikbaar } from "../blokken";
 import { heeftExtraOefenen } from "../logica/extraoefenen";
@@ -55,7 +55,7 @@ export function startScherm(app: App, wortel: HTMLElement): Scherm {
       const staat = toestand(beurt);
       const bezig = lv(beurt).bezigBij;
       inhoud = [
-        el("h2", { class: "verder-titel" }, t("les.kop", { nummer: beurt.id, titel: beurt.titel })),
+        el("h2", { class: "verder-titel" }, t("les.kop", { les: lesNaam(beurt.id), titel: beurt.titel })),
         el(
           "div",
           { class: "verder-toetsen" },
@@ -125,7 +125,7 @@ export function startScherm(app: App, wortel: HTMLElement): Scherm {
     } else if (staat === "binnenkort") {
       acties.push(el("span", { class: "rij-tekst" }, t("les.binnenkort")));
     } else if (vorige) {
-      acties.push(el("span", { class: "rij-tekst" }, t("les.na", { nummer: vorige.id })));
+      acties.push(el("span", { class: "rij-tekst" }, t("les.na", { les: lesNaam(vorige.id, true) })));
     }
     if ((staat === "klaar" || staat === "nu") && magExtra(les)) {
       // In de lijst heet de knop kort "Extra" (idee van Nick, 30 november 2026): de rij blijft rustig.
@@ -142,7 +142,7 @@ export function startScherm(app: App, wortel: HTMLElement): Scherm {
       "li",
       { class: `les-rij les-rij-${staat}` },
       icoon,
-      el("span", { class: "rij-nummer" }, t("les.nummer", { nummer: les.id })),
+      el("span", { class: "rij-nummer" }, lesNaam(les.id)),
       el("span", { class: "rij-titel" }, les.titel),
       el("span", { class: "rij-toetsen" }, ...les.nieuweToetsen.map((x) => toetsChip(x))),
       el(

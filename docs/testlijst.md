@@ -26,7 +26,7 @@ Duur: les 0 en les 1 samen ongeveer 30 minuten, met de punten over vormgeving, h
 - [ ] Links staan Fien en Jef, stil en zwaaiend, met hun tekstballon er vlak boven (met een staartje naar de figuurtjes), ook op een groot scherm.
 - [ ] De kaart "Verder waar je was" toont les 0, met de knop "Start de les". Enter start de les meteen.
 - [ ] Op het eerste scherm van elke les staat op de knop "Tokkelen maar!". Op alle andere schermen staat "Verder" of "Start".
-- [ ] Onder "Alle lessen" staat geen tabblad (er is maar een deel). Les 0 is "nu aan de beurt" (blauwe stip), les 1 tot 5 staan op slot ("Na les 0", "Na les 1" ...). In de kaart bovenaan staat "Begin hier".
+- [ ] Onder "Alle lessen" staat geen tabblad (er is maar een deel). Les 0 heet "Start" en is "nu aan de beurt" (blauwe stip), les 1 tot 5 staan op slot ("Na Start", "Na les 1" ...). In de kaart bovenaan staat "Begin hier".
 - [ ] Zet voorlezen aan met de kleine knop bovenaan. Hoor je een Vlaamse of Nederlandse stem in de les? Klinkt ze goed genoeg voor de klas?
 
 ## Schermtoetsenbord en handen
@@ -53,7 +53,7 @@ Zie `docs/beslissingen.md`, 12w en 12x.
 
 Les 0 volgt de oriëntatieles zonder scherm: dezelfde stappen, dezelfde volgorde, dezelfde woorden. Er wordt niets gemeten.
 
-- [ ] Bovenaan staat "Les 0 · ..." met een balkje per stap (8 balkjes).
+- [ ] Bovenaan staat "Start · ..." met een balkje per stap (8 balkjes).
 - [ ] **Welkom:** staat het huis naast de tekst, met alle ramen uit? Staan de woorden zolder, woonkamer en kelder in de toets links van elke rij op het schermtoetsenbord, en zijn ze leesbaar? Zijn ze weg in de volgende stap?
 - [ ] **Goed zitten:** zeggen Fien en Jef "Voeten plat, rug recht, schouders los!"? Staan er drie rustige kaartjes, met de knop Verder eronder? Is er geen lamp meer? Gaat een kind echt goed zitten voor het op Verder drukt?
 - [ ] **Toetsenbordcheck:** zegt de app "In orde! Je toetsenbord typt de juiste letters."? Blijft die zin staan tot je op Verder drukt, ook als je de Enter van het vorige scherm lang inhoudt? Zet de Chromebook daarna eens op een andere invoermethode (bijvoorbeeld Engels) en doe les 0 opnieuw: verschijnt de melding "Vraag even hulp aan je juf of meester", met uitleg voor de leerkracht? Zet het daarna terug op Belgisch.

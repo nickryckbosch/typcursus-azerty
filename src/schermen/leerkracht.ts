@@ -2,7 +2,7 @@
 // voortgang per les, probleemtoetsen, lesfiches en voortgang wissen.
 
 import type { App, Scherm } from "../app";
-import { t, type TekstSleutel } from "../content";
+import { lesNaam, t, type TekstSleutel } from "../content";
 import { soortFout } from "../logica/foutsoort";
 import { OEFENEN } from "../logica/instellingen";
 import { foutAandeel, meestVerkeerd, overzichtPerToets } from "../logica/metingen";
@@ -41,7 +41,7 @@ export function leerkrachtScherm(app: App, wortel: HTMLElement): Scherm {
     return el(
       "tr",
       {},
-      el("td", {}, t("les.nummer", { nummer: les.id })),
+      el("td", {}, lesNaam(les.id)),
       el("td", {}, lv?.afgewerkt ? t("leerkracht.ja") : t("leerkracht.nee")),
       el("td", {}, String(lv?.pogingen ?? 0)),
       el("td", {}, procent(lv?.besteNauwkeurigheid ?? null)),
@@ -85,7 +85,7 @@ export function leerkrachtScherm(app: App, wortel: HTMLElement): Scherm {
     const extraLaatste = extraMetingen[extraMetingen.length - 1];
     const gepland = les.online.reduce((som, b) => som + b.duurMinuten, 0);
     const stappen = laatste ? laatste.blokken.filter((b) => b.type !== "afsluiter") : [];
-    const lesCel = el("td", {}, t("les.nummer", { nummer: les.id }));
+    const lesCel = el("td", {}, lesNaam(les.id));
     if (laatste && laatste.vanafBlok > 0) lesCel.append(el("br"), el("span", { class: "klein" }, t("leerkracht.tijdVanaf", { nummer: laatste.vanafBlok + 1 })));
     return el(
       "tr",
@@ -131,7 +131,7 @@ export function leerkrachtScherm(app: App, wortel: HTMLElement): Scherm {
       const naam = allemaalGelijk ? titelVan(b) : t(`leerkracht.stapSoort.${b.type}` as TekstSleutel);
       return `${i + 1} ${naam}`;
     });
-    const lessen = groep.length === 1 ? String(groep[0].id) : t("leerkracht.tijdLessen", { van: groep[0].id, tot: groep[groep.length - 1].id });
+    const lessen = groep.length === 1 ? lesNaam(groep[0].id) : t("leerkracht.tijdLessen", { van: groep[0].id, tot: groep[groep.length - 1].id });
     return el("p", { class: "klein" }, t("leerkracht.tijdStappen", { les: lessen, stappen: titels.join(", ") }));
   });
 
@@ -159,7 +159,7 @@ export function leerkrachtScherm(app: App, wortel: HTMLElement): Scherm {
       "details",
       { class: "lesfiche" },
       // Les 0 heeft geen eigen klassikale start (de oriëntatieles komt ervoor in de plaats): geen duur, geen lijst.
-      el("summary", {}, `${t("les.nummer", { nummer: les.id })}: ${les.titel}${les.klassikaal.stappen.length > 0 ? ` (${les.klassikaal.duurMinuten} min)` : ""}`),
+      el("summary", {}, `${lesNaam(les.id)}: ${les.titel}${les.klassikaal.stappen.length > 0 ? ` (${les.klassikaal.duurMinuten} min)` : ""}`),
       el("p", {}, les.klassikaal.materiaal),
       el(
         "ol",
