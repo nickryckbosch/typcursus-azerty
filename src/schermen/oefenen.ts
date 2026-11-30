@@ -79,13 +79,26 @@ export function oefenScherm(app: App, wortel: HTMLElement): Scherm {
       String(les.id),
     ),
   );
+  // Boven de gekozen les staan haar nieuwe letters (idee van Nick, 30 november
+  // 2026): het kind ziet welke letters het oefent, naast wat de ballon zegt.
+  // De rij is er altijd, ook als ze leeg is: er verspringt niets. Bij de eerste
+  // les staan de letters links uitgelijnd (er is links geen plaats), bij de
+  // andere lessen gecentreerd boven het nummer.
+  const lesKolommen = open.map((les, i) =>
+    el(
+      "span",
+      { class: `les-kolom ${i === 0 ? "les-kolom-eerste" : ""}` },
+      el("span", { class: "les-boven", "aria-hidden": "true" }, ...les.nieuweToetsen.filter((x) => x !== " ").map((x) => toetsChip(x))),
+      lesKnoppen[i],
+    ),
+  );
   // Geen knop maar een vak met knoppen erin: een klik op het vak kiest de les die het laatst gekozen was.
   const lesKaart = el(
     "div",
     { class: "kaart kies-kaart kies-les", onclick: () => kies({ bron: "les", les: lesNummer }) },
     el("span", { class: "kies-titel" }, t("oefenen.lesTitel")),
     el("span", { class: "kies-zin" }, t("oefenen.lesZin")),
-    el("span", { class: "les-knoppen" }, ...lesKnoppen),
+    el("span", { class: "les-knoppen" }, ...lesKolommen),
   );
 
   const allesKaart = el(
@@ -151,6 +164,7 @@ export function oefenScherm(app: App, wortel: HTMLElement): Scherm {
     gekozen(allesKaart, keuze.bron === "alles");
     gekozen(moeilijkKaart, keuze.bron === "moeilijk");
     for (const knop of lesKnoppen) gekozen(knop, keuze.bron === "les" && knop.getAttribute("data-les") === String(keuze.les));
+    lesKolommen.forEach((kolom, i) => kolom.classList.toggle("toon-letters", lesKnoppen[i].classList.contains("is-gekozen")));
 
     const zelf = keuze.bron !== "vandaag";
     soortRij.classList.toggle("onzichtbaar", !zelf);

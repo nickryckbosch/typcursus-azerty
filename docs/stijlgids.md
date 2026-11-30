@@ -374,3 +374,4 @@ De beslissingen staan in punt 26; de redenering in projectdocument 41.
 - Zoals op elk slotscherm (deel 10) komt de focus pas na 0,7 seconde op de hoofdknop, en kiest een spatie of een ingehouden Enter niets.
 
 Waarop steunt dit? **Eigen keuze**, in de lijn van deel 1 (rust), deel 6 (vaste zones) en deel 10 (overzicht); de mock-up is door Nick goedgekeurd op 30 november 2026.
+- **Boven de gekozen les** staan haar nieuwe letters als kleine toetsen (`.chip`), gecentreerd boven het nummer; bij de eerste les links uitgelijnd. De rij houdt altijd haar hoogte (30 px), ook als ze leeg is.
