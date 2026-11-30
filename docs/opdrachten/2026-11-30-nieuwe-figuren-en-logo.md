@@ -1,8 +1,8 @@
-# Opdracht: de nieuwe Fien en Jef en het eenvoudige logo (Opus)
+# Opdracht: de nieuwe Fien en Jef, Fien en Jef samen, en het eenvoudige logo (Opus)
 
 Opgesteld door de projectchat op 30 november 2026, na beslissingen van Nick. **Met Opus**: het gaat om beelden vervangen en een klein logo in code, geen nieuwe regel voor alle lessen.
 
-Kijk eerst na of je tak de hoofdversie bevat. Maak een nieuwe tak vanaf main. Verander niets anders dan de figuren en het logo.
+Kijk eerst na of je tak de hoofdversie bevat. Maak een nieuwe tak vanaf main. Verander niets anders dan de figuren, de prenten van Fien en Jef samen en het logo.
 
 ## Waarom
 
@@ -53,7 +53,24 @@ Vervang `src/beelden/logo-fien-en-jef.webp` op het startscherm (`src/schermen/st
 - Het icoon van het tabblad (`icoon-fien-en-jef.png`) toont nog de oude figuren boven de toetsen. Vervang het door een eenvoudig icoon met alleen de twee toetsen F en J, in dezelfde stijl als het logo (bijvoorbeeld een kleine SVG, of een PNG die je uit die SVG maakt). Het moet leesbaar blijven op 16 en 32 pixels.
 - Laat de oude logobestanden staan in `docs/beelden/logo` (geschiedenis).
 
-### 4. Nakijken op het scherm
+### 4. Fien en Jef samen op een prent
+
+Waar Fien en Jef nu als twee losse figuren naast elkaar staan, komt een prent van de twee samen (projectdocument 37, T13). Nick: twee kinderen samen ogen mooier dan twee losse figuren naast elkaar, op het startscherm en bij opdrachten. Document 22 vroeg al om Fien en Jef samen voor het slotscherm.
+
+In `docs/beelden/samen/` staan drie prenten, PNG 1024 x 1536 met transparante achtergrond (nagekeken), in dezelfde stijl als de houdingenbladen:
+
+| Bestand | Wat | Waar |
+|---|---|---|
+| `samen-zwaaien.png` | Allebei zwaaien naar de kijker | Startscherm (`src/schermen/start.ts`, nu `fien("zwaai")` en `jef("zwaai")` naast elkaar) |
+| `samen-wijzen.png` | Fien wijst schuin omhoog naar rechts, Jef kijkt mee | Intro van een les (`src/blokken/intro.ts`), waar Fien en Jef vertellen wat er komt |
+| `samen-trots.png` | Allebei een duim omhoog | Slotscherm na een geslaagde les (`slotscherm()` in `src/blokken/oefenscherm.ts`, waar beide figuren staan) |
+
+- **Klaarmaken:** zelfde werkwijze als de figuren (alfa onder 16 op 0, strak bijsnijden), in hetzelfde script of een uitbreiding van `scripts/maak-figuren.py`. Bewaar als PNG of webp met alfakanaal in `src/beelden/`, op een maat die scherp blijft als het scherm meeschaalt (zoals de figuren: ongeveer 720 pixels hoog).
+- **Let op: Jef staat links en Fien rechts** in deze prenten. In de app staat Fien nu links. Waar elk kind een eigen tekstballon heeft, moet het staartje naar de juiste persoon wijzen. Een ballon voor de twee samen mag ook.
+- **Waar het blijft zoals nu:** de kleine gezichtjes naast een oefening, de toetsenbordcheck (alleen Fien) en schermen met maar een kind. Een slotscherm dat aanmoedigt ("nog geen ster", "probeer nog eens") houdt voorlopig de losse figuren in de houding "aanmoedigend"; zeg het als een prent samen daar beter past.
+- **Wijst Fien in de intro naar iets dat er niet is** (bijvoorbeeld omdat de tekst links staat), zeg het: dan maakt de projectchat een gespiegelde versie.
+
+### 5. Nakijken op het scherm
 
 Kijk deze schermen na, op 1366 x 768 (het ontwerpformaat) en op een groter venster:
 
@@ -65,9 +82,9 @@ Kijk deze schermen na, op 1366 x 768 (het ontwerpformaat) en op een groter venst
 
 Wat er moet kloppen: niets verspringt (K20), de tekstballonnen vallen niet over een gezicht, de figuren worden nergens afgesneden, Fien en Jef ogen even groot, en het logo staat netjes in de bovenbalk.
 
-### 5. Tests en pull request
+### 6. Tests en pull request
 
 - De bestaande tests slagen.
-- Toon schermafbeeldingen van de schermen uit punt 4 aan Nick, voor en na, **voor** je een pull request maakt.
-- Zet het waarom in `docs/beslissingen.md`, met verwijzing naar projectdocument 37 (T9, T10) en de keuze van het logo.
+- Toon schermafbeeldingen van de schermen uit punt 5 aan Nick, voor en na, **voor** je een pull request maakt.
+- Zet het waarom in `docs/beslissingen.md`, met verwijzing naar projectdocument 37 (T9, T10, T12 en T13).
 - Werk `docs/stijlgids.md` bij waar het de figuren of het logo beschrijft.
