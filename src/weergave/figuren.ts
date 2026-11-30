@@ -38,9 +38,10 @@ export function jef(uitdrukking: Uitdrukking = "zwaai", hoogte = standaardHoogte
 
 /**
  * Fien en Jef samen op een prent (projectdocument 37, T13): twee kinderen samen
- * ogen rustiger dan twee losse figuren naast elkaar. Op de prenten staat Jef
- * links en Fien rechts. "zwaaien": welkom (startscherm); "wijzen": Fien wijst
- * naar rechts (intro); "trots": een duim omhoog (slotscherm). Met lijf = true
+ * ogen rustiger dan twee losse figuren naast elkaar. Op de prenten staat Fien
+ * links en Jef rechts, zoals de F en de J op het toetsenbord. "zwaaien": welkom
+ * (startscherm); "wijzen": Fien wijst naar links, weg van Jef (intro); "trots":
+ * een duim omhoog (slotscherm). Met lijf = true
  * het bovenlijf, zoals de gezichtjes op een slotscherm.
  */
 export type Samen = "zwaaien" | "wijzen" | "trots";
