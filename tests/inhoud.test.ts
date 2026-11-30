@@ -179,7 +179,7 @@ describe("lesinhoud", () => {
     it("Voel de bultjes: de teksten van het aftellen en het slot", () => {
       const b = blok("bultjes");
       expect(b.gevonden).toBe("Gevonden!");
-      expect(b.handenWeg).toBe("Handen in je schoot");
+      expect(b.handenWeg).toBe("Handen in je schoot.");
       expect(b.aftellen).toEqual(["3", "2", "1"]);
       expect(b.opnieuw).toBe("Ogen dicht. Zoek de bultjes.");
       expect(b.teVroeg).toBe("Eerst je handen in je schoot.");
