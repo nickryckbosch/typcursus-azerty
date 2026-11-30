@@ -11,9 +11,14 @@
 // - links = de toets met het bultje onder de linkerwijsvinger (KeyF), rechts =
 //   die onder de rechterwijsvinger (KeyJ), duim = de spatiebalk (Space). De app
 //   werkt met toetscodes, los van de indeling, en noemt geen letters.
+// - Het schermtoetsenbord wijst de toets van de kaart aan, in de kleur van de
+//   vinger die in de getekende handen kleur heeft: de vinger en zijn toets
+//   hebben dezelfde kleur (idee van Nick, 30 november; projectdocument 42).
+//   Alleen die ene toets: komt de volgende kaart, dan wijst het toetsenbord
+//   de volgende toets aan.
 // - De wijsvinger van de verkeerde hand: "Andere hand!". Een andere toets:
-//   "Andere vinger. Kijk naar de getekende handen.". De app wacht op de juiste toets en
-//   het schermtoetsenbord wijst ze dan aan.
+//   "Andere vinger. Kijk naar de getekende handen.". De app wacht op de juiste
+//   toets en die licht op het schermtoetsenbord even sterker op.
 // - Een aanslag gaat nooit verloren; een ingehouden toets telt een keer.
 
 import type { TikBlok } from "../content/types";
@@ -49,7 +54,7 @@ export const tik: BlokFunctie<TikBlok> = (blok, ctx) => {
     // de toets die oplicht tonen dat de vorige tik geteld is. Er beweegt niets (K16).
     ctx.handen.toon([VINGER[kant]]);
     ctx.toonHulpzin(blok.hulp[kant], VINGER[kant]);
-    ctx.toetsenbord.markeer([]);
+    ctx.toetsenbord.markeer([CODE[kant]]);
     melding.verberg();
   }
 
@@ -64,8 +69,8 @@ export const tik: BlokFunctie<TikBlok> = (blok, ctx) => {
       if (!isAanslag(e)) return;
       const kant = reeks[i];
       if (e.code !== CODE[kant]) {
-        // De app wacht op de juiste toets en wijst ze aan.
-        ctx.toetsenbord.markeer([CODE[kant]]);
+        // De app wacht op de juiste toets; die licht even sterker op.
+        ctx.toetsenbord.benadruk();
         ctx.handen.benadruk();
         const andereHand = kant !== "duim" && e.code === CODE[kant === "links" ? "rechts" : "links"];
         melding.toon(andereHand ? blok.foutHand : blok.foutVinger);

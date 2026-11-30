@@ -18,15 +18,21 @@
 //   handen in je schoot.", het aftellen loopt verder en begint niet opnieuw.
 //   Dat is een bewuste uitzondering op "een aanslag gaat nooit verloren"
 //   (12d): de handen moeten hier net even van het toetsenbord.
-// - Na de laatste beurt komt meteen het slot, zonder aftellen. De getekende
-//   handen tonen dan alle vingers in kleur: zo liggen je vingers thuis.
+// - Na de laatste beurt komt meteen het slot, zonder aftellen. Fien en Jef
+//   staan dan samen in het midden, met hun zin in een tekstballon erboven
+//   (slotscherm, zoals de toetsenbordcheck), en het toetsenbord blijft in
+//   beeld. De getekende handen tonen alle vingers in kleur, en op het
+//   schermtoetsenbord branden alle thuistoetsen (q s d f, j k l m) en de
+//   spatiebalk in de volle kleur van hun vinger: zo ziet het kind waar elke
+//   vinger thuis ligt (idee van Nick, 30 november; projectdocument 42).
 
 import type { BultjesBlok } from "../content/types";
-import type { Vinger } from "../logica/indeling";
+import { t } from "../content";
+import { thuistoets, type Vinger } from "../logica/indeling";
 import { el } from "../weergave/dom";
 import type { BlokFunctie } from "./context";
 import { isAanslag, maakMelding } from "./melding";
-import { oefenscherm, toon } from "./oefenscherm";
+import { oefenscherm, slotscherm, toon } from "./oefenscherm";
 
 const BULTJES = ["KeyF", "KeyJ"];
 /** zo lang blijft "Gevonden!" staan, en zo lang blijft elk cijfer van het aftellen staan */
@@ -42,6 +48,11 @@ const ALLE_VINGERS: Vinger[] = [
   "rechterring",
   "rechterpink",
   "duim",
+];
+/** de toetsen waar de vingers thuis liggen: de woonkamer zonder g en h, en de spatiebalk */
+export const THUISTOETSEN: string[] = [
+  ...ALLE_VINGERS.flatMap((v) => (v === "duim" ? [] : [thuistoets(v)!.code])),
+  "Space",
 ];
 
 /** zoek: het kind zoekt de bultjes; rust: "Gevonden!" en het aftellen, toetsen tellen niet */
@@ -136,16 +147,23 @@ export const bultjes: BlokFunctie<BultjesBlok> = (blok, ctx) => {
         timer = window.setTimeout(() => telAf(0), STAP_MS);
         return;
       }
-      // Het slot, zonder aftellen: de bultjes blijven blauw, Fien en Jef zeggen
-      // waar "thuis" is, en de getekende handen tonen alle vingers in kleur.
+      // Het slot, zonder aftellen: Fien en Jef samen in het midden zeggen waar
+      // "thuis" is, de getekende handen tonen alle vingers in kleur en alle
+      // thuistoetsen branden in de kleur van hun vinger. Enter gaat verder
+      // (hierboven); de knop krijgt geen focus, zodat een spatie hem niet kiest.
       fase = "klaar";
-      toon(zin, false);
+      ctx.podium.replaceChildren();
+      slotscherm(ctx, {
+        figuren: "duim",
+        zin: blok.slot,
+        knoppen: [{ tekst: t("knop.verder"), actie: () => ctx.volgende(), enter: true }],
+        toetsenbord: true,
+        focus: false,
+        klasse: "blok-thuis",
+      });
       ctx.handen.toon(ALLE_VINGERS);
-      scherm.zetFiguren("duim");
-      scherm.zetDoel(blok.slot, false);
-      scherm.verbergOpdracht();
-      ctx.zeg(blok.slot);
-      scherm.toonEnter();
+      ctx.toetsenbord.markeer([]);
+      for (const code of THUISTOETSEN) ctx.toetsenbord.lichtOp(code, true);
     },
     opruimen() {
       clearTimeout(timer);

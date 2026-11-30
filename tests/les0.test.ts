@@ -11,7 +11,7 @@ import { LESSEN } from "../src/content";
 import type { Blok } from "../src/content/types";
 import type { BlokContext, BlokInstantie } from "../src/blokken/context";
 import { afsluiter } from "../src/blokken/afsluiter";
-import { bultjes, STAP_MS } from "../src/blokken/bultjes";
+import { bultjes, STAP_MS, THUISTOETSEN } from "../src/blokken/bultjes";
 import { houding } from "../src/blokken/houding";
 import { tik } from "../src/blokken/tik";
 import { toetsenjacht } from "../src/blokken/toetsenjacht";
@@ -372,32 +372,43 @@ describe("les 0, stap 6: Voel de bultjes", () => {
     if (wachten) vi.advanceTimersByTime(4 * STAP_MS);
   };
 
-  it("na de derde keer komt het slot, zonder aftellen, met alle vingers in kleur", () => {
-    const { inst, blauw, brandt, tekst, aantalVolgende, zichtbaar, actieveVingers, alleVingers } = start();
+  it("na de derde keer komt het slot, zonder aftellen: Fien en Jef in het midden, alle vingers en alle thuistoetsen in kleur", () => {
+    const { ctx, inst, brandt, toets, tekst, aantalVolgende, zichtbaar, actieveVingers, alleVingers, gezegd } = start();
     beurt(inst);
     beurt(inst);
     expect(actieveVingers()).toBe(2); // tot het slot: alleen de twee wijsvingers
     beurt(inst, false);
-    expect(tekst(".doel-ballon")).toBe(
-      "Je wijsvingers liggen op de bultjes. Leg je andere vingers ernaast, en je duimen op de spatiebalk. Zo liggen je vingers thuis.",
-    );
-    // geen "Gevonden!" en geen cijfer meer
-    expect(zichtbaar(".bult-zin")).toBe(false);
-    expect(zichtbaar(".bult-cijfer")).toBe(false);
+    const slot =
+      "Je wijsvingers liggen op de bultjes. Leg je andere vingers ernaast, en je duimen op de spatiebalk. Zo liggen je vingers thuis.";
+    // Fien en Jef samen in het midden, hun zin in een tekstballon erboven (slotscherm)
+    expect(ctx.podium.querySelector(".oefenkaart-toren.blok-thuis")).not.toBeNull();
+    expect(tekst(".blok-thuis .ballon")).toBe(slot);
+    expect(gezegd.at(-1)).toBe(slot);
+    // geen "Gevonden!", geen cijfer en geen kaartjes meer
+    expect(ctx.podium.querySelector(".bult-zin")).toBeNull();
+    expect(ctx.podium.querySelector(".bult-kaart")).toBeNull();
     // de getekende handen: alle tien de vingers in kleur (vier vingers en een duim per hand)
     expect(alleVingers()).toBe(10);
     expect(actieveVingers()).toBe(10);
-    // op het schermtoetsenbord licht niets extra op: de twee bultjes blijven blauw
-    expect(blauw()).toBe(2);
-    expect(brandt()).toBe(2);
-    expect(zichtbaar(".enter-rij")).toBe(true);
+    // op het schermtoetsenbord branden de acht thuistoetsen en de spatiebalk, elk in de kleur van zijn vinger
+    expect(THUISTOETSEN).toEqual(["KeyA", "KeyS", "KeyD", "KeyF", "KeyJ", "KeyK", "KeyL", "Semicolon", "Space"]);
+    expect(brandt()).toBe(9);
+    for (const code of THUISTOETSEN) expect(toets(code)[0].classList.contains("gedrukt")).toBe(true);
+    expect(toets("KeyG")[0].classList.contains("gedrukt")).toBe(false);
+    expect(toets("KeyA")[0].classList.contains("kleur-paars")).toBe(true);
+    expect(toets("KeyS")[0].classList.contains("kleur-groen")).toBe(true);
+    expect(toets("KeyD")[0].classList.contains("kleur-oranje")).toBe(true);
+    expect(toets("KeyF")[0].classList.contains("kleur-blauw")).toBe(true);
+    expect(zichtbaar(".knop-verder")).toBe(true);
     expect(aantalVolgende()).toBe(0);
-    // ook later komt er geen aftellen meer
+    // ook later komt er geen aftellen meer, en de toetsen blijven branden
     vi.advanceTimersByTime(10 * STAP_MS);
-    expect(zichtbaar(".bult-cijfer")).toBe(false);
-    expect(blauw()).toBe(2);
+    expect(brandt()).toBe(9);
     druk(inst, "Enter");
     expect(aantalVolgende()).toBe(1);
+    // opruimen dooft de toetsen
+    inst.opruimen?.();
+    expect(brandt()).toBe(0);
   });
 
   it("zes juiste toetsen 30 ms na elkaar: alleen de eerste beurt telt, de rest valt in het aftellen", () => {
@@ -472,10 +483,23 @@ describe("les 0, stap 7: Links, rechts, duim", () => {
     );
   });
 
-  it("de getekende hand toont een vinger in kleur", () => {
-    const { actieveVingers } = start();
+  it("de getekende hand toont een vinger in kleur, en het toetsenbord wijst zijn toets aan in dezelfde kleur", () => {
+    const { inst, actieveVingers, aangewezen, toets } = start();
     expect(actieveVingers()).toBe(1);
     expect(document.querySelector(".hand-linker .vinger-vlak.actief")).not.toBeNull();
+    // Links: de toets met het bultje onder de linkerwijsvinger, blauw zoals de wijsvinger
+    expect(aangewezen()).toBe(1);
+    expect(toets("KeyF")[0].classList.contains("volgende")).toBe(true);
+    expect(toets("KeyF")[0].classList.contains("kleur-blauw")).toBe(true);
+    druk(inst, "KeyF");
+    // Rechts: alleen de nieuwe toets is aangewezen
+    expect(aangewezen()).toBe(1);
+    expect(toets("KeyJ")[0].classList.contains("volgende")).toBe(true);
+    druk(inst, "KeyJ");
+    // Duim: de spatiebalk, grijs zoals de duim
+    expect(aangewezen()).toBe(1);
+    expect(toets("Space")[0].classList.contains("volgende")).toBe(true);
+    expect(toets("Space")[0].classList.contains("kleur-grijs")).toBe(true);
   });
 
   it("de wijsvinger van de verkeerde hand: \"Andere hand!\"; een andere toets: \"Andere vinger. Kijk naar de getekende handen.\"", () => {
@@ -485,10 +509,11 @@ describe("les 0, stap 7: Links, rechts, duim", () => {
     druk(inst, "KeyJ");
     expect(tekst(".wachtzin")).toBe("Andere hand!");
     expect(zichtbaar(".wachtzin")).toBe(true);
-    // de app wacht op de juiste toets en wijst ze aan
+    // de app wacht op de juiste toets; die blijft aangewezen en licht even sterker op
     expect(tekst(".tik-kaart")).toBe("Links");
     expect(aangewezen()).toBe(1);
     expect(toets("KeyF")[0].classList.contains("volgende")).toBe(true);
+    expect(toets("KeyF")[0].classList.contains("nadruk")).toBe(true);
     druk(inst, "KeyK");
     expect(tekst(".wachtzin")).toBe("Andere vinger. Kijk naar de getekende handen.");
     druk(inst, "Space");
@@ -496,7 +521,8 @@ describe("les 0, stap 7: Links, rechts, duim", () => {
     druk(inst, "KeyF");
     expect(zichtbaar(".wachtzin")).toBe(false);
     expect(tekst(".tik-kaart")).toBe("Rechts");
-    expect(aangewezen()).toBe(0);
+    expect(aangewezen()).toBe(1);
+    expect(toets("KeyJ")[0].classList.contains("volgende")).toBe(true);
   });
 
   it("bij \"Duim\" is een wijsvinger een andere vinger, geen andere hand", () => {
