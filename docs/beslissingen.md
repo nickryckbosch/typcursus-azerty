@@ -769,3 +769,12 @@ Beslist door Nick, nadat kinderen het meteen opmerkten. De redenering staat in p
 - **Nog na te kijken (takenlijst):** overal waar Fien wijst, of haar vinger door het spiegelen nog naar het juiste wijst. In prent 3 is van achteren maar een staartje goed te zien; Nick vond het voorlopig goed.
 - **Nagekeken:** de tests slagen (225) en de build ook; schermafbeeldingen op 1366 x 768 van het startscherm, de strook van les 0 en de intro van les 1. Niet getest op een echte Chromebook.
 - **Waarop steunt dit? Eigen keuze (Nick)**, op basis van wat de kinderen opmerkten.
+
+## 24. Fien en Jef samen: opnieuw getekend, ze kijken naar de kijker (30 november 2026)
+
+- **Waarom:** na het spiegelen (punt 23) keken Fien en Jef weg van de kijker, naar buiten het scherm (opgemerkt door Nick). In de oorspronkelijke prenten waren ze een beetje naar elkaar toe gedraaid; gespiegeld staan ze van elkaar weg gedraaid. Een figuur die het kind aankijkt, spreekt het kind aan; een figuur die wegkijkt, trekt de blik weg van het scherm.
+- **Wat:** de drie prenten "samen" zijn opnieuw getekend in ChatGPT (project "Fien en Jef - tekenwerk", chat "Prent Wens Zwaai Pose"), met de twee houdingenbladen als stijlprent. Regels in de opdracht: Fien links, Jef rechts; het lichaam recht naar voren of een beetje naar elkaar toe, nooit van elkaar weg; gezicht en ogen recht naar de kijker; alleen de arm aan de buitenkant. In "wijzen" wijst Fien schuin omhoog naar buiten en kijkt ze naar de kijker; Jef wijst niet.
+- **Hoe:** de bronnen in `docs/beelden/samen/` (1024 x 1536, transparant, nagekeken) vervangen de gespiegelde; `scripts/maak-figuren.py` maakte de prenten voor de app opnieuw (ook het bovenlijf van "trots"). Dit vervangt het spiegelen uit punt 23; de rest van punt 23 blijft.
+- **Les:** een prent spiegelen keert ook de blikrichting en de draaiing van het lichaam om. Bij figuren die naar elkaar toe staan, kijken ze na het spiegelen van elkaar weg. Spiegelen kan alleen bij figuren die recht naar voren staan en kijken.
+- **Nagekeken:** de tests slagen; schermafbeeldingen van het startscherm en de intro van les 1. Niet getest op een echte Chromebook.
+- **Waarop steunt dit? Eigen keuze (Nick).**
