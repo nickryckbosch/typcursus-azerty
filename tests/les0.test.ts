@@ -268,15 +268,15 @@ describe("les 0, stap 6: Voel de bultjes", () => {
     expect(beeld()).toEqual(["Gevonden!", ""]);
     vi.advanceTimersByTime(1);
     // de handen gaan weg: de kaartjes en de toetsen doven
-    expect(beeld()).toEqual(["Handen in je schoot", "3"]);
+    expect(beeld()).toEqual(["Handen in je schoot.", "3"]);
     expect(blauw()).toBe(0);
     expect(brandt()).toBe(0);
     vi.advanceTimersByTime(STAP_MS);
-    expect(beeld()).toEqual(["Handen in je schoot", "2"]);
+    expect(beeld()).toEqual(["Handen in je schoot.", "2"]);
     vi.advanceTimersByTime(STAP_MS);
-    expect(beeld()).toEqual(["Handen in je schoot", "1"]);
+    expect(beeld()).toEqual(["Handen in je schoot.", "1"]);
     vi.advanceTimersByTime(STAP_MS - 1);
-    expect(beeld()).toEqual(["Handen in je schoot", "1"]);
+    expect(beeld()).toEqual(["Handen in je schoot.", "1"]);
     vi.advanceTimersByTime(1);
     expect(beeld()).toEqual(["Ogen dicht. Zoek de bultjes.", ""]);
     // die zin blijft staan tot het kind de twee bultjes gevonden heeft
@@ -350,7 +350,7 @@ describe("les 0, stap 6: Voel de bultjes", () => {
     druk(inst, "KeyF");
     druk(inst, "KeyJ");
     vi.advanceTimersByTime(5 * STAP_MS);
-    expect(gezegd).toEqual(["Gevonden!", "Handen in je schoot", "3", "2", "1", "Ogen dicht. Zoek de bultjes."]);
+    expect(gezegd).toEqual(["Gevonden!", "Handen in je schoot.", "3", "2", "1", "Ogen dicht. Zoek de bultjes."]);
   });
 
   it("een andere toets: de melding, en de twee toetsen lichten op het schermtoetsenbord op", () => {

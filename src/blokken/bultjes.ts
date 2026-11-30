@@ -11,7 +11,7 @@
 // - Een andere toets: "Nog niet. Voel verder over de woonkamer.", en de twee
 //   toetsen lichten op het schermtoetsenbord op. De app wacht.
 // - Tussen twee beurten telt de app af (docs/beslissingen.md, 12y): een seconde
-//   "Gevonden!", dan "Handen in je schoot" met eronder 3, 2, 1 (elk een
+//   "Gevonden!", dan "Handen in je schoot." met eronder 3, 2, 1 (elk een
 //   seconde), dan "Ogen dicht. Zoek de bultjes.". Die laatste zin blijft staan
 //   tot het kind de twee bultjes gevonden heeft.
 // - Een toets tijdens "Gevonden!" of het aftellen telt niet: er komt "Eerst je
@@ -66,7 +66,7 @@ export const bultjes: BlokFunctie<BultjesBlok> = (blok, ctx) => {
 
   const scherm = oefenscherm(ctx, { figuren: "blij", klasse: "blok-groep blok-bultjes", doel: "", figuurHoogte: 150, enterPlaats: "opdracht" });
   const kaartjes = new Map(BULTJES.map((code) => [code, el("div", { class: "bult-kaart kleur-blauw", "aria-hidden": "true" })]));
-  // De zin van de beurt ("Gevonden!", "Handen in je schoot", "Ogen dicht. Zoek
+  // De zin van de beurt ("Gevonden!", "Handen in je schoot.", "Ogen dicht. Zoek
   // de bultjes.") met het cijfer van het aftellen eronder. Allebei staan ze er
   // van bij het begin, met een vaste plek en een vaste maat: er verspringt
   // niets als de tekst wisselt (K20).

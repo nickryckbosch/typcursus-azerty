@@ -164,7 +164,7 @@ Extra afspraken uit document 10 die de app raken:
       "tekst": "Sluit je ogen. Voel met je wijsvingers de twee bultjes. Druk ze allebei in.",
       "aantal": 3,
       "gevonden": "Gevonden!",
-      "handenWeg": "Handen in je schoot",
+      "handenWeg": "Handen in je schoot.",
       "aftellen": [
         "3",
         "2",

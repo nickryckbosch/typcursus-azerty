@@ -3,7 +3,7 @@
 // en onderaan het schermtoetsenbord tussen de twee getekende handen.
 
 import type { App, Scherm } from "../app";
-import { t } from "../content";
+import { lesNaam, t } from "../content";
 import type { Blok, Hoofdstuk, Les, ZoekToetsBlok } from "../content/types";
 import { blokFunctie, titelVan } from "../blokken";
 import { slotscherm } from "../blokken/oefenscherm";
@@ -474,7 +474,7 @@ export function lesScherm(app: App, les: Les, wortel: HTMLElement, opties: LesOp
       ? blok.type === "machine"
         ? titelVan(blok)
         : t("verhaal.kop", { nummer: verhaal.hoofdstuk.id, titel: verhaal.hoofdstuk.titel })
-      : t("les.kop", { nummer: les.id, titel: titelVan(blok) });
+      : t("les.kop", { les: lesNaam(les.id), titel: titelVan(blok) });
     const functie = blokFunctie(blok);
     instantie = functie ? functie(blok, ctx) : null;
   }
@@ -491,7 +491,7 @@ export function lesScherm(app: App, les: Les, wortel: HTMLElement, opties: LesOp
     index = blok;
     werkStapjesBij();
     const blokTitel = titelVan(blokken[blok]);
-    titel.textContent = t("les.kop", { nummer: les.id, titel: blokTitel });
+    titel.textContent = t("les.kop", { les: lesNaam(les.id), titel: blokTitel });
     const tekst = t("verder.vraag", { nummer: blok + 1, titel: blokTitel });
     // Een slotscherm (K27 fase 2): Fien en Jef stellen de vraag in hun tekstballon.
     // Enter kiest "verdergaan" (de eerste knop heeft de focus); met Tab kies je "opnieuw beginnen".

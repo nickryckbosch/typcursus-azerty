@@ -26,6 +26,17 @@ export type TekstSleutel = keyof typeof tekstenNl;
 
 const TEKSTEN: Record<string, string> = tekstenNl;
 
+/**
+ * De naam van een les zoals het kind en de leerkracht ze zien: les 0 heet
+ * "Start", de andere lessen "Les 1", "Les 2" ... (beslist door Nick, 30 november
+ * 2026: "Start" klinkt aangenamer dan "Les 0"). Intern blijft het nummer 0.
+ * Met klein: true voor midden in een zin ("Na les 3", "Na Start").
+ */
+export function lesNaam(id: number, klein = false): string {
+  if (id === 0) return t("les.start");
+  return t(klein ? "les.nummerKlein" : "les.nummer", { nummer: id });
+}
+
 /** Geef een tekst, met {naam} vervangen door de meegegeven waarden. */
 export function t(sleutel: TekstSleutel, waarden: Record<string, string | number> = {}): string {
   const tekst = TEKSTEN[sleutel] ?? sleutel;

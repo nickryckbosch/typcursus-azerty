@@ -870,3 +870,12 @@ Gevraagd door Nick (projectdocument 42), gebouwd door de projectchat (Opus).
 - **Links, rechts, duim:** het schermtoetsenbord wijst de toets van de kaart aan (lichte vingerkleur met een ring in de volle kleur), in de kleur van de vinger die in de getekende handen kleur heeft. Na een fout licht die toets even sterker op. **Waarom:** vinger en toets in dezelfde kleur leggen de link tussen de twee. Het is dezelfde aanduiding als "de volgende toets" in les 1 tot 5, en er is telkens maar een toets aangeduid (beslissing van 29 november).
 - **Steunt op:** eigen keuze (Nick), na het bekijken van les 0. Tests in tests/les0.test.ts.
 
+## 28. Les 0 heet "Start" (30 november 2026)
+
+Beslist door Nick: "Kunnen we les 0 ook een andere naam geven? Start misschien? Dat klinkt aangenamer. De andere namen mogen blijven."
+
+- **Wat:** overal waar het kind of de leerkracht een lesnaam ziet (de lessenlijst, de kop boven een stap, "Na ...", de tabellen op het leerkrachtscherm), staat voor les 0 "Start" in plaats van "Les 0". De titel van de les blijft. Intern (lesdata, opslag, tests) blijft het nummer 0, zodat bewaarde voortgang niet verloren gaat.
+- **Hoe:** een functie `lesNaam(id)` in src/content/index.ts; de teksten "les.kop", "les.titel", "les.na" en "leerkracht.tijdStappen" krijgen de naam in plaats van het nummer. Test: tests/lesnaam.test.ts.
+- **Waarom:** "Les 0" klinkt als een les die niet telt of als een nul; "Start" zegt wat het is: de eerste kennismaking voor de echte lessen beginnen.
+- **Steunt op:** eigen keuze (Nick).
+

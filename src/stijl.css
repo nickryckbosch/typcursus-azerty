@@ -2761,7 +2761,7 @@ html.als-dia #app {
   width: 100%;
 }
 
-/* Tussen twee beurten: de zin ("Gevonden!", "Handen in je schoot", "Ogen dicht.
+/* Tussen twee beurten: de zin ("Gevonden!", "Handen in je schoot.", "Ogen dicht.
    Zoek de bultjes.") met het cijfer van het aftellen eronder. De zin en het
    cijfer hebben elk een vaste plek en een vaste hoogte, ook als ze leeg zijn:
    er verspringt niets als de tekst wisselt (K20; docs/beslissingen.md, 12y). */
