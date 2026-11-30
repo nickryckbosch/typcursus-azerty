@@ -37,6 +37,9 @@ function kiesZonderDrieOpRij(lijst: string[], vorige: string[], rnd: Toeval): st
  * Met `begin` start de reeks met vaste kaarten (bijvoorbeeld d e d e d e d),
  * om een beweging in te oefenen; daarna willekeurig tot er `aantal` kaarten
  * zijn. De eerste willekeurige kaart is nooit de laatste vaste kaart.
+ *
+ * `aandeelNadruk`: de oefenpagina richt een derde van de kaarten op de
+ * moeilijke letters, in plaats van twee derde.
  */
 export function zoekReeks(
   toetsen: string[],
@@ -44,13 +47,14 @@ export function zoekReeks(
   aantal: number,
   rnd: Toeval = Math.random,
   begin: string[] = [],
+  aandeelNadruk: number = 2 / 3,
 ): string[] {
   const veel = nadruk && nadruk.length > 0 ? nadruk : toetsen;
   const rest = toetsen.filter((t) => !veel.includes(t));
   const uit: string[] = begin.slice(0, aantal);
   for (let i = uit.length; i < aantal; i++) {
     const vorige = uit[uit.length - 1];
-    const uitNadruk = rest.length === 0 || rnd() < 2 / 3;
+    const uitNadruk = rest.length === 0 || rnd() < aandeelNadruk;
     const eerst = (uitNadruk ? veel : rest).filter((t) => t !== vorige);
     const anders = (uitNadruk ? rest : veel).filter((t) => t !== vorige);
     const lijst = eerst.length > 0 ? eerst : anders.length > 0 ? anders : toetsen;

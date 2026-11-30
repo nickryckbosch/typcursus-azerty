@@ -1,7 +1,9 @@
 // Het datamodel van de voortgang en de regels om lessen te openen.
 // Opslaan en lezen gebeurt in opslag.ts.
 
+import type { BeurtenOpslag } from "./beurten";
 import type { MetingenOpslag } from "./metingen";
+import type { OefenKeuze } from "./oefenen";
 import type { TijdenOpslag } from "./tijden";
 import { sterren } from "./typen";
 
@@ -14,6 +16,9 @@ import { sterren } from "./typen";
  * worden omgezet in opslag.ts; er gaat geen voortgang verloren.
  */
 export const VERSIE = 2;
+// De oefenpagina (30 november 2026) voegde velden toe: `beurten`, `oefenkeuze`
+// en per les `eersteDag`. Oude gegevens worden niet anders gelezen, dus het
+// versienummer blijft 2; ontbreekt een veld, dan krijgt het zijn standaardwaarde.
 
 export const DOEL_NAUWKEURIGHEID = 0.9;
 
@@ -36,6 +41,12 @@ export interface LesVoortgang {
    * ook als het de 90% niet haalde. Vanaf dan is "Extra oefenen" open (K15).
    */
   eindeBereikt: boolean;
+  /**
+   * De dag waarop het kind deze les voor het eerst opende (JJJJ-MM-DD): de
+   * lesdag. Op een lesdag komt er geen bolletje "extra geoefend" bij
+   * (beurten.ts). null: onbekend (de les is gedaan voor dit veld bestond).
+   */
+  eersteDag: string | null;
 }
 
 export interface VerhaalVoortgang {
@@ -47,7 +58,7 @@ export interface VerhaalVoortgang {
 
 export type ToetsenbordStatus = "ok" | "fout" | "onbekend";
 
-export interface Voortgang extends MetingenOpslag, TijdenOpslag {
+export interface Voortgang extends MetingenOpslag, TijdenOpslag, BeurtenOpslag {
   versie: number;
   lessen: Record<string, LesVoortgang>;
   instellingen: {
@@ -71,6 +82,8 @@ export interface Voortgang extends MetingenOpslag, TijdenOpslag {
   toetsenbord: ToetsenbordStatus;
   /** leerkracht heeft alle lessen opengezet (om te testen) */
   allesOpen: boolean;
+  /** De laatste keuze op de oefenpagina (de pagina onthoudt ze). null: nog niets gekozen. */
+  oefenkeuze: OefenKeuze | null;
 }
 
 export function nieuweVoortgang(): Voortgang {
@@ -84,15 +97,27 @@ export function nieuweVoortgang(): Voortgang {
     verhaal: { gelezen: [], machines: {} },
     toetsenbord: "onbekend",
     allesOpen: false,
+    beurten: [],
+    oefenkeuze: null,
   };
 }
 
 export function legeLesVoortgang(): LesVoortgang {
-  return { afgewerkt: false, pogingen: 0, mislukt: 0, besteNauwkeurigheid: null, sterren: 0, snelheden: [], bezigBij: null, eindeBereikt: false };
+  return { afgewerkt: false, pogingen: 0, mislukt: 0, besteNauwkeurigheid: null, sterren: 0, snelheden: [], bezigBij: null, eindeBereikt: false, eersteDag: null };
 }
 
 export function lesVoortgang(v: Voortgang, lesId: number): LesVoortgang {
   return (v.lessen[String(lesId)] ??= legeLesVoortgang());
+}
+
+/**
+ * Het kind opent een les: is het de allereerste keer, dan is vandaag de lesdag
+ * van die les. Een les die al in de voortgang staat (ook van voor dit veld
+ * bestond), krijgt geen nieuwe lesdag: opnieuw doen is geen nieuwe les.
+ */
+export function markeerLesdag(v: Voortgang, lesId: number, dag: string): void {
+  if (String(lesId) in v.lessen) return;
+  lesVoortgang(v, lesId).eersteDag = dag;
 }
 
 /** De eerste les is altijd open; elke volgende les als de vorige afgewerkt is. */

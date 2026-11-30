@@ -115,13 +115,55 @@ Wil je een les bekijken zonder de vorige te doen: leerkrachtscherm (Ctrl + Shift
 ## Extra oefenen
 
 - [ ] Les 0 heeft geen "Extra oefenen".
-- [ ] Doe les 1 tot het einde, met veel fouten in de eindoefening (geen ster). Op het einde staat de knop "Extra oefenen". Op het startscherm blijft les 2 dicht, maar staat "Extra oefenen bij les 1" in de kaart en "Extra oefenen" in de rij van les 1.
+- [ ] Doe les 1 tot het einde, met veel fouten in de eindoefening (geen ster). Op het einde staat de knop "Extra oefenen". Op het startscherm blijft les 2 dicht, maar staat "Extra oefenen bij les 1" in de kaart en "Extra" in de rij van les 1.
 - [ ] Start extra oefenen: bovenaan staat "Les 1 · Extra oefenen". Je krijgt eerst tien kaarten "Druk op de toets die je ziet" (alleen f, j en de spatie), daarna 4 regels van ongeveer 15 tot 25 tekens, met alleen f, j en de spatie.
 - [ ] Doe het nog eens ("Nog een keer extra oefenen"): zijn het andere kaarten en andere regels?
 - [ ] Na de kaarten en de 4 regels: een korte afsluiter van Fien en Jef, zonder sterren: groot in het midden, met twee even brede knoppen.
 - [ ] Ga terug naar het startscherm: de sterren en het slot van les 2 zijn niet veranderd.
 - [ ] Leerkrachtscherm: is het aantal bij "Toetsen" gestegen na extra oefenen?
-- [ ] "Extra oefenen" staat alleen bij een les die je tot het einde gedaan hebt.
+- [ ] "Extra" staat alleen bij een les die je tot het einde gedaan hebt.
+
+## De oefenpagina (nieuw, 30 november 2026)
+
+**Het startscherm**
+
+- [ ] Nog geen les tot het einde gedaan (behalve les 0): staat er geen tabblad Oefenen?
+- [ ] Doe les 1 tot het einde: staan er nu twee tabbladen, Lessen en Oefenen? Met de proef van het verhaal aan: Lessen, Oefenen, Verhaal, in die volgorde?
+- [ ] Heet de knop in de lessenlijst "Extra", en doet hij hetzelfde als vroeger? Heet de grote knop bovenaan nog "Extra oefenen bij les X"?
+
+**De pagina**
+
+- [ ] Klik op Oefenen: staan de tabbladen, de ballon en Fien en Jef op dezelfde plaats als op het startscherm?
+- [ ] Is "Mijn oefening van vandaag" gekozen (blauwe rand), staat er "Van alles een beetje" en "Start · 10 min"?
+- [ ] Na alleen les 1: is er een knop "1" bij "Een les", staan f en j op de kaart "Alle letters door elkaar", en is er geen kaart "Mijn moeilijke letters" (een leeg vak)?
+- [ ] Kies "Een les" en dan les 1 of 2: heet de middelste knop "Groepjes", en is "Zinnen" grijs en niet te kiezen? Kies les 4 (als die open is): heet de knop "Woorden", en kan "Zinnen"?
+- [ ] Klik alle kaarten en knoppen eens aan: verschuift er iets? Verandert alleen de rand, de kleur of een woord?
+- [ ] Verandert de ballon van Fien en Jef met je keuze? Is de zin altijd vriendelijk?
+- [ ] Kies 15 minuten: staat er "Start · 15 min"? Start er niets zolang je niet op Start drukt?
+- [ ] Ga naar Lessen en terug naar Oefenen: staat je laatste keuze er nog? Ook na het sluiten en opnieuw openen van het tabblad?
+- [ ] **Mijn moeilijke letters:** typ in een paar beurten expres vaak l waar s moet komen (minstens 20 keer de s, met minstens een fout op de tien). Komt de kaart er dan, met de s en de l? Zegt de ballon "De s en de l willen nog even met je spelen."? Noemt de kaart "Mijn oefening van vandaag" de letters?
+
+**Een beurt**
+
+- [ ] Druk op Start: staat bovenaan links "Stoppen", in het midden "Oefenen · ..." met de balk en "Nog ongeveer 10 minuten"?
+- [ ] Is de eerste kaart leeg, met de knop Start? Geeft een letter voor de start "Druk eerst op Start."? Loopt de tijd nog niet?
+- [ ] Na Start: 5 kaarten, dan 2 oefenregels, dan weer kaarten? Bij "Losse toetsen": alleen kaarten? Bij "Zinnen": elke regel een zin?
+- [ ] Komen er alleen letters die je al leerde?
+- [ ] Groeit de balk rustig, zonder te bewegen als je niets doet? Zie je nergens seconden of een klok? Staat er in de laatste minuut "Nog even"?
+- [ ] Wacht twee minuten zonder te typen (of ga naar een ander tabblad): is de balk daarna niet gegroeid?
+- [ ] Is de tijd om midden in een regel: mag je de regel afmaken, en komt daarna pas het slotscherm?
+- [ ] Druk halverwege op "Stoppen" (of Esc): ga je zonder vraag terug naar de oefenpagina?
+
+**Het slotscherm**
+
+- [ ] Staat er "Goed geoefend!", hoe lang je oefende, drie bolletjes en de knoppen "Nog 5 minuten" en "Terug naar oefenen"? Geen sterren?
+- [ ] Is er een bolletje vol na je eerste beurt van vandaag? Blijft het een bolletje na een tweede beurt op dezelfde dag? (Op een dag waarop je een nieuwe les begon, komt er geen bolletje bij.)
+- [ ] Telt een gestopte beurt niet mee voor de bolletjes?
+- [ ] "Nog 5 minuten": begint er een nieuwe beurt van 5 minuten met dezelfde keuze?
+- [ ] Ga terug naar de lessen: zijn de sterren en de slotjes niet veranderd?
+- [ ] **Leerkrachtscherm:** staat er onder "Extra oefenen deze week" een regel voor de oefenpagina en een voor "Extra bij een les", met het aantal beurten en de actieve tijd? Is het aantal bij "Toetsen" gestegen?
+- [ ] **Oude voortgang:** open de nieuwe versie op een toestel waar al lessen gedaan zijn: zijn alle sterren, slotjes en cijfers op het leerkrachtscherm er nog?
+- [ ] **Met kinderen:** kiezen ze zelf, of drukken ze meteen op Start? Kijken ze naar de balk of naar hun regel? Vinden ze twee keer Start storend? Komen woorden te vaak terug in 10 of 15 minuten?
 
 ## Schalen als een dia
 

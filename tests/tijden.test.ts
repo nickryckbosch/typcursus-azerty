@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { bewaarTijd, leesTijden, MAX_TIJDEN, minSec, PAUZE_MS, Tijdmeter, tijdenVan, type BlokInfo } from "../src/logica/tijden";
+import { ActieveTijd, bewaarTijd, leesTijden, MAX_TIJDEN, minSec, PAUZE_MS, Tijdmeter, tijdenVan, type BlokInfo } from "../src/logica/tijden";
 import { bewaarVoortgang, leesVoortgang, zetOm, type Opslag } from "../src/logica/opslag";
 import { nieuweVoortgang, VERSIE } from "../src/logica/voortgang";
 
@@ -197,5 +197,69 @@ describe("minSec", () => {
     expect(minSec(0)).toBe("0:00");
     expect(minSec(75_000)).toBe("1:15");
     expect(minSec(605_400)).toBe("10:05");
+  });
+});
+
+describe("de actieve tijd van een beurt op de oefenpagina", () => {
+  it("loopt pas na de start", () => {
+    const k = klok();
+    const tijd = new ActieveTijd(k.nu);
+    k.verder(30_000);
+    tijd.moment();
+    expect(tijd.isGestart).toBe(false);
+    expect(tijd.actiefMs).toBe(0);
+    tijd.start();
+    k.verder(4000);
+    tijd.moment();
+    expect(tijd.actiefMs).toBe(4000);
+  });
+
+  it("telt alleen op een moment (een toets of een klik): er loopt geen klok", () => {
+    const k = klok();
+    const tijd = new ActieveTijd(k.nu);
+    tijd.start();
+    k.verder(10_000);
+    expect(tijd.actiefMs).toBe(0);
+    tijd.moment();
+    expect(tijd.actiefMs).toBe(10_000);
+  });
+
+  it("een pauze van meer dan een minuut telt niet, een korte tussenpoos wel", () => {
+    const k = klok();
+    const tijd = new ActieveTijd(k.nu);
+    tijd.start();
+    k.verder(PAUZE_MS);
+    tijd.moment();
+    expect(tijd.actiefMs).toBe(PAUZE_MS);
+    k.verder(PAUZE_MS + 1);
+    tijd.moment();
+    expect(tijd.actiefMs).toBe(PAUZE_MS);
+  });
+
+  it("de tijd dat het tabblad verborgen is, telt niet", () => {
+    const k = klok();
+    const tijd = new ActieveTijd(k.nu);
+    tijd.start();
+    k.verder(5000);
+    tijd.zichtbaarheid(true);
+    k.verder(20_000);
+    tijd.zichtbaarheid(false);
+    k.verder(3000);
+    tijd.moment();
+    expect(tijd.actiefMs).toBe(8000);
+  });
+
+  it("gaat nooit achteruit", () => {
+    const k = klok();
+    const tijd = new ActieveTijd(k.nu);
+    tijd.start();
+    let vorige = 0;
+    for (const stap of [2000, 90_000, 500, 61_000, 59_000, 0]) {
+      k.verder(stap);
+      tijd.moment();
+      expect(tijd.actiefMs).toBeGreaterThanOrEqual(vorige);
+      vorige = tijd.actiefMs;
+    }
+    expect(vorige).toBe(61_500);
   });
 });

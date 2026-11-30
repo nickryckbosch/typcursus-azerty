@@ -69,6 +69,18 @@ export interface BlokContext {
   hulpNaMs: number;
   /** gegevens die blokken binnen deze les doorgeven (eindoefening naar afsluiter) */
   sessie: { resultaat?: EindResultaat };
+  /**
+   * Een beurt met een tijd (de oefenpagina): het kind drukte op Start. Vanaf nu
+   * loopt de tijd. Alleen een blok met `metStart` roept dit aan.
+   */
+  opStart?(): void;
+  /**
+   * Een beurt met een tijd: is de tijd om? Een blok vraagt het na elke kaart en
+   * na elke regel. Is het zo, dan rondt het blok meteen af (het bewaart wat
+   * getypt is en gaat verder): het kind maakt zijn kaart of regel af, maar
+   * begint niet aan een nieuwe.
+   */
+  tijdOm?(): boolean;
 }
 
 export interface BlokInstantie {

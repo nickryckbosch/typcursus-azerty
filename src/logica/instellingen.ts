@@ -22,3 +22,29 @@ export const METING = {
    */
   maxPogingen: 300,
 } as const;
+
+/**
+ * De oefenpagina (docs/beslissingen.md, punt 26). Ook hier: alles op een plaats,
+ * bij te sturen na de klastest.
+ */
+export const OEFENEN = {
+  /** een beurt is een lus: zoveel kaarten "druk op de toets die je ziet" ... */
+  kaarten: 5,
+  /** ... en dan zoveel oefenregels */
+  regels: 2,
+  /** hoe lang een beurt kan duren, in minuten */
+  minuten: [5, 10, 15],
+  standaardMinuten: 10,
+  /** "Nog 5 minuten" op het slotscherm */
+  nogMinuten: 5,
+  /** een toets kan pas een moeilijke letter zijn als ze minstens zo vaak getypt is */
+  minAantal: 20,
+  /** ... en als het kind bij minstens dit aandeel van de keren een fout maakte (het spiegelbeeld van de 90%-regel) */
+  minFoutAandeel: 0.1,
+  /** hoogstens zoveel moeilijke letters tegelijk */
+  maxMoeilijk: 2,
+  /** "ging al beter dan vorige keer": alleen als de letter in beide beurten minstens zo vaak kwam */
+  minVoorBeter: 5,
+  /** zoveel bolletjes "deze week extra geoefend" */
+  bolletjes: 3,
+} as const;

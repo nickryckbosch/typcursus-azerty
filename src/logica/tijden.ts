@@ -54,6 +54,11 @@ function teltMee(b: BlokTijd): boolean {
   return b.type !== "afsluiter";
 }
 
+/** De dag van een moment, in de tijd van het toestel: JJJJ-MM-DD. */
+export function dagVan(ms: number): string {
+  return vandaag(ms);
+}
+
 function vandaag(ms: number): string {
   const d = new Date(ms);
   const tweecijferig = (n: number) => String(n).padStart(2, "0");
@@ -143,6 +148,51 @@ export class Tijdmeter {
       stilMs: this.stil,
       blokken: this.blokken.map((b) => ({ ...b })),
     };
+  }
+}
+
+/**
+ * De actieve tijd van een beurt op de oefenpagina, volgens dezelfde regel als
+ * de Tijdmeter: een tussenpoos van meer dan PAUZE_MS zonder toets of klik, en
+ * de tijd dat het tabblad verborgen is, tellen niet mee.
+ *
+ * Er loopt geen klok: de tijd groeit alleen op een "moment" (een toets, een
+ * klik, een wissel van zichtbaarheid). Zo kan de tijdbalk nooit terugspringen,
+ * en tikt er niets op het scherm (docs/beslissingen.md, punt 26).
+ */
+export class ActieveTijd {
+  private laatste: number | null = null;
+  private verborgen = false;
+  private actief = 0;
+
+  constructor(private readonly nu: () => number = () => Date.now()) {}
+
+  get isGestart(): boolean {
+    return this.laatste !== null;
+  }
+
+  /** De actieve tijd tot het laatste moment. */
+  get actiefMs(): number {
+    return this.actief;
+  }
+
+  start(): void {
+    if (this.laatste === null) this.laatste = this.nu();
+  }
+
+  /** Een toets of een klik. */
+  moment(): void {
+    if (this.laatste === null) return;
+    const t = this.nu();
+    const tussen = Math.max(0, t - this.laatste);
+    this.laatste = t;
+    if (!this.verborgen && tussen <= PAUZE_MS) this.actief += tussen;
+  }
+
+  /** Het tabblad wordt verborgen (true) of weer zichtbaar (false). */
+  zichtbaarheid(verborgen: boolean): void {
+    this.moment();
+    this.verborgen = verborgen;
   }
 }
 

@@ -112,7 +112,7 @@ De volledige uitleg staat in projectdocument 12 ("Metingen per toets") van het c
 
 - Per poging van een oefening (oefenregels, eindoefening, zoek de toets, spel, extra oefenen) een samenvatting: les, blok, datum, posities, meteen juist, en per toets (ook de spatie) aantal, fouten, verkeerde toetsen, tijdmediaan, aantal tijdmetingen en lange pauzes. Geen losse aanslagen en geen getypte tekst: dat is genoeg, en beter voor de privacy.
 - Een poging wordt bewaard als de oefening af is. Stopt een kind midden in een oefening, dan wordt die poging niet bewaard.
-- Extra oefenen bewaart ook (blok "extra"), zonder invloed op sterren of slot.
+- Extra oefenen bewaart ook (blok "extra"), zonder invloed op sterren of slot. Een beurt van de oefenpagina bewaart een samenvatting voor de hele beurt (blok "oefenen", zie punt 26).
 - **Begrenzing:** de laatste 300 pogingen blijven volledig bewaard. Oudere pogingen worden opgeteld per toets (aantal, fouten, verkeerde toetsen, lange pauzes) en daarna weggegooid; hun tijden vallen weg. Een poging is ongeveer 1 kB, dus 300 pogingen blijven ruim onder de grens van localStorage (ongeveer 5 MB), en ze zijn goed voor ongeveer 60 keer een hele les. Steunt op: **eigen keuze**.
 - **Niets hiervan ziet het kind.** Het leerkrachtscherm toont per toets: aantal, fouten, de meest getypte verkeerde toets (met spiegelfout of buurfout), tijdmediaan en lange pauzes.
 
@@ -120,7 +120,7 @@ De volledige uitleg staat in projectdocument 12 ("Metingen per toets") van het c
 
 - **localStorage**, onder de sleutel `typcursus-azerty`, met een versienummer (nu 2). Elke lees- en schrijfactie zit in try/catch: lukt het niet, dan werkt de app gewoon verder, alleen zonder te bewaren.
 - **Versie 2 (metingen per toets):** de oude tellingen per toets zijn vervangen door samenvattingen per poging (zie punt 7). Omdat de betekenis van de cijfers verandert (een fout telt nu een keer per positie, de tijd is een mediaan met andere regels), gaat het versienummer omhoog. Voortgang van versie 1 wordt bij het lezen omgezet (`zetOm` in `src/logica/opslag.ts`): lessen, sterren, instellingen en de toetsenbordstatus blijven zoals ze zijn; de oude tellingen per toets worden tellingen van "oudere pogingen" (het aantal fouten is daar een benadering); de oude gemiddelde tijden vallen weg, want ze zijn anders gemeten. Er gaat geen voortgang verloren.
-- **Velden die later bijkwamen** (zoals `bezigBij`, `eindeBereikt` en de instelling voor de hulp) krijgen een standaardwaarde als ze ontbreken; daarvoor moest het versienummer niet omhoog.
+- **Velden die later bijkwamen** (zoals `bezigBij`, `eindeBereikt`, de instelling voor de hulp, en sinds de oefenpagina `beurten`, `oefenkeuze` en per les `eersteDag`) krijgen een standaardwaarde als ze ontbreken; daarvoor moest het versienummer niet omhoog.
 - **Kapotte of onbekende gegevens** worden vervangen door een lege voortgang, veld per veld (`zetOm` in `src/logica/opslag.ts`). Komt er ooit een versie 2, dan komt de omzetting daar.
 - **Tegen:** de voortgang hoort bij het browserprofiel. Dat is geen probleem: elk kind heeft een eigen Google-login van de school, dus een eigen profiel.
 
@@ -667,6 +667,7 @@ Opmerkingen van Nick op les 0 (projectdocument 35, 29 november 2026). Hij keurde
 - **Keuze:** bovenaan de titel en de startzin; links Fien en Jef met een tekstballon; een grote kaart "Verder waar je was" met de les die aan de beurt is (de eerste les die nog niet gelukt is); daaronder "Alle lessen" met een compacte rij per les.
 - **Tabbladen per deel:** de delen van het toetsenbordhuis staan in `src/content/nl-BE/delen.json` (nu alleen "1 · Woonkamer"). Een deel toevoegen is daar een stukje tekst (nummer, titel, lesnummers), geen code. Een test controleert dat elke les in precies een deel zit.
 - **Geen tabblad zolang er maar een deel is (28 november 2026).** Het tabblad "1 · Woonkamer" klopte niet: les 3 gaat al naar de zolder (de e en de i komen vroeg, om snel echte woorden te typen; projectdocument 08). Opgemerkt door Nicks zoon. Een woord betekent altijd hetzelfde (K26), dus "woonkamer" mag alleen de rij met de bultjes zijn. Met een deel valt er ook niets te kiezen. Het deel heet in de data voorlopig "Eerste letters"; de namen en de grenzen van de delen leggen we vast als de hele leerlijn er is (takenlijst, taak 20). Ze volgen dan de leerlijn, niet de rijen.
+- **Tabbladen Lessen · Oefenen · Verhaal (30 november 2026):** zie punt 26. In de lesrij heet de knop "Extra oefenen" voortaan kort "Extra".
 - **Sterren** staan klein in de lesrij. **Voorlezen** en het **oefenbord** zijn kleine knoppen bovenaan; het oefenbord is nodig voor de klassikale start.
 - **Waarop steunt dit? Eigen keuze**, te toetsen in de klastest.
 - **Altijd volledig in beeld.** Op Nicks laptop (Windows, met taakbalk) werden de benen van Fien en Jef afgesneden. Het startscherm is nu precies zo hoog als het venster. Fien en Jef hebben links een vaste zone die meeschaalt met de hoogte: de tekstballon bovenaan, de figuurtjes eronder, nooit afgesneden. Alleen de lijst "Alle lessen" mag scrollen als ze langer wordt. Nagekeken van 1366 x 768 tot 1280 x 440.
@@ -677,7 +678,7 @@ Opmerkingen van Nick op les 0 (projectdocument 35, 29 november 2026). Hij keurde
 - **Wanneer gaat het open?** Zodra het kind de les een keer tot het einde gedaan heeft (tot bij de afsluiter), ook als het de 90% niet haalde. De volgende les gaat nog altijd pas open bij 90% op de eindoefening. In de voortgang is dat een nieuw veld per les, `eindeBereikt`; een les die al gelukt was, telt meteen mee.
 - **Afwisseling (28 november 2026):** een beurt begint met tien kaarten "Druk op de toets die je ziet" (de toetsen van de les, vooral de nieuwe) en gaat dan naar de 4 regels. Waarom: wie drie beurten na elkaar deed, typte twaalf regels zonder iets anders; Nicks zoon vond een les "weinig", dus extra oefenen moet het kwartier vullen. Voorstel van Nick om de kaart van "Zoek de toets" te hergebruiken. De kaarten blijven kort: losse toetsen wegtikken is nog geen vlot typen. Past bij de Amerikaanse richtlijn "15 tot 20 minuten met veel afwisseling" voor het derde en vierde leerjaar (NBEA; een richtlijn, geen onderzoek). Eigen keuze, te toetsen in de klastest. On hold: kiezen voor 5, 10 of 15 minuten met een rustige balk, het spel tussen de regels, de kaarten richten op de zwakke toetsen van het kind.
 - **Telt niet mee:** de score van extra oefenen verandert niets aan sterren, pogingen of het slot van de volgende les. De metingen per toets worden wel bewaard (als poging met blok "extra", zie punt 7), voor het leerkrachtscherm.
-- **Waar vind je het?** Op het startscherm: de knop "Extra oefenen bij les X" in de kaart "Verder waar je was", en "Extra oefenen" in de rij van de les. Ook op het einde van een les.
+- **Waar vind je het?** Op het startscherm: de knop "Extra oefenen bij les X" in de kaart "Verder waar je was", en "Extra" in de rij van de les (tot 30 november 2026 heette die knop "Extra oefenen"). Ook op het einde van een les. Sinds 30 november is er ook de oefenpagina (punt 26); ze gebruikt dezelfde generator.
 - **De generator** (`src/logica/extraoefenen.ts`), zelf geschreven, zonder code van Keybr of een ander project:
   - items uit de lijsten van de les: groepjes (les 1 en 2), woorden (les 3 tot 5), zinnen (vanaf les 4; ongeveer de helft van de regels begint dan met een zin);
   - ongeveer drie kwart uit de huidige les, de rest uit vroegere lessen (in les 1 alles uit les 1);
@@ -790,3 +791,72 @@ Beslist door Nick, nadat kinderen het meteen opmerkten. De redenering staat in p
 - **Waarop steunt dit? Andere software en eigen keuze.** De makers van GCompris (educatieve software voor kinderen) kozen om dezelfde reden voor de Andika-variant met een staartje (mailinglijst GCompris, januari 2015). Te toetsen in de klastest.
 - **Wat ons van mening zou doen veranderen:** als kinderen de l met staartje niet herkennen als de letter die ze in de klas leren schrijven.
 - **Nagekeken:** de tests slagen (229, waarvan 4 nieuw in `tests/hulpzin-na-fout.test.ts`) en de build ook; schermafbeeldingen op 1366 x 768 van een kaart met l en van de hulpzin na i in plaats van l. Niet getest op een echte Chromebook.
+
+## 26. De oefenpagina: het tabblad Oefenen (30 november 2026)
+
+Opdracht: `docs/opdrachten/2026-11-30-oefenpagina.md`. De redenering staat in projectdocument 41, hoofdstuk 3 (O1 tot O4). Nick keurde de mock-up goed ("Je mag de oefenpagina zo bouwen. Ziet er goed uit."). Gebouwd door Claude Code (Fable).
+
+**Waarom:** extra oefenen kon alleen per les. De juf van het vierde leerjaar wil een vaste pagina om extra te oefenen: voor de dagstarter, de werkbrief of de hoek, en voor thuis. Het kind kiest zelf wat en hoe lang.
+
+**Het startscherm**
+
+- **Tabbladen Lessen · Oefenen · Verhaal.** Oefenen hoort bij de kern, dus staat het naast Lessen, voor Verhaal. Het tabblad staat er zodra extra oefenen bij minstens een les open is (K15). Daarvoor is er niets te oefenen, en een knop zonder scherm tonen we niet. Verhaal blijft achter de schakelaar van de proef (punt 22).
+- **"Extra" in de lessenlijst** (idee van Nick): korter, dus rustiger in de rij. De knop doet hetzelfde als vroeger. De grote knop "Extra oefenen bij les X" bovenaan en de knop op het einde van een les houden hun volle naam: daar is plaats, en daar staat de knop alleen.
+
+**De oefenpagina** (`src/schermen/oefenen.ts`, `src/logica/oefenen.ts`)
+
+- **Vier keuzes.** "Mijn oefening van vandaag" (Fien en Jef kiezen, standaard gekozen), een les, alle letters door elkaar, en mijn moeilijke letters. Waarom een standaardkeuze: een kind dat niet wil kiezen, drukt gewoon op Start.
+- **"Mijn oefening van vandaag" is voorlopig "alle letters door elkaar"**, met kaarten, woorden en (vanaf les 4) zinnen door elkaar. Het adaptieve algoritme (projectdocument 30) komt in fase 4. Heeft het kind moeilijke letters, dan is een derde van de items daarop gericht en noemt de zin op de kaart die letters. Zo klopt de zin met wat het kind krijgt.
+- **Een les:** zoals "Extra" bij die les: drie kwart van de items uit die les, de rest uit vroegere lessen.
+- **Alle letters door elkaar:** alle items van alle open lessen; geen les krijgt voorrang. Elk item heeft even veel kans (de lijsten zijn ongeveer even lang). Zodra een van de lessen echte woorden heeft, vallen de groepjes ("fj jf") weg: een groepje tussen woorden leest lastig (zie "Tegen" in punt 18).
+- **Mijn moeilijke letters:** een derde van de items bevat zo'n letter, twee derde is gemengd (projectdocument 30, regel 2). Ook van de kaarten is een derde gericht. Waarom niet alles: alleen de moeilijke letters oefenen is zwaar en eentonig.
+- **Wat is een moeilijke letter?** Hoogstens twee. Een letter telt als ze minstens 20 keer getypt is en het kind bij minstens een op de tien keren een fout maakte (het spiegelbeeld van de 90%-regel), geteld met `overzichtPerToets`. De letter met het grootste aandeel fouten komt eerst. Is haar meest getypte verkeerde toets haar spiegelbeeld (zoals s en l), dan is die de tweede letter: een spiegelfout oefen je met de twee letters samen. Anders is de tweede letter de volgende moeilijke letter. De drempels staan in `OEFENEN` (`src/logica/instellingen.ts`).
+  - **Opgelet:** de opdracht verwijst naar "de regel van projectdocument 12". Die regel staat niet in de repository, en Claude Code kan de projectdocumenten niet lezen. De regel hierboven is daarom een eigen, eenvoudige keuze. Staat er in document 12 iets anders, dan passen we alleen de drempels of `moeilijkeLetters` aan.
+  - **Tegen:** de telling loopt over alle metingen. Een letter die lang geleden moeilijk was, blijft dus een tijd "moeilijk". Dat lost het adaptieve algoritme later op.
+- **Geen moeilijke letter of te weinig metingen:** de kaart staat er niet. Op haar plaats staat een leeg vak, zodat de twee andere kaarten hun breedte houden.
+- **Wat typ je:** losse toetsen, woorden of zinnen. Wat niet kan, is grijs en niet te kiezen: zinnen zolang de gekozen lessen geen zinnen hebben (les 1 tot 3). Zolang de gekozen lessen geen woorden hebben (les 1 en 2), heet de knop "Groepjes" (K5); de knop is altijd even breed. Bij "Mijn oefening van vandaag" staat op die plaats "Van alles een beetje".
+- **Hoe lang:** 5, 10 of 15 minuten, standaard 10 (voorstel uit projectdocument 41).
+- **De ballon van Fien en Jef** volgt de keuze, altijd positief ("De s en de l willen nog even met je spelen.").
+- **De pagina onthoudt de laatste keuze** op het toestel (`oefenkeuze` in de voortgang). Kan een onthouden keuze niet meer, dan wordt ze de dichtste keuze die wel kan.
+- **Er start niets vanzelf (K28):** het kind drukt zelf op "Start · 10 min". De focus komt pas na 0,7 seconde op die knop.
+
+**Een beurt** (het gewone lesscherm, `src/schermen/les.ts`, in een stand "oefenen")
+
+- **Een lus van korte stukken:** 5 kaarten "Druk op de toets die je ziet", dan 2 oefenregels, dan weer kaarten (idee van Nick, 28 november: rijen afwisselen met kaarten). Bij "losse toetsen" alleen kaarten. Bij zinnen is een regel een zin; ze mag dan korter zijn dan 15 tekens.
+- **Een generator, niet twee:** `maakOefenRegels` in `src/logica/extraoefenen.ts` kreeg erbij: de lessen waaruit de items komen, de soort regels en de letters waarop de beurt gericht is. "Extra" bij een les gebruikt dezelfde functie. Elke regel gaat door de regelcontrole. De kaarten komen van `zoekReeks`.
+- **Eerst lezen, dan starten (K28):** de eerste kaart is leeg tot het kind op Start drukt (Enter of de knop). De tijd loopt pas daarna. Een toets voor de start geeft in de hulpregel "Druk eerst op Start." Het kind drukt dus twee keer op Start: een keer op de oefenpagina (de keuze is gemaakt) en een keer bij de eerste kaart (de opdracht is gelezen, de vingers liggen klaar). Waarom: K28 vraagt een start bij alles met een tijd, en na de eerste klik staat het kind nog niet met zijn vingers thuis.
+- **De tijdbalk** staat in de bovenbalk, onder de titel: hij loopt vol in het groen, met eronder "Nog ongeveer 6 minuten" (afgerond naar boven; in de laatste minuut "Nog even"). Geen seconden, geen klok, geen geluid: de balk zegt hoe lang het kind nog oefent, niet hoe snel.
+- **Er loopt geen klok.** De tijd groeit alleen bij een toets of een klik (`ActieveTijd` in `src/logica/tijden.ts`). Voor: er tikt niets, en de balk kan nooit terugspringen na een pauze. Tegen: denkt een kind 40 seconden na, dan groeit de balk bij de volgende toets in een keer een stukje.
+- **Alleen actieve tijd telt,** zoals bij de Tijdmeter: een tussenpoos van meer dan een minuut en de tijd dat het tabblad verborgen is, tellen niet.
+- **De tijd is om:** het kind maakt zijn kaart of regel af, daarna komt het slotscherm. Nooit midden in een regel stoppen: een afgebroken regel voelt als falen.
+- **Stoppen kan altijd,** met "Stoppen" linksboven of Esc, zonder vraag. Er gaat niets verloren: de metingen en de tijd tot het laatste stuk dat af was, zijn bewaard. Een gestopte beurt telt niet als "af".
+- **Het telt niet mee voor de sterren.** De metingen per toets worden wel bewaard: een samenvatting voor de hele beurt (blok "oefenen"), die na elk stuk bijgewerkt wordt. Waarom een per beurt: een kwartier oefenen is tientallen stukken, en die zouden de metingen van de lessen uit de lijst van 300 duwen (punt 7).
+
+**Het slotscherm** (`src/blokken/oefenslot.ts`)
+
+- "Goed geoefend!", hoe lang het kind oefende, en de knoppen "Nog 5 minuten" (dezelfde keuze, 5 minuten) en "Terug naar oefenen".
+- **Een moeilijke letter ging beter:** alleen dan komt er een zin ("De s en de l gingen al beter dan vorige keer."). Beter is: een kleiner aandeel fouten dan in de vorige beurt waarin die letter minstens 5 keer kwam. Er staat nooit iets over wat slechter ging.
+- **Drie bolletjes "Deze week extra geoefend"** (projectdocument 36, L5): een bolletje per dag zonder nieuwe les waarop het kind minstens een beurt tot het einde deed, hoogstens drie. De week loopt van maandag tot zondag. Een beurt op de oefenpagina en "Extra" bij een les tellen allebei. Het slotscherm van "Extra" bij een les zelf is niet veranderd.
+- **Een lesdag** is de dag waarop het kind een les voor het eerst opent (`eersteDag` per les). Een les opnieuw doen is geen nieuwe les. Voor lessen die al gedaan waren voor dit veld bestond, is de lesdag onbekend; die dagen liggen in het verleden, dus dat verandert geen bolletje.
+- Geen knop Spelletjes: dat tabblad bestaat nog niet.
+
+**Wat de app bewaart** (`src/logica/beurten.ts`)
+
+- Per beurt (oefenpagina en "Extra"): de dag, de keuze (bron, soort, lessen, de letters waarop de beurt gericht was), de geplande en de actieve tijd, of de beurt af was, en voor de moeilijke letters het aantal en de fouten. Geen getypte tekst. Hoogstens 300 beurten; daarna vallen de oudste weg.
+- **Het versienummer blijft 2.** Er komen alleen velden bij (`beurten`, `oefenkeuze`, `eersteDag`); oude gegevens worden niet anders gelezen. Ontbreekt een veld of is het kapot, dan krijgt het zijn standaardwaarde, en de rest van de voortgang blijft. Tests in `tests/opslag.test.ts`.
+
+**Leerkrachtscherm:** een kleine tabel "Extra oefenen deze week": voor de oefenpagina en voor "Extra" bij een les het aantal beurten tot het einde, het aantal gestopte beurten en de actieve tijd, met eronder het aantal bolletjes. De echte leerkrachtpagina komt later (projectdocument 36).
+
+**Wat niet** (zoals de opdracht vraagt): geen adaptief algoritme, geen "opdracht van de juf", geen nieuwe woordenbank, geen knop Spelletjes.
+
+**Voor de takenlijst**
+
+- **Woorden komen vaak terug.** Les 3 tot 5 hebben samen 73 woorden en 15 zinnen. Aan een rustig tempo typt een kind in 15 minuten ruim 100 woorden: elk woord komt dan een paar keer terug. Met alleen les 3 open (20 woorden) is dat veel vaker. Een woordenbank (voorstel in projectdocument 41) lost dat op.
+- De knoppen met de lesnummers passen nu op een rij (5 lessen). Met de hele leerlijn worden het meer rijen: dan is een andere vorm nodig.
+- De regel voor moeilijke letters naast projectdocument 12 leggen (zie hierboven).
+
+**Waarop steunt dit? Andere cursussen en eigen keuze.** Typ10 en Typing.com hebben ook een pagina om vrij te oefenen. Afwisselen van kaarten en regels, een derde gericht, de tijden en de bolletjes zijn eigen keuzes (Nick en de projectchat), te toetsen in de klastest. Geen tijdsdruk past bij K14 (eerst juist, dan vlot).
+
+**Wat ons van mening zou doen veranderen:** kinderen die naar de balk kijken in plaats van naar hun regel (dan wordt hij nog rustiger of gaat hij weg); kinderen die twee keer Start te veel vinden; kinderen die altijd de kortste tijd kiezen of altijd stoppen; of bolletjes die als druk aanvoelen.
+
+**Nagekeken:** de tests slagen (311, waarvan 82 nieuw: `tests/oefenen.test.ts`, `tests/beurten.test.ts`, `tests/oefenpagina.test.ts`, en erbij in `tests/opslag.test.ts` en `tests/tijden.test.ts`), de typecontrole en de build ook. De hele weg gelopen in de gebouwde app op 1366 x 768 en op 1280 x 600: het startscherm met de tabbladen, de oefenpagina met en zonder "Mijn moeilijke letters", een beurt tot het slotscherm, "Nog 5 minuten", Esc, het leerkrachtscherm. Bij het kiezen verschuift geen enkele kaart of knop (gemeten in de browser). Geen fouten in de console. **Niet getest op een echte Chromebook en niet met kinderen.** Op vraag van Nick zijn er dit keer geen schermafbeeldingen voor de pull request gemaakt.

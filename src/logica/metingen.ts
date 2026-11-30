@@ -44,7 +44,7 @@ export interface ToetsMeting {
 /** De samenvatting van een poging van een oefening. */
 export interface PogingMeting {
   les: number;
-  /** soort blok: "reeks", "eindoefening", "zoek-toets", "spel" of "extra" */
+  /** soort blok: "reeks", "eindoefening", "zoek-toets", "spel", "extra", "machine" of "oefenen" (een hele beurt van de oefenpagina) */
   blok: string;
   /** lokale datum en tijd, bv. "2026-12-01T09:15:00" */
   datum: string;

@@ -10,6 +10,12 @@
 //   samenstellen. Lukt het na een aantal pogingen niet, dan nemen we een vaste
 //   oefenregel van de les, zodat het scherm nooit vastloopt.
 //
+// De oefenpagina (30 november 2026) gebruikt dezelfde generator, met meer
+// keuze (maakOefenRegels): de lessen waaruit de items komen, de soort regels
+// (gemengd, alleen woorden of groepjes, alleen zinnen) en de letters waarop de
+// beurt gericht is ("Mijn moeilijke letters": ongeveer een derde van de items
+// bevat zo'n letter). Er is een generator, niet twee.
+//
 // Zelf geschreven, geen code van Keybr of een ander project. De toevalsfunctie
 // wordt meegegeven, zodat de tests voorspelbaar zijn.
 
@@ -27,6 +33,8 @@ export const EXTRA = {
   aandeelZinRegels: 0.5,
   /** zo vaak proberen we een regel opnieuw samen te stellen */
   pogingen: 50,
+  /** aandeel van de items dat een moeilijke letter bevat, als de beurt daarop gericht is (projectdocument 30, regel 2) */
+  aandeelGericht: 1 / 3,
 } as const;
 
 export type Herkomst = "huidig" | "vroeger";
@@ -34,6 +42,28 @@ export type Herkomst = "huidig" | "vroeger";
 export interface ExtraItem {
   tekst: string;
   uit: Herkomst;
+  /** gekozen uit de items met een letter waarop de beurt gericht is */
+  gericht?: boolean;
+}
+
+/** "gemengd": woorden of groepjes, en in een les met zinnen begint de helft van de regels met een zin. */
+export type RegelSoort = "gemengd" | "woorden" | "zinnen";
+
+/** Waaruit een beurt haar regels samenstelt. */
+export interface RegelBron {
+  /** de lessen die het zwaarst wegen (drie kwart van de items, als er ook vroegere zijn) */
+  huidig: Les[];
+  /** vroegere lessen: ongeveer een kwart. Leeg: alle items hebben even veel kans. */
+  vroeger: Les[];
+  /** alle toetsen die in een regel mogen staan (voor de regelcontrole) */
+  geleerd: string[];
+  soort: RegelSoort;
+  /** ook groepjes (zoals "fj jf"), of alleen echte woorden? */
+  groepjes: boolean;
+  /** de letters waarop de beurt gericht is; leeg: geen */
+  gericht: string[];
+  /** de les die een vaste oefenregel levert als samenstellen niet lukt */
+  vast: Les;
 }
 
 export interface ExtraBeurt {
@@ -57,24 +87,33 @@ interface Bronnen {
   zinnen: Record<Herkomst, string[]>;
 }
 
-function bronnen(les: Les, vroegere: Les[]): Bronnen {
+function bronnen(bron: RegelBron): Bronnen {
   const past = (x: string) => x.length <= EXTRA.maxLengte;
+  const kort = (l: Les) => (bron.groepjes ? [...l.groepjes, ...l.woorden] : l.woorden);
   return {
     kort: {
-      huidig: [...les.groepjes, ...les.woorden].filter(past),
-      vroeger: vroegere.flatMap((l) => [...l.groepjes, ...l.woorden]).filter(past),
+      huidig: bron.huidig.flatMap(kort).filter(past),
+      vroeger: bron.vroeger.flatMap(kort).filter(past),
     },
     zinnen: {
-      huidig: les.zinnen.filter(past),
-      vroeger: vroegere.flatMap((l) => l.zinnen).filter(past),
+      huidig: bron.huidig.flatMap((l) => l.zinnen).filter(past),
+      vroeger: bron.vroeger.flatMap((l) => l.zinnen).filter(past),
     },
   };
 }
 
-/** Kies een item: ongeveer drie kwart uit de huidige les, de rest uit vroegere lessen. */
-function kiesItem(lijsten: Record<Herkomst, string[]>, rnd: Toeval): ExtraItem | null {
+/**
+ * Kies een item: ongeveer drie kwart uit de huidige les, de rest uit vroegere lessen.
+ * Met `gericht`: ongeveer een derde van de items komt uit de items met zo'n letter
+ * (als die er zijn); de rest is gemengd.
+ */
+function kiesItem(lijsten: Record<Herkomst, string[]>, rnd: Toeval, gericht: string[] = []): ExtraItem | null {
   const uit: Herkomst = lijsten.vroeger.length > 0 && (lijsten.huidig.length === 0 || rnd() >= EXTRA.aandeelHuidig) ? "vroeger" : "huidig";
   if (lijsten[uit].length === 0) return null;
+  if (gericht.length > 0 && rnd() < EXTRA.aandeelGericht) {
+    const metLetter = lijsten[uit].filter((x) => gericht.some((letter) => x.includes(letter)));
+    if (metLetter.length > 0) return { tekst: kies(metLetter, rnd), uit, gericht: true };
+  }
   return { tekst: kies(lijsten[uit], rnd), uit };
 }
 
@@ -82,7 +121,7 @@ function kiesItem(lijsten: Record<Herkomst, string[]>, rnd: Toeval): ExtraItem |
  * Stel een regel samen. Geeft null als het niet lukt (bv. te weinig items);
  * de aanroeper probeert dan opnieuw.
  */
-function stelRegelSamen(b: Bronnen, vorige: string | null, rnd: Toeval): ExtraItem[] | null {
+function stelRegelSamen(b: Bronnen, bron: RegelBron, vorige: string | null, rnd: Toeval): ExtraItem[] | null {
   const items: ExtraItem[] = [];
   let lengte = 0;
   let laatste = vorige;
@@ -96,23 +135,60 @@ function stelRegelSamen(b: Bronnen, vorige: string | null, rnd: Toeval): ExtraIt
     return true;
   };
 
+  // Alleen zinnen: een regel is een zin. Een zin is een geheel, dus ze mag korter zijn dan 15 tekens.
+  if (bron.soort === "zinnen") return voegToe(kiesItem(b.zinnen, rnd, bron.gericht)) ? items : null;
+
   // In een les met zinnen begint ongeveer de helft van de regels met een zin.
   const heeftZinnen = b.zinnen.huidig.length + b.zinnen.vroeger.length > 0;
-  if (heeftZinnen && rnd() < EXTRA.aandeelZinRegels) voegToe(kiesItem(b.zinnen, rnd));
+  if (bron.soort === "gemengd" && heeftZinnen && rnd() < EXTRA.aandeelZinRegels) voegToe(kiesItem(b.zinnen, rnd, bron.gericht));
 
   // Vul aan met groepjes of woorden tot de regel lang genoeg is.
-  for (let i = 0; i < 40 && lengte < EXTRA.minLengte; i++) voegToe(kiesItem(b.kort, rnd));
+  for (let i = 0; i < 40 && lengte < EXTRA.minLengte; i++) voegToe(kiesItem(b.kort, rnd, bron.gericht));
   if (lengte < EXTRA.minLengte) return null;
   // Soms nog een item erbij, zodat niet elke regel even lang is.
-  if (rnd() < 0.5) voegToe(kiesItem(b.kort, rnd));
+  if (rnd() < 0.5) voegToe(kiesItem(b.kort, rnd, bron.gericht));
   return items;
 }
 
-/** Een vaste oefenregel van de les, als samenstellen niet lukt. */
-function vasteRegel(les: Les, nummer: number): ExtraItem[] {
+/** Een vaste oefenregel van de les, als samenstellen niet lukt. Bij "zinnen": een zin uit de lijsten. */
+function vasteRegel(bron: RegelBron, b: Bronnen, nummer: number): ExtraItem[] {
+  const zinnen = [...b.zinnen.huidig, ...b.zinnen.vroeger];
+  if (bron.soort === "zinnen" && zinnen.length > 0) return [{ tekst: zinnen[nummer % zinnen.length], uit: "huidig" }];
+  const les = bron.vast;
   const regels = les.online.flatMap((blok) => (blok.type === "reeks" ? blok.regels : []));
   const alles = regels.length > 0 ? regels : [...les.groepjes, ...les.woorden, ...les.zinnen];
   return [{ tekst: alles[nummer % alles.length] ?? "", uit: "huidig" }];
+}
+
+/**
+ * Stel `aantal` oefenregels samen uit een bron (extra oefenen bij een les en de
+ * oefenpagina).
+ * @param vorige het laatste item van de vorige regels (nooit twee keer hetzelfde na elkaar)
+ * @param nummer het volgnummer van de eerste regel (voor de vaste oefenregel)
+ */
+export function maakOefenRegels(bron: RegelBron, aantal: number, rnd: Toeval = Math.random, vorige: string | null = null, nummer = 0): ExtraBeurt {
+  const b = bronnen(bron);
+  const minLengte = bron.soort === "zinnen" ? 1 : EXTRA.minLengte;
+  const beurt: ExtraBeurt = { regels: [], items: [] };
+  for (let r = 0; r < aantal; r++) {
+    let gekozen: ExtraItem[] | null = null;
+    for (let poging = 0; poging < EXTRA.pogingen && !gekozen; poging++) {
+      const items = stelRegelSamen(b, bron, vorige, rnd);
+      if (!items) continue;
+      const regel = items.map((i) => i.tekst).join(" ");
+      if (regel.length >= minLengte && regel.length <= EXTRA.maxLengte && controleerRegel(regel, bron.geleerd).ok) gekozen = items;
+    }
+    gekozen ??= vasteRegel(bron, b, nummer + r);
+    beurt.items.push(gekozen);
+    beurt.regels.push(gekozen.map((i) => i.tekst).join(" "));
+    vorige = gekozen[gekozen.length - 1].tekst;
+  }
+  return beurt;
+}
+
+/** De bron van "Extra" bij een les: drie kwart uit de les, de rest uit vroegere lessen. */
+export function bronVanLes(les: Les, vroegere: Les[], soort: RegelSoort = "gemengd"): RegelBron {
+  return { huidig: [les], vroeger: vroegere, geleerd: les.geleerdeToetsen, soort, groepjes: true, gericht: [], vast: les };
 }
 
 /**
@@ -120,23 +196,7 @@ function vasteRegel(les: Les, nummer: number): ExtraItem[] {
  * @param vroegere de lessen voor deze les (hun lijsten vullen ongeveer een kwart)
  */
 export function maakExtraBeurt(les: Les, vroegere: Les[], rnd: Toeval = Math.random): ExtraBeurt {
-  const b = bronnen(les, vroegere);
-  const beurt: ExtraBeurt = { regels: [], items: [] };
-  let vorige: string | null = null;
-  for (let r = 0; r < EXTRA.aantalRegels; r++) {
-    let gekozen: ExtraItem[] | null = null;
-    for (let poging = 0; poging < EXTRA.pogingen && !gekozen; poging++) {
-      const items = stelRegelSamen(b, vorige, rnd);
-      if (!items) continue;
-      const regel = items.map((i) => i.tekst).join(" ");
-      if (regel.length >= EXTRA.minLengte && regel.length <= EXTRA.maxLengte && controleerRegel(regel, les.geleerdeToetsen).ok) gekozen = items;
-    }
-    gekozen ??= vasteRegel(les, r);
-    beurt.items.push(gekozen);
-    beurt.regels.push(gekozen.map((i) => i.tekst).join(" "));
-    vorige = gekozen[gekozen.length - 1].tekst;
-  }
-  return beurt;
+  return maakOefenRegels(bronVanLes(les, vroegere), EXTRA.aantalRegels, rnd);
 }
 
 export function maakExtraRegels(les: Les, vroegere: Les[], rnd: Toeval = Math.random): string[] {

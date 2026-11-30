@@ -9,6 +9,7 @@ import { DELEN, VERHAAL, t, type TekstSleutel } from "../content";
 import type { Deel, Les } from "../content/types";
 import { isBeschikbaar } from "../blokken";
 import { heeftExtraOefenen } from "../logica/extraoefenen";
+import { oefenLessen } from "../logica/oefenen";
 import { kleurVanVinger, toetsVoorTeken } from "../logica/indeling";
 import { staatVan } from "../logica/verhaal";
 import { isExtraOpen, isLesOpen, legeLesVoortgang, lesAanDeBeurt } from "../logica/voortgang";
@@ -127,7 +128,14 @@ export function startScherm(app: App, wortel: HTMLElement): Scherm {
       acties.push(el("span", { class: "rij-tekst" }, t("les.na", { nummer: vorige.id })));
     }
     if ((staat === "klaar" || staat === "nu") && magExtra(les)) {
-      acties.push(el("button", { class: "knop knop-rij knop-tweede", type: "button", onclick: () => app.naarExtra(les) }, t("knop.extra")));
+      // In de lijst heet de knop kort "Extra" (idee van Nick, 30 november 2026): de rij blijft rustig.
+      acties.push(
+        el(
+          "button",
+          { class: "knop knop-rij knop-tweede", type: "button", title: t("knop.extraKortTitel", { nummer: les.id }), onclick: () => app.naarExtra(les) },
+          t("knop.extraKort"),
+        ),
+      );
     }
 
     return el(
@@ -181,26 +189,6 @@ export function startScherm(app: App, wortel: HTMLElement): Scherm {
   }
   if (startDeel) kiesDeel(startDeel);
 
-  // ---------- Lessen of Verhaal (proef, projectdocument 39, V6) ----------
-  // Alleen als de leerkracht de proef aanzette. De volgorde is afgesproken:
-  // Lessen, Verhaal, en later Spelletjes rechts ernaast (Nick, 30 november 2026).
-
-  function modusTabs(): HTMLElement | null {
-    if (!app.voortgang.instellingen.verhaalProef) return null;
-    const nieuw = VERHAAL.hoofdstukken.some((h) => staatVan(h, app.voortgang) === "nieuw");
-    return el(
-      "nav",
-      { class: "modus-tabs", "aria-label": t("start.tabs") },
-      el("button", { class: "modus-tab", type: "button", "aria-current": "page" }, t("start.tabLessen")),
-      el(
-        "button",
-        { class: "modus-tab", type: "button", onclick: () => app.naarVerhaal() },
-        t("start.tabVerhaal"),
-        nieuw ? el("span", { class: "merkje-nieuw" }, t("verhaal.nieuw")) : null,
-      ),
-    );
-  }
-
   // ---------- Fien en Jef met een tekstballon ----------
 
   const begroeting = !beurt
@@ -213,26 +201,7 @@ export function startScherm(app: App, wortel: HTMLElement): Scherm {
     el(
       "div",
       { class: "scherm scherm-start" },
-      el(
-        "header",
-        { class: "start-kop" },
-        // Links het merk (het logo van Fien en Jef, met eronder het deel: Tokkeldorp),
-        // in het midden de startzin met de slogan, rechts de twee knoppen: drie
-        // rustige blokken. Het logo is sinds 30 november geen prent meer maar
-        // HTML: twee toetsen F en J met de naam (projectdocument 37, T12).
-        el(
-          "div",
-          { class: "start-merk" },
-          el("div", { class: "start-titel" }, logo(), el("p", {}, t("app.ondertitel"))),
-        ),
-        el("p", { class: "startzin" }, t("startzin"), " ", el("strong", { class: "slogan" }, t("slogan"))),
-        el(
-          "div",
-          { class: "start-knoppen" },
-          voorleesKnop(app),
-          el("button", { class: "knop knop-klein", type: "button", onclick: () => app.naarOefenbord() }, t("knop.oefenbord")),
-        ),
-      ),
+      startKop(app),
       el(
         "main",
         { class: "start-inhoud" },
@@ -245,7 +214,7 @@ export function startScherm(app: App, wortel: HTMLElement): Scherm {
         el(
           "div",
           { class: "start-kolom" },
-          modusTabs(),
+          modusTabs(app, "lessen"),
           verderKaart(),
           el(
             "section",
@@ -263,6 +232,61 @@ export function startScherm(app: App, wortel: HTMLElement): Scherm {
   // Zet de focus op "Start de les": Enter start ze meteen.
   (wortel.querySelector<HTMLButtonElement>(".knop-start") ?? wortel.querySelector<HTMLButtonElement>(".les-rij-nu .knop"))?.focus();
   return {};
+}
+
+/**
+ * De bovenbalk van het startscherm en van de oefenpagina: links het merk (het
+ * logo van Fien en Jef, met eronder het deel: Tokkeldorp), in het midden de
+ * startzin met de slogan, rechts de twee knoppen: drie rustige blokken. Het
+ * logo is sinds 30 november geen prent meer maar HTML: twee toetsen F en J
+ * met de naam (projectdocument 37, T12).
+ */
+export function startKop(app: App): HTMLElement {
+  return el(
+    "header",
+    { class: "start-kop" },
+    el("div", { class: "start-merk" }, el("div", { class: "start-titel" }, logo(), el("p", {}, t("app.ondertitel")))),
+    el("p", { class: "startzin" }, t("startzin"), " ", el("strong", { class: "slogan" }, t("slogan"))),
+    el(
+      "div",
+      { class: "start-knoppen" },
+      voorleesKnop(app),
+      el("button", { class: "knop knop-klein", type: "button", onclick: () => app.naarOefenbord() }, t("knop.oefenbord")),
+    ),
+  );
+}
+
+/**
+ * De tabbladen Lessen · Oefenen · Verhaal, in die volgorde (later komt
+ * Spelletjes rechts ernaast; Nick, 30 november 2026).
+ * - Oefenen staat er zodra extra oefenen bij minstens een les open is (K15).
+ *   Oefenen hoort bij de kern: daarom staat het naast Lessen, voor Verhaal.
+ * - Verhaal staat er alleen als de leerkracht de proef aanzette (projectdocument 39, V6).
+ * - Is er alleen Lessen, dan staan er geen tabbladen: er valt niets te kiezen.
+ */
+export function modusTabs(app: App, actief: "lessen" | "oefenen"): HTMLElement | null {
+  const metOefenen = oefenLessen(app.voortgang, app.lessen).length > 0;
+  const metVerhaal = app.voortgang.instellingen.verhaalProef;
+  if (!metOefenen && !metVerhaal) return null;
+  const nieuw = metVerhaal && VERHAAL.hoofdstukken.some((h) => staatVan(h, app.voortgang) === "nieuw");
+  const tab = (naam: "lessen" | "oefenen", tekst: string, actie: () => void) =>
+    naam === actief
+      ? el("button", { class: "modus-tab", type: "button", "aria-current": "page" }, tekst)
+      : el("button", { class: "modus-tab", type: "button", onclick: actie }, tekst);
+  return el(
+    "nav",
+    { class: "modus-tabs", "aria-label": t("start.tabs") },
+    tab("lessen", t("start.tabLessen"), () => app.naarStart()),
+    metOefenen ? tab("oefenen", t("start.tabOefenen"), () => app.naarOefenen()) : null,
+    metVerhaal
+      ? el(
+          "button",
+          { class: "modus-tab", type: "button", onclick: () => app.naarVerhaal() },
+          t("start.tabVerhaal"),
+          nieuw ? el("span", { class: "merkje-nieuw" }, t("verhaal.nieuw")) : null,
+        )
+      : null,
+  );
 }
 
 /**
