@@ -3974,6 +3974,44 @@ html.als-dia #app {
   padding: 0 6px;
 }
 
+/* Een lesnummer met erboven de nieuwe letters van die les. De letters staan er
+   alleen bij de gekozen les; de rij houdt altijd haar hoogte (niets verspringt).
+   Ze mogen breder zijn dan de knop: gecentreerd steken ze links en rechts wat
+   uit, bij de eerste les staan ze links uitgelijnd. */
+.les-kolom {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+}
+
+.les-kolom-eerste {
+  align-items: flex-start;
+}
+
+.les-boven {
+  display: flex;
+  gap: 4px;
+  height: 30px;
+  white-space: nowrap;
+  visibility: hidden;
+}
+
+.les-kolom.toon-letters .les-boven {
+  visibility: visible;
+}
+
+/* De letters boven een knop mogen over de buurknoppen heen hangen, zonder ze opzij te duwen. */
+.les-kolom > .les-boven {
+  width: 0;
+  justify-content: center;
+  overflow: visible;
+}
+
+.les-kolom-eerste > .les-boven {
+  justify-content: flex-start;
+}
+
 /* De balk onderaan: hij staat altijd tegen de onderrand van de kolom. */
 .oefen-balk {
   margin-top: auto;

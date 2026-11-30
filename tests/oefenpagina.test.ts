@@ -132,6 +132,19 @@ describe("de oefenpagina", () => {
     expect(wortel.querySelector(".start-figuren .ballon")?.textContent).toBe("De s en de l willen nog even met je spelen.");
   });
 
+  it("boven de gekozen les staan haar nieuwe letters; bij de eerste les links uitgelijnd", () => {
+    oefenScherm(maakApp(gedaanTot(4)) as never, wortel);
+    const getoond = () => [...wortel.querySelectorAll(".les-kolom.toon-letters .chip")].map((c) => c.textContent);
+    expect(getoond()).toEqual([]);
+    knop(".keuze-les[data-les='3']").click();
+    expect(getoond()).toEqual(["e", "i"]);
+    knop(".keuze-les[data-les='1']").click();
+    expect(getoond()).toEqual(["f", "j"]);
+    expect(wortel.querySelector(".les-kolom.toon-letters")?.classList.contains("les-kolom-eerste")).toBe(true);
+    // De letters staan er altijd (onzichtbaar), zodat er niets verspringt.
+    expect(wortel.querySelectorAll(".les-kolom .chip").length).toBe(8);
+  });
+
   it("grijze knoppen: bij les 2 heet 'Woorden' 'Groepjes' en is 'Zinnen' niet te kiezen", () => {
     oefenScherm(maakApp(gedaanTot(5)) as never, wortel);
     knop(".keuze-les[data-les='2']").click();
