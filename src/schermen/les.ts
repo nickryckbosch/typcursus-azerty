@@ -16,7 +16,7 @@ import { nauwkeurigheidVan, vatSamen, voegPogingToe } from "../logica/metingen";
 import { vraagIndelingOp } from "../logica/toetsenbordcheck";
 import { el } from "../weergave/dom";
 import { maakHanden } from "../weergave/handen";
-import { hulpzin } from "../weergave/hulpzin";
+import { hulpzin, hulpzinNaFout } from "../weergave/hulpzin";
 import { kop, kopMetTerug, voorleesKnop } from "../weergave/kop";
 import { spreek } from "../weergave/spraak";
 import { zonderOpmaak } from "../weergave/tekst";
@@ -179,8 +179,9 @@ export function lesScherm(app: App, les: Les, wortel: HTMLElement, opties: LesOp
       hulpregel.classList.toggle("leeg", !tekst);
       if (tekst && vinger) hulpStip.className = `hulp-stip kleur-${kleurVanVinger(vinger)}`;
     },
-    toonFout(teken) {
+    toonFout(teken, getypt) {
       ctx.toonHulp(teken);
+      if (teken !== null && getypt !== undefined && toetsVoorTeken(teken)) hulpTekst.textContent = hulpzinNaFout(teken, getypt);
       toetsenbord.benadruk();
       handen.benadruk();
     },

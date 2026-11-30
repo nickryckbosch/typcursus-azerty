@@ -23,8 +23,12 @@ export interface BlokContext {
   handen: HandenWeergave;
   /** toon op toetsenbord en hand welke toets en vinger nodig zijn (null: niets tonen) */
   toonHulp(teken: string | null): void;
-  /** na een fout: toon de juiste toets en vinger, en laat ze even sterker oplichten */
-  toonFout(teken: string | null): void;
+  /**
+   * na een fout: toon de juiste toets en vinger, en laat ze even sterker oplichten.
+   * `getypt`: de toets die het kind drukte. Bij letters die op elkaar lijken
+   * (i en l) krijgt de hulpzin dan een gerichte tip (projectdocument 41).
+   */
+  toonFout(teken: string | null, getypt?: string): void;
   /**
    * Is de hulp altijd zichtbaar (K17, standaard), of pas na een fout of na
    * HULP_NA_MS wachten (instelling op het leerkrachtscherm)?

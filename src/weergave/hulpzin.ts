@@ -19,3 +19,20 @@ export function hulpzin(teken: string): string {
   if (plek.bultje) return t("hulp.tekenBultje", { teken, vinger });
   return t("hulp.tekenTerug", { teken, vinger, plek: plek.basis });
 }
+
+/**
+ * Letters die op elkaar lijken: na deze fout zegt de hulpzin waar de juiste
+ * letter woont, in plaats van alleen welke vinger. Sleutel: "verwacht>getypt".
+ * De kleine l leek voor een juf op de I (30 november 2026, projectdocument 41);
+ * een kind dat i typt waar l moet, zoekt meestal een streepje.
+ */
+const LIJKT_OP: Partial<Record<string, TekstSleutel>> = {
+  "l>i": "hulp.lNietI",
+  "i>l": "hulp.iNietL",
+};
+
+/** De hulpzin na een fout: een gerichte tip als `getypt` op de juiste letter lijkt, anders de gewone hulpzin. */
+export function hulpzinNaFout(verwacht: string, getypt: string): string {
+  const tip = LIJKT_OP[`${verwacht}>${getypt.toLowerCase()}`];
+  return tip ? t(tip) : hulpzin(verwacht);
+}

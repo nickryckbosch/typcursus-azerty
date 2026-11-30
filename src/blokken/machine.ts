@@ -203,7 +203,7 @@ export const machine: BlokFunctie<MachineBlok> = (blok, ctx) => {
       const { juist, klaar } = typ(oef, e.key, performance.now());
       if (!juist) {
         regel.querySelector(".cursor")?.classList.add("fout");
-        if (regels.toetsenbord) ctx.toonFout(volgendTeken(oef));
+        if (regels.toetsenbord) ctx.toonFout(volgendTeken(oef), e.key);
         // Een letter kost hoogstens een tandje, hoe vaak het kind er ook naast typt.
         if (!foutHier) {
           foutHier = true;

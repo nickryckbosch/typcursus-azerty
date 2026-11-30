@@ -677,7 +677,7 @@ Extra afspraken uit document 10 die de app raken:
       {
         "titel": "De luie vinger",
         "duurMinuten": 3,
-        "leerkracht": "\"De ringvinger is de luiste vinger: hij beweegt graag mee met de andere. Vandaag maken we hem wakker.\" Laat de handen plat op de bank leggen en alleen de ringvingers optillen, vijf keer. Daarna op het toetsenbord: \"Naast de D woont de S, naast de K woont de L. Daar wonen je groene ringvingers.\" Laat s en l een paar keer drukken.",
+        "leerkracht": "\"De ringvinger is de luiste vinger: hij beweegt graag mee met de andere. Vandaag maken we hem wakker.\" Laat de handen plat op de bank leggen en alleen de ringvingers optillen, vijf keer. Daarna op het toetsenbord: \"Naast de D woont de S, naast de K woont de L. Daar wonen je groene ringvingers.\" Schrijf een kleine l met een staartje op het bord: \"De kleine l heeft een staartje. Zo zie je dat het geen grote I is. Staat er op jouw toetsenbord een grote L? Dat is dezelfde toets.\" Laat s en l een paar keer drukken.",
         "kinderen": "Tillen met platte handen alleen de ringvingers op (dat is moeilijk, en dat mag). Daarna drukken ze s en l en voelen dat Fien en Jef thuis blijven."
       },
       {

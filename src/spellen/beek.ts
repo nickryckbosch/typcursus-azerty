@@ -85,7 +85,7 @@ function stenenSpel(blok: SpelBlok, ctx: Parameters<BlokFunctie<SpelBlok>>[1], r
       if (!juist) {
         clearTimeout(hulpTimer);
         scherm.toonFout();
-        ctx.toonFout(volgendTeken(oef));
+        ctx.toonFout(volgendTeken(oef), e.key);
         return;
       }
       if (!rijKlaar) {

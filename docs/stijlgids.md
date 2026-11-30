@@ -67,7 +67,7 @@ Waarop steunt dit? **Eigen keuze** (een rustige, warme achtergrond met donkere t
 
 ## 3. Lettertypes
 
-- **Andika**: alles wat kinderen lezen en typen (oefenregels, letters op toetsen en stenen).
+- **Andika**: alles wat kinderen lezen en typen (oefenregels, letters op toetsen en stenen). De kleine l heeft altijd een staartje (variant cv39, `font-feature-settings: "cv39" 1` op `:root`), zodat ze niet op een grote I of een streepje lijkt (beslissingen, punt 25).
 - **Andika, gewone dikte (400)**: lopende tekst, dus alles in een tekstballon en de zinnen van een intro.
 - **Andika, vet (700)**: de opdracht bovenaan, "Vandaag leer je ...", en korte meldingen zoals "Wacht op de lamp.". Nooit dikker dan 700.
 - **Nunito**: koppen, knoppen, de bovenbalk en korte labels van de app.

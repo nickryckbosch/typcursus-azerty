@@ -778,3 +778,15 @@ Beslist door Nick, nadat kinderen het meteen opmerkten. De redenering staat in p
 - **Les:** een prent spiegelen keert ook de blikrichting en de draaiing van het lichaam om. Bij figuren die naar elkaar toe staan, kijken ze na het spiegelen van elkaar weg. Spiegelen kan alleen bij figuren die recht naar voren staan en kijken.
 - **Nagekeken:** de tests slagen; schermafbeeldingen van het startscherm en de intro van les 1. Niet getest op een echte Chromebook.
 - **Waarop steunt dit? Eigen keuze (Nick).**
+
+## 25. De kleine l met een staartje (30 november 2026)
+
+- **Waarom:** de juf van het vierde leerjaar vond dat de l op de I lijkt bij het kiezen van de toetsen, en vergiste zich zelf. In Andika is de kleine l een rechte streep: die lijkt op een grote I (zoals op toetsen met hoofdletters) en op een streepje. Een kind ziet een streep en zoekt een streep. Een fout op het scherm: meteen opgelost (Nick: "Je mag de l meteen oplossen"). Redenering: projectdocument 41.
+- **Wat:**
+  - **Lettertype:** de twee Andika-bestanden in `src/lettertypes/` zijn opnieuw gemaakt uit de volledige Andika 6.200 van SIL (github.com/silnrsi/font-andika, map references/v6200), met dezelfde Latijnse tekens als de Fontsource-bestanden, en met de variant cv39 ("curved tail" voor de l) erin. `:root` zet `font-feature-settings: "cv39" 1` aan; dat erft overal door (oefenregels, kaarten, schermtoetsenbord, ballonnen). Nunito kent de variant niet en blijft gelijk. Elk bestand is ongeveer 3 kB groter (22,7 en 22,9 kB). Licentie ongewijzigd: SIL Open Font License 1.1; de lettertypenaam blijft, zoals bij de Fontsource-bestanden (alleen deelverzameling en woff2, geen eigen ontwerp).
+  - **Hulpzin na i in plaats van l, en omgekeerd:** "Dat was de i. De l woont in de woonkamer, naast de k." en "Dat was de l. De i woont op de zolder, boven de k." (`hulpzinNaFout` in `src/weergave/hulpzin.ts`; `toonFout` krijgt de getypte toets mee). Alle andere fouten houden de gewone hulpzin. Een hoofdletter (Shift per ongeluk) telt mee.
+  - **Les 4, klassikale stap "De luie vinger":** de leerkracht schrijft een kleine l met een staartje op het bord: "De kleine l heeft een staartje. Zo zie je dat het geen grote I is. Staat er op jouw toetsenbord een grote L? Dat is dezelfde toets." Ook in docs/11-lessen-data.md. De duur van de stap blijft 3 minuten.
+- **Nog te doen buiten de app:** de handleiding (pdf) en later de wandplaat gebruiken dezelfde l met staartje.
+- **Waarop steunt dit? Andere software en eigen keuze.** De makers van GCompris (educatieve software voor kinderen) kozen om dezelfde reden voor de Andika-variant met een staartje (mailinglijst GCompris, januari 2015). Te toetsen in de klastest.
+- **Wat ons van mening zou doen veranderen:** als kinderen de l met staartje niet herkennen als de letter die ze in de klas leren schrijven.
+- **Nagekeken:** de tests slagen (229, waarvan 4 nieuw in `tests/hulpzin-na-fout.test.ts`) en de build ook; schermafbeeldingen op 1366 x 768 van een kaart met l en van de hulpzin na i in plaats van l. Niet getest op een echte Chromebook.

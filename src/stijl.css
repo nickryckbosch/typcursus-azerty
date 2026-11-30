@@ -89,6 +89,10 @@
   line-height: 1.35;
   color: var(--tekst);
   background: var(--achtergrond);
+  /* De kleine l van Andika met een staartje (variant cv39), zodat ze niet op
+     een grote I of een streepje lijkt (juf L4, 30 november 2026; project-
+     document 41). Erft overal door; Nunito kent de variant niet en negeert ze. */
+  font-feature-settings: "cv39" 1;
 }
 
 /* Elke vinger heeft een volle en een lichte kleur. */
