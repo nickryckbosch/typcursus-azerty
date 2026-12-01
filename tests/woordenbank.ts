@@ -7,7 +7,7 @@
 /** De woordenbank: per les de woorden die vanaf die les getypt kunnen worden. */
 export const WOORDENBANK: Record<number, string> = {
   3: "de dek dekje die dijk dik dikke ei eik fee idee ik je jef jij kei kijk",
-  4: "deel deksel elf elk elke fel fles ijs ijsje keel kies kleed klei leek lees les lid lied liedje lief slee sleef slik",
+  4: "deel deksel elf elk elke fel fles ijs ijsje is keel kies kleed klei leek lees les lid lied liedje lief lijf slee sleef slik",
   5: "egel geel geld gelijk gids heel hees heg heide hek held hiel hield hij hik kegel leeg",
   6: "film helm hemd hemel kiem lijm mee meel mei meid meisje melk mes mijl mild slim smid",
   7: "aan al alle als dag dak dal dan dans dansen das deken denken een eend en familie fien fijn gaan gang gans haag haan haas hal ham hand handen in ja jam kaas kalf kennen kijken kind klas klein klimmen laag lam lang liggen maan maken makkelijk mama mens mensen middag mijn na nee negen nemen sla slak slang snel",
@@ -27,9 +27,9 @@ export function bankTot(les: number): Set<string> {
 /**
  * Woorden die niet in de woordenbank staan en toch in een zin van les 6 tot 9
  * voorkomen. Elk woord hier is aan Nick voorgelegd (docs/beslissingen.md, 36).
- * "is" staat al in de zinnen van les 4 en 5.
+ * Leeg sinds 1 december 2026: "is" staat nu in de bank bij les 4.
  */
-export const BUITEN_DE_BANK = ["is"];
+export const BUITEN_DE_BANK: string[] = [];
 
 /** Nooit, ook niet als deel van een woord. */
 export const NOOIT_ALS_DEEL = [
@@ -42,7 +42,7 @@ export const NOOIT_ALS_WOORD = ["gek", "dom", "stom", "dwaas", "zot", "sukkel", 
 
 /** De twijfelgevallen: ze blijven eruit tot Nick anders beslist. "lijk" mag als deel van een woord (gelijk, eerlijk). */
 export const TWIJFEL = [
-  "eikel", "poes", "plas", "zak", "teef", "boer", "boeren", "scheet", "vet", "bil", "billen", "naakt", "lijf", "lelijk", "dood", "ziek", "pijn",
+  "eikel", "poes", "plas", "zak", "teef", "boer", "boeren", "scheet", "vet", "bil", "billen", "naakt", "lelijk", "dood", "ziek", "pijn",
   "bloed", "lijk", "oorlog", "wapen", "geweer", "zwaard", "bier", "wijn", "rook", "roken", "god", "kerk", "kerst", "heks", "hel", "dief",
   "slaaf", "rat", "gil", "mis", "sik",
 ];
