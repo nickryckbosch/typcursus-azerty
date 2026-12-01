@@ -1,6 +1,6 @@
 // Het verhaal (projectdocument 39, V7 tot V9): de hoofdstukken van de strip en
 // de machines die het kind wakker typt. Hier staat alleen de logica: welke
-// hoofdstukken open zijn, welke woorden een machine vraagt en hoe de veer werkt.
+// hoofdstukken open zijn, welke woorden een machine vraagt en hoe de vellen papier werken.
 // De schermen staan in schermen/verhaal.ts en blokken/machine.ts.
 
 import type { Blok, Hoofdstuk, Les, StripBlok, Verhaal, VerhaalMachine } from "../content/types";
@@ -11,8 +11,12 @@ export type Niveau = 1 | 2 | 3;
 export interface NiveauRegels {
   /** zoveel woorden typt het kind: elk juist woord is een noot van het stukje */
   woorden: number;
-  /** zoveel tandjes heeft de veer: elke fout kost er een, bij nul slaapt de machine verder */
-  tandjes: number;
+  /**
+   * zoveel vellen papier zitten er in de typemachine: elke fout kost er een, bij
+   * nul slaapt de machine verder. Eerst was dat een veer met tandjes; de veer is
+   * nu van de machine, die het kind met juiste woorden opwindt (projectdocument 47, R17).
+   */
+  vellen: number;
   /** de woorden hebben minstens en hoogstens zoveel letters */
   minLengte: number;
   maxLengte: number;
@@ -22,15 +26,15 @@ export interface NiveauRegels {
 
 /**
  * Drie niveaus (projectdocument 31, R11): het kind kiest zelf. Er is nooit een
- * klok: wat telt, is juist typen. Makkelijk heeft korte woorden en een lange
- * veer; moeilijk heeft lange woorden, een korte veer en geen schermtoetsenbord.
+ * klok: wat telt, is juist typen. Makkelijk heeft korte woorden en veel
+ * papier; moeilijk heeft lange woorden, weinig papier en geen schermtoetsenbord.
  * De getallen zijn een eerste voorstel voor de proef en staan hier op een plaats,
  * zodat ze na het uitproberen makkelijk bij te sturen zijn.
  */
 export const NIVEAUS: Record<Niveau, NiveauRegels> = {
-  1: { woorden: 8, tandjes: 6, minLengte: 2, maxLengte: 4, toetsenbord: true },
-  2: { woorden: 8, tandjes: 4, minLengte: 3, maxLengte: 5, toetsenbord: true },
-  3: { woorden: 8, tandjes: 3, minLengte: 4, maxLengte: 7, toetsenbord: false },
+  1: { woorden: 8, vellen: 6, minLengte: 2, maxLengte: 4, toetsenbord: true },
+  2: { woorden: 8, vellen: 4, minLengte: 3, maxLengte: 5, toetsenbord: true },
+  3: { woorden: 8, vellen: 3, minLengte: 4, maxLengte: 7, toetsenbord: false },
 };
 
 /** Het lied van de stad heeft zoveel stukjes: een per machine (projectdocument 31, R4). */
@@ -92,7 +96,7 @@ export function blokkenVan(h: Hoofdstuk, verhaal: Verhaal, lessen: Les[]): Blok[
   const stroken: StripBlok[] =
     h.uitLes !== undefined
       ? (lessen.find((l) => l.id === h.uitLes)?.online.filter((b): b is StripBlok => b.type === "strip") ?? [])
-      : (h.stroken ?? []).map((s) => ({ type: "strip", titel: h.titel, duurMinuten: 0.5, prenten: s.prenten }));
+      : (h.stroken ?? []).map((s) => ({ type: "strip", titel: h.titel, duurMinuten: 0.5, prenten: s.prenten, schets: true }));
   const machine = machineVan(verhaal, h.machine);
   return machine ? [...stroken, { type: "machine", titel: machine.naam, duurMinuten: 2, machine: machine.id }] : stroken;
 }
@@ -148,17 +152,18 @@ export interface Wekbeurt {
   woorden: string[];
   /** het woord dat aan de beurt is (vanaf 0) */
   woord: number;
-  tandjes: number;
+  /** zoveel vellen papier zijn er nog */
+  vellen: number;
 }
 
 export function nieuweBeurt(niveau: Niveau, woorden: string[]): Wekbeurt {
-  return { niveau, woorden, woord: 0, tandjes: NIVEAUS[niveau].tandjes };
+  return { niveau, woorden, woord: 0, vellen: NIVEAUS[niveau].vellen };
 }
 
-/** Een fout kost een tandje. Geeft terug of de veer nu afgelopen is. */
-export function kostTandje(beurt: Wekbeurt): boolean {
-  beurt.tandjes = Math.max(0, beurt.tandjes - 1);
-  return beurt.tandjes === 0;
+/** Een fout kost een vel papier. Geeft terug of het papier nu op is. */
+export function kostVel(beurt: Wekbeurt): boolean {
+  beurt.vellen = Math.max(0, beurt.vellen - 1);
+  return beurt.vellen === 0;
 }
 
 /** Een woord is juist getypt. Geeft terug of de machine nu wakker is. */

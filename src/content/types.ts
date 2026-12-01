@@ -71,11 +71,19 @@ export interface StripPrent {
 export interface StripBlok extends BlokBasis {
   type: "strip";
   prenten: StripPrent[];
+  /**
+   * Toon in een vak zonder prent de beschrijving van wat er moet komen
+   * (projectdocument 47, afspraak: bij placeholderprenten al de tekst bouwen).
+   * Alleen voor het verhaal, achter de schakelaar van de proef: de klas ziet
+   * nooit een beschrijving, alleen een leeg vak (afspraak in projectdocument 07).
+   */
+  schets?: boolean;
 }
 
 /**
  * Een machine wakker typen (projectdocument 31, R10 en R11; projectdocument 39, V9):
- * het kind kiest hoe moeilijk, typt woorden, en elke fout kost een tandje van de veer.
+ * het kind kiest hoe moeilijk, typt woorden en windt zo de veer van de machine op;
+ * elke fout kost een vel papier in de typemachine (projectdocument 47, R17).
  * Alleen in het verhaal, nooit in een les.
  */
 export interface MachineBlok extends BlokBasis {

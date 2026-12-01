@@ -879,3 +879,13 @@ Beslist door Nick: "Kunnen we les 0 ook een andere naam geven? Start misschien? 
 - **Waarom:** "Les 0" klinkt als een les die niet telt of als een nul; "Start" zegt wat het is: de eerste kennismaking voor de echte lessen beginnen.
 - **Steunt op:** eigen keuze (Nick).
 
+
+## 29. De speurhond: waarom hij tot leven komt, en vellen papier in plaats van een veer (30 november 2026)
+
+Beslist door Nick (projectdocument 47, R17 en de afspraak over placeholders), gebouwd door de projectchat (Opus). Aanleiding: in de test van 30 november was niet duidelijk waarom en hoe de speurhond tot leven komt (projectdocument 42, punt 4).
+
+- **Hoofdstuk 3 heeft nu twee stroken.** Strook 1: de boomgaard (zoals voordien) en een nieuw vak: dichtbij, op de rug van de speurhond staat een opwindsleutel stil. Jef: "Zijn veer is leeg." Fien: "Kunnen we hem opwinden?" Strook 2: een nieuw vak (Jef bracht de typemachine mee in de bolderkar, Fien typt een letter, er komt een noot uit en de sleutel draait een tandje; "Elke juiste letter wordt een noot." en "En elke noot windt zijn veer op!") en het wek-vak. De vraag in het wek-vak is "Wind jij zijn veer op met je vingers?". **Waarom:** het kind doet in het wek-vak wat Fien net voordeed; verhaal en spel tonen hetzelfde.
+- **Een vak zonder prent toont in het verhaal wat er moet komen** (klein, grijs, schuin onderaan het vak), met de ballonnen en het vertelkader er al bij. Het veld `schets` van een strip-blok zet dat aan; alleen de hoofdstukken van het verhaal krijgen het. In een les blijft een leeg vak leeg. **Waarom:** Nick kan het verhaal lezen en beoordelen voor de prenten er zijn; tekst is goedkoop om aan te passen, een prent niet. De klas ziet het niet: het verhaal staat achter de schakelaar van de proef.
+- **De kansen van het kind zijn vellen papier in de typemachine**, niet meer de tandjes van een veer. Een fout kost een vel, hoogstens een per letter; is het papier op, dan slaapt de machine verder ("Je papier is op."). De getallen blijven 6, 4 en 3 (makkelijk, gewoon, moeilijk). In de code: `vellen` in plaats van `tandjes`, `kostVel` in plaats van `kostTandje`, `papier()` in plaats van `veer()`, de klassen `.papier` en `.vel`. **Waarom:** de veer is nu van de machine (het kind windt ze op). Twee veren met een andere betekenis haalt een kind van 9 door elkaar. Elk kind weet dat er papier in een typemachine zit.
+- **Nog niet in de proef:** op het wekscherm is de veer van de machine zelf niet te zien; het kind ziet de noten en de kleur die terugkomt. Een opwindsleutel die meedraait, kan bij de echte machines (na de klastest).
+- **Steunt op:** eigen keuze (Nick), na de waarneming in de test. Tests in tests/verhaal.test.ts en tests/verhaal-scherm.test.ts.
