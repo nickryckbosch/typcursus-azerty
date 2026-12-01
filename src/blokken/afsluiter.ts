@@ -2,10 +2,10 @@
 // het kind de eindoefening meteen opnieuw doen. Het is een slotscherm: Fien en
 // Jef groot in het midden, hun zin in een tekstballon, de knoppen eronder.
 
-import { t } from "../content";
+import { t, lesNaam } from "../content";
 import type { AfsluiterBlok } from "../content/types";
 import { heeftExtraOefenen } from "../logica/extraoefenen";
-import { isLesOpen, markeerAfgewerkt, markeerEindeBereikt } from "../logica/voortgang";
+import { isLesOpen, markeerAfgewerkt, markeerEindeBereikt, vraagtLescode } from "../logica/voortgang";
 import { el } from "../weergave/dom";
 import { sterIcoon } from "../weergave/figuren";
 import { slotscherm } from "./oefenscherm";
@@ -61,6 +61,8 @@ export const afsluiter: BlokFunctie<AfsluiterBlok> = (blok, ctx) => {
   const nietGehaald = resultaat !== null && resultaat !== undefined && !resultaat.gehaald;
   // Wat Fien en Jef zeggen: het staat in hun tekstballon (K27 fase 2).
   let zin = blok.tekst ?? "";
+  /** stand "woord": een rustige regel onder de knoppen, op de plaats waar anders "Naar les 3" stond */
+  let woordNodig: string | null = null;
   const boven: Node[] = [];
 
   if (resultaat) {
@@ -76,6 +78,10 @@ export const afsluiter: BlokFunctie<AfsluiterBlok> = (blok, ctx) => {
       // Minder dan drie sterren: de app voegt zelf de uitnodiging toe, voor elke les.
       if (resultaat.sterren < 3) zin = `${zin} ${t("eind.nietAlleSterren")}`.trim();
       if (volgendeOpen) knop(t("knop.volgendeLes", { nummer: volgendeLes.id }), () => app.naarLes(volgendeLes));
+      // Stand "woord": de volgende les gaat open met het woord van de leerkracht.
+      // Geen knop naar die les, wel een zin die zegt hoe het verdergaat.
+      else if (volgendeLes !== undefined && isBeschikbaar(volgendeLes) && vraagtLescode(app.voortgang, volgendeLes.id))
+        woordNodig = t("eind.woordNodig", { les: lesNaam(volgendeLes.id, true) });
       if (resultaat.sterren < 3) knop(t("knop.meerSterren"), () => ctx.gaNaar(ctx.indexVan("eindoefening")));
     } else {
       zin = t("eind.nietGehaald");
@@ -91,13 +97,17 @@ export const afsluiter: BlokFunctie<AfsluiterBlok> = (blok, ctx) => {
   if (!nietGehaald) keuzes.sort((a, b) => Number(b.extra === true) - Number(a.extra === true));
 
   // Fien en Jef groot in het midden, hun zin erboven, de knoppen even breed eronder.
-  slotscherm(ctx, {
+  const voet = slotscherm(ctx, {
     figuren: nietGehaald ? "aanmoedigend" : "duim",
     zin,
     boven,
     klasse: "blok-afsluiter",
     knoppen: keuzes,
-  });
+  }).voet;
+  if (woordNodig) {
+    voet.classList.add("met-noot");
+    voet.append(el("p", { class: "slot-noot" }, woordNodig));
+  }
 
   return {};
 };

@@ -6,6 +6,7 @@
 import { legeLesVoortgang, nieuweVoortgang, VERSIE, type Voortgang } from "./voortgang";
 import { leegTotaal, voegPogingToe, type PogingMeting } from "./metingen";
 import { leesTijden } from "./tijden";
+import { leesLessenOpenen } from "./instellingen";
 import { isDag, leesBeurten } from "./beurten";
 import { leesKeuze } from "./oefenen";
 
@@ -84,7 +85,7 @@ function leesPoging(x: unknown): PogingMeting | null {
       langePauzes: getal(m.langePauzes, 0),
     };
   }
-  return {
+  const poging: PogingMeting = {
     les: getal(x.les, 0),
     blok: typeof x.blok === "string" ? x.blok : "",
     datum: typeof x.datum === "string" ? x.datum : "",
@@ -92,6 +93,10 @@ function leesPoging(x: unknown): PogingMeting | null {
     meteenJuist: getal(x.meteenJuist, 0),
     toetsen,
   };
+  // De stand bij de poging (projectdocument 34): oudere pogingen hebben ze niet.
+  const openen = leesLessenOpenen(x.openen);
+  if (openen) poging.openen = openen;
+  return poging;
 }
 
 /**
@@ -127,6 +132,8 @@ export function zetOm(ruw: unknown): Voortgang {
         eindeBereikt: l.eindeBereikt === true || l.afgewerkt === true,
         // Oudere gegevens kennen de lesdag niet: dan blijft ze onbekend.
         eersteDag: isDag(l.eersteDag) ? l.eersteDag : null,
+        // Oudere gegevens kennen de lescode niet: de les was al open, en blijft dat (isLesOpen).
+        geopend: l.geopend === true,
       };
     }
   }
@@ -166,6 +173,8 @@ export function zetOm(ruw: unknown): Voortgang {
     v.instellingen.voorlezen = ruw.instellingen.voorlezen === true;
     v.instellingen.hulpPasNaFout = ruw.instellingen.hulpPasNaFout === true;
     v.instellingen.verhaalProef = ruw.instellingen.verhaalProef === true;
+    // Lessen openen (projectdocument 34): een veld dat erbij kwam. Oudere gegevens hebben het niet: dan "woord".
+    v.instellingen.lessenOpenen = leesLessenOpenen(ruw.instellingen.lessenOpenen) ?? "woord";
   }
   // Het verhaal (30 november 2026): een veld dat erbij kwam. Oudere gegevens hebben het niet.
   if (isObject(ruw.verhaal)) {

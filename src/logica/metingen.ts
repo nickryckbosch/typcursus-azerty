@@ -23,7 +23,7 @@
 //
 // Zelf geschreven; er is geen code van Keybr of een ander project gebruikt.
 
-import { METING } from "./instellingen";
+import { METING, type LessenOpenen } from "./instellingen";
 import type { TypOefening } from "./typen";
 
 export interface ToetsMeting {
@@ -51,6 +51,13 @@ export interface PogingMeting {
   posities: number;
   meteenJuist: number;
   toetsen: Record<string, ToetsMeting>;
+  /**
+   * Hoe de lessen op het toestel opengingen toen de poging bewaard werd
+   * (projectdocument 34): zo kunnen de cijfers van kinderen die mochten
+   * doorwerken (stand "90") apart bekeken worden. Ontbreekt bij pogingen van
+   * voor de standen bestonden.
+   */
+  openen?: LessenOpenen;
 }
 
 /** Wat overblijft van pogingen die niet meer volledig bewaard worden: de tellingen per toets. */
@@ -90,7 +97,7 @@ function telOp(doel: Record<string, number>, bron: Record<string, number>): void
  * Vat een poging samen. Elke TypOefening is een regel: de eerste positie van
  * elke regel heeft geen tijd (er is geen vorige aanslag).
  */
-export function vatSamen(regels: TypOefening[], info: { les: number; blok: string; datum?: string }): PogingMeting {
+export function vatSamen(regels: TypOefening[], info: { les: number; blok: string; datum?: string; openen?: LessenOpenen }): PogingMeting {
   const toetsen: Record<string, ToetsMeting> = {};
   const tijden: Record<string, number[]> = {};
   let posities = 0;
@@ -130,7 +137,9 @@ export function vatSamen(regels: TypOefening[], info: { les: number; blok: strin
     toetsen[toets].tijdMediaanMs = m === null ? null : Math.round(m);
     toetsen[toets].tijdMetingen = lijst.length;
   }
-  return { les: info.les, blok: info.blok, datum: info.datum ?? datumNu(), posities, meteenJuist, toetsen };
+  const poging: PogingMeting = { les: info.les, blok: info.blok, datum: info.datum ?? datumNu(), posities, meteenJuist, toetsen };
+  if (info.openen) poging.openen = info.openen;
+  return poging;
 }
 
 /** Nauwkeurigheid van een poging: posities meteen juist / posities. Zonder posities: 1. */

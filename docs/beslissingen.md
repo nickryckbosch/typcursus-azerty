@@ -975,3 +975,66 @@ Wie al kon typen, raakte erdoor; wie het niet kon, niet. De oorzaak was telkens 
 **Wat ons van mening zou doen veranderen:** kinderen die in de volgende klastest in stap 6 niet zien dat de verdieping bij de rij hoort, of die in stap 8 de spatiebalk drukken voor hun vingers liggen. Dan kijken we of de gevel groter moet, of dat stap 8 een knop nodig heeft. Duurt Start in de klas langer dan 8 minuten, dan gaat er een ronde uit stap 6 of 7.
 
 **Tests:** tests/les0.test.ts (elke stap, en twee tests op het echte lesscherm), tests/inhoud.test.ts (de teksten woord voor woord), tests/snel-typen.test.ts (geen aanslag gaat verloren in het toetsenbordhuis), tests/terug-naar-je-plek.test.ts (de eerste drie kaarten van les 1).
+
+## 32. Hoe de lessen opengaan: met het woord van de leerkracht, of bij 90% (1 december 2026)
+
+Beslist door Nick (projectdocument 34 "Hoe gaan de lessen open?", de opdracht `docs/opdrachten/2026-11-29-lessen-openen.md`, en de nalezing C1 tot C7 in projectdocument 48), gebouwd door Fable na een klikbare mock-up (projectdocument 51).
+
+**Waarom.** Tot nu ging een les open zodra het kind 90% haalde in de vorige. In de klas kan een kind zo op een dag tot les 5 doorgaan. Dan slaat het de klassikale start over, waar de leerkracht de nieuwe letters voordoet en naar de handen kijkt, en in de klastest worden de metingen onbruikbaar. De klas blijft samen (projectdocument 30). Nick wil wel enkele kinderen die al goed typen laten doorwerken, om fouten en opmerkingen te zoeken.
+
+**Twee standen per toestel.**
+
+| Stand | Wanneer gaat een les open? |
+|---|---|
+| **Woord** (de standaard) | Als het kind het woord van die les typt (de lescode), ook zonder 90% in de vorige les |
+| **90%** | Zodra het kind 90% haalt in de eindoefening van de vorige les, zonder woord (zoals voordien) |
+
+- **Start en les 1 gaan in beide standen vanzelf open:** ze horen bij dezelfde eerste sessie (projectdocument 08). Het woord geldt vanaf les 2.
+- **De volgorde blijft.** Het kind kan alleen het woord typen van de eerste les die nog dicht is. Het woord van een latere les opent niets: "Die les komt later."
+- **Een les die open ging, blijft open,** ook als de stand later verandert. Dat geldt ook voor lessen waar het kind al in bezig was voor deze regel bestond: oude voortgang verliest niets.
+- De korte eindoefening na twee pogingen, de sterren, extra oefenen en de testknop "Alle lessen openzetten" veranderen niet.
+- De standen staan in een type (`LessenOpenen`), zodat er later een derde bij kan (thuis: nog niet beslist, projectdocument 34).
+
+**De woorden** (veld `lescode` in de lesdata). Een woord bevat alleen letters die het kind al kent voor de les begint.
+
+| Les | Woord | Waarom dit woord |
+|---|---|---|
+| 2 | fjjf | alleen f en j zijn gekend; er bestaat nog geen woord |
+| 3 | kjdf | f, j, d en k gekend; nog geen woord |
+| 4 | dik | het eerste echte woord met e en i erbij |
+| 5 | slee | uit les 4 |
+
+Nick kan ze aanpassen; een test waakt erover dat elk woord typbaar blijft. De woorden staan ook op het leerkrachtscherm (Nick, 1 december: "Ze mogen op het leerkrachtscherm staan. We gaan dit leerkrachtscherm nadien toch nog aanpakken.") en komen op de fiche van elke les (dat doet de projectchat).
+
+**Het scherm om het woord te typen** (`src/schermen/lescode.ts`).
+
+- Op het startscherm heeft de les die op haar woord wacht de knop "Typ het woord", op de kaart "Verder waar je was" en in de lijst. De andere dichte lessen houden hun slotje.
+- Fien en Jef zeggen "Voor les 2 heb je een woord nodig. Je juf of meester zegt het of schrijft het op het bord." Het kind typt het woord in een groot vak en drukt op Enter.
+- Een verkeerd woord: "Dat is niet het woord. Kijk nog eens op het bord." Niets wordt rood, niets schudt (K16). Het woord blijft staan zodat het kind het kan vergelijken met het bord; de volgende letter begint een nieuw woord.
+- Het juiste woord: "Juist! Les 2 is open." en de knop "Start de les". De knop en de melding hebben hun plaats van bij het begin (K20).
+- Het schermtoetsenbord blijft in beeld en toont de toets die het kind drukt, maar wijst niets aan: het woord komt van de leerkracht. Het is geen oefening: er wordt niets gemeten.
+
+**De kaart "Verder waar je was" in de stand woord (C3).** Aan de beurt is de verste les die open is, zolang het kind ze nog niet tot het einde deed; daarna de les die op haar woord wacht. **Waarom:** de oude regel (de eerste les zonder 90%) stuurde een kind dat met het woord naar les 3 ging, terug naar les 2, terwijl de klas al bij les 3 is. Een eerdere les zonder 90% blijft open in de lijst, met een open stip en de knop "Opnieuw".
+
+**Het slotscherm in de stand woord (C4).** Na 90% staat er geen knop naar de volgende les, wel een rustige regel onder de knoppen: "Voor les 3 krijg je een woord van je juf of meester." **Waarom onder de knoppen en niet in de tekstballon:** de tekstballon werd anders vijf zinnen lang (K26: hoogstens drie). Was de volgende les al open, dan staat de knop er gewoon.
+
+**Voor de leerkracht (Ctrl + Shift + L).**
+
+- De schakelaar "Hoe gaan de lessen open op dit toestel?" met twee knoppen, en eronder de woorden van de lessen.
+- **"nog geen 90%"** (rode rand) bij een les waar het kind met het woord verder ging zonder 90%. Zo weet de leerkracht wie in de herhalingsweek extra oefening nodig heeft (projectdocument 28, H2). Het kind ziet dit nooit.
+- **De stand bij elke meting.** Elke bewaarde poging en elke bewaarde tijd krijgt de stand erbij (veld `openen`). In "Tijd per les" staat onder de naam van de les "met het woord" of "bij 90%". Zo zijn de cijfers van kinderen die mochten doorwerken apart te lezen. Metingen van voor 1 december hebben het veld niet.
+
+**Wat niet verandert.**
+
+- De oefenpagina en de knop "Extra" volgen de les, niet het woord (`isExtraOpen`): een les die met het woord open ging maar nog niet gedaan is, staat er niet (C5).
+- Het verhaal volgt ook de les (`isExtraOpen(naLes)` in `logica/verhaal.ts`), niet het woord (C6).
+- Het versienummer van de opslag blijft 2: de nieuwe velden (`instellingen.lessenOpenen`, `geopend` per les, `openen` per meting) worden veilig ingelezen.
+
+**Gevolg om te weten.** Op een toestel met oude voortgang staat de stand na deze wijziging op "woord". Een les die al open stond maar waar het kind nog niet in begonnen was, wacht dan op haar woord. Wie alleen wil testen, zet de stand op 90% of gebruikt "Alle lessen openzetten".
+
+**Steunt op:** eigen keuze (Nick), op basis van hoe de klas werkt (projectdocument 30 en 34). Geen onderzoek naar lescodes; het is een praktische regel om de klas samen te houden.
+
+**Wat ons van mening zou doen veranderen:** kinderen die het woord aan elkaar doorgeven en zo toch vooruit lopen (dan helpt een woord per klas of per dag, of accounts); leerkrachten die het woord vergeten te geven; kinderen die na les 1 zonder 90% bij "Typ het woord" blijven hangen in plaats van les 1 opnieuw te doen. Met accounts (fase 5) zet de leerkracht de klas op een les en valt het woord weg.
+
+**Tests:** tests/lessen-openen.test.ts (de twee standen, de kaart, de woorden, oude voortgang, de stand bij elke meting, het startscherm, het scherm met het woord, het slotscherm en het leerkrachtscherm).
+

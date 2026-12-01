@@ -12,7 +12,7 @@ import { heeftExtraOefenen } from "../logica/extraoefenen";
 import { oefenLessen } from "../logica/oefenen";
 import { kleurVanVinger, toetsVoorTeken } from "../logica/indeling";
 import { staatVan } from "../logica/verhaal";
-import { isExtraOpen, isLesOpen, legeLesVoortgang, lesAanDeBeurt } from "../logica/voortgang";
+import { isExtraOpen, isLesOpen, legeLesVoortgang, lesAanDeBeurt, lesVoorLescode } from "../logica/voortgang";
 import { el, svg } from "../weergave/dom";
 import { samen, slotje, sterIcoon, vinkje } from "../weergave/figuren";
 import { voorleesKnop } from "../weergave/kop";
@@ -41,6 +41,11 @@ export function startScherm(app: App, wortel: HTMLElement): Scherm {
   /** Extra oefenen (K15): open zodra de les een keer tot het einde gedaan is. Les 0 heeft er geen. */
   const magExtra = (les: Les) => heeftExtraOefenen(les) && isExtraOpen(app.voortgang, les.id);
 
+  // Stand "woord" (projectdocument 34): de les die op het woord van de leerkracht wacht.
+  const codeLesId = lesVoorLescode(app.voortgang, volgorde);
+  const typHetWoord = (les: Les, klasse: string) =>
+    el("button", { class: `knop ${klasse}`, type: "button", onclick: () => app.naarLescode(les) }, t("lescode.knop"));
+
   const beurtId = lesAanDeBeurt(app.voortgang, volgorde);
   const beurt = app.lessen.find((l) => l.id === beurtId);
 
@@ -62,6 +67,7 @@ export function startScherm(app: App, wortel: HTMLElement): Scherm {
           ...beurt.nieuweToetsen.map((x) => toetsChip(x, "chip-groot")),
           el("span", { class: "verder-uitleg" }, staat === "binnenkort" ? t("start.binnenkort") : nieuwVoor(beurt)),
         ),
+        staat === "slot" && beurt.id === codeLesId ? el("p", { class: "verder-bezig" }, t("lescode.kaart")) : null,
         bezig !== null && staat === "nu"
           ? el("p", { class: "verder-bezig" }, t("les.bezig", { nummer: bezig + 1, totaal: beurt.online.length }))
           : null,
@@ -75,6 +81,8 @@ export function startScherm(app: App, wortel: HTMLElement): Scherm {
             svg("svg", { class: "icoon", viewBox: "0 0 24 24", width: 20, height: 20, "aria-hidden": "true" }, svg("path", { d: "M9 6l6 6-6 6" })),
           ),
         );
+      } else if (staat === "slot" && beurt.id === codeLesId) {
+        knoppen.push(typHetWoord(beurt, "knop-hoofd knop-start"));
       }
     }
     // "Extra oefenen bij les X": de les die aan de beurt is als ze al eens tot het
@@ -109,21 +117,28 @@ export function startScherm(app: App, wortel: HTMLElement): Scherm {
     const vorige = vorigeVan(les);
     // Een les zonder meting (les 0) geeft iedereen drie sterren.
     const sterren = heeftMeting ? voortgang.sterren : 3;
+    // Stand "woord": een eerdere les zonder 90% blijft open, maar is niet aan de
+    // beurt. Ze krijgt een open stip en de gewone knop "Opnieuw": een rij tegelijk valt op.
+    const eerder = staat === "nu" && les.id !== beurtId;
 
     const icoon =
       staat === "klaar"
         ? el("span", { class: "rij-status", role: "img", "aria-label": t("status.klaar") }, vinkje(22))
         : staat === "nu"
-          ? el("span", { class: "rij-status", role: "img", "aria-label": t("status.nu") }, el("span", { class: "stip-nu" }))
+          ? el("span", { class: "rij-status", role: "img", "aria-label": t("status.nu") }, el("span", { class: eerder ? "stip-nu stip-open" : "stip-nu" }))
           : el("span", { class: "rij-status", role: "img", "aria-label": t("status.slot") }, slotje(18));
 
     const acties: (Node | null)[] = [];
     if (staat === "klaar") {
       acties.push(el("button", { class: "knop knop-rij", type: "button", onclick: () => app.naarLes(les, 0) }, t("knop.lesOpnieuw")));
+    } else if (eerder) {
+      acties.push(el("button", { class: "knop knop-rij", type: "button", onclick: () => app.naarLes(les, 0) }, t("knop.lesOpnieuw")));
     } else if (staat === "nu") {
       acties.push(el("button", { class: "knop knop-rij knop-hoofd", type: "button", onclick: () => app.naarLes(les) }, t("knop.startLes")));
     } else if (staat === "binnenkort") {
       acties.push(el("span", { class: "rij-tekst" }, t("les.binnenkort")));
+    } else if (les.id === codeLesId) {
+      acties.push(typHetWoord(les, "knop-rij"));
     } else if (vorige) {
       acties.push(el("span", { class: "rij-tekst" }, t("les.na", { les: lesNaam(vorige.id, true) })));
     }
@@ -140,7 +155,7 @@ export function startScherm(app: App, wortel: HTMLElement): Scherm {
 
     return el(
       "li",
-      { class: `les-rij les-rij-${staat}` },
+      { class: `les-rij les-rij-${eerder ? "eerder" : staat}` },
       icoon,
       el("span", { class: "rij-nummer" }, lesNaam(les.id)),
       el("span", { class: "rij-titel" }, les.titel),

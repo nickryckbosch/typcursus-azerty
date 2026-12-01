@@ -1,5 +1,7 @@
 # Opdracht: hoe de lessen opengaan, met een lescode en een schakelaar per kind (Fable)
 
+> **Uitgevoerd op 1 december 2026** (docs/beslissingen.md, punt 32), na de nalezing C1 tot C7 in projectdocument 48 en een mock-up die Nick bekeek (projectdocument 51). Wat erbij kwam tegenover deze opdracht: de kaart "Verder waar je was" toont in de stand woord de verste les die open is (C3), en het slotscherm heeft een regel onder de knoppen in plaats van een knop naar de volgende les (C4). De woorden staan op het leerkrachtscherm. De fiches met de woorden maakt de projectchat nog.
+
 Opgesteld door de projectchat op 29 november 2026, op beslissingen van Nick. Redenering en bronnen: projectdocument 34 ("Hoe gaan de lessen open?"). **Met Fable**: een nieuw scherm en een regel voor alle lessen.
 
 Uitvoeren **na de test op een Chromebook van maandag 30 november, en voor de klastest**. Vraag Nick eerst wat die test opleverde en welke opdracht eerst komt (`2026-11-28-vormgeving-na-test.md`, `2026-11-28-placeholders-en-prentenlijst.md`): een chat tegelijk aan de code (projectdocument 07). Kijk eerst na of je tak de hoofdversie bevat. Maak een nieuwe tak vanaf main.

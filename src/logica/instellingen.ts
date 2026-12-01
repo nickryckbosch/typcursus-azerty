@@ -58,3 +58,16 @@ export const OEFENEN = {
   /** zoveel bolletjes "deze week extra geoefend" */
   bolletjes: 3,
 } as const;
+
+/**
+ * Hoe gaan de lessen open op dit toestel (projectdocument 34)?
+ * - "woord" (standaard): met het woord van de leerkracht (de lescode), ook zonder 90% in de vorige les;
+ * - "90": zodra het kind 90% haalt in de eindoefening van de vorige les, zonder lescode.
+ * Later kan er een derde stand bij (thuis).
+ */
+export type LessenOpenen = "woord" | "90";
+
+/** Lees een bewaarde stand; iets anders dan een gekende stand wordt undefined (bv. een meting van voor de standen bestonden). */
+export function leesLessenOpenen(x: unknown): LessenOpenen | undefined {
+  return x === "woord" || x === "90" ? x : undefined;
+}

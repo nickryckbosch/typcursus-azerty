@@ -23,7 +23,7 @@ describe("opslag", () => {
   it("bewaart en leest dezelfde voortgang", () => {
     const o = geheugen();
     const v = nieuweVoortgang();
-    v.lessen["1"] = { afgewerkt: true, pogingen: 2, mislukt: 0, besteNauwkeurigheid: 0.95, sterren: 2, snelheden: [6.5], bezigBij: 3, eindeBereikt: true, eersteDag: "2026-11-24" };
+    v.lessen["1"] = { afgewerkt: true, pogingen: 2, mislukt: 0, besteNauwkeurigheid: 0.95, sterren: 2, snelheden: [6.5], bezigBij: 3, eindeBereikt: true, eersteDag: "2026-11-24", geopend: false };
     v.metingen.push({
       les: 1,
       blok: "eindoefening",
@@ -52,7 +52,7 @@ describe("opslag", () => {
     expect(leesVoortgang(o).instellingen.hulpPasNaFout).toBe(true);
     // Oudere gegevens zonder dit veld: de hulp blijft altijd zichtbaar.
     o.setItem(SLEUTEL, JSON.stringify({ versie: VERSIE, instellingen: { voorlezen: true } }));
-    expect(leesVoortgang(o).instellingen).toEqual({ voorlezen: true, hulpPasNaFout: false, verhaalProef: false });
+    expect(leesVoortgang(o).instellingen).toEqual({ voorlezen: true, hulpPasNaFout: false, verhaalProef: false, lessenOpenen: "woord" });
   });
 
   it("oudere gegevens zonder eindeBereikt: een gelukte les telt als tot het einde gedaan", () => {
@@ -129,8 +129,8 @@ describe("opslag", () => {
     const v = zetOm(oud);
     expect(v.versie).toBe(2);
     expect(v.lessen["0"].afgewerkt).toBe(true);
-    expect(v.lessen["1"]).toEqual({ afgewerkt: true, pogingen: 3, mislukt: 0, besteNauwkeurigheid: 0.96, sterren: 2, snelheden: [6.5, 7], bezigBij: 4, eindeBereikt: true, eersteDag: null });
-    expect(v.instellingen).toEqual({ voorlezen: true, hulpPasNaFout: false, verhaalProef: false });
+    expect(v.lessen["1"]).toEqual({ afgewerkt: true, pogingen: 3, mislukt: 0, besteNauwkeurigheid: 0.96, sterren: 2, snelheden: [6.5, 7], bezigBij: 4, eindeBereikt: true, eersteDag: null, geopend: false });
+    expect(v.instellingen).toEqual({ voorlezen: true, hulpPasNaFout: false, verhaalProef: false, lessenOpenen: "woord" });
     expect(v.toetsenbord).toBe("ok");
     expect(v.allesOpen).toBe(true);
     // 44 posities (de juiste aanslagen), 6 fouten; de tijd en de verkeerde toetsen beginnen opnieuw.
@@ -193,11 +193,12 @@ describe("opslag", () => {
       expect(v.versie).toBe(VERSIE);
       expect(VERSIE).toBe(2);
       // Alles wat er was, is er nog, veld per veld.
-      for (const [id, les] of Object.entries(OUD.lessen)) expect(v.lessen[id]).toEqual({ ...les, eersteDag: null });
+      for (const [id, les] of Object.entries(OUD.lessen)) expect(v.lessen[id]).toEqual({ ...les, eersteDag: null, geopend: false });
       expect(v.metingen).toEqual(OUD.metingen);
       expect(v.metingenOuder).toEqual(OUD.metingenOuder);
       expect(v.tijden).toEqual(OUD.tijden);
-      expect(v.instellingen).toEqual(OUD.instellingen);
+      // Lessen openen (beslissingen, punt 32): oude gegevens krijgen de standaard, het woord.
+      expect(v.instellingen).toEqual({ ...OUD.instellingen, lessenOpenen: "woord" });
       expect(v.verhaal).toEqual(OUD.verhaal);
       expect(v.toetsenbord).toBe("ok");
       // De nieuwe velden.
@@ -216,7 +217,7 @@ describe("opslag", () => {
     it("bewaart en leest de beurten, de laatste keuze en de lesdag", () => {
       const o = geheugen();
       const v = zetOm(JSON.parse(JSON.stringify(OUD)));
-      v.lessen["3"] = { afgewerkt: false, pogingen: 0, mislukt: 0, besteNauwkeurigheid: null, sterren: 0, snelheden: [], bezigBij: 1, eindeBereikt: false, eersteDag: "2026-12-01" };
+      v.lessen["3"] = { afgewerkt: false, pogingen: 0, mislukt: 0, besteNauwkeurigheid: null, sterren: 0, snelheden: [], bezigBij: 1, eindeBereikt: false, eersteDag: "2026-12-01", geopend: true };
       v.beurten.push({ id: 7, datum: "2026-12-02", bron: "moeilijk", soort: "woorden", lessen: [1, 2], letters: ["f"], geplandMin: 10, actiefMs: 601_000, af: true, toetsen: { f: { aantal: 40, fouten: 2 } } });
       v.oefenkeuze = { bron: "les", les: 2, soort: "toetsen", minuten: 15 };
       bewaarVoortgang(v, o);
@@ -227,7 +228,7 @@ describe("opslag", () => {
       const v = zetOm({ ...JSON.parse(JSON.stringify(OUD)), beurten: "kapot", oefenkeuze: 12, lessen: { ...OUD.lessen, "1": { ...OUD.lessen["1"], eersteDag: "morgen" } } });
       expect(v.beurten).toEqual([]);
       expect(v.oefenkeuze).toBeNull();
-      expect(v.lessen["1"]).toEqual({ ...OUD.lessen["1"], eersteDag: null });
+      expect(v.lessen["1"]).toEqual({ ...OUD.lessen["1"], eersteDag: null, geopend: false });
       expect(v.metingen).toEqual(OUD.metingen);
     });
   });
