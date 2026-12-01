@@ -12,6 +12,7 @@ Het formaat volgt het voorbeeld uit de opdracht. Deze velden zijn **erbij gekome
 
 | Veld | Waar | Betekenis |
 |---|---|---|
+| `lescode` | les 2 tot 5 | het woord van de leerkracht dat de les opent in de stand "woord" (beslissingen 32): fjjf, kjdf, dik, slee. Alleen letters van de lessen ervoor. Staat alleen in de JSON-bestanden |
 | `klassikaal.materiaal` | elke les | wat de leerkracht nodig heeft |
 | `klassikaal.stappen[].optioneel` | les 1 | stap die alleen nodig is als les 1 een aparte sessie is; telt niet mee in de duur |
 | `online[].titel`, `online[].duurMinuten` | elk blok | naam en duur van het blok |

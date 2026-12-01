@@ -27,6 +27,8 @@ export interface BlokTijd {
   totaalMs: number;
 }
 
+import { leesLessenOpenen, type LessenOpenen } from "./instellingen";
+
 export interface LesTijd {
   /** uniek per doorloop: het moment waarop de meting begon */
   id: number;
@@ -41,6 +43,11 @@ export interface LesTijd {
   stilMs: number;
   /** alle stappen van de les, ook de stappen voor vanafBlok (die blijven 0) */
   blokken: BlokTijd[];
+  /**
+   * Hoe de lessen op het toestel opengingen toen de tijd bewaard werd
+   * (projectdocument 34). Ontbreekt bij metingen van voor de standen bestonden.
+   */
+  openen?: LessenOpenen;
 }
 
 export interface BlokInfo {
@@ -244,6 +251,7 @@ export function leesTijden(ruw: unknown): LesTijd[] {
       actiefMs: getal(b.actiefMs),
       totaalMs: getal(b.totaalMs),
     }));
+    const openen = leesLessenOpenen(x.openen);
     uit.push({
       id: getal(x.id),
       les: getal(x.les),
@@ -254,6 +262,7 @@ export function leesTijden(ruw: unknown): LesTijd[] {
       actiefMs: getal(x.actiefMs),
       stilMs: getal(x.stilMs),
       blokken,
+      ...(openen ? { openen } : {}),
     });
   }
   return uit.slice(-MAX_TIJDEN);

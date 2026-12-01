@@ -13,8 +13,10 @@ describe("lessen openen", () => {
     expect(isLesOpen(v, 2, VOLGORDE)).toBe(false);
   });
 
-  it("de volgende les gaat open vanaf 90%", () => {
+  // De stand "woord" (de standaard) staat in tests/lessen-openen.test.ts.
+  it("in de stand 90%: de volgende les gaat open vanaf 90%", () => {
     const v = nieuweVoortgang();
+    v.instellingen.lessenOpenen = "90";
     expect(registreerEindoefening(v, 1, 0.89, 5).gehaald).toBe(false);
     expect(isLesOpen(v, 2, VOLGORDE)).toBe(false);
     expect(registreerEindoefening(v, 1, 0.9, 5)).toEqual({ gehaald: true, sterren: 1 });

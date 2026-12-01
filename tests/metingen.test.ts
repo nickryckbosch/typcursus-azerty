@@ -72,6 +72,7 @@ describe("nauwkeurigheid per positie", () => {
       return vatSamen([regel("f".repeat(40), toetsen)], { ...INFO, blok: "eindoefening" });
     };
     const v = nieuweVoortgang();
+    v.instellingen.lessenOpenen = "90"; // de stand waarin 90% de volgende les opent (beslissingen, punt 32)
     expect(nauwkeurigheidVan(poging(5))).toBe(0.875);
     expect(registreerEindoefening(v, 1, nauwkeurigheidVan(poging(5)), 5).gehaald).toBe(false);
     expect(isLesOpen(v, 2, [0, 1, 2])).toBe(false);

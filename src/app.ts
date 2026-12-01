@@ -14,6 +14,7 @@ import { el } from "./weergave/dom";
 import { stopVoorlezen, zetVoorlezen } from "./weergave/spraak";
 import { startScherm } from "./schermen/start";
 import { lesScherm } from "./schermen/les";
+import { lescodeScherm } from "./schermen/lescode";
 import { oefenbordScherm } from "./schermen/oefenbord";
 import { leerkrachtScherm } from "./schermen/leerkracht";
 import { verhaalScherm } from "./schermen/verhaal";
@@ -26,10 +27,10 @@ export interface Scherm {
 
 // "hoofdstuk": een hoofdstuk van het verhaal, in het lesscherm (de strip en de machine).
 // "oefenen": de oefenpagina (kiezen); "oefenbeurt": een beurt van de oefenpagina, in het lesscherm.
-type SchermNaam = "start" | "les" | "oefenbord" | "leerkracht" | "verhaal" | "hoofdstuk" | "oefenen" | "oefenbeurt";
+type SchermNaam = "start" | "les" | "lescode" | "oefenbord" | "leerkracht" | "verhaal" | "hoofdstuk" | "oefenen" | "oefenbeurt";
 
 /** Op deze schermen typt het kind: een spatie of Enter is daar een getypt teken. */
-const TYPSCHERMEN: SchermNaam[] = ["les", "oefenbord", "hoofdstuk", "oefenbeurt"];
+const TYPSCHERMEN: SchermNaam[] = ["les", "lescode", "oefenbord", "hoofdstuk", "oefenbeurt"];
 
 export class App {
   voortgang: Voortgang = leesVoortgang();
@@ -103,6 +104,11 @@ export class App {
         },
       }),
     );
+  }
+
+  /** Het scherm om het woord van de leerkracht te typen (stand "woord", projectdocument 34). */
+  naarLescode(les: Les): void {
+    this.toon("lescode", (w) => lescodeScherm(this, les, w));
   }
 
   naarOefenbord(): void {

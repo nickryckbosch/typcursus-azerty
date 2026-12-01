@@ -104,9 +104,16 @@ Start is herdacht na de klastest van 30 november (beslissingen, punt 31): eerst 
 
 Les 2 tot 5 staan open met al hun oefeningen. Alleen het spel is voorlopig: telkens de stapstenen van "Over de beek", met de letters of woorden van de les. Elk spel krijgt later een eigen strook. Zeg dat vooraf tegen wie test.
 
+Sinds 1 december 2026 gaat een les vanaf les 2 open met het woord van de leerkracht (beslissingen, punt 32). De woorden: **les 2: fjjf, les 3: kjdf, les 4: dik, les 5: slee**.
+
 Wil je een les bekijken zonder de vorige te doen: leerkrachtscherm (Ctrl + Shift + L), knop "Alle lessen openzetten". Zet het daarna terug met "Lessen weer normaal". Doe de volgorde zeker een keer gewoon, zonder die knop.
 
-- [ ] **Slot:** gaat les 2 pas open na 90% op de eindoefening van les 1 (en zo verder tot les 5)? Staat de volgende les daarna in de kaart "Verder waar je was"?
+- [ ] **Slot, stand woord (de standaard):** blijft les 2 dicht na 90% in les 1, met de knop "Typ het woord" op de kaart en in de lijst? Staat op het slotscherm van les 1 geen knop "Naar les 2", wel de regel "Voor les 2 krijg je een woord van je juf of meester."?
+- [ ] **Het woord typen:** de woorden zijn **les 2: fjjf, les 3: kjdf, les 4: dik, les 5: slee** (ze staan ook op het leerkrachtscherm). Typ eerst een verkeerd woord: staat er rustig "Dat is niet het woord. Kijk nog eens op het bord.", zonder rood en zonder schudden, en begint de volgende letter een nieuw woord? Typ het woord van een latere les: "Die les komt later."? Typ het juiste woord en Enter: "Juist! Les 2 is open." en de knop "Start de les"?
+- [ ] **Het woord typen, in de klas:** begrijpt een kind zonder uitleg wat het moet doen? Vindt het de letters (het schermtoetsenbord wijst niets aan)? Geven kinderen het woord aan elkaar door, en is dat een probleem?
+- [ ] **Zonder 90% verder:** haal in les 2 geen 90%, ga naar het startscherm en typ het woord van les 3. Toont de kaart "Verder waar je was" les 3, en blijft les 2 in de lijst open met een open stip en "Opnieuw"? Staat op het leerkrachtscherm bij les 2 "nog geen 90%"?
+- [ ] **Slot, stand 90%:** zet op het leerkrachtscherm "Bij 90% (het kind mag doorwerken)". Gaat de volgende les nu open na 90% op de eindoefening, zonder woord, met de knop "Naar les ..." op het slotscherm?
+- [ ] **De stand bij de tijd:** staat in de tabel "Tijd per les" onder de naam van de les "met het woord" of "bij 90%"?
 - [ ] **Per les dezelfde stappen:** intro, zoek de toets, oefenregels 1, spel, oefenregels 2, eindoefening, afsluiter. Staan er bovenaan 7 balkjes?
 - [ ] **Intro:** lichten de twee nieuwe toetsen en de juiste vingers op? Les 2: d en k. Les 3: e en i (op de zolder). Les 4: s en l. Les 5: g en h. Zegt de laatste zin wat de les brengt?
 - [ ] **Zoek de toets:** komen de nieuwe letters vaak genoeg terug? Les 2 heeft 20 kaarten, les 4 heeft er 12; les 3 en 5 hebben er 24, met eerst een vaste reeks (zie "Terug naar je plek").

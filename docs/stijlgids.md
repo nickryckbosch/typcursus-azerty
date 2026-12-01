@@ -393,3 +393,18 @@ De beslissingen staan in punt 26; de redenering in projectdocument 41.
 
 Waarop steunt dit? **Eigen keuze**, in de lijn van deel 1 (rust), deel 6 (vaste zones) en deel 10 (overzicht); de mock-up is door Nick goedgekeurd op 30 november 2026.
 - **Boven de gekozen les** staan haar nieuwe letters als kleine toetsen (`.chip`), gecentreerd boven het nummer; bij de eerste les links uitgelijnd. De rij houdt altijd haar hoogte (30 px), ook als ze leeg is.
+
+## 15. Het woord van de leerkracht (1 december 2026)
+
+Het scherm waar het kind het woord typt dat een les opent (beslissingen, punt 32). Het is geen oefening: een rustig scherm met een ding om te doen.
+
+- **Opbouw:** de bovenbalk met "Les 2 · Het woord van je juf of meester", een witte kaart, en eronder het schermtoetsenbord met de getekende handen. In de kaart: Fien en Jef (klein, zwaaiend) met hun tekstballon ernaast; eronder de opdracht ("Typ het woord en druk op Enter", met de Enter-toets getekend), het typvak, de vaste regel voor de melding en de knop "Start de les".
+- **Het typvak:** breed, wit, met de rand van een knop en onderaan een dikkere streep in accentblauw, zoals een toets. De letters groot (Andika, vet), met een streepje waar de volgende letter komt. Hoogstens twaalf letters.
+- **Verkeerd woord:** de melding verschijnt op haar vaste regel, in de gewone tekstkleur. Het vak wordt niet rood en er schudt niets (K16). Het woord blijft staan.
+- **Juist woord:** het vak krijgt een groene rand (de kleur van het vinkje), de opdracht verdwijnt (haar plaats blijft), Fien en Jef zeggen "Juist! Les 2 is open." en de knop "Start de les" verschijnt op zijn vaste plaats (K20).
+- **Het schermtoetsenbord** toont de toets die het kind drukt en wijst niets aan.
+- **Op het startscherm:** de knop "Typ het woord" is de hoofdknop van de kaart "Verder waar je was" en een gewone rijknop in de lijst. Een eerdere les zonder 90% heeft een open stip (een ring in accentblauw) in plaats van de volle stip van de les die aan de beurt is: een rij tegelijk valt op (K27).
+- **Op het slotscherm:** de regel "Voor les 3 krijg je een woord van je juf of meester." staat klein en rustig onder de knoppen, niet in de tekstballon.
+- **Op het leerkrachtscherm:** "nog geen 90%" staat in een klein vakje met een rode rand naast "nee". Rood mag hier: het kind ziet dit scherm niet.
+
+Waarop steunt dit? **Eigen keuze** (Nick, na een mock-up, 1 december 2026), in de lijn van deel 1 (rust), deel 6 (vaste zones) en deel 10 (overzicht).

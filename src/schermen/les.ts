@@ -13,7 +13,7 @@ import { maakExtraRegels } from "../logica/extraoefenen";
 import { OEFENEN } from "../logica/instellingen";
 import { volgendStuk, type OefenPlan } from "../logica/oefenen";
 import { markeerLesdag, verderBij, zetBezigBij } from "../logica/voortgang";
-import { ActieveTijd, bewaarTijd, dagVan, Tijdmeter } from "../logica/tijden";
+import { ActieveTijd, bewaarTijd, dagVan, Tijdmeter, type LesTijd } from "../logica/tijden";
 import type { BlokContext, BlokInstantie } from "../blokken/context";
 import { kleurVanVinger, toetsVoorTeken } from "../logica/indeling";
 import { nauwkeurigheidVan, vatSamen, voegPogingToe, type PogingMeting } from "../logica/metingen";
@@ -240,7 +240,7 @@ export function lesScherm(app: App, les: Les, wortel: HTMLElement, opties: LesOp
     const plaats = oefenPoging ? app.voortgang.metingen.indexOf(oefenPoging) : -1;
     if (oefenPoging && plaats < 0) oefenRegels = [];
     oefenRegels.push(...regels);
-    const poging = vatSamen(oefenRegels, { les: les.id, blok: "oefenen", datum: oefenPoging?.datum });
+    const poging = vatSamen(oefenRegels, { les: les.id, blok: "oefenen", datum: oefenPoging?.datum, openen: app.voortgang.instellingen.lessenOpenen });
     if (plaats >= 0) app.voortgang.metingen[plaats] = poging;
     else voegPogingToe(app.voortgang, poging);
     oefenPoging = poging;
@@ -388,7 +388,8 @@ export function lesScherm(app: App, les: Les, wortel: HTMLElement, opties: LesOp
       }
       // Extra oefenen bewaart ook (blok "extra"), maar verandert niets aan sterren of slot.
       // Het verhaal bewaart ook (blok "machine"): de metingen per toets tellen mee, de les verandert niet.
-      const poging = vatSamen(regels, { les: les.id, blok: extra ? "extra" : (blokken[index]?.type ?? "") });
+      // Elke bewaarde poging krijgt de stand erbij (woord of 90%; projectdocument 34).
+      const poging = vatSamen(regels, { les: les.id, blok: extra ? "extra" : (blokken[index]?.type ?? ""), openen: app.voortgang.instellingen.lessenOpenen });
       voegPogingToe(app.voortgang, poging);
       app.bewaar();
       return nauwkeurigheidVan(poging);
@@ -461,7 +462,7 @@ export function lesScherm(app: App, les: Les, wortel: HTMLElement, opties: LesOp
     // Bij de afsluiter is de les doorlopen: bewaar de tijd. Komt het kind er na een
     // nieuwe poging op de eindoefening opnieuw, dan vervangt de nieuwe stand de oude.
     if (blokken[i].type === "afsluiter") {
-      const stand = meter.stand();
+      const stand: LesTijd = { ...meter.stand(), openen: app.voortgang.instellingen.lessenOpenen };
       bewaarTijd(app.voortgang, stand);
       // "Extra" bij een les: de beurt is af (ze telt voor de bolletjes "extra geoefend").
       if (extra) {

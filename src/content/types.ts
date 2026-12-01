@@ -287,6 +287,11 @@ export type Blok =
 export interface Les {
   id: number;
   titel: string;
+  /**
+   * Het woord van de leerkracht dat deze les opent (stand "woord",
+   * projectdocument 34). Alleen letters van de lessen ervoor. Vanaf les 2.
+   */
+  lescode?: string;
   /** wat Fien en Jef op het startscherm zeggen als deze les aan de beurt is */
   begroeting?: string;
   /**

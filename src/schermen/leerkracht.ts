@@ -8,7 +8,7 @@ import { OEFENEN } from "../logica/instellingen";
 import { foutAandeel, meestVerkeerd, overzichtPerToets } from "../logica/metingen";
 import { wisVoortgang } from "../logica/opslag";
 import { bolletjesDezeWeek, weekTelling } from "../logica/beurten";
-import { nieuweVoortgang } from "../logica/voortgang";
+import { nieuweVoortgang, verderZonder90, type LessenOpenen } from "../logica/voortgang";
 import { minSec, tijdenVan } from "../logica/tijden";
 import { titelVan } from "../blokken";
 import { el } from "../weergave/dom";
@@ -25,6 +25,7 @@ function procent(x: number | null): string {
 }
 
 export function leerkrachtScherm(app: App, wortel: HTMLElement): Scherm {
+  const volgorde = app.lessen.map((l) => l.id);
   const v = app.voortgang;
 
   const toetsenbordStatus = el(
@@ -42,7 +43,12 @@ export function leerkrachtScherm(app: App, wortel: HTMLElement): Scherm {
       "tr",
       {},
       el("td", {}, lesNaam(les.id)),
-      el("td", {}, lv?.afgewerkt ? t("leerkracht.ja") : t("leerkracht.nee")),
+      el(
+        "td",
+        {},
+        lv?.afgewerkt ? t("leerkracht.ja") : t("leerkracht.nee"),
+        verderZonder90(v, les.id, volgorde) ? el("span", { class: "merk-geen90" }, t("leerkracht.geen90")) : null,
+      ),
       el("td", {}, String(lv?.pogingen ?? 0)),
       el("td", {}, procent(lv?.besteNauwkeurigheid ?? null)),
       el("td", {}, String(lv?.sterren ?? 0)),
@@ -87,6 +93,8 @@ export function leerkrachtScherm(app: App, wortel: HTMLElement): Scherm {
     const stappen = laatste ? laatste.blokken.filter((b) => b.type !== "afsluiter") : [];
     const lesCel = el("td", {}, lesNaam(les.id));
     if (laatste && laatste.vanafBlok > 0) lesCel.append(el("br"), el("span", { class: "klein" }, t("leerkracht.tijdVanaf", { nummer: laatste.vanafBlok + 1 })));
+    // De stand toen de tijd gemeten werd (projectdocument 34): zo zijn de tijden van kinderen die mochten doorwerken apart te lezen.
+    if (laatste?.openen) lesCel.append(el("br"), el("span", { class: "klein tijd-stand" }, t(laatste.openen === "90" ? "leerkracht.tijdStand90" : "leerkracht.tijdStandWoord")));
     return el(
       "tr",
       {},
@@ -178,6 +186,32 @@ export function leerkrachtScherm(app: App, wortel: HTMLElement): Scherm {
     ),
   );
 
+  // Hoe de lessen opengaan (projectdocument 34): met het woord van de leerkracht of bij 90%.
+  const openenKeuze = (stand: LessenOpenen, tekst: TekstSleutel) =>
+    el(
+      "button",
+      {
+        class: `knop ${v.instellingen.lessenOpenen === stand ? "knop-hoofd" : ""}`,
+        type: "button",
+        "aria-pressed": String(v.instellingen.lessenOpenen === stand),
+        onclick: () => {
+          v.instellingen.lessenOpenen = stand;
+          app.bewaar();
+          app.naarLeerkracht();
+        },
+      },
+      t(tekst),
+    );
+  const codes = app.lessen.filter((l) => l.lescode).map((l) => `${lesNaam(l.id, true)}: ${l.lescode}`).join(", ");
+  const openenSectie = el(
+    "section",
+    { class: "lessen-openen" },
+    el("h2", {}, t("leerkracht.openenTitel")),
+    el("p", {}, t("leerkracht.openenUitleg")),
+    el("div", { class: "knoppen" }, openenKeuze("woord", "leerkracht.openenWoord"), openenKeuze("90", "leerkracht.openen90")),
+    el("p", { class: "klein" }, t("leerkracht.openenCodes", { codes })),
+  );
+
   const allesOpenKnop = el(
     "button",
     {
@@ -258,7 +292,8 @@ export function leerkrachtScherm(app: App, wortel: HTMLElement): Scherm {
         el("section", {}, el("h2", {}, t("leerkracht.voortgangTitel")), tabel(
           [t("leerkracht.kolLes"), t("leerkracht.kolAf"), t("leerkracht.kolPogingen"), t("leerkracht.kolBeste"), t("leerkracht.kolSterren"), t("leerkracht.kolSnelheid")],
           lesRijen,
-        ), el("p", { class: "klein" }, t("leerkracht.snelheidUitleg"))),
+        ), el("p", { class: "klein" }, t("leerkracht.snelheidUitleg")), el("p", { class: "klein" }, t("leerkracht.geen90Uitleg"))),
+        openenSectie,
         el(
           "section",
           {},
@@ -281,6 +316,7 @@ export function leerkrachtScherm(app: App, wortel: HTMLElement): Scherm {
           ),
           ...tijdLegende,
           el("p", { class: "klein" }, t("leerkracht.tijdUitleg")),
+          el("p", { class: "klein" }, t("leerkracht.tijdStandUitleg")),
         ),
         el(
           "section",
