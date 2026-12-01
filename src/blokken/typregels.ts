@@ -39,7 +39,8 @@ export function typRegels(
             "aside",
             { class: "tip-zijde" },
             el("p", { class: "ballon staart-onder tip" }, tip),
-            fienOfJef(ctx.blokNummer(), "duim", 150),
+            // een bovenlijf: op een dunne lijn, zodat het niet afgeknipt lijkt
+            el("div", { class: "op-lijn" }, fienOfJef(ctx.blokNummer(), "duim", 150)),
           )
         : null,
       el(

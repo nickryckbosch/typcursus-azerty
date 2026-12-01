@@ -8,6 +8,7 @@
 
 import type { HoudingBlok } from "../content/types";
 import { el } from "../weergave/dom";
+import { blijfMeten, lijnUit, pasBreedteAan } from "../weergave/passend";
 import type { BlokFunctie } from "./context";
 import { oefenscherm } from "./oefenscherm";
 
@@ -22,6 +23,16 @@ export const houding: BlokFunctie<HoudingBlok> = (blok, ctx) => {
     // De knop Verder staat bij de kaartjes: wat bij elkaar hoort, staat bij elkaar (K27).
     scherm.enter,
   );
+  // De kaartjes staan op dezelfde hoogte als de tekstballon van Fien en Jef, en zijn
+  // even hoog (Nick, 1 december 2026).
+  const ballon = scherm.element.querySelector<HTMLElement>(".doel-ballon");
+  const kaartjes = scherm.veld.querySelector<HTMLElement>(".zit-kaartjes");
+  if (ballon && kaartjes) {
+    blijfMeten(ctx.podium, () => {
+      pasBreedteAan(ballon);
+      lijnUit(kaartjes, ballon, scherm.veld);
+    });
+  }
   ctx.zeg(blok.zegt);
   scherm.zetOpdracht(blok.tekst ?? "");
   scherm.toonEnter();

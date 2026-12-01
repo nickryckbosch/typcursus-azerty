@@ -100,6 +100,8 @@ describe("les 0, stap 2: Goed zitten", () => {
     expect(tekst(".doel-ballon")).toBe("Voeten plat, rug recht, schouders los!");
     expect([...ctx.podium.querySelectorAll(".zit-kaartje b")].map((e) => e.textContent)).toEqual(["Voeten plat", "Rug recht", "Schouders los"]);
     expect(ctx.podium.querySelector(".lamp-tekening")).toBeNull();
+    // Fien en Jef met alleen hun bovenlijf staan op een dunne lijn (beslissingen 30).
+    expect(ctx.podium.querySelector(".op-lijn .figuur-gezicht")).not.toBeNull();
     druk(inst, "Space");
     druk(inst, "KeyF");
     druk(inst, "Enter", true); // een ingehouden Enter van het vorige scherm

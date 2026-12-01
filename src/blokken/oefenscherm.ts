@@ -45,6 +45,7 @@
 import { t } from "../content";
 import { el } from "../weergave/dom";
 import { fien, jef, samen, type Samen, type Uitdrukking } from "../weergave/figuren";
+import { houdPassend } from "../weergave/passend";
 import { tekstMetToetsen } from "../weergave/tekst";
 import type { BlokContext } from "./context";
 
@@ -220,6 +221,8 @@ export function oefenscherm(ctx: BlokContext, opties: OefenschermOpties = {}): O
     voortgang.element,
   );
   ctx.podium.append(element);
+  // De tekstballon boven Fien en Jef: zo breed als zijn tekst, niet breder.
+  const herMeet = doelBallon ? houdPassend(doelBallon) : null;
 
   const scherm: Oefenscherm = {
     element,
@@ -236,17 +239,20 @@ export function oefenscherm(ctx: BlokContext, opties: OefenschermOpties = {}): O
       const prent = wie === "beide" ? samenPrent(opbouw, uitdrukking) : undefined;
       if (prent) {
         figurenRij.replaceChildren(samen(prent.soort, opties.figuurHoogte ?? (prent.lijf ? 110 : 170), prent.lijf));
-        return;
+      } else {
+        figurenRij.replaceChildren(
+          ...(wie !== "jef" ? [fien(uitdrukking, opties.figuurHoogte)] : []),
+          ...(wie !== "fien" ? [jef(uitdrukking, opties.figuurHoogte)] : []),
+        );
       }
-      figurenRij.replaceChildren(
-        ...(wie !== "jef" ? [fien(uitdrukking, opties.figuurHoogte)] : []),
-        ...(wie !== "fien" ? [jef(uitdrukking, opties.figuurHoogte)] : []),
-      );
+      // Een bovenlijf staat op een dunne lijn, zodat het niet afgeknipt lijkt (Nick, 1 december 2026).
+      figurenRij.classList.toggle("op-lijn", figurenRij.querySelector(".figuur-gezicht") !== null);
     },
     zetDoel(tekst, slot = true) {
       if (!doelBallon) return;
       doelBallon.style.minHeight = `${doelBallon.offsetHeight}px`;
       doelBallon.textContent = tekst;
+      herMeet?.();
       doelBallon.classList.toggle("is-slot", slot);
       toon(doelBallon);
     },
