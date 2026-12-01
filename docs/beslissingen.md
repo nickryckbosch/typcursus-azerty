@@ -331,7 +331,7 @@ Gebouwd op 27 november 2026 (tak `claude/spelsjabloon`), na een mockup die Nick 
   - Er stonden drie lagen onder elkaar (prent, rij stenen, bolletjes). Nu is er een: de strook. De teller en de bolletjes zijn weg, want de stenen tonen zelf hoe ver je bent (12j: wie iets toevoegt, haalt iets weg).
   - De spelletjes van les 2 tot 5 zijn nog niet gebouwd. Een sjabloon bouw je een keer; daarna is een spel een strook, een lijst en een slotzin.
 - **Drie keuzes van Nick (27 november 2026):**
-  1. *De app tekent de strook zelf*, in de klare lijn. Waarom: ze past altijd exact en er is geen nieuwe prent per spel nodig. De strook is in lagen gebouwd (achtergrond, stenen, figuren), zodat de achtergrond later een prent uit een beeldgenerator kan worden zonder het spel te herbouwen. Kanttekening: de verhouding (1270 op 150) is erg breed en laag voor een beeldgenerator.
+  1. *De app tekent de strook zelf*, in de klare lijn. **Vervangen op 1 december 2026 door punt 35:** de strook is nu een prent in drie lagen, 1270 op 230. Waarom: ze past altijd exact en er is geen nieuwe prent per spel nodig. De strook is in lagen gebouwd (achtergrond, stenen, figuren), zodat de achtergrond later een prent uit een beeldgenerator kan worden zonder het spel te herbouwen. Kanttekening: de verhouding (1270 op 150) is erg breed en laag voor een beeldgenerator.
   2. *De letters staan in het midden*, niet op de stenen. Het spel lijkt daardoor meer op de oefenregels; dat is de bewuste prijs.
   3. *Fien en Jef zwaaien op het einde.* Alleen van die houding bestaat een prent van kop tot voeten.
 - **Kleine keuzes bij het bouwen:**
@@ -1097,3 +1097,41 @@ Het script is van Fable (projectdocument 50), op de keuzes van Nick in projectdo
 
 **Tests:** tests/verhaal.test.ts (de zeven hoofdstukken, de vier machines, de volgorde stroken, spel, slotstrook, korte teksten, de beslissingen R19 tot R22) en tests/verhaal-scherm.test.ts (de slotstrook, verder lezen zonder te wekken, het opschrift, de noten in de wind).
 
+## 35. De spelstrook van "Over de beek" is een prent in drie lagen (1 december 2026)
+
+Opdracht en redenering: projectdocument 52. Nick zag eerst een klikbare mock-up (de echte app, met een balk om te wisselen tussen de oude strook, de strook met prenten, drie hoogtes en twee decors) en koos daarna.
+
+**Wat.**
+
+- **Drie lagen prenten** in plaats van een strook die de app tekent (vervangt punt 12l, keuze 1): het decor (de oever, de beek, het huis), de stapstenen (vier vormen, als knipsels), en Fien en Jef (de zwaaiprenten die al in de app staan). De app tekent zelf niets meer, behalve de lichte kringen en de schaduw onder de voeten.
+- **De strook is 1270 op 230** (was 1270 op 150), en hoogstens 56% van het podium (was 38%). De zone van de opdracht is iets lager (20% van het podium in plaats van 24%); de tekst en de letters blijven even groot. De tekstballon met de doelzin komt links naast de opdracht omhoog.
+- **De stenen vormen een pad** van de linkeroever naar de oever onder het paadje van het huis: 36 stenen, een per juiste toets, om en om iets dichter en iets verder, zoals voetstappen. Niet langer drie rijen van twaalf. De vier vormen wisselen af; verder weg zijn ze tot 10% kleiner.
+- **De plek van de volgende steen** heeft de vorm van de steen, wit met de donkere rand `#1b2a4a`. **De plekken die later komen** zijn een kleine, lichte kring op het water.
+- **Fien en Jef** staan bij de start groot links vooraan op de oever, en op het einde kleiner op het paadje bij het huis. De slotzin schuift naar links, want ze staan dan dicht bij de rechterrand.
+- **De doelzin van les 1** eindigt nu op "Leg het hele pad, dan zijn we thuis!" (was "Leg drie rijen stenen, dan zijn we thuis!").
+- De spellen van les 2 tot 5 gebruiken voorlopig dezelfde strook (punt 12t): het pad heeft altijd een steen per teken, wat het aantal ook is.
+
+**Waarom.**
+
+- **Een hand.** Het verhaal en de strip zijn prenten in de klare lijn. Een strook die de app tekent, staat daar haaks op (Nick, 1 december 2026). Hij vond de getekende strook eerder al goedkoop ogen (28 november 2026). Met een decor uit dezelfde bron vormen de spellen en het verhaal een geheel.
+- **Hoger, omdat de prent het vraagt.** Het decor is 16 op 9. Op 150 hoog toont de band alleen water en gras: het huis, het doel van het spel, is weg. Op 230 staat het huis er met deur, ramen en luiken. Hoger kan niet op 1366 x 768: vanaf ongeveer 240 schuift de strook over de letters.
+- **De plekken tonen.** Het kind ziet hoe ver het nog is en waar het pad naartoe gaat, zonder teller. De kringen zijn rustiger dan de stippelranden van vroeger.
+- **Lagen, geen ene prent.** Zo blijft het decor stil en komt er alleen een steen bij (K16, K20). En een ander decor of andere stukken zijn een ander bestand en andere plaatsen, geen nieuw spel.
+
+**Decor 1 of decor 2.** Er zijn twee decors gemaakt. Decor 1 (16 op 9, `beek-decor`) toont in de band het huis tot aan de dakrand: het dak en de kruinen van de knotwilgen vallen weg. Decor 2 (3 op 1, `beek-decor-breed`) heeft het hele landschap in een lage band: het huis met dak, de beek recht door het midden, lucht erboven. In de mock-up was decor 2 rustiger en stond het doel volledig in beeld, maar het huis is er klein en ver, het pad werd weer een brede strook van drie rijen, en het water is maar een lage strook. Nick koos decor 1: "Ik kies precies toch het decor met het halve huis, we kunnen dit later nog altijd veranderen indien nodig." Decor 2 staat als bronprent in `docs/beelden/spelstroken/`, niet in de app en niet in de code.
+
+**Tegen.**
+
+- Het huis heeft geen dak in de strook.
+- De stenen zijn iets kleiner dan vroeger (ongeveer 35 punten breed tegen 39) en liggen onderaan rechts in de strook.
+- De strook neemt meer dan de helft van het podium in: boven de strook is er geen lege ruimte meer.
+- Op een lager scherm krimpt de prent en staan er witte randen links en rechts van.
+- De app laadt een prent van ongeveer 145 kB meer.
+
+**Lager scherm.** Nagekeken op 1366 x 650 en 1366 x 600 (een Chromebook met adresbalk en tabbladen): de prent krimpt in haar geheel en staat in het midden; niets schuift over de letters of het schermtoetsenbord. Niet getest op een echte Chromebook.
+
+**Steunt op:** eigen keuze van Nick, na een mock-up. Dat er tijdens het typen niets beweegt en dat versiering die niet bij de taak hoort afleidt: onderzoek, zie stijlgids deel 1 (Rey 2012; Sundararajan en Adesope 2020), met dezelfde kanttekening: dat onderzoek gaat over leren uit tekst, niet over typen.
+
+**Wat ons van mening zou doen veranderen:** kijken kinderen in de klastest naar de prent in plaats van naar de letters, of typen ze trager of met meer fouten dan in de oefenregels ervoor, dan wordt de strook weer lager of soberder. Missen kinderen het huis ("waar is ons huis?"), dan nemen we decor 2 of vragen we een nieuw decor met het huis lager. Zien kinderen de stenen niet liggen of weten ze niet hoe ver ze zijn, dan worden de stenen groter of komt er een ander pad. Vinden ze vier keer dezelfde beek saai (les 2 tot 5), dan krijgen die spellen eerst hun eigen strook (punt 12t).
+
+**Tests:** tests/beek-strook.test.ts (de drie lagen, een steen per juiste toets, de volgende plek, het einde, het pad voor elk aantal stenen, de doelzin) en tests/snel-typen.test.ts (geen toets verloren, de volgende plek over de grens van een regel, de spellen van les 2 tot 5).

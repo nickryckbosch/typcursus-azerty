@@ -1380,7 +1380,10 @@ button {
   height: 100%;
   display: grid;
   grid-template-columns: minmax(0, 1fr) minmax(0, 1.5fr) minmax(0, 1fr);
-  grid-template-rows: 24cqh minmax(0, 1fr) auto;
+  /* De opdracht krijgt een lage zone: de strook is hoog (230), en de
+     tekstballon links mag naast de opdracht omhoog komen. De opdracht staat in
+     het midden, de ballon links: ze raken elkaar niet. */
+  grid-template-rows: 20cqh minmax(0, 1fr) auto;
   gap: 0;
   padding: 0;
   align-items: stretch;
@@ -1392,13 +1395,13 @@ button {
    met het staartje naar hen (K27 fase 2). De plaats van Fien en Jef volgt uit
    de maat van de strook:
    --kaart: de breedte van de kaart; --strook-h: de hoogte van de strook
-   (hoogstens 38% van het podium); --tekening-b en --tekening-x: de breedte van
+   (hoogstens 56% van het podium); --tekening-b en --tekening-x: de breedte van
    de tekening in de strook en waar ze begint (ze krimpt mee en blijft in het
    midden). --figuur-start en --figuur-einde komen uit het spel (sjabloon.ts). */
 .podium .blok.spelkaart {
   --kaart: min(100cqw, 1270px);
-  --strook-h: min(calc(var(--kaart) * 150 / 1270), 38cqh);
-  --tekening-b: calc(var(--strook-h) * 1270 / 150);
+  --strook-h: min(calc(var(--kaart) * 230 / 1270), 56cqh);
+  --tekening-b: calc(var(--strook-h) * 1270 / 230);
   --tekening-x: calc((var(--kaart) - var(--tekening-b)) / 2);
   --ballon-links: clamp(12px, 1.9cqw, 24px);
 }
@@ -1441,6 +1444,16 @@ button {
   transform: translateX(-50%) rotate(-45deg);
 }
 
+/* Staan Fien en Jef op het einde dicht bij de rechterrand (meer dan 80% van
+   de strook), dan schuift de ballon naar links; het staartje blijft bij hen. */
+.spelkaart.einde-rechts .spel-slotzin {
+  transform: translateX(-68%);
+}
+
+.spelkaart.einde-rechts .spel-slotzin.staart-onder::after {
+  left: 68%;
+}
+
 /* Wat het kind typt: groot, in het midden, altijd op dezelfde plek. */
 .spel-veld {
   grid-column: 2;
@@ -1467,9 +1480,10 @@ button {
   padding: 0.7em 1.4em;
 }
 
-/* De strook: zo breed als de kaart, met een vaste verhouding (1270 op 150),
-   maar nooit hoger dan 38% van het podium. Op een lager of smaller scherm
-   krimpt de tekening; de vlakken lopen door buiten het kader. */
+/* De strook: zo breed als de kaart, met een vaste verhouding (1270 op 230),
+   maar nooit hoger dan 56% van het podium: zo blijft er plaats voor de opdracht
+   en de letters. Op een lager scherm (een Chromebook met adresbalk) krimpt de
+   prent in haar geheel en staat ze in het midden; er wordt niets bijgesneden. */
 .spel-strook {
   grid-column: 1 / -1;
   grid-row: 3;
@@ -1480,36 +1494,18 @@ button {
 .strook {
   display: block;
   width: 100%;
-  aspect-ratio: 1270 / 150;
-  max-height: 38cqh;
+  aspect-ratio: 1270 / 230;
+  max-height: 56cqh;
 }
 
 /* ---------- spel: over de beek (src/spellen/beek-strook.ts) ---------- */
 
-.beek-steen-boven {
-  fill: #e3dccf;
-  stroke: #1f1f1f;
-  stroke-width: 1.3;
-}
-
-.beek-steen-rand {
-  fill: #a9a294;
-  stroke: #1f1f1f;
-  stroke-width: 1.3;
-}
-
-/* waar de volgende steen komt: een donkere rand (blauw is de kleur van de wijsvinger) */
-.beek-steen-nu {
-  fill: #ffffff;
-  stroke: var(--tekst);
-  stroke-width: 3;
-}
-
-.beek-steen-later {
-  fill: rgba(255, 255, 255, 0.14);
-  stroke: rgba(255, 255, 255, 0.8);
-  stroke-width: 1.2;
-  stroke-dasharray: 3 4;
+/* waar nog een steen komt: een kleine, lichte kring op het water. De plek van
+   de volgende steen is een prent (plek-1 tot plek-4): wit met een donkere rand. */
+.beek-plek-later {
+  fill: none;
+  stroke: rgba(255, 255, 255, 0.85);
+  stroke-width: 1.6;
 }
 
 .beek-schaduw {
