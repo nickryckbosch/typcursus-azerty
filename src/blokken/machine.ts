@@ -10,11 +10,16 @@
 //    Elk juist woord windt de veer van de machine op (projectdocument 47, R17).
 //    Er is geen klok: wat telt, is juist typen (K14).
 // 3. Het slot. Wakker: de machine staat in kleur en het kind krijgt het stukje van
-//    het lied. Papier op: de machine slaapt verder, het kind mag opnieuw
-//    proberen. Er gaat nooit iets verloren dat het kind al had.
+//    het lied: de nieuwe noten staan naast de drie noten uit de wind en de
+//    stukjes die het al had. Papier op: de machine slaapt verder, het kind mag
+//    opnieuw proberen of verder lezen. Er gaat nooit iets verloren dat het kind al had.
 //
-// Tijdens het typen beweegt er niets (K16): na een woord verandert alleen de
-// stand (een noot erbij, wat meer kleur). In de proef is er geen geluid.
+// Tijdens het typen blijven het woord en het toetsenbord stil (K16). Na een juist
+// woord verandert de stand (een noot erbij, wat meer kleur), en vliegt er een
+// kort toverspoor van de nieuwe noot naar de opwindsleutel van de machine, als
+// de plaats van die sleutel in de data staat (weergave/spoor.ts; projectdocument
+// 47, R18). Het enige wat op een typscherm beweegt, en alleen hier. In de proef
+// is er geen geluid.
 
 import { VERHAAL, t, type TekstSleutel } from "../content";
 import type { MachineBlok } from "../content/types";
@@ -27,6 +32,8 @@ import {
   markeerWakker,
   nieuweBeurt,
   NIVEAUS,
+  NOTEN_PER_STUKJE,
+  NOTEN_VOORAF,
   STUKJES,
   wakkerOp,
   woordenVoor,
@@ -37,12 +44,25 @@ import {
 import { el } from "../weergave/dom";
 import { vinkje } from "../weergave/figuren";
 import { machineprent } from "../weergave/prenten";
+import { maakSleutel, maakSpoor, type Sleutel, type Spoor } from "../weergave/spoor";
 import { notenbalk, papier as maakPapier, tandwielen } from "../weergave/verhaal";
 import type { BlokFunctie } from "./context";
 import { slotscherm } from "./oefenscherm";
 
 const NIVEAU_LIJST: Niveau[] = [1, 2, 3];
 const naamVan = (n: Niveau) => t(`machine.niveau${n}` as TekstSleutel);
+
+/**
+ * Het lied tot nu, op het slot (Nick, 1 december 2026): de drie noten uit de
+ * wind, de stukjes die het kind al had, en ernaast de nieuwe noten van deze
+ * machine in messing, de kleur van het toverspoor.
+ */
+function liedTotNu(stukjes: number): SVGSVGElement {
+  const aantal = NOTEN_VOORAF + stukjes * NOTEN_PER_STUKJE;
+  const balk = notenbalk(aantal, aantal, 0, 44).element;
+  [...balk.querySelectorAll(".noot")].slice(-NOTEN_PER_STUKJE).forEach((noot) => noot.classList.add("is-nieuw"));
+  return balk;
+}
 
 function cursorKlasse(teken: string): string {
   const gevonden = toetsVoorTeken(teken);
@@ -64,11 +84,26 @@ export const machine: BlokFunctie<MachineBlok> = (blok, ctx) => {
   /** op deze letter is al een fout gemaakt: ze kost maar een vel */
   let foutHier = false;
   let opToetsWekken: ((e: KeyboardEvent) => void) | null = null;
+  /** stop een spoor dat nog vliegt (bij het slot of als het blok wisselt) */
+  let stopSpoor: () => void = () => {};
 
-  /** De prent van de machine. grijs: 1 = helemaal grijs (ze slaapt), 0 = in kleur (wakker). */
-  function prent(grijs: number): HTMLElement {
+  /**
+   * De prent van de machine. grijs: 1 = helemaal grijs (ze slaapt), 0 = in kleur (wakker).
+   * Staat de plaats van de opwindsleutel in de data, dan tekent de app hem erop (R18).
+   */
+  function prent(grijs: number): { figuur: HTMLElement; sleutel: Sleutel | null } {
     const beeld = machineprent(m!.prent, m!.naam);
-    return el("figure", { class: beeld ? "machine-prent" : "machine-prent is-leeg", style: `--grijs:${grijs}` }, beeld ?? null);
+    const sleutel = beeld && m!.sleutel ? maakSleutel() : null;
+    if (sleutel && m!.sleutel) {
+      sleutel.element.style.cssText = `left:${m!.sleutel.x}%;top:${m!.sleutel.y}%;width:${m!.sleutel.maat}%`;
+    }
+    const figuur = el(
+      "figure",
+      { class: beeld ? "machine-prent" : "machine-prent is-leeg", style: `--grijs:${grijs}` },
+      beeld ?? null,
+      sleutel?.element ?? null,
+    );
+    return { figuur, sleutel };
   }
 
   function leegPodium(): void {
@@ -103,13 +138,16 @@ export const machine: BlokFunctie<MachineBlok> = (blok, ctx) => {
       el(
         "section",
         { class: "blok kaart machine-blok machine-niveau" },
-        el("div", { class: "machine-links" }, prent(al > 0 ? 0 : 1), el("p", { class: "machine-onderschrift" }, al > 0 ? m!.wakker : m!.slaapt)),
+        el("div", { class: "machine-links" }, prent(al > 0 ? 0 : 1).figuur, el("p", { class: "machine-onderschrift" }, al > 0 ? m!.wakker : m!.slaapt)),
         el(
           "div",
           { class: "machine-rechts" },
           el("h2", { class: "machine-vraag" }, t("machine.hoeMoeilijk")),
           el("p", { class: "machine-uitleg" }, `${m!.uitleg} ${t("machine.regels")}`),
           el("div", { class: "niveaus" }, ...kaarten),
+          // Wie de machine nu niet wil of kan wekken, leest toch verder: het verhaal
+          // is voor iedereen (projectdocument 50). Klein en rustig, onder de keuze.
+          el("button", { class: "knop knop-tweede machine-nietnu", type: "button", onclick: () => ctx.volgende() }, t("machine.nietNu")),
         ),
       ),
     );
@@ -135,7 +173,8 @@ export const machine: BlokFunctie<MachineBlok> = (blok, ctx) => {
     ctx.toonToetsenbord(regels.toetsenbord);
     (document.activeElement as HTMLElement | null)?.blur?.();
 
-    const figuur = prent(1);
+    const { figuur, sleutel } = prent(1);
+    let spoor: Spoor | null = null;
     const regel = el("div", { class: "typregel spel-regel", "aria-hidden": "true" });
     const voorlezer = el("p", { class: "verborgen" });
     const noten = notenbalk(regels.woorden, 0, 0, 62);
@@ -170,8 +209,7 @@ export const machine: BlokFunctie<MachineBlok> = (blok, ctx) => {
       tekenRegel();
     }
 
-    ctx.podium.append(
-      el(
+    const kaart = el(
         "section",
         { class: `blok kaart machine-blok machine-wek ${regels.toetsenbord ? "" : "zonder-bord"}` },
         el("div", { class: "machine-links" }, figuur),
@@ -189,8 +227,11 @@ export const machine: BlokFunctie<MachineBlok> = (blok, ctx) => {
             el("div", { class: "meter meter-papier" }, el("p", { class: "meter-kop" }, el("strong", {}, t("machine.papier")), " · ", velTeller), el("div", { class: "meter-vak" }, vellen.element)),
           ),
         ),
-      ),
-    );
+      );
+    ctx.podium.append(kaart);
+    // Het toverspoor (R18): de laag ligt over de kaart en vangt niets.
+    if (sleutel) spoor = maakSpoor(kaart);
+    stopSpoor = () => spoor?.stop();
     tekenStand();
     volgendWoord();
     ctx.zeg(t("machine.typ"));
@@ -225,8 +266,23 @@ export const machine: BlokFunctie<MachineBlok> = (blok, ctx) => {
       gedaan.push(oef);
       const wakker = woordKlaar(beurt);
       tekenStand();
-      if (wakker) eindig(true);
-      else volgendWoord();
+      // Het toverspoor (R18): van de noot die er net bij kwam naar de opwindsleutel.
+      // Het volgende woord staat er meteen: typen kan terwijl het spoor vliegt.
+      const noot = noten.element.querySelectorAll(".noot")[beurt.woord - 1];
+      if (!wakker) volgendWoord();
+      if (spoor && sleutel && noot) {
+        if (wakker) {
+          // Het laatste woord: eerst het spoor, dan het slot. Er valt niets meer te typen.
+          opToetsWekken = null;
+          oefening = null;
+          spoor.vlieg(noot, sleutel.element, () => {
+            sleutel.draai();
+            ctx.later(() => eindig(true), 500);
+          });
+        } else {
+          spoor.vlieg(noot, sleutel.element, () => sleutel.draai());
+        }
+      } else if (wakker) eindig(true);
     };
   }
 
@@ -236,6 +292,7 @@ export const machine: BlokFunctie<MachineBlok> = (blok, ctx) => {
     const niveau = beurt!.niveau;
     fase = "slot";
     opToetsWekken = null;
+    stopSpoor();
     // De metingen per toets tellen mee, ook als het papier op was. De les verandert niet.
     if (gedaan.some((o) => o.aanslagen.length > 0)) ctx.bewaarPoging(gedaan);
     if (wakker) {
@@ -248,13 +305,13 @@ export const machine: BlokFunctie<MachineBlok> = (blok, ctx) => {
     const naast = el(
       "div",
       { class: "machine-slot" },
-      prent(wakker || wakkerOp(v, m!.id) > 0 ? 0 : 1),
+      prent(wakker || wakkerOp(v, m!.id) > 0 ? 0 : 1).figuur,
       wakker
         ? el(
             "div",
             { class: "slot-stukje" },
             el("p", { class: "meter-kop" }, el("strong", {}, t("machine.stukje", { nummer: stukjes, totaal: STUKJES })), " ", tandwielen(niveau, 16)),
-            el("div", { class: "meter-vak" }, notenbalk(4, 4, (stukjes - 1) * 4, 62).element),
+            el("div", { class: "meter-vak" }, liedTotNu(stukjes)),
           )
         : null,
     );
@@ -280,6 +337,9 @@ export const machine: BlokFunctie<MachineBlok> = (blok, ctx) => {
   toonNiveaus();
 
   return {
+    opruimen() {
+      stopSpoor();
+    },
     opToets(e) {
       if (fase === "wekken") {
         opToetsWekken?.(e);

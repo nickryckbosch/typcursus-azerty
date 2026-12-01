@@ -39,6 +39,13 @@ export const NIVEAUS: Record<Niveau, NiveauRegels> = {
 
 /** Het lied van de stad heeft zoveel stukjes: een per machine (projectdocument 31, R4). */
 export const STUKJES = 4;
+/**
+ * Zoveel noten kent het kind al voor de eerste machine: de drie noten die de
+ * wind meebrengt in hoofdstuk 1 (projectdocument 49, R19).
+ */
+export const NOTEN_VOORAF = 3;
+/** Zoveel noten geeft elke machine erbij. */
+export const NOTEN_PER_STUKJE = 4;
 
 export type HoofdstukStaat = "gelezen" | "nieuw" | "dicht" | "later";
 
@@ -89,8 +96,9 @@ export function markeerGelezen(v: Voortgang, hoofdstuk: number): void {
 
 /**
  * De blokken van een hoofdstuk, in dezelfde vorm als de blokken van een les:
- * een strip-blok per strook, en op het einde de machine als er een is. Zo
- * tekent dezelfde code de strook in les 0 en in het verhaal.
+ * een strip-blok per strook, dan de machine als er een is, en daarna de
+ * slotstrook (naWekken): wat er gebeurt als de machine wakker is. Zo tekent
+ * dezelfde code de strook in les 0 en in het verhaal.
  */
 export function blokkenVan(h: Hoofdstuk, verhaal: Verhaal, lessen: Les[]): Blok[] {
   const stroken: StripBlok[] =
@@ -98,7 +106,9 @@ export function blokkenVan(h: Hoofdstuk, verhaal: Verhaal, lessen: Les[]): Blok[
       ? (lessen.find((l) => l.id === h.uitLes)?.online.filter((b): b is StripBlok => b.type === "strip") ?? [])
       : (h.stroken ?? []).map((s) => ({ type: "strip", titel: h.titel, duurMinuten: 0.5, prenten: s.prenten, schets: true }));
   const machine = machineVan(verhaal, h.machine);
-  return machine ? [...stroken, { type: "machine", titel: machine.naam, duurMinuten: 2, machine: machine.id }] : stroken;
+  if (!machine) return stroken;
+  const slot: StripBlok[] = (h.naWekken ?? []).map((s) => ({ type: "strip", titel: h.titel, duurMinuten: 0.5, prenten: s.prenten, schets: true }));
+  return [...stroken, { type: "machine", titel: machine.naam, duurMinuten: 2, machine: machine.id }, ...slot];
 }
 
 /** De les waarvan het hoofdstuk de letters gebruikt: de les waarna het opengaat, of de laatste die er al is. */

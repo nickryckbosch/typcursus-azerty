@@ -886,6 +886,8 @@ Beslist door Nick: "Kunnen we les 0 ook een andere naam geven? Start misschien? 
 
 ## 29. De speurhond: waarom hij tot leven komt, en vellen papier in plaats van een veer (30 november 2026)
 
+> **Bijgewerkt op 1 december 2026 (punt 34):** de typemachine reist mee in een draagkoffer, niet in een bolderkar (R22), en hoofdstuk 3 heeft nu drie vakken in zijn tweede strook en een slotstrook na het wekken. Het slot zegt alleen nog "Hij doet het weer!".
+
 Beslist door Nick (projectdocument 47, R17 en de afspraak over placeholders), gebouwd door de projectchat (Opus). Aanleiding: in de test van 30 november was niet duidelijk waarom en hoe de speurhond tot leven komt (projectdocument 42, punt 4).
 
 - **Hoofdstuk 3 heeft nu twee stroken.** Strook 1: de boomgaard (zoals voordien) en een nieuw vak: dichtbij, op de rug van de speurhond staat een opwindsleutel stil. Jef: "Zijn veer is leeg." Fien: "Kunnen we hem opwinden?" Strook 2: een nieuw vak (Jef bracht de typemachine mee in de bolderkar, Fien typt een letter, er komt een noot uit en de sleutel draait een tandje; "Elke juiste letter wordt een noot." en "En elke noot windt zijn veer op!") en het wek-vak. De vraag in het wek-vak is "Wind jij zijn veer op met je vingers?". **Waarom:** het kind doet in het wek-vak wat Fien net voordeed; verhaal en spel tonen hetzelfde.
@@ -1037,4 +1039,61 @@ Nick kan ze aanpassen; een test waakt erover dat elk woord typbaar blijft. De wo
 **Wat ons van mening zou doen veranderen:** kinderen die het woord aan elkaar doorgeven en zo toch vooruit lopen (dan helpt een woord per klas of per dag, of accounts); leerkrachten die het woord vergeten te geven; kinderen die na les 1 zonder 90% bij "Typ het woord" blijven hangen in plaats van les 1 opnieuw te doen. Met accounts (fase 5) zet de leerkracht de klas op een les en valt het woord weg.
 
 **Tests:** tests/lessen-openen.test.ts (de twee standen, de kaart, de woorden, oude voortgang, de stand bij elke meting, het startscherm, het scherm met het woord, het slotscherm en het leerkrachtscherm).
+
+## 33. Het toverspoor op het wekscherm (1 december 2026)
+
+Idee van Nick (projectdocument 47, R18), gebouwd door Fable na een klikbare mock-up met drie snelheden (projectdocument 51). Nick: "Toverspoor is goed."
+
+**Wat.** Op het wekscherm vliegt na elk juist woord een kort lichtspoor van de noot die er net bij kwam naar de opwindsleutel van de machine. Komt het spoor aan, dan draait de sleutel een tandje (45 graden) en licht hij even op. Zo ziet het kind wat de strip vertelt: elke noot windt de veer op.
+
+**Dit is de enige beweging op een typscherm, en alleen hier.** K16 (er beweegt niets tijdens het typen) blijft de regel voor elke les en voor de oefenpagina. Het wekscherm hoort bij het verhaal, staat achter de schakelaar van de proef, en mag iets van een spel hebben. Zes regels houden het rustig:
+
+1. **Nooit wachten.** Het volgende woord staat er meteen; typen kan terwijl het spoor vliegt. Er gaat nooit een toets verloren (K20). Alleen na het laatste woord komt eerst het spoor en dan het slot: daar valt niets meer te typen.
+2. **Kort:** een halve seconde (`SPOOR.duurMs` in `weergave/spoor.ts`), en het dooft uit. **Nooit twee sporen tegelijk:** komt er een woord bij terwijl een spoor nog vliegt, dan is dat spoor meteen aangekomen (de sleutel draait) en vertrekt het nieuwe.
+3. **Een korte weg, weg van het woord:** van de notenbalk naar de machine, in een zachte boog onder het woord door. Het woord en het schermtoetsenbord blijven stil.
+4. **Geen geflikker, geen felle gloed:** warm messing, zes kleine lichtpuntjes waarvan de staart zwakker is.
+5. **Minder beweging:** staat dat aan op het toestel (`prefers-reduced-motion`), dan vliegt er niets. De sleutel springt alleen een tandje verder.
+6. **Alleen na een juist woord.** Een fout of een losse letter geeft geen spoor.
+
+**De opwindsleutel tekent de app zelf** (twee ringen op een as, in messing met een donkere omtrek), zodat hij kan draaien. Waar hij op de prent staat, staat per machine in `verhaal.json` (veld `sleutel`: het midden en de breedte, in procent van de prent). Een machine zonder dat veld heeft geen sleutel en geen spoor; het slot komt dan meteen na het laatste woord, zoals voordien. Nu heeft alleen de speurhond een prent en dus een sleutel. **Voor de tekenaar:** elke machineprent heeft een vaste, vrije plek voor de sleutel (docs/prentenlijst.md).
+
+**Het slot na het wekken** (Nick, 1 december): Fien en Jef zeggen alleen "Hij doet het weer!". Wat het lied is, blijft een mysterie (Nick: "In een game verzamel je soms ook dingen, zonder dat je weet waarvoor het dient of waar het van komt."). Onder de machine staat het lied tot nu: de drie noten uit de wind, de stukjes die het kind al had, en ernaast de vier nieuwe noten in messing, de kleur van het spoor.
+
+**Steunt op:** eigen keuze (Nick), na een mock-up. Dat een korte beloning na een juist antwoord motiveert zonder af te leiden, is een aanname; we hebben het niet gemeten.
+
+**Wat ons van mening zou doen veranderen:** kinderen die naar het spoor kijken in plaats van naar het woord, die wachten tot het aangekomen is voor ze verder typen, of meer fouten maken op de eerste letter na een woord. Dan wordt het spoor korter, of vliegt het alleen na het laatste woord. Die meting kan pas in de klastest van de proef.
+
+**Tests:** tests/verhaal-scherm.test.ts (alleen na een juist woord, nooit twee sporen, geen toets verloren, minder beweging, opruimen, een machine zonder sleutel; en het spoor zelf).
+
+## 34. Het script van zeven hoofdstukken in de proef (1 december 2026)
+
+Het script is van Fable (projectdocument 50), op de keuzes van Nick in projectdocument 47 en 49 (R18 tot R21) en zijn beslissing over de draagkoffer (R22: "We gaan voor de draagkoffer."). Het staat achter de schakelaar van de proef: de klas ziet het niet. **Waarom nu al in de app:** Nick kan het verhaal lezen en beoordelen op de plaats waar kinderen het zullen lezen, voor er 31 prenten getekend worden. Tekst is goedkoop om aan te passen, een prent niet (zelfde redenering als punt 29).
+
+**Wat er staat.**
+
+- **Zeven hoofdstukken** in `verhaal.json`: De torens in de verte, Onder het laken, Iets op de weg, Verder langs de zandweg, Voor de wegwijzer, Het kaartje, De brug. Vier machines, een per stukje van het lied: de speurhond (3), de lantaarn (4), de verkenner (5) en de ridder (7).
+- **Lege vakken met hun beschrijving.** Alleen hoofdstuk 1 en de eerste prent van hoofdstuk 3 hebben een prent. Elk ander vak toont wat er moet komen (klein, grijs, schuin), met het vertelkader en de ballonnen er al bij. Dat geldt nu ook voor een wek-vak zonder machineprent. In een les blijft een leeg vak leeg (projectdocument 07).
+- **Wanneer een hoofdstuk opengaat.** Hoofdstuk 2 hoort na les 6 en hoofdstuk 3 na les 7. Die lessen bestaan nog niet; in de proef gaan ze open na les 5 (projectdocument 40, P4). Het veld `naLesLater` onthoudt de echte les, en een test herinnert eraan zodra les 6 of 7 bestaat. Hoofdstuk 4 tot 7 (na les 9, 13, 14 en 16) zijn alleen te lezen met "Alle lessen openzetten".
+
+**Drie dingen die de app nu op een prent kan zetten.**
+
+- **De slotstrook (`naWekken`).** Na het wekken komt nog een strook: wat de machine doet nu ze wakker is (de speurhond loopt weg, de lantaarn geeft een strookje papier). In de volgorde van het hoofdstuk: de stroken, het spel, de slotstrook. Is de machine al wakker, dan gaat "Verder" in het wek-vak meteen naar de slotstrook.
+- **Een opschrift (`opschrift`).** Tekst die in het verhaal op een voorwerp staat: het kaartje aan de koffer ("Gevonden aan de beek, na het hoge water."), het afgescheurde blad ("Het hart van de stad is"), het strookje van de lantaarn ("zoek het getik"), het kaartje van Fien en Jef. De app zet ze op een stukje papier in de letter van een typemachine; de prent blijft zonder tekst (projectdocument 37, T7). Het opschrift wordt mee voorgelezen.
+- **De drie noten in de wind (`noten`).** In de strook van Start, in de lucht boven de torens (R19): "De wind brengt drie noten mee. Dan is het stil." Het zijn de eerste drie noten van het lied van de stad; daarom begon het lied op het verhaaloverzicht al met drie noten. **Dit is de enige wijziging van dit punt die de klas ziet**: de strook van Start is een les, geen proef. Nick: "Het spreekt tot de fantasie omdat de stad in het begin enkele noten met de wind laat meereizen, alsof het een lied speelt dat niet afgewerkt is."
+
+**Wie de machine niet wakker krijgt, leest toch verder.** Het verhaal is voor elk kind, ook voor wie nog traag typt. Twee wegen, allebei klein gehouden: onder de drie niveaus staat "Niet nu: lees verder", en na "Je papier is op" heet de derde knop "Lees verder". De machine blijft dan grijs op het overzicht en het kind krijgt het stukje van het lied niet; wekken kan later nog. **Deze twee knoppen heeft Nick nog niet gezien** (in het script stond "hoe precies: te kiezen bij de mock-up"); ze staan alleen in de proef.
+
+**De keuzes in het verhaal zelf** (waarom de hond de koffer vindt, de neus van de speurhond, het strookje "zoek het getik", de roeiboot op het einde) staan met hun waarom in projectdocument 50, S1 tot S10 en R22. Enkele zijn nog niet door Nick bevestigd (vraag 1 tot 5 in dat document): de toon, de neus die naar de zolder wijst, de knipogen naar de lessen ("Vingers thuis."), de roeiboot, en of er prenten geschrapt worden.
+
+**Niet gedaan.**
+
+- De echte hond: in hoofdstuk 2 en 3 hoort hij er al bij, maar in les 5 staat nog de egel, tot de tekenronde (beslist op 1 december). Wie de proef leest, ziet de hond dus zonder dat hij voorgesteld is.
+- De openingszinnen per les, de verhaalkaartjes en de voorleesversies: later, met Opus (projectdocument 47).
+- Geluid: het lied klinkt nog niet.
+
+**Steunt op:** eigen keuzes (Nick) en een voorstel van Fable. Dat een verhaal rond de lessen kinderen doet terugkomen, is de aanname van de hele verhaalmodus (projectdocument 31 en 39); de proef moet dat nog tonen.
+
+**Wat ons van mening zou doen veranderen** (uit projectdocument 50): kan een kind van 9 een hoofdstuk niet in een zin navertellen, dan is het te vol en schrappen we prenten. Vraagt geen kind naar het vervolg, dan zijn de vragen op het einde van de hoofdstukken te zwak. Slaan veel kinderen het wekken over met "Niet nu", dan gaat die knop weg of komt hij pas na een poging.
+
+**Tests:** tests/verhaal.test.ts (de zeven hoofdstukken, de vier machines, de volgorde stroken, spel, slotstrook, korte teksten, de beslissingen R19 tot R22) en tests/verhaal-scherm.test.ts (de slotstrook, verder lezen zonder te wekken, het opschrift, de noten in de wind).
 

@@ -1,5 +1,7 @@
 # Opdracht: een werkende proef van de verhaalmodus, achter een schakelaar
 
+> **Aangevuld op 1 december 2026:** het toverspoor op het wekscherm (docs/beslissingen.md, punt 33) en het script van zeven hoofdstukken met lege vakken, de slotstrook na het wekken, opschriften en de drie noten in de wind (punt 34; projectdocument 50).
+
 Opgesteld en uitgevoerd door de projectchat (Fable) op 30 november 2026, na het akkoord van Nick ("Je mag het beginnen maken"). De redenering staat in projectdocument 39 (V6 tot V9) en projectdocument 40; de mock-ups: https://claude.ai/artifact/KMSr6tkp1bLk8oQq7BKZUw (scherm 5 tot 11).
 
 ## Waarom een proef in de app
