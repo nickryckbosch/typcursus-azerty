@@ -3,7 +3,7 @@
     {
       "id": 1,
       "titel": "De torens in de verte",
-      "zin": "Fien en Jef zien een stad in de verte. Wat zou daar zijn?",
+      "zin": "Fien en Jef wonen in Tokkeldorp. Ver weg zien ze torens.",
       "omslag": "omslag-1-torens",
       "naLes": 0,
       "uitLes": 0
@@ -11,31 +11,34 @@
     {
       "id": 2,
       "titel": "Onder het laken",
-      "zin": "Op zolder staat iets onder een laken.",
+      "zin": "Op zolder staat iets onder een oud laken. De hond vond het eerst.",
       "omslag": "omslag-2-zolder",
-      "naLes": 6
-    },
-    {
-      "id": 3,
-      "titel": "Iets op de weg",
-      "zin": "In de boomgaard staat een machine uit de stad. Ze beweegt niet. Wat nu?",
-      "omslag": "omslag-3-boomgaard",
       "naLes": 5,
-      "machine": "speurhond",
+      "naLesLater": 6,
       "stroken": [
         {
           "prenten": [
             {
-              "prent": "h3-1-boomgaard",
-              "beschrijving": "In de boomgaard staat een machine in de vorm van een hond. Twee jongens en een hond kijken toe.",
-              "vertel": "In de boomgaard staat iets vreemds.",
-              "ballonnen": [{ "tekst": "Kijk! Het beweegt niet meer.", "wie": "links" }]
+              "beschrijving": "De zolder van het huis: stoffig, balken, een rond zolderraam. De hond met de koperen stofbril snuffelt aan een oud laken waar iets hoekigs onder staat. Fien (links) en Jef (rechts) komen de zoldertrap op. Rustige zone voor de ballon linksboven.",
+              "vertel": "Grote schoonmaak op zolder. De hond snuffelt aan iets.",
+              "ballonnen": [
+                {
+                  "tekst": "Wat heb je daar gevonden?",
+                  "wie": "links"
+                }
+              ]
             },
             {
-              "beschrijving": "Dichtbij: de speurhond van koper. Op zijn rug staat een opwindsleutel stil. Fien links, Jef rechts, ze buigen zich over de hond.",
+              "beschrijving": "Jef heeft het laken weggetrokken en klikt een oude draagkoffer open, met een klein tandwiel op het deksel. In de koffer zit een typemachine van koper en zwart ijzer, met hetzelfde tandwiel. Stof dwarrelt in het licht van het raam. Fien links, Jef rechts.",
               "ballonnen": [
-                { "tekst": "Zijn veer is leeg.", "wie": "rechts" },
-                { "tekst": "Kunnen we hem opwinden?", "wie": "links" }
+                {
+                  "tekst": "Een typemachine!",
+                  "wie": "rechts"
+                },
+                {
+                  "tekst": "Wat is ze oud. En zo mooi!",
+                  "wie": "links"
+                }
               ]
             }
           ]
@@ -43,22 +46,479 @@
         {
           "prenten": [
             {
-              "beschrijving": "Jef heeft de typemachine in de bolderkar meegebracht. Fien typt een letter. Er komt een muzieknoot uit, en de sleutel op de rug van de speurhond draait een tandje.",
-              "vertel": "Elke juiste letter wordt een noot.",
-              "ballonnen": [{ "tekst": "En elke noot windt zijn veer op!", "wie": "rechts" }]
+              "beschrijving": "Dichtbij: aan het handvat van de koffer hangt een vergeeld kaartje aan een touwtje. Fiens hand houdt het vast. Het kaartje is leeg getekend: de app zet de tekst erop.",
+              "opschrift": "Gevonden aan de beek, na het hoge water.",
+              "ballonnen": [
+                {
+                  "tekst": "Van wie zou ze zijn?",
+                  "wie": "links"
+                }
+              ]
             },
             {
-              "machine": "speurhond",
-              "beschrijving": "De speurhond, een machine uit de stad."
+              "beschrijving": "Fien drukt met een wijsvinger een toets in. Jef kijkt over haar schouder. De hond houdt zijn kop scheef. Er gebeurt niets: geen licht, geen noot.",
+              "vertel": "Tik. Er gebeurt niets.",
+              "ballonnen": [
+                {
+                  "tekst": "Is ze kapot?",
+                  "wie": "rechts"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "prenten": [
+            {
+              "beschrijving": "Dichtbij: in de rol van de typemachine zit een afgescheurd blad. Leeg getekend: de app zet de tekst erop. De scheur loopt schuin, vlak na het laatste woord.",
+              "opschrift": "Het hart van de stad is",
+              "ballonnen": [
+                {
+                  "tekst": "De rest is afgescheurd.",
+                  "wie": "rechts"
+                },
+                {
+                  "tekst": "Het hart van de stad is ... wat?",
+                  "wie": "links"
+                }
+              ]
+            },
+            {
+              "beschrijving": "Door het ronde zolderraam: ver weg de torens van de stad onder een grijze lucht. Op de hoogste toren staat groot hetzelfde tandwiel. Fien (links) en Jef (rechts) van op de rug, de open koffer met de typemachine tussen hen in.",
+              "ballonnen": [
+                {
+                  "tekst": "Kijk! Hetzelfde tandwiel, op de toren.",
+                  "wie": "links"
+                },
+                {
+                  "tekst": "Ze komt van daar.",
+                  "wie": "rechts"
+                }
+              ]
             }
           ]
         }
       ]
     },
-    { "id": 4, "titel": "Verder langs de zandweg", "naLes": 9, "machine": "machine-2" },
-    { "id": 5, "titel": "Voor de wegwijzer", "naLes": 13, "machine": "machine-3" },
-    { "id": 6, "titel": "Het kaartje", "naLes": 14 },
-    { "id": 7, "titel": "De brug", "naLes": 16, "machine": "machine-4" }
+    {
+      "id": 3,
+      "titel": "Iets op de weg",
+      "zin": "In de boomgaard staat een machine. Ze beweegt niet. Wat nu?",
+      "omslag": "omslag-3-boomgaard",
+      "naLes": 5,
+      "naLesLater": 7,
+      "machine": "speurhond",
+      "stroken": [
+        {
+          "prenten": [
+            {
+              "prent": "h3-1-boomgaard",
+              "beschrijving": "In de boomgaard staat een machine in de vorm van een hond. Fien (links), Jef (rechts) en de echte hond kijken toe. Ochtendlicht, het huis op de achtergrond.",
+              "vertel": "De volgende ochtend staat er iets in de boomgaard.",
+              "ballonnen": [
+                {
+                  "tekst": "Kijk! Het beweegt niet.",
+                  "wie": "links"
+                }
+              ]
+            },
+            {
+              "beschrijving": "Dichtbij: de speurhond van koper. Op zijn rug staat een opwindsleutel stil. Fien links, Jef rechts, ze buigen zich over de hond.",
+              "ballonnen": [
+                {
+                  "tekst": "Zijn veer is leeg.",
+                  "wie": "rechts"
+                },
+                {
+                  "tekst": "Kunnen we hem opwinden?",
+                  "wie": "links"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "prenten": [
+            {
+              "beschrijving": "De neus van de speurhond wijst schuin omhoog, naar het ronde zolderraam van het huis achter de boomgaard. Fien en Jef volgen zijn blik.",
+              "ballonnen": [
+                {
+                  "tekst": "Zijn neus wijst naar onze zolder.",
+                  "wie": "links"
+                },
+                {
+                  "tekst": "Naar de typemachine?",
+                  "wie": "rechts"
+                }
+              ]
+            },
+            {
+              "beschrijving": "Fien en Jef droegen de koffer samen de boomgaard in; hij staat open in het gras. Fien typt een letter; er komt een muzieknoot uit, en de sleutel op de rug van de speurhond draait een tandje.",
+              "vertel": "Elke juiste letter wordt een noot.",
+              "ballonnen": [
+                {
+                  "tekst": "En elke noot windt zijn veer op!",
+                  "wie": "rechts"
+                }
+              ]
+            },
+            {
+              "machine": "speurhond",
+              "beschrijving": "De speurhond, een machine. In grijs tot hij gewekt is."
+            }
+          ]
+        }
+      ],
+      "naWekken": [
+        {
+          "prenten": [
+            {
+              "beschrijving": "De speurhond staat weer recht; zijn lens brandt zacht. Hij snuffelt aan de typemachine in de open koffer. De echte hond kijkt rustig toe. Fien links, Jef rechts.",
+              "vertel": "Fien typt tot zijn veer vol is. Hij beweegt weer!",
+              "ballonnen": [
+                {
+                  "tekst": "Hij snuffelt aan de typemachine.",
+                  "wie": "rechts"
+                },
+                {
+                  "tekst": "Zocht hij haar?",
+                  "wie": "links"
+                }
+              ]
+            },
+            {
+              "beschrijving": "De speurhond loopt weg over de zandweg. Heel in de verte, klein, de torens. Fien, Jef en de echte hond kijken hem na, van op de rug.",
+              "vertel": "Dan draait hij zich om en loopt weg.",
+              "ballonnen": [
+                {
+                  "tekst": "Waar gaat hij naartoe?",
+                  "wie": "links"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": 4,
+      "titel": "Verder langs de zandweg",
+      "zin": "Het wordt donker op de zandweg. Verderop flikkert een licht.",
+      "naLes": 9,
+      "machine": "lantaarn",
+      "stroken": [
+        {
+          "prenten": [
+            {
+              "beschrijving": "De zandweg bij schemer (voorlopige plek): populieren, de eerste sterren. Fien (links) en Jef (rechts) dragen de koffer samen, elk een hand aan het handvat; de hond loopt mee. Verderop een klein, geel licht dat flikkert.",
+              "vertel": "Het wordt al donker op de zandweg.",
+              "ballonnen": [
+                {
+                  "tekst": "Wie staat daar met een lamp?",
+                  "wie": "rechts"
+                }
+              ]
+            },
+            {
+              "beschrijving": "Dichtbij: een lantaarn op drie dunne poten, van koper en glas, zo hoog als Jef. Haar licht is bijna uit. Op haar rug staat een opwindsleutel stil.",
+              "ballonnen": [
+                {
+                  "tekst": "Het is een lantaarn. Op poten!",
+                  "wie": "links"
+                },
+                {
+                  "tekst": "Haar veer is bijna leeg.",
+                  "wie": "rechts"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "prenten": [
+            {
+              "beschrijving": "De koffer staat open op de zandweg, vlak voor de lantaarn. Fien zit erbij en legt haar vingers op de toetsen; Jef houdt het deksel vast. Het huis is nog te zien, klein, achter hen.",
+              "vertel": "Goed dat de koffer mee is. Jef klikt hem open.",
+              "ballonnen": [
+                {
+                  "tekst": "Vingers thuis. Daar gaan we.",
+                  "wie": "links"
+                }
+              ]
+            },
+            {
+              "machine": "lantaarn",
+              "beschrijving": "De lantaarn op drie poten. In grijs tot ze gewekt is."
+            }
+          ]
+        }
+      ],
+      "naWekken": [
+        {
+          "prenten": [
+            {
+              "beschrijving": "De lantaarn brandt rustig en warm. Uit een gleuf onderaan komt een strookje papier; Jef houdt het vast. Het strookje is leeg getekend: de app zet de tekst erop.",
+              "vertel": "Haar licht brandt weer. Er rolt een strookje uit.",
+              "opschrift": "zoek het getik",
+              "ballonnen": [
+                {
+                  "tekst": "Zoek het getik?",
+                  "wie": "rechts"
+                },
+                {
+                  "tekst": "Wie heeft dat geschreven?",
+                  "wie": "links"
+                }
+              ]
+            },
+            {
+              "beschrijving": "De lantaarn stapt weg over de zandweg, haar licht een klein punt. Heel in de verte de torens, donker. Fien en Jef van op de rug.",
+              "vertel": "De lantaarn stapt weg. Haar licht wordt klein.",
+              "ballonnen": [
+                {
+                  "tekst": "Dezelfde kant op als de speurhond.",
+                  "wie": "rechts"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": 5,
+      "titel": "Voor de wegwijzer",
+      "zin": "De wegwijzer wijst de verkeerde kant op. Wie heeft hem gedraaid?",
+      "naLes": 13,
+      "machine": "verkenner",
+      "stroken": [
+        {
+          "prenten": [
+            {
+              "beschrijving": "Een kruispunt van zandwegen met een houten wegwijzer (voorlopige plek). Het bord is leeg getekend. De pijl wijst terug naar het dorp. Fien (links) en Jef (rechts) met de koffer tussen hen in.",
+              "vertel": "De wegwijzer wijst de verkeerde kant op.",
+              "ballonnen": [
+                {
+                  "tekst": "Hij wijst naar ons huis!",
+                  "wie": "links"
+                }
+              ]
+            },
+            {
+              "beschrijving": "Aan de voet van de wegwijzer ligt een koperen bol met een propeller bovenop en een ronde lens als oog. De lens is donker. De hond snuffelt eraan.",
+              "vertel": "In het gras ligt een koperen bol met een propeller.",
+              "ballonnen": [
+                {
+                  "tekst": "Heeft hij de wegwijzer gedraaid?",
+                  "wie": "rechts"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "prenten": [
+            {
+              "beschrijving": "Fien zit geknield bij de open koffer, de typemachine voor zich. Jef houdt de bol recht; op de rug van de bol staat een opwindsleutel stil.",
+              "vertel": "Fien klikt de koffer open.",
+              "ballonnen": [
+                {
+                  "tekst": "Zijn veer is leeg. Wij weten wat te doen.",
+                  "wie": "links"
+                }
+              ]
+            },
+            {
+              "machine": "verkenner",
+              "beschrijving": "De verkenner: een koperen bol met een propeller en een lens. In grijs tot hij gewekt is."
+            }
+          ]
+        }
+      ],
+      "naWekken": [
+        {
+          "prenten": [
+            {
+              "beschrijving": "De verkenner hangt in de lucht, de propeller draait. Met een grijparm draait hij het bord van de wegwijzer om: de pijl wijst nu naar de torens in de verte.",
+              "vertel": "De verkenner stijgt op en zet de wegwijzer goed.",
+              "ballonnen": [
+                {
+                  "tekst": "Hij zocht ons huis.",
+                  "wie": "rechts"
+                },
+                {
+                  "tekst": "Nee. Hij zocht het getik.",
+                  "wie": "links"
+                }
+              ]
+            },
+            {
+              "beschrijving": "Fien en Jef wandelen naar huis, de koffer tussen hen in. De verkenner zweeft vlak boven hen en volgt.",
+              "vertel": "Hij vliegt niet weg. Hij blijft bij hen.",
+              "ballonnen": [
+                {
+                  "tekst": "Waar wacht hij op?",
+                  "wie": "links"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": 6,
+      "titel": "Het kaartje",
+      "zin": "Fien en Jef sturen een kaartje. Maar hoe raakt het daar?",
+      "naLes": 14,
+      "stroken": [
+        {
+          "prenten": [
+            {
+              "beschrijving": "Bij de brievenbus aan de zandweg. De koffer staat open op het muurtje naast de brievenbus; Fien typt op een kaartje. Jef kijkt mee. De verkenner zweeft op de achtergrond.",
+              "vertel": "Fien typt een kaartje voor de stad.",
+              "ballonnen": [
+                {
+                  "tekst": "Vergeet de punt niet!",
+                  "wie": "rechts"
+                }
+              ]
+            },
+            {
+              "beschrijving": "Dichtbij: het kaartje in Fiens hand. Leeg getekend: de app zet de tekst erop.",
+              "opschrift": "Wij hebben iets gevonden dat van jullie is.",
+              "ballonnen": [
+                {
+                  "tekst": "Klaar. Maar hoe raakt het daar?",
+                  "wie": "links"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "prenten": [
+            {
+              "beschrijving": "De verkenner zakt tot op ooghoogte. In zijn buik gaat een klepje open, net groot genoeg voor een kaartje. Fien links, Jef rechts.",
+              "vertel": "De verkenner zakt naar beneden. Een klepje gaat open.",
+              "ballonnen": [
+                {
+                  "tekst": "Daar wachtte hij dus op!",
+                  "wie": "rechts"
+                }
+              ]
+            },
+            {
+              "beschrijving": "De verkenner vliegt weg, hoog boven de populieren, recht naar de torens in de verte. Fien en Jef wuiven hem na, van op de rug.",
+              "vertel": "Hij vliegt weg, recht naar de torens.",
+              "ballonnen": [
+                {
+                  "tekst": "Zou er een antwoord komen?",
+                  "wie": "links"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": 7,
+      "titel": "De brug",
+      "zin": "Midden op de brug staat een ridder van ijzer. Hij beweegt niet.",
+      "naLes": 16,
+      "machine": "ridder",
+      "stroken": [
+        {
+          "prenten": [
+            {
+              "beschrijving": "De ijzeren brug over de rivier, aan het einde van de zandweg. Aan de overkant de stad, groot en grijs, met de klokkentoren. De wijzers van de grote klok staan stil. Fien (links) en Jef (rechts) met de koffer tussen hen in.",
+              "vertel": "Eindelijk: de brug. De stad is heel dichtbij.",
+              "ballonnen": [
+                {
+                  "tekst": "De grote klok staat stil.",
+                  "wie": "links"
+                }
+              ]
+            },
+            {
+              "beschrijving": "Midden op de brug staat de ridder: drie keer zo groot als Jef, verweerd koper en roest, een rode pluim, een klok op zijn borst. Zijn rechterhand is een gesloten vuist. Fien en Jef klein onderaan.",
+              "ballonnen": [
+                {
+                  "tekst": "Een ridder! Hij bewaakt de brug.",
+                  "wie": "rechts"
+                },
+                {
+                  "tekst": "Hij beweegt niet. Zijn veer is leeg.",
+                  "wie": "links"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "prenten": [
+            {
+              "beschrijving": "Fien aan de typemachine in de open koffer, aan de voeten van de ridder. Jef kijkt omhoog naar het vizier.",
+              "ballonnen": [
+                {
+                  "tekst": "Hij is de grootste van allemaal.",
+                  "wie": "rechts"
+                },
+                {
+                  "tekst": "Dan typen we fijn en juist.",
+                  "wie": "links"
+                }
+              ]
+            },
+            {
+              "machine": "ridder",
+              "beschrijving": "De ridder, de wachter van de brug. In grijs tot hij gewekt is."
+            }
+          ]
+        }
+      ],
+      "naWekken": [
+        {
+          "prenten": [
+            {
+              "beschrijving": "De ridder zakt op een knie en opent zijn vuist. In zijn handpalm ligt een grote Enter-toets van koper, met de geknikte vorm van de Belgische Enter-toets.",
+              "vertel": "De ridder knielt. Hij opent zijn hand.",
+              "ballonnen": [
+                {
+                  "tekst": "Een Enter-toets!",
+                  "wie": "rechts"
+                }
+              ]
+            },
+            {
+              "beschrijving": "Over de brug heen: de stadspoort aan de overkant, gesloten. In het midden van de poort zit een gat in de vorm van de Enter-toets.",
+              "vertel": "Aan de overkant wacht een gesloten poort.",
+              "ballonnen": [
+                {
+                  "tekst": "Zie je dat gat? De toets past precies.",
+                  "wie": "links"
+                }
+              ]
+            },
+            {
+              "beschrijving": "Onder de brug, in het riet waar de beek in de rivier uitkomt: een oude, halfgezonken roeiboot met een tandwiel op de boeg. Fien en Jef kijken over de leuning.",
+              "vertel": "In het riet ligt een oude roeiboot.",
+              "ballonnen": [
+                {
+                  "tekst": "Iemand stak hier ooit over.",
+                  "wie": "rechts"
+                },
+                {
+                  "tekst": "Binnenkort steken wij ook over.",
+                  "wie": "links"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
   ],
   "machines": [
     {
@@ -71,8 +531,52 @@
       "wakker": "De speurhond is wakker",
       "uitleg": "Elk juist woord windt de veer van de speurhond een stuk op.",
       "stukje": "Het stukje van de speurhond",
-      "slot": "Hij doet het weer! Dat is een stukje van het lied van de stad.",
-      "verloren": "Je papier is op. De speurhond slaapt nog even verder."
+      "slot": "Hij doet het weer!",
+      "verloren": "Je papier is op. De speurhond slaapt nog even verder.",
+      "sleutel": {
+        "x": 59,
+        "y": 51,
+        "maat": 22
+      }
+    },
+    {
+      "id": "lantaarn",
+      "naam": "De lantaarn",
+      "prent": "lantaarn",
+      "stil": "De lantaarn flikkert en valt stil.",
+      "vraag": "Wind jij haar veer op met je vingers?",
+      "slaapt": "De lantaarn slaapt nog",
+      "wakker": "De lantaarn is wakker",
+      "uitleg": "Elk juist woord windt de veer van de lantaarn een stuk op.",
+      "stukje": "Het stukje van de lantaarn",
+      "slot": "Ze doet het weer!",
+      "verloren": "Je papier is op. De lantaarn slaapt nog even verder."
+    },
+    {
+      "id": "verkenner",
+      "naam": "De verkenner",
+      "prent": "verkenner",
+      "stil": "De verkenner ligt stil in het gras.",
+      "vraag": "Wind jij zijn veer op met je vingers?",
+      "slaapt": "De verkenner slaapt nog",
+      "wakker": "De verkenner is wakker",
+      "uitleg": "Elk juist woord windt de veer van de verkenner een stuk op.",
+      "stukje": "Het stukje van de verkenner",
+      "slot": "Hij doet het weer!",
+      "verloren": "Je papier is op. De verkenner slaapt nog even verder."
+    },
+    {
+      "id": "ridder",
+      "naam": "De ridder",
+      "prent": "ridder",
+      "stil": "De ridder staat stil op de brug.",
+      "vraag": "Wind jij zijn veer op met je vingers?",
+      "slaapt": "De ridder slaapt nog",
+      "wakker": "De ridder is wakker",
+      "uitleg": "Elk juist woord windt de veer van de ridder een stuk op.",
+      "stukje": "Het stukje van de ridder",
+      "slot": "Hij doet het weer!",
+      "verloren": "Je papier is op. De ridder slaapt nog even verder."
     }
   ]
 }

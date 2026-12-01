@@ -20,6 +20,7 @@ import {
   nieuweBeurt,
   NIVEAUS,
   staatVan,
+  STUKJES,
   wakkerOp,
   woordenVoor,
   woordKlaar,
@@ -53,20 +54,93 @@ describe("de inhoud van het verhaal", () => {
     expect(blokken.length).toBeGreaterThan(0);
   });
 
-  it("een hoofdstuk met een machine eindigt met het spel, na de stroken", () => {
+  it("een hoofdstuk met een machine: eerst de stroken, dan het spel, dan de slotstrook (naWekken)", () => {
     const blokken = blokkenVan(hoofdstuk(3), VERHAAL, LESSEN);
-    expect(blokken.map((b) => b.type)).toEqual(["strip", "strip", "machine"]);
-    const strook = blokken[blokken.length - 2];
-    expect(strook.type === "strip" && strook.prenten.some((p) => p.machine === "speurhond")).toBe(true);
+    expect(blokken.map((b) => b.type)).toEqual(["strip", "strip", "machine", "strip"]);
+    for (const h of VERHAAL.hoofdstukken.filter((x) => x.machine)) {
+      const types = blokkenVan(h, VERHAAL, LESSEN).map((b) => b.type);
+      const spel = types.indexOf("machine");
+      expect(types.filter((x) => x === "machine"), `hoofdstuk ${h.id}`).toHaveLength(1);
+      // de strook voor het spel eindigt op het wek-vak van die machine
+      const strook = blokkenVan(h, VERHAAL, LESSEN)[spel - 1];
+      expect(strook.type === "strip" && strook.prenten.at(-1)?.machine, `hoofdstuk ${h.id}`).toBe(h.machine);
+      // en na het spel komt er nog minstens een strook: wat de machine doet als ze wakker is
+      expect(types.slice(spel + 1).length, `hoofdstuk ${h.id}`).toBeGreaterThan(0);
+      expect(types.slice(spel + 1).every((x) => x === "strip")).toBe(true);
+      // in de slotstrook staat geen wek-vak meer
+      for (const s of h.naWekken ?? []) expect(s.prenten.some((p) => p.machine)).toBe(false);
+    }
+    // een hoofdstuk zonder machine heeft geen slotstrook
+    for (const h of VERHAAL.hoofdstukken.filter((x) => !x.machine)) expect(h.naWekken, `hoofdstuk ${h.id}`).toBeUndefined();
+  });
+
+  // Het script van projectdocument 50, achter de schakelaar van de proef.
+  it("de zeven hoofdstukken van het script, met vier machines: een per stukje van het lied", () => {
+    expect(VERHAAL.hoofdstukken.map((h) => h.titel)).toEqual([
+      "De torens in de verte",
+      "Onder het laken",
+      "Iets op de weg",
+      "Verder langs de zandweg",
+      "Voor de wegwijzer",
+      "Het kaartje",
+      "De brug",
+    ]);
+    expect(VERHAAL.hoofdstukken.map((h) => h.machine ?? null)).toEqual([null, null, "speurhond", "lantaarn", "verkenner", null, "ridder"]);
+    expect(VERHAAL.machines.map((m) => m.id)).toEqual(["speurhond", "lantaarn", "verkenner", "ridder"]);
+    expect(VERHAAL.machines).toHaveLength(STUKJES);
+    for (const m of VERHAAL.machines) {
+      for (const veld of ["naam", "stil", "vraag", "slaapt", "wakker", "uitleg", "stukje", "slot", "verloren"] as const) expect(m[veld].trim(), `${m.id}: ${veld}`).toBeTruthy();
+      // Het slot blijft een mysterie (Nick, 1 december): alleen dat de machine het weer doet.
+      expect(m.slot).toMatch(/^(Hij|Ze) doet het weer!$/);
+    }
+    for (const h of VERHAAL.hoofdstukken) expect(h.zin?.trim(), `hoofdstuk ${h.id}`).toBeTruthy();
+  });
+
+  it("hoofdstuk 2 en 3 gaan in de proef open na de laatste les die er is; later na les 6 en 7", () => {
+    const laatste = Math.max(...LESSEN.map((l) => l.id));
+    for (const [id, later] of [[2, 6], [3, 7]]) {
+      const h = hoofdstuk(id);
+      expect(h.naLesLater).toBe(later);
+      // Bestaat de les van naLesLater, dan moet naLes die les worden en mag naLesLater weg.
+      expect(LESSEN.some((l) => l.id === later), `les ${later} bestaat: zet naLes van hoofdstuk ${id} op ${later}`).toBe(false);
+      expect(h.naLes).toBe(laatste);
+    }
+  });
+
+  it("de beslissingen van Nick staan in de teksten (projectdocument 49 en 50: R19 tot R22)", () => {
+    const teksten = (h: Hoofdstuk, deel: "stroken" | "naWekken") => (h[deel] ?? []).flatMap((s) => s.prenten.flatMap((p) => [p.vertel, ...(p.ballonnen ?? []).map((b) => b.tekst)])).filter(Boolean) as string[];
+    // R19: de wind brengt drie noten mee, in de strook van Start (hoofdstuk 1)
+    const torens = LESSEN[0].online.flatMap((b) => (b.type === "strip" ? b.prenten : [])).at(-1)!;
+    expect(torens.vertel).toBe("De wind brengt drie noten mee. Dan is het stil.");
+    expect(torens.noten).toBeDefined();
+    // R20: de typemachine doet eerst niets
+    expect(teksten(hoofdstuk(2), "stroken")).toContain("Tik. Er gebeurt niets.");
+    expect(teksten(hoofdstuk(2), "stroken")).toContain("Is ze kapot?");
+    // R21: de speurhond loopt weg; niemand noemt de stad
+    const slot3 = teksten(hoofdstuk(3), "naWekken");
+    expect(slot3).toContain("Dan draait hij zich om en loopt weg.");
+    expect(slot3.join(" ")).not.toMatch(/stad/i);
+    // R22: de draagkoffer, geen bolderkar
+    expect(JSON.stringify(VERHAAL)).not.toMatch(/bolderkar/i);
+    expect(JSON.stringify(VERHAAL)).toMatch(/koffer/);
+  });
+
+  it("de opwindsleutel van de speurhond heeft een plaats op de prent (voor het toverspoor)", () => {
+    const s = machineVan(VERHAAL, "speurhond")!.sleutel!;
+    for (const getal of [s.x, s.y, s.maat]) {
+      expect(getal).toBeGreaterThan(0);
+      expect(getal).toBeLessThan(100);
+    }
   });
 
   it("elke tekst in een strook is kort (hoogstens 60 tekens) en er zijn hoogstens 2 tekstballonnen per prent", () => {
     for (const h of VERHAAL.hoofdstukken) {
-      for (const strook of h.stroken ?? []) {
+      for (const strook of [...(h.stroken ?? []), ...(h.naWekken ?? [])]) {
         expect(strook.prenten.length === 2 || strook.prenten.length === 3).toBe(true);
         for (const prent of strook.prenten) {
           expect((prent.ballonnen ?? []).length).toBeLessThanOrEqual(2);
-          for (const tekst of [prent.vertel, ...(prent.ballonnen ?? []).map((b) => b.tekst)]) {
+          // ook een opschrift (tekst op een kaartje of een strookje) blijft kort
+          for (const tekst of [prent.vertel, prent.opschrift, ...(prent.ballonnen ?? []).map((b) => b.tekst)]) {
             if (tekst) expect(tekst.length).toBeLessThanOrEqual(60);
           }
           expect(prent.beschrijving.length).toBeGreaterThan(0);
@@ -93,20 +167,27 @@ describe("welke hoofdstukken open zijn", () => {
     expect(staatVan(hoofdstuk(1), v)).toBe("gelezen");
   });
 
-  it("een hoofdstuk zonder prenten staat er als 'komt later', ook als alles openstaat", () => {
+  it("een hoofdstuk zonder stroken staat er als 'komt later', ook als alles openstaat; het script heeft er geen meer", () => {
     const v = { ...nieuweVoortgang(), allesOpen: true };
-    expect(staatVan(hoofdstuk(2), v)).toBe("later");
-    expect(staatVan(hoofdstuk(7), v)).toBe("later");
-    expect(staatVan(hoofdstuk(3), v)).toBe("nieuw");
+    expect(staatVan({ id: 8, titel: "Nog niet geschreven", naLes: 0 }, v)).toBe("later");
+    for (const h of VERHAAL.hoofdstukken) expect(staatVan(h, v), `hoofdstuk ${h.id}`).toBe("nieuw");
+  });
+
+  it("zonder \"Alle lessen openzetten\": hoofdstuk 4 tot 7 blijven dicht tot hun les er is", () => {
+    const v = nieuweVoortgang();
+    for (const l of LESSEN) lesVoortgang(v, l.id).eindeBereikt = true;
+    expect(VERHAAL.hoofdstukken.map((h) => staatVan(h, v))).toEqual(["nieuw", "nieuw", "nieuw", "dicht", "dicht", "dicht", "dicht"]);
   });
 
   it("kiest het eerste nieuwe hoofdstuk, anders het laatste dat open is", () => {
     const v = { ...nieuweVoortgang(), allesOpen: true };
     expect(hoofdstukAanDeBeurt(VERHAAL, v)?.id).toBe(1);
     markeerGelezen(v, 1);
+    expect(hoofdstukAanDeBeurt(VERHAAL, v)?.id).toBe(2);
+    markeerGelezen(v, 2);
     expect(hoofdstukAanDeBeurt(VERHAAL, v)?.id).toBe(3);
-    markeerGelezen(v, 3);
-    expect(hoofdstukAanDeBeurt(VERHAAL, v)?.id).toBe(3);
+    for (const h of VERHAAL.hoofdstukken) markeerGelezen(v, h.id);
+    expect(hoofdstukAanDeBeurt(VERHAAL, v)?.id).toBe(7);
     expect(hoofdstukAanDeBeurt(VERHAAL, nieuweVoortgang())).toBeUndefined();
   });
 });

@@ -62,6 +62,19 @@ export interface StripPrent {
   vertel?: string;
   /** hoogstens twee ballonnen per prent, hoogstens twee korte zinnen per ballon */
   ballonnen?: StripBallon[];
+  /**
+   * Tekst die in het verhaal op een voorwerp staat: een kaartje, een strookje,
+   * een blad in de typemachine (projectdocument 50). De prent zelf blijft zonder
+   * tekst (projectdocument 37, T7): de app zet het opschrift erop, op een stukje
+   * papier in de letter van een typemachine.
+   */
+  opschrift?: string;
+  /**
+   * De drie noten in de wind (projectdocument 49, R19): de app tekent ze in de
+   * lucht van de prent, zoals de eerste drie noten van het lied van de stad.
+   * In procent van de prent: de linkerbovenhoek (x, y) en de breedte van het groepje.
+   */
+  noten?: { x: number; y: number; breedte: number };
 }
 
 /**
@@ -336,6 +349,12 @@ export interface VerhaalMachine {
   stukje: string;
   slot: string;
   verloren: string;
+  /**
+   * Waar de opwindsleutel op de prent staat (projectdocument 47, R18), in procent
+   * van de prent: het midden (x, y) en de breedte. De app tekent de sleutel zelf,
+   * zodat hij kan draaien. Zonder dit veld is er geen sleutel en geen spoor.
+   */
+  sleutel?: { x: number; y: number; maat: number };
 }
 
 /** Een hoofdstuk van de strip (projectdocument 39, V7 en V8). */
@@ -348,11 +367,25 @@ export interface Hoofdstuk {
   omslag?: string;
   /** het hoofdstuk gaat open als deze les tot het einde gedaan is */
   naLes: number;
+  /**
+   * De les waarna het hoofdstuk later opengaat, als die les er is (projectdocument
+   * 50: hoofdstuk 2 na les 6, hoofdstuk 3 na les 7). In de proef staat `naLes`
+   * dan op de laatste les die al bestaat (projectdocument 40, P4). De app
+   * gebruikt dit veld niet: het is een geheugensteun voor wie les 6 en 7 bouwt.
+   */
+  naLesLater?: number;
   /** de stroken zijn de strip-blokken van deze les (hoofdstuk 1 is de strook van les 0) */
   uitLes?: number;
   /** de id van de machine van dit hoofdstuk; een machine die nog niet in verhaal.json staat, is alleen een merkteken */
   machine?: string;
   stroken?: { prenten: StripPrent[] }[];
+  /**
+   * De slotstrook (projectdocument 50): wat er gebeurt nadat de machine wakker
+   * is. Ze komt na het wekken. Is de machine al wakker, dan gaat "Verder" in
+   * het wek-vak er meteen naartoe; wie de machine niet wakker krijgt, kan toch
+   * verder lezen (blokken/machine.ts).
+   */
+  naWekken?: { prenten: StripPrent[] }[];
 }
 
 export interface Verhaal {

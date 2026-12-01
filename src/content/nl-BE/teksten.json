@@ -266,7 +266,8 @@
   "machine.papierOp": "Je papier is op. Probeer je het nog eens?",
   "machine.opnieuw": "Probeer opnieuw",
   "machine.anderNiveau": "Kies opnieuw hoe moeilijk",
-  "machine.naarVerhaal": "Naar het verhaal",
+  "machine.naarVerhaal": "Lees verder",
+  "machine.nietNu": "Niet nu: lees verder",
 
   "leerkracht.verhaalTitel": "Proef: het verhaal",
   "leerkracht.verhaalUitleg": "Een proef van de verhaalmodus: de strip lezen en een machine wakker typen. Staat de proef aan, dan staat op het startscherm het tabblad Verhaal. Zolang de proef uit staat, ziet de klas er niets van. De schakelaar geldt alleen op dit toestel.",

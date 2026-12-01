@@ -349,12 +349,19 @@ De redenering staat in projectdocument 39 (V6 tot V9); de beslissingen in punt 2
 - **De toestand van een hoofdstuk** staat onder zijn omslag, in woorden en met een teken, nooit alleen met kleur: een vinkje en "gelezen", het merkje "nieuw", een slotje en "na les 6", of "komt later". Een hoofdstuk dat dicht is of later komt, toont geen prent.
 - **Het merkje "nieuw":** geel (`#fff3bf`, rand `#e5c64a`, tekst `#6b4e00`), klein, in Nunito. Alleen voor iets dat het kind nog niet las.
 - **Het tandwiel** is het merkteken van een machine: op de omslag van een hoofdstuk met een machine (grijs als ze slaapt, donker als ze wakker is), en als maat voor hoe moeilijk (een, twee of drie). Bij een maat staat altijd ook het woord: makkelijk, gewoon, moeilijk.
-- **Een machine die slaapt, is grijs; wakker is ze in kleur.** Dezelfde prent, grijs gemaakt door de app. Bij het wekken komt de kleur per juist woord terug: de stand verandert, er beweegt niets.
+- **Een machine die slaapt, is grijs; wakker is ze in kleur.** Dezelfde prent, grijs gemaakt door de app. Bij het wekken komt de kleur per juist woord terug.
 - **Het wek-vak** is de laatste prent van een strook: de machine met eronder een witte balk met wat er aan de hand is en de knop "Wek de machine". De balk bedekt de prent niet. Is de prent vierkant en het vak breder, dan loopt ze links en rechts zacht over in de kleur van haar papier.
 - **Het wekken** gebruikt de vaste plek en vorm van een typopdracht (deel 11): het woord groot in het midden, getypte letters grijs, de volgende letter in de lichte vingerkleur met de streep. Links de machine, onder het woord twee meters met elk een korte kop: de noten van haar stukje ("3 van de 8 woorden") en het papier van het kind ("4 van de 6 vellen": kleine staande blaadjes met twee grijze regeltjes; beslissingen 29). Een noot of vel dat er nog niet of niet meer is, blijft als stippellijn staan: zo verspringt er niets.
-- **Het slot** is het gewone slotscherm (deel 10): Fien en Jef met hun zin in de tekstballon, de machine ernaast, de knoppen eronder.
+- **Het toverspoor** (beslissingen 33): na een juist woord vliegen zes kleine lichtpuntjes in messing (`#e6b450`, lichte rand `#fff1c9`) in een halve seconde van de nieuwe noot naar de opwindsleutel, in een zachte boog onder het woord door. De staart is zwakker en op het einde dooft alles uit. Het woord en het schermtoetsenbord blijven stil. Nooit twee sporen tegelijk. Met "minder beweging" op het toestel vliegt er niets. Dit is de enige beweging op een typscherm, en alleen op het wekscherm.
+- **De opwindsleutel** tekent de app op de machineprent: twee ringen op een as, messing (`#d9a441`) met een donkere omtrek van 3, geen glans. Hij is niet grijs als de machine slaapt: zo is te zien waar de noten naartoe gaan. Per juist woord draait hij 45 graden en licht hij kort op (een zachte gele gloed, 0,45 seconde).
+- **Het slot** is het gewone slotscherm (deel 10): Fien en Jef met hun zin in de tekstballon, de machine ernaast, de knoppen eronder. Onder de machine staat het lied tot nu op een notenbalk: de noten die het kind al had in de donkere tekstkleur, de vier nieuwe in messing.
+- **"Niet nu: lees verder"** staat klein en rechts onder de drie niveaus, als tweede knop. De drie niveaus blijven de keuze.
+- **De slotstrook** (na het wekken) is een gewone strook zonder wek-vak.
+- **Een opschrift** (tekst op een kaartje, een strookje of een blad in het verhaal): een stukje papier (`#fffaf0`, dunne donkere rand, een kleine vaste schaduw), een beetje scheef (2 graden), in een typemachineletter (Courier, vet). Het staat in het midden van de prent, onder de tekstballonnen. De enige plaats waar de app een derde lettertype gebruikt: het is tekst uit de wereld van het verhaal, niet van de app.
+- **De drie noten in de wind** (de strook van Start): drie kleine noten met een steel, donkerblauw (`#2f3b52`), in de lucht van de prent, rechts van de tekstballon. Ze staan stil.
+- **Een wek-vak in een strook van drie prenten** is vierkant: de tekst staat dan boven de knop in plaats van ernaast.
 
-Waarop steunt dit? **Eigen keuze**, in de lijn van deel 1, 10 en 11; de mock-ups zijn door Nick goedgekeurd ("Ik vind je mockup zeer goed").
+Waarop steunt dit? **Eigen keuze**, in de lijn van deel 1, 10 en 11; de mock-ups zijn door Nick goedgekeurd ("Ik vind je mockup zeer goed"; het toverspoor op 1 december: "Toverspoor is goed."). Het opschrift, de slotstrook en "Niet nu: lees verder" zag Nick nog niet (beslissingen 34).
 
 ## 14. De oefenpagina en de tijdbalk (30 november 2026)
 

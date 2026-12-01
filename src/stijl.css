@@ -4354,3 +4354,142 @@ html.als-dia #app {
   width: 100%;
 }
 
+
+/* ---------- Het toverspoor en de opwindsleutel (projectdocument 47, R18) ----------
+   Alleen op het wekscherm. Warm messing, geen glans, geen geflikker. */
+.machine-prent {
+  position: relative;
+}
+
+.sleutel {
+  position: absolute;
+  aspect-ratio: 1;
+  transform: translate(-50%, -50%);
+  overflow: visible;
+}
+
+.sleutel-rad {
+  transform-box: fill-box;
+  transform-origin: center;
+  transition: transform 260ms ease-out;
+}
+
+.sleutel.zonder-beweging .sleutel-rad {
+  transition: none;
+}
+
+.sleutel-ring,
+.sleutel-as {
+  fill: #d9a441;
+}
+
+.sleutel-gloed {
+  fill: #ffd98a;
+  opacity: 0;
+  transition: opacity 400ms ease-out;
+}
+
+.sleutel.licht .sleutel-gloed {
+  opacity: 0.55;
+  transition: opacity 120ms ease-out;
+}
+
+.podium .blok.machine-wek {
+  position: relative;
+}
+
+.spoor-laag {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+.spoor-puntje {
+  fill: #e6b450;
+  stroke: #fff1c9;
+  stroke-width: 1.5;
+}
+
+/* ---------- Het script in de proef (projectdocument 50) ---------- */
+
+/* Tekst op een voorwerp in het verhaal (een kaartje, een strookje, een blad in
+   de typemachine): een stukje papier in de letter van een typemachine, een
+   beetje scheef. De prent zelf blijft zonder tekst (projectdocument 37, T7). */
+.strip-opschrift {
+  position: absolute;
+  left: 50%;
+  top: 56%;
+  transform: translate(-50%, -50%) rotate(-2deg);
+  max-width: 78%;
+  margin: 0;
+  padding: 0.5em 0.9em;
+  background: #fffaf0;
+  border: 1.5px solid #1f1f1f;
+  border-radius: 2px;
+  box-shadow: 2px 3px 0 rgba(31, 31, 31, 0.18);
+  font-family: "Courier New", Courier, monospace;
+  font-size: clamp(12px, 2.9cqh, 19px);
+  font-weight: 700;
+  line-height: 1.35;
+  text-align: center;
+  color: #2a2a2a;
+}
+
+/* De drie noten in de wind (R19): klein en stil, in de lucht van de prent. */
+.strip-noten {
+  position: absolute;
+  height: auto;
+  overflow: visible;
+  pointer-events: none;
+}
+
+.windnoot ellipse {
+  fill: #2f3b52;
+}
+
+.windnoot path {
+  fill: none;
+  stroke: #2f3b52;
+  stroke-width: 1.6;
+  stroke-linecap: round;
+}
+
+/* Een wek-vak zonder prent: de beschrijving staat in het midden van het vak. */
+.strip-schets.wek-schets {
+  position: static;
+  align-self: center;
+  max-width: 80%;
+  text-align: center;
+}
+
+/* "Niet nu: lees verder" onder de drie niveaus: klein, rechts, geen hoofdknop. */
+.machine-nietnu {
+  justify-self: end;
+  align-self: flex-end;
+  margin-top: clamp(4px, 1.6cqh, 12px);
+  font-size: clamp(13px, 2.8cqh, 16px);
+}
+
+/* Het slot na het wekken: de nieuwe noten in messing, naast de noten die het kind al had. */
+.noot.is-gevuld.is-nieuw {
+  fill: #d9a441;
+  stroke: #1f1f1f;
+}
+
+.slot-stukje {
+  width: clamp(240px, 34cqw, 460px);
+}
+
+/* Een wek-vak in een strook van drie (een vierkant vak): de tekst boven, de knop eronder. */
+.stripstrook-3 .wek-balk {
+  flex-direction: column;
+  align-items: stretch;
+  gap: clamp(4px, 1.2cqh, 8px);
+  text-align: center;
+}
+
+.stripstrook-3 .wek-balk .knop {
+  align-self: center;
+}

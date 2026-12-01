@@ -55,6 +55,7 @@ Start is herdacht na de klastest van 30 november (beslissingen, punt 31): eerst 
 
 - [ ] Bovenaan staat "Start · ..." met een balkje per stap (9 balkjes).
 - [ ] **Dit zijn Fien en Jef:** is de strook van de strip het eerste scherm (geen scherm "Welkom in het toetsenbordhuis" meer)?
+- [ ] **De drie noten:** staat in de derde prent het vertelkader "De wind brengt drie noten mee. Dan is het stil.", met drie kleine noten in de lucht rechts van de tekstballon? Raken ze de tekstballon niet, ook niet op de Chromebook van de klas? Vraagt een kind wat die noten zijn?
 - [ ] **Goed zitten:** zeggen Fien en Jef "Voeten plat, rug recht, schouders los!"? Staan er drie rustige kaartjes, met de knop Verder eronder? Is er geen lamp meer? Gaat een kind echt goed zitten voor het op Verder drukt?
 - [ ] **Toetsenbordcheck:** zegt de app "In orde! Je toetsenbord typt de juiste letters."? Blijft die zin staan tot je op Verder drukt, ook als je de Enter van het vorige scherm lang inhoudt? Zet de Chromebook daarna eens op een andere invoermethode (bijvoorbeeld Engels) en doe les 0 opnieuw: verschijnt de melding "Vraag even hulp aan je juf of meester", met uitleg voor de leerkracht? Zet het daarna terug op Belgisch.
 - [ ] **Toetsenbordcheck, indeling:** staat Fien met de duim omhoog groot in het midden, met "In orde! ..." in een tekstballon boven haar en de knop Verder eronder?
@@ -205,10 +206,18 @@ Wil je een les bekijken zonder de vorige te doen: leerkrachtscherm (Ctrl + Shift
 - [ ] **Schakelaar uit (standaard):** staat er op het startscherm niets van het verhaal?
 - [ ] Zet op het leerkrachtscherm (Ctrl + Shift + L), onderaan, de proef aan, en zet ook "Alle lessen openzetten" aan. Staan er op het startscherm twee tabbladen, Lessen en Verhaal?
 - [ ] **Het verhaal:** zie je de weg met zeven omslagen, het gekozen hoofdstuk en het lied? Kies je met de pijltjes een ander hoofdstuk? Leest Enter de strip?
-- [ ] **Hoofdstuk 3:** staat de speurhond grijs in het wek-vak? Gaat "Wek de machine" naar "Hoe moeilijk wil je het?", zonder dat er iets vanzelf start?
-- [ ] **Wekken:** komt er per juist woord een noot bij en wat kleur in de prent? Kost een fout een tandje, en een tweede fout op dezelfde letter niet? Is er nergens een klok?
-- [ ] **Veer afgelopen** (typ expres fout): mag je opnieuw proberen, en blijft wat je al had?
-- [ ] **Wakker:** staat de machine in kleur, in het slot, in de strook en op het overzicht? Telt het lied een stukje meer?
+- [ ] **Het script (zeven hoofdstukken):** lees ze na elkaar. Kan je elk hoofdstuk in een zin navertellen? Wil je weten hoe het verdergaat? Staat in elk leeg vak wat er getekend moet worden, met de ballonnen er al bij? Noteer wat te lang, te vaag of te kinderachtig is.
+- [ ] **Opschriften:** staat in hoofdstuk 2 het kaartje "Gevonden aan de beek, na het hoge water." en het afgescheurde blad "Het hart van de stad is" op een stukje papier in het vak? En in hoofdstuk 4 het strookje "zoek het getik"? Zijn ze leesbaar, en bedekken ze geen tekstballon?
+- [ ] **Hoofdstuk 3:** staat de speurhond grijs in het wek-vak (het derde vak, met de knop onder de tekst)? Gaat "Wek de machine" naar "Hoe moeilijk wil je het?", zonder dat er iets vanzelf start?
+- [ ] **Wekken:** komt er per juist woord een noot bij en wat kleur in de prent? Kost een fout een vel papier, en een tweede fout op dezelfde letter niet? Is er nergens een klok?
+- [ ] **Het toverspoor:** vliegt er na elk juist woord een kort lichtspoor van de nieuwe noot naar de opwindsleutel op de speurhond, en draait de sleutel dan een tandje? Kan je gewoon verder typen terwijl het vliegt? Typ twee woorden snel na elkaar: is er nooit meer dan een spoor? Blijven het woord en het toetsenbord stil?
+- [ ] **Het toverspoor, met kinderen:** kijken ze naar het woord of naar het spoor? Wachten ze tot het aangekomen is? Maken ze meer fouten op de eerste letter na een woord?
+- [ ] **Minder beweging:** zet op het toestel "minder beweging" aan (Chromebook: Instellingen, Toegankelijkheid). Vliegt er nu niets, en springt de sleutel alleen een tandje verder?
+- [ ] **Papier op** (typ expres fout): mag je opnieuw proberen, en blijft wat je al had? Gaat "Lees verder" naar de slotstrook, terwijl de machine grijs blijft?
+- [ ] **Niet nu:** gaat "Niet nu: lees verder" onder de drie niveaus naar de slotstrook, zonder te typen? Valt die knop te veel op, of juist te weinig?
+- [ ] **Wakker:** zeggen Fien en Jef alleen "Hij doet het weer!"? Staat onder de machine het lied tot nu, met de drie eerste noten donker en de vier nieuwe in messing? Staat de machine in kleur, in het slot, in de strook en op het overzicht? Telt het lied een stukje meer?
+- [ ] **De slotstrook:** komt na "Verder" de strook waarin de speurhond wegloopt? Lees het hoofdstuk nog eens: gaat "Verder" in het wek-vak nu meteen naar die strook?
+- [ ] **Hoofdstuk 4, 5 en 7:** de lantaarn, de verkenner en de ridder hebben nog geen prent. Staat hun beschrijving in het wek-vak, en werkt het wekken (zonder spoor)?
 - [ ] **Moeilijk:** is het schermtoetsenbord weg?
 - [ ] **Na het verhaal:** is er aan de lessen niets veranderd (geen "Je was al bezig", dezelfde sterren)?
 - [ ] Zet de proef weer uit: is het tabblad weg?

@@ -18,17 +18,13 @@
 import type { App, Scherm } from "../app";
 import { VERHAAL, t } from "../content";
 import type { Hoofdstuk } from "../content/types";
-import { aantalStukjes, hoofdstukAanDeBeurt, machineVan, staatVan, STUKJES, wakkerOp, type HoofdstukStaat } from "../logica/verhaal";
+import { aantalStukjes, hoofdstukAanDeBeurt, machineVan, NOTEN_PER_STUKJE, NOTEN_VOORAF, staatVan, STUKJES, wakkerOp, type HoofdstukStaat } from "../logica/verhaal";
 import { el } from "../weergave/dom";
 import { slotje, vinkje } from "../weergave/figuren";
 import { kop, voorleesKnop } from "../weergave/kop";
 import { machineprent, omslagprent } from "../weergave/prenten";
 import { spreek } from "../weergave/spraak";
 import { notenbalk, tandwiel } from "../weergave/verhaal";
-
-/** Zoveel noten kent het kind al voor de eerste machine, en zoveel geeft elke machine erbij. */
-const NOTEN_VOORAF = 3;
-const NOTEN_PER_STUKJE = 4;
 
 export function verhaalScherm(app: App, wortel: HTMLElement, gekozenId?: number): Scherm {
   const v = app.voortgang;

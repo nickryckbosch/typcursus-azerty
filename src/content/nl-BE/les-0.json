@@ -48,7 +48,13 @@
         },
         {
           "prent": "les0-3-torens",
-          "beschrijving": "Fien en Jef kijken vanop de heuvel naar een stad met torens, ver weg. Fien wijst.",
+          "beschrijving": "Fien en Jef kijken vanop de heuvel naar een stad met torens, ver weg. Fien wijst. In de lucht boven de torens drijven drie kleine noten.",
+          "vertel": "De wind brengt drie noten mee. Dan is het stil.",
+          "noten": {
+            "x": 77,
+            "y": 25,
+            "breedte": 19
+          },
           "ballonnen": [
             {
               "tekst": "Zie je die torens daar? Wat zou daar zijn?",
