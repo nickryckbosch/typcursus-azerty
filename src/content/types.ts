@@ -16,7 +16,7 @@ interface BlokBasis {
 
 export interface IntroBlok extends BlokBasis {
   type: "intro";
-  /** een prent bij de tekst, in de zone van de prent; "huis": het huis van "Licht aan in het huis" */
+  /** een prent bij de tekst, in de zone van de prent; "huis": het huis met negen ramen (weergave/huis.ts). Geen les gebruikt het nog. */
   prent?: "huis";
   /**
    * Een intro in stukken, in plaats van een tekst in een tekstballon. Elke les
@@ -135,8 +135,6 @@ export interface SpelBlok extends BlokBasis {
   doel: string;
   tekens: string[];
   woorden?: string[];
-  rijen?: ("zolder" | "woonkamer" | "kelder")[];
-  rondes?: number;
   beschrijving?: string;
 }
 
@@ -163,7 +161,12 @@ export interface HoudingBlok extends BlokBasis {
   type: "houding";
   /** wat Fien en Jef zeggen, in hun tekstballon */
   zegt: string;
-  kaartjes: { titel: string; tekst: string }[];
+  /**
+   * "prent": de naam van een bestand in src/beelden/houding/ (zonder extensie).
+   * Bestaat het, dan staat de prent boven de titel van het kaartje; anders
+   * blijft het kaartje zonder prent, zonder leeg vak (projectdocument 44, K5).
+   */
+  kaartjes: { titel: string; tekst: string; prent?: string }[];
 }
 
 /** Een toets die het kind bij naam leert. De app herkent ze aan de toetscode. */
@@ -174,6 +177,12 @@ export interface ToetsenjachtBlok extends BlokBasis {
   type: "toetsenjacht";
   /** de toetsen, in de volgorde van de eerste ronde; het schermtoetsenbord wijst ze dan aan */
   naamtoetsen: { toets: NaamToets; naam: string; zin: string }[];
+  /**
+   * Toetsen die het kind al kent uit een vorige stap (de spatiebalk, uit "Jouw
+   * toetsenbord"): ze komen niet in de eerste ronde, wel in de herhaling, met
+   * hun naam onder de tekening en hun zin in de tekstballon.
+   */
+  bekend?: { toets: NaamToets; naam: string; zin: string }[];
   /** de tweede ronde: zonder hulp, tot na een fout. De laatste is nooit Enter. */
   herhaling: NaamToets[];
   /** na een verkeerde toets, op een vaste plek */
@@ -199,25 +208,62 @@ export interface BultjesBlok extends BlokBasis {
   teVroeg: string;
   /** na een andere toets */
   fout: string;
-  /** de slotzin; de getekende handen tonen dan alle vingers in kleur */
+  /**
+   * De slotzin; de getekende handen tonen dan alle vingers in kleur. Zonder
+   * slotzin gaat het blok na de laatste "Gevonden!" vanzelf naar de volgende
+   * stap ("Vingers thuis"): de wijsvingers blijven op de bultjes liggen.
+   */
+  slot?: string;
+  /**
+   * Eerst een beurt met open ogen (projectdocument 44, stap 7): de twee toetsen
+   * met een bultje lichten op, het kind legt er de wijsvingers op en drukt ze in.
+   */
+  eerst?: { tekst: string; fout: string };
+}
+
+/** Jouw toetsenbord: het kind drukt de spatiebalk en ziet ze op het scherm oplichten. */
+export interface EigenToetsenbordBlok extends BlokBasis {
+  type: "eigen-toetsenbord";
+  /** wat Fien en Jef zeggen, in hun tekstballon */
+  zegt: string;
+  /** de naam onder de getekende toets */
+  naam: string;
+  /** na een andere toets */
+  fout: string;
+  /** wat Fien en Jef zeggen als de spatiebalk gedrukt is */
   slot: string;
 }
 
-/** Links, rechts, duim: tik met de vinger die je ziet (de twee bultjes en de spatiebalk). */
-export interface TikBlok extends BlokBasis {
-  type: "tik";
-  volgorde: ("links" | "rechts" | "duim")[];
-  /** het woord op de kaart, per vinger */
-  opKaart: { links: string; rechts: string; duim: string };
-  /**
-   * De hulpregel onder de kaart, per vinger: welke vinger, en waar ze ligt
-   * ("linkerwijsvinger, op het bultje"). Zonder letters: les 0 noemt de f en de j niet.
-   */
-  hulp: { links: string; rechts: string; duim: string };
-  /** de wijsvinger van de verkeerde hand */
-  foutHand: string;
-  /** een andere verkeerde toets */
-  foutVinger: string;
+/** Een rij van het toetsenbordhuis: haar naam komt uit de teksten (rij.zolder ...). */
+export type HuisRij = "zolder" | "woonkamer" | "kelder";
+
+/**
+ * Het toetsenbordhuis (projectdocument 44, stap 6): de drie rijen letters lichten
+ * een voor een op met hun naam, en het kind drukt telkens een letter uit die rij.
+ * Daarna dezelfde rijen door elkaar, zonder dat de rij vooraf oplicht.
+ */
+export interface HuisBlok extends BlokBasis {
+  type: "toetsenbordhuis";
+  /** het eerste scherm: wat Fien en Jef zeggen voor het kind op Verder drukt */
+  begin: string;
+  /** de rijen in de volgorde waarin ze voorgesteld worden, met wat Fien en Jef zeggen */
+  rijen: { rij: HuisRij; zegt: string }[];
+  /** de opdracht bij een rij; {rij} wordt de naam van de rij */
+  opdracht: string;
+  /** de rijen van de tweede ronde, zonder hulp vooraf */
+  doorElkaar: HuisRij[];
+  /** wat Fien en Jef zeggen in de tweede ronde */
+  weetJeNog: string;
+  /** na een toets van een andere rij */
+  fout: string;
+  /** wat Fien en Jef op het einde zeggen */
+  slot: string;
+}
+
+/** Vingers thuis: alle vingers op hun thuistoets, de duimen op de spatiebalk; het kind drukt de spatiebalk. */
+export interface ThuisBlok extends BlokBasis {
+  type: "thuis";
+  /** wat Fien en Jef zeggen als de spatiebalk gedrukt is */
   slot: string;
 }
 
@@ -234,7 +280,9 @@ export type Blok =
   | HoudingBlok
   | ToetsenjachtBlok
   | BultjesBlok
-  | TikBlok;
+  | EigenToetsenbordBlok
+  | HuisBlok
+  | ThuisBlok;
 
 export interface Les {
   id: number;

@@ -36,7 +36,7 @@ export interface ToetsenbordWeergave {
   toonNaamtoetsen(aan: boolean): void;
   /** laat een hele rij kort oplichten */
   lichtRijOp(rij: Rij): void;
-  /** toon een rij blijvend (hulp bij "Licht aan in het huis"); null: geen rij */
+  /** toon een rij blijvend (hulp bij "Het toetsenbordhuis"); null: geen rij */
   toonRij(rij: Rij | null): void;
   /** toon of verberg dat het kind op Enter moet drukken */
   toonEnter(aan: boolean): void;
@@ -46,6 +46,12 @@ export interface ToetsenbordWeergave {
    * (docs/beslissingen.md, 12p).
    */
   toonRijnamen(aan: boolean): void;
+  /**
+   * Het toetsenbordhuis (les 0): toon de cijferrij als een rij lege, vage
+   * toetsen boven de zolder (het dak van het huis), en maak de toetsen van de
+   * drie letterrijen goed leesbaar, ook al zijn ze nog niet geleerd.
+   */
+  toonHuis(aan: boolean): void;
 }
 
 // Breedtes in dezelfde eenheid als het ontwerp: een lettertoets is 48 breed,
@@ -153,7 +159,15 @@ export function maakToetsenbord(geleerd: string[]): ToetsenbordWeergave {
     el("div", { class: "toets-leeg", style: `--w:${BACKSPACE.inspringen - 7}` }),
     backspace,
   );
-  const element = el("div", { class: "toetsenbord", "aria-hidden": "true" }, backspaceRij, ...rijElementen, spatieRij);
+  // De cijferrij, alleen in "Het toetsenbordhuis": dertien lege toetsen en de
+  // brede toets rechts (Backspace), allemaal vaag en zonder opschrift. Samen 820 breed.
+  const cijferRij = el(
+    "div",
+    { class: "tb-rij tb-rij-cijfers" },
+    ...Array.from({ length: 13 }, () => el("div", { class: "toets toets-rand", style: `--w:${TOETS}` })),
+    el("div", { class: "toets toets-rand", style: `--w:${BACKSPACE.breedte}` }),
+  );
+  const element = el("div", { class: "toetsenbord", "aria-hidden": "true" }, backspaceRij, cijferRij, ...rijElementen, spatieRij);
   let gemarkeerd: HTMLElement[] = [];
   let nadrukTimer: number | undefined;
   const doofTimers = new Map<string, number>();
@@ -205,6 +219,9 @@ export function maakToetsenbord(geleerd: string[]): ToetsenbordWeergave {
     },
     toonRijnamen(aan) {
       element.classList.toggle("met-rijnamen", aan);
+    },
+    toonHuis(aan) {
+      element.classList.toggle("met-huis", aan);
     },
     toonRij(rij) {
       for (const [r, el] of perRij) el.classList.toggle("rij-hulp", r === rij);

@@ -122,7 +122,7 @@ Kleurstrepen per vinger en getekende handen: **andere cursussen** doen dat ook (
 
 - **Startscherm:** bovenbalk met links het merk (het logo: twee toetsen F en J met "Fien en Jef" en "fijn en juist", in HTML; met eronder het deel: Tokkeldorp), in het midden de startzin met op een tweede regel de slogan "Klaar? Tokkelen maar!", rechts de knoppen. Links Fien en Jef samen op een prent (zwaaiend, stil) met hun tekstballon er vlak boven. Een grote kaart "Verder waar je was", daaronder "Alle lessen" met een tabblad per deel van het toetsenbordhuis en een compacte rij per les.
 - **Typscherm:** bovenbalk met de knop "Lessen", in het midden "Les 2 · Oefenregels 1" met een balkje per blok, rechts voorlezen. Links een stilstaand figuurtje met een korte tip in een tekstballon. In het midden een witte kaart met de oefenregels. Onderaan het toetsenbord met de handen.
-- **Oefenkaart (zoek de toets, de lamp, "Licht aan", "Klaar voor de start"):** dezelfde bovenbalk, en een witte kaart met vaste zones: de opdracht groot bovenaan (met de toets getekend in de zin), de prent of het signaal in het midden, Fien en Jef er vlak links naast met hun tekstballon. Bij de lamp staat de knop Start onder de lamp; bij "Licht aan" komt de knop Verder op het einde op de plaats van de opdracht.
+- **Oefenkaart (zoek de toets, de lamp, de stappen van Start, "Klaar voor de start"):** dezelfde bovenbalk, en een witte kaart met vaste zones: de opdracht groot bovenaan (met de toets getekend in de zin), de prent of het signaal in het midden, Fien en Jef er vlak links naast met hun tekstballon. Bij de lamp staat de knop Start onder de lamp; bij "Licht aan" komt de knop Verder op het einde op de plaats van de opdracht.
 - **Praatscherm (K27: de intro):** Fien en Jef, hun tekstballon en de prent staan als een groep in het midden van de kaart, de knop er vlak onder (`oefenscherm(ctx, { opbouw: "midden" })`). Zie deel 10.
 - **De intro met de titelprent (projectdocument 39, V2; vanaf les 2):** links een vast vak van 405 x 270 (3 op 2), met eronder "Les 2", de titel van de les en de nieuwe toetsen, en daaronder een regel voor de openingszin van het verhaal. Rechts de tekstballon, met de knop "Tokkelen maar!" er vlak onder. Fien en Jef staan in het vak. Zonder prent toont het vak lucht en gras met de prent "samen wijzen" erin, zonder tekst. Het vak en de regels hebben altijd dezelfde plek en maat. Les 0 (het huis) en les 1 (twee ballonnen) houden hun eigen intro.
 - **Een strook van de strip (projectdocument 39, V8 en V11):** een kaart in de kleur van albumpapier, zonder toetsenbord, met drie vierkante prenten (392 x 392) of twee liggende (598 x 399) naast elkaar en de knop Verder eronder. Elke prent heeft een dunne donkere kader. Het vertelkader (lichtgeel, linksboven) en de tekstballonnen (wit, met het staartje naar beneden, links of rechts naargelang wie spreekt) zet de app erbij. Er beweegt niets.
@@ -151,14 +151,30 @@ Waarop steunt dit? **Eigen keuze** van Nick (27 november 2026, projectdocument 1
 
 Voorwerpen die de app zelf tekent, hebben dezelfde tekenstijl als de prenten van Fien en Jef: een dunne zwarte omtrek (`#1F1F1F`, 1,8 dik in de tekening van het huis), afgeronde hoeken en vlakke, zachte kleuren.
 
-### Het huis van "Licht aan in het huis" (K21)
+### De gevel van "Het toetsenbordhuis" (Start, stap 6)
+
+Sinds 1 december 2026 (beslissingen, punt 31) staat het huis in Start als een smalle gevel rechts naast het schermtoetsenbord, op de plaats van de getekende rechterhand.
+
+- De gevel is getekend in de eenheid van het toetsenbord (een lettertoets is 48, de ruimte tussen twee rijen 8). Elke verdieping is 56 hoog en staat precies op de hoogte van haar rij: de zolder naast de bovenste rij letters, de woonkamer naast de middelste, de kelder (onder het gras, grijzer) naast de onderste. Het dak staat naast de cijferrij en blijft leeg.
+- Het schermtoetsenbord toont in deze stap de cijferrij als een rij lege, vage toetsen, en de letters van de drie rijen zijn goed leesbaar, ook al zijn ze nog niet geleerd. De getekende handen zijn weg en het toetsenbord is groter: het toetsenbord is hier het beeld.
+- Twee ramen per verdieping, met dezelfde raamkleuren als hieronder (uit `#3B4256`, aan `#FFEE99`). Een raam gaat aan bij elke juiste letter; er knippert niets.
+- De naam van een verdieping staat in een wit vakje links van de ramen (Andika, vet). Ze verschijnt als Fien en Jef de verdieping voorstellen en blijft daarna staan: eerst het ding, dan de naam.
+- De verdieping die aan de beurt is, krijgt dezelfde blauwe rand als haar rij op het schermtoetsenbord: zo horen rij en verdieping bij elkaar.
+- De melding na een verkeerde rij staat in de hulpregel tussen de kaart en het toetsenbord (deel 9), niet in de kaart: het kind kijkt op dat moment naar het toetsenbord.
+- De tekening staat in de code: `src/weergave/gevel.ts`. Later kan er een prent van het huis achter komen; de ramen, de rand en de namen blijven van de app.
+
+Waarop steunt dit? **Eigen keuze** (Nick, na een mock-up, 1 december 2026), als antwoord op de klastest van 30 november: geen kind zag wat het huis met het toetsenbord te maken had.
+
+### Het huis met negen ramen (K21)
+
+Dit was het huis van het spel "Licht aan in het huis". Het spel is weg (beslissingen, punt 31); de tekening blijft in de code voor een intro met het huis en voor later (de wandplaat). Geen les toont ze nu.
 
 - Vier even hoge lagen van 66: dak, zolder, woonkamer en kelder (onder de grondlijn). Het dak is de cijferrij, een vierde rij boven de zolder; het blijft leeg in les 0 tot 5.
 - Negen even grote ramen van 38 x 38 met een kruis, geen vensterbank. De rijen zijn gelijk, omdat de rijen op het toetsenbord ook gelijk zijn.
 - De woorden staan in een eigen kolom links, in afgeronde vakjes van 150 x 40, in Andika (24). Nooit over de tekening. De vakjes zijn groter dan in de eerste referentie, voor de leesbaarheid op een kleine Chromebook.
 - Het vakje van de verdieping die aan de beurt is, wordt geel (`#FFEE99`, de kleur van een raam dat brandt) met een donkere omtrek en vette donkere tekst, en blijft stil staan. Er knippert niets. De hulprand eromheen blijft blauw, net als de balk rond de rij op het schermtoetsenbord: zo horen woord en rij bij elkaar. Waarom geel: "hier gaat het licht aan" past bij de doelzin (Nick, 28 november 2026). Blauw op het toetsenbord omdat geel op de lichte toetsen te weinig opvalt.
 - Fien en Jef staan naast het huis, niet in een raam.
-- De referentietekening staat in de code: `src/spellen/lichtaan.ts`.
+- De referentietekening staat in de code: `src/weergave/huis.ts`.
 
 Waarop steunt dit? **Eigen keuze** (K21), als gevolg van het rijenbeeld in de projectdocumenten 08, 10 en 18.
 
@@ -215,7 +231,7 @@ Elke tekst die een kind leest, volgt deze regels. Ze gelden ook voor elke nieuwe
 
 - **Waarover gaat de regel?** Over het begrijpen van de opdrachten in de app. De klassikale start en het oefenbord met de leerkracht blijven.
 - **Nakijken:** lees elke nieuwe of gewijzigde opdracht als "een kind van 9 dat alleen thuis zit". De testlijst heeft er een punt voor.
-- **Waar is hij al toegepast?** Op de vier bijsturingen van les 0 (Toetsenjacht, Voel de bultjes, het slot ervan, en Links, rechts, duim). De andere lessen volgen later.
+- **Waar is hij al toegepast?** Op de vier bijsturingen van les 0 van 29 november (Toetsenjacht, Voel de bultjes, het slot ervan, en Links, rechts, duim), en op elke stap van de nieuwe Start van 1 december (beslissingen, punt 31). De andere lessen volgen later.
 
 ### Eerst lezen, dan starten (K28)
 
@@ -245,7 +261,7 @@ Elk scherm volgt deze acht regels. Ze gelden ook voor elk nieuw scherm en elk ni
 **Fase 2 (28 november 2026; `docs/beslissingen.md`, 12p): wat de regels per soort scherm betekenen**
 
 - **Een slotscherm** (einde van een les, einde van extra oefenen, "wil je verdergaan?"): Fien en Jef groot in het midden, hun zin in een tekstballon erboven, de knoppen even breed eronder. Er valt niets te typen, dus het toetsenbord is weg en de kaart vult het scherm.
-- **Een scherm met een prent** ("Licht aan in het huis", "Klaar voor de start"): Fien en Jef staan met hun tekstballon vlak naast de prent. Geen lege zone rechts voor de knop Verder: hij komt op de plaats van de opdracht, die op het einde verdwijnt.
+- **Een scherm met een prent** ("Klaar voor de start"): Fien en Jef staan met hun tekstballon vlak naast de prent. Geen lege zone rechts voor de knop Verder: hij komt op de plaats van de opdracht, die op het einde verdwijnt.
 - **Een spel in het spelsjabloon:** de tekstballon staat direct boven Fien en Jef in de strook (deel 11).
 - **Een uitkomst** (de toetsenbordcheck): Fien groot met de duim omhoog, vlak onder haar tekstballon en vlak boven de knop Verder. Dezelfde bouwsteen als een slotscherm.
 - **Wat Fien en Jef zeggen, staat in hun tekstballon**, niet als opdracht bovenaan: ook de slotzin van een spel en de zin op een slotscherm. De opdracht bovenaan is alleen voor wat het kind moet doen.
@@ -305,22 +321,24 @@ Elk spel in een les gebruikt dezelfde indeling (`src/spellen/sjabloon.ts`). Een 
 
 **Waarop steunt dit? Eigen keuze**, als toepassing van deel 1 (rust), deel 6 (vaste zones), deel 9 (opdrachten) en deel 10 (overzicht). Nick zag een mockup en koos op 27 november 2026: de app tekent de strook, de letters staan in het midden, Fien en Jef zwaaien op het einde. Te toetsen in de klastest: vinden kinderen de spelletjes saai, of zien ze geen verschil met de oefenregels? Dan krijgt elk spel een korte beloning op het einde of een kleine verandering in de strook, nooit in de tekst.
 
-## 12. Les 0: de oriëntatieles in het klein
+## 12. Start (les 0)
 
-Goed zitten, Toetsenjacht, Voel de bultjes en Links, rechts, duim gebruiken dezelfde opbouw als "Licht aan in het huis" (deel 10): de opdracht bovenaan, Fien en Jef met hun tekstballon vlak links naast het voorwerp waar het om gaat, samen als een groep in het midden van de kaart. Op het einde komt de knop Verder op de plaats van de opdracht.
+Goed zitten, Jouw toetsenbord, Toetsenjacht en De bultjes gebruiken dezelfde opbouw: de opdracht bovenaan, Fien en Jef met hun tekstballon vlak links naast het voorwerp waar het om gaat, samen als een groep in het midden van de kaart. Op het einde komt de knop Verder op de plaats van de opdracht. Het toetsenbordhuis heeft alleen Fien en Jef met hun tekstballon in de kaart: het voorwerp is daar het toetsenbord zelf, met de gevel ernaast (deel 8). Vingers thuis is een slotscherm met het toetsenbord erbij.
 
-- **De tekstballon van Fien en Jef** is altijd drie regels hoog en heeft zijn plaats van bij het begin. In Goed zitten staat er de startzin in, in Toetsenjacht de zin over de toets. In Voel de bultjes en Links, rechts, duim is hij onzichtbaar tot de slotzin.
-- **Een melding van de app** ("Nog niet. Kijk op het toetsenbord.", "Eerst je handen in je schoot.", "Andere hand!") staat op een vaste regel onder het voorwerp, in dezelfde stijl als "Wacht op de lamp." (`maakMelding`). De regel is er van bij het begin; er verspringt niets.
-- **Goed zitten:** drie kaartjes naast elkaar (wit, rand `--rand-knop`, titel in Nunito, uitleg in Andika), de knop Verder eronder.
+De regel van Start is **eerst tonen, dan doen** (beslissingen, punt 31): het schermtoetsenbord wijst eerst aan wat het kind moet drukken; daarna vraagt de app het zonder hulp, en komt de hulp pas na een fout of na even wachten.
+
+- **De tekstballon van Fien en Jef** heeft zijn plaats van bij het begin. In Goed zitten staat er de startzin in, in Jouw toetsenbord en Toetsenjacht de zin over de toets, in Het toetsenbordhuis de zin over de rij. In De bultjes is hij leeg.
+- **Een melding van de app** ("Nog niet. Kijk op het toetsenbord.", "Eerst je handen in je schoot.") staat op een vaste regel onder het voorwerp, in dezelfde stijl als "Wacht op de lamp." (`maakMelding`). De regel is er van bij het begin; er verspringt niets. In Het toetsenbordhuis staat de melding in de hulpregel boven het toetsenbord (deel 8).
+- **Goed zitten:** drie kaartjes naast elkaar (wit, rand `--rand-knop`, titel in Nunito, uitleg in Andika), de knop Verder eronder. Later krijgt elk kaartje een prent boven de titel (`src/beelden/houding/`); zolang ze er niet is, staat er geen leeg vak.
+- **Jouw toetsenbord:** de spatiebalk groot getekend, zoals een toets van de Toetsenjacht, met haar naam eronder. Na de druk een vinkje op haar plaats; op het schermtoetsenbord blijft de spatiebalk branden.
 - **Toetsenjacht:** de toets groot getekend in een vak met een vaste maat (tekenvlak 360 op 150), wit met een donkere omtrek en onderaan de streep in de vingerkleur, zoals een toets van het schermtoetsenbord. Het teken op de toets is getekend, geen letterteken: zo is het op elk toestel hetzelfde. Enter heeft de vorm van een omgekeerde L, zoals op een Belgische Chromebook. De naam staat eronder (Nunito, vet).
-- **Voel de bultjes:** twee toetsen met een bultje, zonder letter. Ingedrukt: blauw (de wijsvinger) met een wit bultje.
-- **Voel de bultjes, het aftellen tussen twee beurten:** onder de twee toetsen staat een zin (Nunito, vet) met daaronder een groot cijfer. Eerst "Gevonden!" (een seconde), dan "Handen in je schoot" met 3, 2, 1 (elk een seconde), dan "Ogen dicht. Zoek de bultjes." (blijft staan). De zin en het cijfer hebben elk een vaste plek en een vaste hoogte, ook als ze leeg zijn; het cijfer wisselt ter plaatse en er beweegt niets. De melding "Eerst je handen in je schoot." staat op haar gewone regel eronder.
-- **Voel de bultjes, de tekstballon** is in deze stap breder dan in de andere stappen, zodat de lange slotzin op drie regels past en Fien en Jef niet verschuiven.
-- **Links, rechts, duim:** een kaart met het woord (Nunito, vet), met de streep in de kleur van de vinger: blauw voor de wijsvingers, grijs voor de duim. De hulpregel tussen de kaart en het toetsenbord (deel 9, dezelfde regel als "Typ de k met je ...") zegt welke vinger en waar ze ligt, zonder letter: "linkerwijsvinger, op het bultje", met de stip in de kleur van de vinger.
-- **Klaar:** in Toetsenjacht en Links, rechts, duim komt op de plaats van het voorwerp een vinkje. In Voel de bultjes blijven de bultjes blauw, en tonen de getekende handen alle vingers in kleur: zo liggen je vingers thuis.
-- Er beweegt niets (deel 1). Twee keer na elkaar hetzelfde woord in Links, rechts, duim: de teller onderaan ("7 van 12") en de toets die oplicht tonen dat de tik geteld is.
+- **De bultjes:** twee toetsen met een bultje, zonder letter. Ingedrukt: blauw (de wijsvinger) met een wit bultje. In de eerste beurt (open ogen) wijst het schermtoetsenbord de twee toetsen aan; met de ogen dicht niet meer.
+- **De bultjes, het aftellen tussen twee beurten:** onder de twee toetsen staat een zin (Nunito, vet) met daaronder een groot cijfer. Eerst "Gevonden!" (een seconde), dan "Handen in je schoot" met 3, 2, 1 (elk een seconde), dan "Ogen dicht. Zoek de bultjes." (blijft staan). De zin en het cijfer hebben elk een vaste plek en een vaste hoogte, ook als ze leeg zijn; het cijfer wisselt ter plaatse en er beweegt niets. De melding "Eerst je handen in je schoot." staat op haar gewone regel eronder.
+- **Vingers thuis:** Fien en Jef samen in het midden, hun zin in een tekstballon erboven. De getekende handen tonen alle vingers in kleur en op het schermtoetsenbord branden de acht thuistoetsen en de spatiebalk in de volle kleur van hun vinger. De knop Verder heeft zijn plaats van bij het begin en verschijnt na de spatiebalk; de tekstballon houdt zijn hoogte als de zin wisselt.
+- **Klaar:** in Jouw toetsenbord en Toetsenjacht komt op de plaats van het voorwerp een vinkje. In Het toetsenbordhuis branden alle ramen.
+- Er beweegt niets (deel 1).
 
-Waarop steunt dit? **Eigen keuze**, in de lijn van de bestaande schermen; de volgorde, de teksten en het gedrag komen uit de proefversie van Nick (beslissingen 12u).
+Waarop steunt dit? **Eigen keuze**, in de lijn van de bestaande schermen; de stappen en de teksten komen uit projectdocument 44 en de mock-up die Nick op 1 december 2026 goedkeurde (beslissingen, punt 31).
 
 ## 13. Het verhaal (proef, 30 november 2026)
 

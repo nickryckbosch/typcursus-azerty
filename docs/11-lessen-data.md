@@ -17,14 +17,16 @@ Het formaat volgt het voorbeeld uit de opdracht. Deze velden zijn **erbij gekome
 | `online[].titel`, `online[].duurMinuten` | elk blok | naam en duur van het blok |
 | `online[].tekst` | intro, zoek-toets, reeks, eindoefening, afsluiter | opdracht die voorgelezen wordt |
 | `zoek-toets.nadruk` | zoek-toets | toetsen die het vaakst moeten komen (ongeveer twee derde) |
+| `zoek-toets.begin` | zoek-toets in les 1, 3 en 5 | de eerste kaarten liggen vast (les 1: f, j, spatie) |
 | `spel.woorden` | spel in les 3 tot 5 | woorden die in het spel verschijnen |
 | `spel.doel` | elk spel | de doelzin (K26): waar werk je naartoe, en wat doet een goede toets; staat in de tekstballon. Alleen in de JSON-bestanden ingevuld |
-| `spel.rijen`, `spel.rondes` | spel in les 0 | het spel vraagt een rij, niet een toets |
 | `eindoefening.regelsKort` | les 1 tot 5 | kortere versie na twee mislukte pogingen |
-| type `houding` | les 0 | Goed zitten: `tekst` (opdracht), `zegt` (tekstballon), `kaartjes[]` met `titel` en `tekst`. Er wordt niets nagekeken |
-| type `toetsenjacht` | les 0 | vier toetsen bij naam: `naamtoetsen[]` met `toets` (spatie, enter, backspace, shift), `naam` en `zin`; `herhaling[]` (de tweede ronde, nooit eindigend op enter); `fout`, `slot` |
-| type `bultjes` | les 0 | de twee bultjes voelen: `aantal` (keren); tussen twee beurten `gevonden` (een seconde), `handenWeg` met de cijfers van `aftellen[]` (elk een seconde) en dan `opnieuw` (blijft staan); `teVroeg` (een toets tijdens het aftellen), `fout`, `slot` |
-| type `tik` | les 0 | links, rechts, duim: `volgorde[]`, `opKaart` (het woord per vinger), `hulp` (de hulpregel onder de kaart per vinger, zonder letters), `foutHand`, `foutVinger`, `slot` |
+| type `houding` | les 0 | Goed zitten: `tekst` (opdracht), `zegt` (tekstballon), `kaartjes[]` met `titel`, `tekst` en `prent` (de naam van een latere prent). Er wordt niets nagekeken |
+| type `eigen-toetsenbord` | les 0 | Jouw toetsenbord: `zegt` (tekstballon), `tekst` (opdracht), `naam` (onder de getekende spatiebalk), `fout`, `slot` |
+| type `toetsenjacht` | les 0 | toetsen bij naam: `naamtoetsen[]` met `toets` (enter, backspace, shift), `naam` en `zin`; `bekend[]` (toetsen uit een vorige stap, hier de spatiebalk: alleen in de herhaling); `herhaling[]` (de tweede ronde, nooit eindigend op enter); `fout`, `slot` |
+| type `toetsenbordhuis` | les 0 | de drie rijen letters: `begin` (eerste scherm), `rijen[]` met `rij` en `zegt` (met hulp), `doorElkaar[]` (zonder hulp vooraf), `opdracht` (met `{rij}`), `weetJeNog`, `fout`, `slot` |
+| type `bultjes` | les 0 | de twee bultjes voelen: `eerst` (een beurt met open ogen: `tekst`, `fout`), `aantal` (keren met de ogen dicht); tussen twee beurten `gevonden` (een seconde), `handenWeg` met de cijfers van `aftellen[]` (elk een seconde) en dan `opnieuw` (blijft staan); `teVroeg` (een toets tijdens het aftellen), `fout`. Zonder `slot` gaat het blok na de laatste beurt vanzelf naar de volgende stap |
+| type `thuis` | les 0 | Vingers thuis: `tekst` (in de tekstballon), `slot` (na de spatiebalk: de hele startzin) |
 | `groepjes` | les 1 en 2 | lettergroepjes zonder betekenis, voor herstel-oefeningen; nooit als woord tonen |
 | type `toetsenbordcheck` | les 0 | controle van de toetsenbordindeling, met `blokkeert: false` |
 
@@ -32,7 +34,7 @@ Afspraken:
 
 - De spatie staat als `" "` in `nieuweToetsen` (les 0) en in `geleerdeToetsen`.
 - `doelNauwkeurigheid` is 0.9 in les 1 tot 5. Les 0 heeft geen eindoefening: er wordt niets gemeten, en ze is af zodra het kind het slotscherm bereikt.
-- Les 0 is de oriëntatieles in het klein (beslissingen 12u). Ze heeft geen eigen klassikale start: `klassikaal.stappen` is leeg en `klassikaal.materiaal` verwijst naar de oriëntatieles.
+- Les 0 heet voor het kind "Start" en is herdacht na de klastest van 30 november (beslissingen, punt 31). Ze heeft geen eigen klassikale start: `klassikaal.stappen` is leeg en `klassikaal.materiaal` verwijst naar de oriëntatieles.
 - Type `reeks` heet voor het kind "oefenregels"; in de app nooit "rij" gebruiken voor een regel tekst.
 - Alles is in kleine letters, zonder leestekens.
 
@@ -58,24 +60,53 @@ Extra afspraken uit document 10 die de app raken:
   ],
   "doelen": [
     "Ik zit goed: voeten plat, rug recht, schouders los.",
-    "Ik ken de drie verdiepingen van het toetsenbordhuis: zolder, woonkamer en kelder.",
+    "Ik weet dat het toetsenbord op het scherm mijn eigen toetsenbord is.",
     "Ik ken vier toetsen bij naam: de spatiebalk, Enter, Backspace en Shift.",
-    "Ik vind met mijn wijsvingers de twee bultjes, zonder te kijken.",
-    "Ik tik met mijn linkerwijsvinger, mijn rechterwijsvinger en mijn duim, en leg ze daarna terug."
+    "Ik ken de drie rijen letters van het toetsenbordhuis: zolder, woonkamer en kelder.",
+    "Ik vind met mijn wijsvingers de twee bultjes, zonder te kijken, en leg mijn vingers thuis."
   ],
   "klassikaal": {
     "duurMinuten": 0,
-    "materiaal": "Les 0 heeft geen eigen klassikale start meer. De oriëntatieles zonder scherm komt ervoor in de plaats: zie de handleiding, fiche oriëntatieles. Les 0 in de app is die oriëntatieles in het klein: dezelfde stappen, in dezelfde volgorde, met dezelfde woorden (goed zitten, het huis, vier toetsen bij naam, de bultjes voelen, droog tikken met links, rechts en duim).",
+    "materiaal": "Start heeft geen eigen klassikale start. De oriëntatieles zonder scherm (handleiding, fiche oriëntatieles) is een goede start in de klas, maar Start werkt ook zonder: elke stap toont eerst wat het kind moet doen.",
     "stappen": []
   },
   "online": [
     {
-      "type": "intro",
-      "titel": "Welkom in het toetsenbordhuis",
-      "prent": "huis",
-      "rijnamen": true,
+      "type": "strip",
+      "titel": "Dit zijn Fien en Jef",
       "duurMinuten": 0.5,
-      "tekst": "Hallo! Wij zijn Fien en Jef.\n\nHet toetsenbord is ons huis. Het heeft een zolder, een woonkamer en een kelder.\n\nVandaag leer je ons huis kennen."
+      "prenten": [
+        {
+          "prent": "les0-1-huis",
+          "beschrijving": "Fien en Jef staan voor hun huis in het dorp en zwaaien.",
+          "vertel": "Dit is Tokkeldorp.",
+          "ballonnen": [
+            {
+              "tekst": "Hoi! Ik ben Fien.",
+              "wie": "links"
+            },
+            {
+              "tekst": "En ik ben Jef.",
+              "wie": "rechts"
+            }
+          ]
+        },
+        {
+          "prent": "les0-2-wei",
+          "beschrijving": "Fien en Jef gooien een bal over in de wei bij de beek.",
+          "vertel": "Ze spelen het liefst buiten."
+        },
+        {
+          "prent": "les0-3-torens",
+          "beschrijving": "Fien en Jef kijken vanop de heuvel naar een stad met torens, ver weg. Fien wijst.",
+          "ballonnen": [
+            {
+              "tekst": "Zie je die torens daar? Wat zou daar zijn?",
+              "wie": "links"
+            }
+          ]
+        }
+      ]
     },
     {
       "type": "houding",
@@ -86,14 +117,17 @@ Extra afspraken uit document 10 die de app raken:
       "kaartjes": [
         {
           "titel": "Voeten plat",
+          "prent": "voeten-plat",
           "tekst": "op de grond"
         },
         {
           "titel": "Rug recht",
+          "prent": "rug-recht",
           "tekst": "tegen de leuning"
         },
         {
           "titel": "Schouders los",
+          "prent": "schouders-los",
           "tekst": "niet bij je oren"
         }
       ]
@@ -107,31 +141,21 @@ Extra afspraken uit document 10 die de app raken:
       "beschrijving": "De app vraagt eerst de indeling op aan de browser (als dat kan). Lukt dat niet, dan drukt het kind op de toets met de A (verwacht: code KeyQ geeft a, dus AZERTY) en op de toets met de 6 zonder Shift (verwacht: Belgisch geeft §, Frans geeft -). Klopt het niet, dan krijgt het kind de boodschap \"Vraag even hulp aan je juf of meester\" en de leerkracht een korte uitleg. Het kind mag gewoon verder met les 0; in les 1 verschijnt de waarschuwing opnieuw zolang het niet in orde is."
     },
     {
-      "type": "spel",
-      "titel": "Licht aan in het huis",
-      "spel": "licht-aan",
-      "doel": "Het wordt donker. Doe jij de lichten aan? Elke goede toets laat een raam branden.",
-      "duurMinuten": 1,
-      "rijen": [
-        "zolder",
-        "woonkamer",
-        "kelder"
-      ],
-      "rondes": 6,
-      "tekens": [],
-      "beschrijving": "Op het scherm staat het huis met drie verdiepingen, alle ramen donker. Links van het huis staan de woorden zolder, woonkamer en kelder, elk in een vakje. Het vakje van de verdieping die aan de beurt is, wordt donker en blijft stil staan (er knippert niets). De opdracht zegt: \"Druk op een toets van de zolder.\" In de eerste drie rondes licht de gevraagde rij ook op het schermtoetsenbord op, met dezelfde rand rond het woord in het huis, en zegt de opdracht waar de rij ligt (\"de rij boven de bultjes\"). Daarna verschijnt die hulp alleen na een foute toets of na 3 seconden wachten. Elke toets van die rij is goed (herkend via de toetscode, dus los van de indeling): het raam gaat aan en de toets licht op het schermtoetsenbord op in de kleur van de vinger. Een toets van een andere rij: de juiste rij licht even op, er gaat niets verloren. Alleen de eerste toets per ronde telt, zodat rammen niet helpt. Zes rondes: ronde 1 tot 3 in vaste volgorde (woonkamer, zolder, kelder), daarna dezelfde drie door elkaar. Na 6 rondes gaan alle ramen aan. Fien en Jef staan stil naast het huis; pas op het einde steken ze hun duim op. Geen tijd, geen punten."
+      "type": "eigen-toetsenbord",
+      "titel": "Jouw toetsenbord",
+      "duurMinuten": 0.5,
+      "zegt": "Kijk naar je eigen toetsenbord. Op het scherm zie je het ook.",
+      "tekst": "Druk op de **spatiebalk**: de lange toets onderaan.",
+      "naam": "De spatiebalk",
+      "fout": "Nog niet. Zoek de lange toets onderaan.",
+      "slot": "Zie je? Wat je drukt, licht hier op."
     },
     {
       "type": "toetsenjacht",
       "titel": "Toetsenjacht",
-      "duurMinuten": 1.5,
-      "tekst": "Zoek de toets die je ziet en druk erop.",
+      "duurMinuten": 1,
+      "tekst": "Zoek de toets op je eigen toetsenbord en druk erop.",
       "naamtoetsen": [
-        {
-          "toets": "spatie",
-          "naam": "De spatiebalk",
-          "zin": "De spatiebalk maakt een witruimte tussen twee woorden."
-        },
         {
           "toets": "enter",
           "naam": "Enter",
@@ -148,6 +172,13 @@ Extra afspraken uit document 10 die de app raken:
           "zin": "Shift maakt een hoofdletter."
         }
       ],
+      "bekend": [
+        {
+          "toets": "spatie",
+          "naam": "De spatiebalk",
+          "zin": "De spatiebalk maakt een witruimte tussen twee woorden."
+        }
+      ],
       "herhaling": [
         "backspace",
         "enter",
@@ -158,8 +189,37 @@ Extra afspraken uit document 10 die de app raken:
       "slot": "Knap! Je kent al vier toetsen bij naam."
     },
     {
+      "type": "toetsenbordhuis",
+      "titel": "Het toetsenbordhuis",
+      "duurMinuten": 1.5,
+      "begin": "Het toetsenbord is zoals een huis. Kijk maar.",
+      "rijen": [
+        {
+          "rij": "zolder",
+          "zegt": "Dit is de zolder: de bovenste rij letters."
+        },
+        {
+          "rij": "woonkamer",
+          "zegt": "Dit is de woonkamer: de middelste rij letters."
+        },
+        {
+          "rij": "kelder",
+          "zegt": "Dit is de kelder: de onderste rij letters."
+        }
+      ],
+      "opdracht": "Druk op een letter van de **{rij}**.",
+      "doorElkaar": [
+        "kelder",
+        "zolder",
+        "woonkamer"
+      ],
+      "weetJeNog": "Weet je het nog? Kijk naar het huis.",
+      "fout": "Nog niet. Kijk naar de rij die oplicht.",
+      "slot": "Je kent ons huis! In de woonkamer wonen je vingers."
+    },
+    {
       "type": "bultjes",
-      "titel": "Voel de bultjes",
+      "titel": "De bultjes",
       "duurMinuten": 1,
       "tekst": "Sluit je ogen. Voel met je wijsvingers de twee bultjes. Druk ze allebei in.",
       "aantal": 3,
@@ -172,47 +232,24 @@ Extra afspraken uit document 10 die de app raken:
       ],
       "opnieuw": "Ogen dicht. Zoek de bultjes.",
       "teVroeg": "Eerst je handen in je schoot.",
-      "fout": "Nog niet. Voel verder over de woonkamer.",
-      "slot": "Je wijsvingers liggen op de bultjes. Leg je andere vingers ernaast, en je duimen op de spatiebalk. Zo liggen je vingers thuis."
+      "fout": "Nog niet. Voel over de woonkamer.",
+      "eerst": {
+        "tekst": "In de woonkamer zitten twee toetsen met een klein bultje. Leg je wijsvingers erop en druk ze allebei in.",
+        "fout": "Nog niet. Voel over de woonkamer."
+      }
     },
     {
-      "type": "tik",
-      "titel": "Links, rechts, duim",
-      "duurMinuten": 1.5,
-      "tekst": "Laat je vingers thuis liggen. Tik met de vinger op de kaart. In de getekende handen naast het toetsenbord heeft die vinger kleur.",
-      "volgorde": [
-        "links",
-        "rechts",
-        "duim",
-        "links",
-        "duim",
-        "rechts",
-        "rechts",
-        "links",
-        "duim",
-        "links",
-        "rechts",
-        "duim"
-      ],
-      "foutHand": "Andere hand!",
-      "foutVinger": "Andere vinger. Kijk naar de getekende handen.",
-      "slot": "Goed zo! Je vingers vinden hun plek.",
-      "opKaart": {
-        "links": "Links",
-        "rechts": "Rechts",
-        "duim": "Duim"
-      },
-      "hulp": {
-        "links": "linkerwijsvinger, op het bultje",
-        "rechts": "rechterwijsvinger, op het bultje",
-        "duim": "duim, op de spatiebalk"
-      }
+      "type": "thuis",
+      "titel": "Vingers thuis",
+      "duurMinuten": 0.5,
+      "tekst": "Je wijsvingers liggen op de bultjes. Leg je andere vingers op de gekleurde toetsen, en je duimen op de spatiebalk. Druk dan met je duim op de **spatiebalk**.",
+      "slot": "Zo liggen je vingers thuis. Nu ken je de hele startzin: voeten plat, rug recht, schouders los, vingers thuis!"
     },
     {
       "type": "afsluiter",
       "titel": "Goed gedaan",
       "duurMinuten": 0.5,
-      "tekst": "Je kent ons huis, en je vingers vinden de bultjes. In les 1 leer je wie er op de bultjes woont."
+      "tekst": "Je vingers weten waar ze thuis liggen: in de woonkamer. In les 1 tik je je eerste letters."
     }
   ],
   "groepjes": [],
@@ -246,7 +283,7 @@ Extra afspraken uit document 10 die de app raken:
   ],
   "klassikaal": {
     "duurMinuten": 9,
-    "materiaal": "Nodig: de Chromebooks en het gewone bord (krijt of whiteboard). Handig als je het hebt, maar niet nodig: een digibord, de klasplaat, losse toetsenborden, een doek of handdoek per kind. In de eerste sessie zitten de kinderen al aan hun Chromebook (na het online deel van les 0).",
+    "materiaal": "Nodig: de Chromebooks en het gewone bord (krijt of whiteboard). Handig als je het hebt, maar niet nodig: een digibord, de klasplaat, losse toetsenborden, een doek of handdoek per kind. In de eerste sessie zitten de kinderen al aan hun Chromebook (na Start in de app).",
     "stappen": [
       {
         "titel": "Herhaling van les 0 (alleen als les 1 een aparte sessie is)",
@@ -258,7 +295,7 @@ Extra afspraken uit document 10 die de app raken:
       {
         "titel": "Wie woont er op de bultjes?",
         "duurMinuten": 2,
-        "leerkracht": "\"Sluit je ogen en zoek de twee bultjes, zoals in de oriëntatieles. Gevonden? Daar wonen Fien en Jef: Fien op de F, Jef op de J.\" Wandel rond en kijk of elke wijsvinger op het bultje ligt. Herhaal: \"De andere vingers liggen ernaast in de woonkamer, de duimen op de spatiebalk.\"",
+        "leerkracht": "\"Sluit je ogen en zoek de twee bultjes, zoals in Start. Gevonden? Daar wonen Fien en Jef: Fien op de F, Jef op de J.\" Wandel rond en kijk of elke wijsvinger op het bultje ligt. Herhaal: \"De andere vingers liggen ernaast in de woonkamer, de duimen op de spatiebalk.\"",
         "kinderen": "Zoeken met gesloten ogen de bultjes, openen de ogen en lezen de letters: linkerwijsvinger op F, rechterwijsvinger op J. Een keer opnieuw: handen in de schoot, en weer zoeken."
       },
       {
@@ -270,7 +307,7 @@ Extra afspraken uit document 10 die de app raken:
       {
         "titel": "Droog typen",
         "duurMinuten": 4,
-        "leerkracht": "Zeg eerst: \"In les 0 tikte je op Links, Rechts en Duim. Nu hebben die toetsen een naam: Fien, Jef en Spatie.\" Laat dan het oefenbord van de app openen (dat toont alleen de toets die je drukt, groot en in kleur, zonder punten). Roep \"Fien!\", \"Jef!\" of \"Spatie!\". Eerst traag, met na elke toets \"Terug naar je plek!\", dan sneller, en eens een reeksje (\"Fien, Fien, Jef!\"). Kijk vooral naar de handen: welke vinger drukt?",
+        "leerkracht": "Zeg eerst: \"In Start legde je je vingers thuis. Nu krijgen de toetsen onder je wijsvingers een naam: Fien en Jef. Je duim drukt de spatie.\" Laat dan het oefenbord van de app openen (dat toont alleen de toets die je drukt, groot en in kleur, zonder punten). Roep \"Fien!\", \"Jef!\" of \"Spatie!\". Eerst traag, met na elke toets \"Terug naar je plek!\", dan sneller, en eens een reeksje (\"Fien, Fien, Jef!\"). Kijk vooral naar de handen: welke vinger drukt?",
         "kinderen": "Drukken de juiste toets met de juiste vinger en laten de vinger meteen terugvallen op het bultje. Ze kijken naar het scherm om te zien of het klopt."
       },
       {
@@ -308,7 +345,12 @@ Extra afspraken uit document 10 die de app raken:
         "j"
       ],
       "aantal": 20,
-      "tekst": "Druk op de toets die je ziet. De hand op het scherm toont welke vinger."
+      "begin": [
+        "f",
+        "j",
+        " "
+      ],
+      "tekst": "Druk op de toets die je ziet. De vinger in de getekende handen en de toets op het scherm hebben dezelfde kleur."
     },
     {
       "type": "reeks",

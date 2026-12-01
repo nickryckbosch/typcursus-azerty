@@ -1,6 +1,8 @@
-// Voel de bultjes (les 0, stap 6): het kind sluit de ogen, voelt met de
-// wijsvingers de twee bultjes en drukt ze allebei in. Drie keer; tussenin
-// gaan de handen in de schoot.
+// De bultjes (les 0, stap 7; projectdocument 44): het kind voelt met de
+// wijsvingers de twee bultjes en drukt ze allebei in. Eerst een keer met open
+// ogen (veld "eerst"): het schermtoetsenbord wijst de twee toetsen aan (eerst
+// tonen, dan doen). Daarna drie keer met de ogen dicht; tussenin gaan de
+// handen in de schoot.
 //
 // - De app kijkt naar de toetscodes KeyF en KeyJ: de twee toetsen met een
 //   bultje, los van de indeling. De letters f en j worden hier niet genoemd:
@@ -8,8 +10,8 @@
 // - Twee kaartjes met een bultje (zonder letter) worden blauw, de kleur van de
 //   wijsvinger, als de toets ingedrukt is. Op het schermtoetsenbord blijven de
 //   twee toetsen branden tot ze allebei gevonden zijn.
-// - Een andere toets: "Nog niet. Voel verder over de woonkamer.", en de twee
-//   toetsen lichten op het schermtoetsenbord op. De app wacht.
+// - Een andere toets: "Nog niet. Voel over de woonkamer.", en de twee toetsen
+//   lichten op het schermtoetsenbord op. De app wacht.
 // - Tussen twee beurten telt de app af (docs/beslissingen.md, 12y): een seconde
 //   "Gevonden!", dan "Handen in je schoot." met eronder 3, 2, 1 (elk een
 //   seconde), dan "Ogen dicht. Zoek de bultjes.". Die laatste zin blijft staan
@@ -18,13 +20,13 @@
 //   handen in je schoot.", het aftellen loopt verder en begint niet opnieuw.
 //   Dat is een bewuste uitzondering op "een aanslag gaat nooit verloren"
 //   (12d): de handen moeten hier net even van het toetsenbord.
-// - Na de laatste beurt komt meteen het slot, zonder aftellen. Fien en Jef
-//   staan dan samen in het midden, met hun zin in een tekstballon erboven
-//   (slotscherm, zoals de toetsenbordcheck), en het toetsenbord blijft in
-//   beeld. De getekende handen tonen alle vingers in kleur, en op het
-//   schermtoetsenbord branden alle thuistoetsen (q s d f, j k l m) en de
-//   spatiebalk in de volle kleur van hun vinger: zo ziet het kind waar elke
-//   vinger thuis ligt (idee van Nick, 30 november; projectdocument 42).
+// - Na de laatste beurt, zonder slotzin in de lesdata (zo is het in Start):
+//   een seconde "Gevonden!", en dan gaat het blok vanzelf naar de volgende
+//   stap, "Vingers thuis" (blokken/thuis.ts; docs/beslissingen.md, punt 31).
+//   De wijsvingers blijven zo op de bultjes liggen.
+// - Met een slotzin in de lesdata sluit het blok zelf af (pull request 40):
+//   Fien en Jef samen in het midden, alle vingers in kleur en alle
+//   thuistoetsen in de kleur van hun vinger, met de knop Verder.
 
 import type { BultjesBlok } from "../content/types";
 import { t } from "../content";
@@ -38,7 +40,7 @@ const BULTJES = ["KeyF", "KeyJ"];
 /** zo lang blijft "Gevonden!" staan, en zo lang blijft elk cijfer van het aftellen staan */
 export const STAP_MS = 1000;
 /** thuis: de wijsvingers op de bultjes, de andere vingers ernaast, de duimen op de spatiebalk */
-const ALLE_VINGERS: Vinger[] = [
+export const ALLE_VINGERS: Vinger[] = [
   "linkerpink",
   "linkerring",
   "linkermiddel",
@@ -59,6 +61,9 @@ export const THUISTOETSEN: string[] = [
 type Fase = "zoek" | "rust" | "klaar";
 
 export const bultjes: BlokFunctie<BultjesBlok> = (blok, ctx) => {
+  // Met "eerst": een beurt met open ogen voor de beurten met de ogen dicht.
+  let open = blok.eerst !== undefined;
+  const totaal = blok.aantal + (open ? 1 : 0);
   let beurt = 0;
   const gevonden = new Set<string>();
   let timer: number | undefined;
@@ -74,8 +79,10 @@ export const bultjes: BlokFunctie<BultjesBlok> = (blok, ctx) => {
   const cijfer = el("p", { class: "bult-cijfer zacht onzichtbaar", "aria-hidden": "true" }, " ");
   const melding = maakMelding();
   scherm.veld.append(el("div", { class: "bult-kaartjes" }, ...kaartjes.values()), el("div", { class: "bult-beurt" }, zin, cijfer), melding.element);
-  scherm.zetOpdracht(blok.tekst ?? "");
-  scherm.voortgang.zetBalk(0, blok.aantal);
+  scherm.zetOpdracht(blok.eerst?.tekst ?? blok.tekst ?? "");
+  scherm.voortgang.zetBalk(0, totaal);
+  // Met open ogen: het schermtoetsenbord wijst de twee toetsen met een bultje aan (eerst tonen, dan doen).
+  if (open) ctx.toetsenbord.markeer(BULTJES);
   // De getekende handen tonen de twee wijsvingers in kleur.
   ctx.handen.toon(["linkerwijs", "rechterwijs"]);
 
@@ -95,6 +102,11 @@ export const bultjes: BlokFunctie<BultjesBlok> = (blok, ctx) => {
       gevonden.clear();
       for (const k of kaartjes.values()) k.classList.remove("aan");
       ctx.toetsenbord.doof();
+      // Na de beurt met open ogen: de opdracht van de beurten met de ogen dicht.
+      if (open) {
+        open = false;
+        scherm.zetOpdracht(blok.tekst ?? "", false);
+      }
       zetZin(blok.handenWeg);
       ctx.zeg(blok.handenWeg);
     }
@@ -127,20 +139,22 @@ export const bultjes: BlokFunctie<BultjesBlok> = (blok, ctx) => {
       }
       if (!BULTJES.includes(e.code)) {
         ctx.toetsenbord.markeer(BULTJES.filter((c) => !gevonden.has(c)));
-        melding.toon(blok.fout);
+        if (open) ctx.toetsenbord.benadruk();
+        melding.toon(open ? blok.eerst!.fout : blok.fout);
         return;
       }
       gevonden.add(e.code);
       kaartjes.get(e.code)!.classList.add("aan");
       // De bultjes blijven branden tot ze allebei gevonden zijn.
       ctx.toetsenbord.lichtOp(e.code, true);
-      ctx.toetsenbord.markeer([]);
+      // Met open ogen blijft de andere toets aangewezen tot ze ook gevonden is.
+      ctx.toetsenbord.markeer(open ? BULTJES.filter((c) => !gevonden.has(c)) : []);
       melding.verberg();
       if (gevonden.size < BULTJES.length) return;
 
       beurt++;
-      scherm.voortgang.zetBalk(beurt, blok.aantal);
-      if (beurt < blok.aantal) {
+      scherm.voortgang.zetBalk(beurt, totaal);
+      if (beurt < totaal) {
         fase = "rust";
         zetZin(blok.gevonden);
         ctx.zeg(blok.gevonden);
@@ -151,6 +165,15 @@ export const bultjes: BlokFunctie<BultjesBlok> = (blok, ctx) => {
       // "thuis" is, de getekende handen tonen alle vingers in kleur en alle
       // thuistoetsen branden in de kleur van hun vinger. Enter gaat verder
       // (hierboven); de knop krijgt geen focus, zodat een spatie hem niet kiest.
+      if (blok.slot === undefined) {
+        // Zonder slotzin: "Gevonden!", en dan vanzelf naar "Vingers thuis". De
+        // wijsvingers blijven zo op de bultjes liggen.
+        fase = "rust";
+        zetZin(blok.gevonden);
+        ctx.zeg(blok.gevonden);
+        ctx.later(() => ctx.volgende(), STAP_MS);
+        return;
+      }
       fase = "klaar";
       ctx.podium.replaceChildren();
       slotscherm(ctx, {

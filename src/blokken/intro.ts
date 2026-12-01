@@ -21,7 +21,7 @@ import { toetsChip } from "../weergave/chip";
 import { samen } from "../weergave/figuren";
 import { titelprent } from "../weergave/prenten";
 import { lesNaam, t } from "../content";
-import { maakHuis } from "../spellen/lichtaan";
+import { maakHuis } from "../weergave/huis";
 import type { BlokFunctie } from "./context";
 import { oefenscherm } from "./oefenscherm";
 
@@ -91,9 +91,9 @@ export const intro: BlokFunctie<IntroBlok> = (blok, ctx) => {
     const ballon = el("div", { class: "ballon" }, ...alineas.map((a) => el("p", { class: "grote-tekst" }, a)));
     if (metHuis) {
       // Les 0: Fien en Jef met hun tekstballon vlak ernaast, als een groep in
-      // het midden (K27), en het huis van "Licht aan in het huis" (alle ramen
-      // uit, het dak leeg), zodat woord en beeld kloppen en het kind het huis
-      // al kent voor het spel.
+      // het midden (K27), en het huis met negen ramen (alle ramen uit, het dak
+      // leeg). Zo begon les 0 tot 1 december 2026; geen les gebruikt het nog
+      // (docs/beslissingen.md, punt 31).
       const scherm = oefenscherm(ctx, { figuren: "zwaai", opbouw: "midden", klasse: "blok-intro met-huis", figuurHoogte: 200 });
       scherm.veld.append(ballon, maakHuis(t("intro.huis")).svg);
       scherm.toonEnter(undefined, soort);

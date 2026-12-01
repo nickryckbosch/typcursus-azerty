@@ -127,7 +127,7 @@ export interface OefenschermOpties {
   /**
    * Waar de knop Verder staat. "opdracht": op de plaats van de opdracht, die op
    * het einde verdwijnt (verbergOpdracht). Zo is er geen aparte zone rechts
-   * nodig en staat de groep in het midden ("Licht aan in het huis").
+   * nodig en staat de groep in het midden (de stappen van Start).
    */
   enterPlaats?: "voet" | "opdracht";
   /** hoe hoog Fien en Jef hoogstens zijn (in px van het ontwerp); weglaten: de standaardmaat */
