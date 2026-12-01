@@ -12,7 +12,7 @@ import type { BlokContext, BlokInstantie } from "../src/blokken/context";
 import { huis } from "../src/blokken/huis";
 import { zoekToets } from "../src/blokken/zoektoets";
 import { reeks } from "../src/blokken/reeks";
-import { beek } from "../src/spellen/beek";
+import { beek, voorlopigSpel } from "../src/spellen/beek";
 import { nieuweVoortgang } from "../src/logica/voortgang";
 import { toetsVoorTeken } from "../src/logica/indeling";
 import type { TypOefening } from "../src/logica/typen";
@@ -164,6 +164,46 @@ describe("snel typen: geen enkele aanslag gaat verloren", () => {
     druk(inst, ctx.podium.querySelector(".spel-regel .cursor")!.textContent!);
     expect(ctx.podium.querySelectorAll(".beek-steen")).toHaveLength(1);
     expect(ctx.podium.querySelector(".spel-regel .fout")).toBeNull();
+  });
+
+  it("over de beek: de plek van de volgende steen schuift mee, tot het einde", () => {
+    const les = LESSEN[1];
+    const blok = vind<SpelBlok>(les, (b) => b.type === "spel" && b.spel === "beek");
+    const { ctx } = maakContext(les);
+    const inst = beek(blok, ctx);
+    for (let i = 0; i < 36; i++) {
+      // ook over de grens tussen twee regels: altijd precies een volgende plek
+      expect(ctx.podium.querySelectorAll(".beek-plek-nu")).toHaveLength(1);
+      expect(ctx.podium.querySelectorAll(".beek-plek-later")).toHaveLength(35 - i);
+      const teken = ctx.podium.querySelector(".spel-regel .cursor")!.textContent!;
+      druk(inst, teken === "\u00A0" ? " " : teken);
+    }
+    expect(ctx.podium.querySelectorAll(".beek-plek-nu")).toHaveLength(0);
+    expect(ctx.podium.querySelectorAll(".beek-plek-later")).toHaveLength(0);
+  });
+
+  it("de voorlopige spellen van les 2 tot 5: een steen per teken, wat het aantal ook is", () => {
+    for (const les of LESSEN.filter((l) => l.id >= 2 && l.id <= 5)) {
+      const blok = vind<SpelBlok>(les, (b) => b.type === "spel");
+      const { ctx, aanslagen, aantalVolgende } = maakContext(les);
+      const inst = voorlopigSpel(blok, ctx);
+      const plekken = ctx.podium.querySelectorAll(".beek-plek-nu, .beek-plek-later").length;
+      expect(plekken).toBeGreaterThan(0);
+      let getypt = 0;
+      while (ctx.podium.querySelector(".spel-slot")!.classList.contains("onzichtbaar")) {
+        const teken = ctx.podium.querySelector(".spel-regel .cursor")!.textContent!;
+        druk(inst, teken === "\u00A0" ? " " : teken);
+        getypt++;
+        expect(getypt).toBeLessThanOrEqual(plekken);
+        if (getypt < plekken) expect(ctx.podium.querySelectorAll(".beek-steen")).toHaveLength(getypt);
+      }
+      // geen toets verloren: evenveel aanslagen als plekken, en alle stenen liggen er
+      expect(getypt).toBe(plekken);
+      expect(aanslagen()).toHaveLength(plekken);
+      expect(ctx.podium.querySelectorAll(".beek-steen")).toHaveLength(plekken);
+      druk(inst, "Enter");
+      expect(aantalVolgende()).toBe(1);
+    }
   });
 
   it("het toetsenbordhuis: zes juiste rijen 30 ms na elkaar, daarna branden alle ramen", () => {

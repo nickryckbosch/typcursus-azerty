@@ -19,8 +19,11 @@
 // - De strook onderaan is de prent van het spel en toont de vooruitgang. Er is
 //   geen aparte teller: de strook zegt het zelf.
 // - De doelzin (K26) staat het hele spel in een tekstballon, direct boven Fien
-//   en Jef in de strook, met het staartje naar hen (K27 fase 2). Op het einde
-//   staat de slotzin op dezelfde manier boven Fien en Jef, waar ze dan staan.
+//   en Jef in de strook, met het staartje naar hen (K27 fase 2). De ballon mag
+//   links naast de opdracht omhoog komen. Op het einde staat de slotzin op
+//   dezelfde manier boven Fien en Jef, waar ze dan staan.
+// - De strook is 1270 op 230: drie lagen prenten (decor, wat erbij komt, Fien
+//   en Jef). De app zet de stukken op hun plaats (docs/beslissingen.md, 35).
 // - Bij een fout krijgt de letter een stippelrand; de juiste toets en vinger
 //   lichten op. Er schudt niets.
 // - Er beweegt niets tijdens het typen. Alleen op het einde verandert de strook
@@ -97,7 +100,7 @@ export function spelscherm(ctx: BlokContext, opties: SpelschermOpties): Spelsche
   const element = el(
     "section",
     {
-      class: `blok kaart spelkaart ${opties.klasse ?? ""}`,
+      class: `blok kaart spelkaart ${opties.figuren.einde > 0.8 ? "einde-rechts" : ""} ${opties.klasse ?? ""}`,
       style: `--figuur-start:${opties.figuren.start};--figuur-einde:${opties.figuren.einde}`,
     },
     el("div", { class: "zone-opdracht" }, opdracht),

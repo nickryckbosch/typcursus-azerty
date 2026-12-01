@@ -2,8 +2,9 @@
 //
 // Het kind typt drie regels van 12 tekens (f, j en de spatie: elk derde teken
 // is een spatie). De regel staat groot in het midden, zoals bij de oefenregels.
-// Elke goede toets legt een stapsteen in de beek op de strook onderaan: drie
-// rijen van 12 stenen. Liggen ze er alle 36, dan staan Fien en Jef bij hun huis.
+// Elke goede toets legt een stapsteen in de beek op de strook onderaan: een pad
+// van 36 stenen, van de oever naar het huis. Liggen ze er allemaal, dan staan
+// Fien en Jef bij hun huis.
 //
 // Voorlopig (28 november 2026) gebruiken ook de spellen van les 2 tot 5 deze
 // strook, met hun eigen letters of woorden (voorlopigSpel hieronder). Zo kan
@@ -31,8 +32,6 @@ const RIJEN = 3;
  */
 function stenenSpel(blok: SpelBlok, ctx: Parameters<BlokFunctie<SpelBlok>>[1], regels: string[], doel: string) {
   const totaal = regels.reduce((som, r) => som + r.length, 0);
-  // Drie rijen stenen in het water, ook als de regels niet even lang zijn.
-  const perRij = Math.ceil(totaal / RIJEN);
   let rij = 0;
   let gelegd = 0;
   let oef: TypOefening = nieuweOefening("");
@@ -41,7 +40,8 @@ function stenenSpel(blok: SpelBlok, ctx: Parameters<BlokFunctie<SpelBlok>>[1], r
   /** de afgewerkte rijen: samen een poging voor de metingen per toets */
   const gedaan: TypOefening[] = [];
 
-  const strook = beekStrook(totaal, perRij);
+  // Een steen per teken: het pad is altijd even lang, ook met meer of minder tekens.
+  const strook = beekStrook(totaal);
   const scherm = spelscherm(ctx, {
     opdracht: blok.tekst ?? blok.titel,
     doel,
