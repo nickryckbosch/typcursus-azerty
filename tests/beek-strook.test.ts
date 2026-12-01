@@ -11,6 +11,7 @@
 import { describe, expect, it } from "vitest";
 import { LESSEN } from "../src/content";
 import type { SpelBlok } from "../src/content/types";
+import { spelscherm } from "../src/spellen/sjabloon";
 import { BEEK_FIGUREN, BREEDTE, HOOGTE, beekStrook, plaatsVanSteen } from "../src/spellen/beek-strook";
 
 const tel = (e: Element, klasse: string) => e.querySelectorAll(klasse).length;
@@ -103,5 +104,19 @@ describe("de strook van Over de beek", () => {
     expect(blok.doel).not.toContain("rijen");
     // hoogstens drie korte zinnen (K26)
     expect(blok.doel.split(/[.!?]\s*/).filter(Boolean).length).toBeLessThanOrEqual(3);
+  });
+
+  // De indeling zelf (de kaart zo breed als de prent, een lager venster) staat
+  // in src/stijl.css en is nagekeken met schermafbeeldingen op 1366 x 768, 650
+  // en 600. Deze test bewaakt wat het spel daarvoor aan de stijl doorgeeft.
+  describe("het kader krimpt mee met de prent (beslissing 35)", () => {
+    it("de kaart weet dat Fien en Jef op het einde rechts staan: de slotzin hangt dan aan de rechterrand", () => {
+      const podium = document.createElement("main");
+      const ctx = { podium, zeg() {}, toetsenbord: { toonEnter() {} } };
+      const scherm = spelscherm(ctx as never, { opdracht: "Typ wat je ziet.", doel: "Doel.", strook: beekStrook(36).element, figuren: BEEK_FIGUREN });
+      expect(scherm.element.classList.contains("einde-rechts")).toBe(true);
+      const links = spelscherm(ctx as never, { opdracht: "o", doel: "d", strook: document.createElement("div"), figuren: { start: 0.1, einde: 0.5 } });
+      expect(links.element.classList.contains("einde-rechts")).toBe(false);
+    });
   });
 });

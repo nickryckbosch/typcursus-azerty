@@ -1375,7 +1375,10 @@ button {
    in een zone verandert, verschuift niets (docs/stijlgids.md, deel 11). */
 
 .podium .blok.spelkaart {
-  width: 100%;
+  /* De kaart is zo breed als de prent in de strook. Krimpt de prent op een
+     lager scherm, dan krimpt het kader mee: er staat nooit wit naast de prent
+     (docs/beslissingen.md, 35). Op 1366 x 768 is dat de volle breedte. */
+  width: var(--tekening-b);
   max-width: 1270px;
   height: 100%;
   display: grid;
@@ -1394,15 +1397,14 @@ button {
 /* De doelzin (K26): in een tekstballon direct boven Fien en Jef in de strook,
    met het staartje naar hen (K27 fase 2). De plaats van Fien en Jef volgt uit
    de maat van de strook:
-   --kaart: de breedte van de kaart; --strook-h: de hoogte van de strook
-   (hoogstens 56% van het podium); --tekening-b en --tekening-x: de breedte van
-   de tekening in de strook en waar ze begint (ze krimpt mee en blijft in het
-   midden). --figuur-start en --figuur-einde komen uit het spel (sjabloon.ts). */
+   --ruimte: de breedte die de kaart hoogstens krijgt; --strook-h: de hoogte
+   van de strook (hoogstens 56% van het podium); --tekening-b: de breedte van
+   de prent in de strook, en dus van de kaart. --figuur-start en --figuur-einde
+   komen uit het spel (sjabloon.ts). */
 .podium .blok.spelkaart {
-  --kaart: min(100cqw, 1270px);
-  --strook-h: min(calc(var(--kaart) * 230 / 1270), 56cqh);
+  --ruimte: min(100cqw, 1270px);
+  --strook-h: min(calc(var(--ruimte) * 230 / 1270), 56cqh);
   --tekening-b: calc(var(--strook-h) * 1270 / 230);
-  --tekening-x: calc((var(--kaart) - var(--tekening-b)) / 2);
   --ballon-links: clamp(12px, 1.9cqw, 24px);
 }
 
@@ -1420,19 +1422,20 @@ button {
   left: var(--ballon-links);
   bottom: clamp(5px, 2cqh, 9px);
   margin: 0;
-  max-width: min(400px, 31cqw);
+  /* hoogstens 30% van de kaart: de ballon blijft links van de letters, ook in een smaller kader */
+  max-width: min(400px, calc(var(--tekening-b) * 0.3));
   font-size: var(--ballon-tekst);
   line-height: 1.35;
 }
 
 .spel-doel.staart-onder::after {
-  left: calc(var(--tekening-x) + var(--tekening-b) * var(--figuur-start) - var(--ballon-links) - 7px);
+  left: calc(var(--tekening-b) * var(--figuur-start) - var(--ballon-links) - 7px);
   transform: rotate(-45deg);
 }
 
 /* De slotzin: boven Fien en Jef waar ze op het einde staan, iets groter. */
 .podium .spel-slotzin {
-  left: calc(var(--tekening-x) + var(--tekening-b) * var(--figuur-einde));
+  left: calc(var(--tekening-b) * var(--figuur-einde));
   transform: translateX(-50%);
   max-width: 400px;
   width: max-content;
@@ -1445,13 +1448,20 @@ button {
 }
 
 /* Staan Fien en Jef op het einde dicht bij de rechterrand (meer dan 80% van
-   de strook), dan schuift de ballon naar links; het staartje blijft bij hen. */
-.spelkaart.einde-rechts .spel-slotzin {
-  transform: translateX(-68%);
+   de strook), dan hangt de ballon aan de rechterrand van de kaart, zoals de
+   doelzin aan de linkerrand: hij blijft in het kader, hoe smal het ook is.
+   Het staartje blijft bij Fien en Jef. */
+.podium .spelkaart.einde-rechts .spel-slotzin {
+  left: auto;
+  right: var(--ballon-links);
+  transform: none;
+  max-width: min(400px, calc(var(--tekening-b) - 2 * var(--ballon-links)));
 }
 
 .spelkaart.einde-rechts .spel-slotzin.staart-onder::after {
-  left: 68%;
+  left: auto;
+  right: calc(var(--tekening-b) * (1 - var(--figuur-einde)) - var(--ballon-links) - 7px);
+  transform: rotate(-45deg);
 }
 
 /* Wat het kind typt: groot, in het midden, altijd op dezelfde plek. */
@@ -1483,7 +1493,7 @@ button {
 /* De strook: zo breed als de kaart, met een vaste verhouding (1270 op 230),
    maar nooit hoger dan 56% van het podium: zo blijft er plaats voor de opdracht
    en de letters. Op een lager scherm (een Chromebook met adresbalk) krimpt de
-   prent in haar geheel en staat ze in het midden; er wordt niets bijgesneden. */
+   prent in haar geheel, en de kaart krimpt mee; er wordt niets bijgesneden. */
 .spel-strook {
   grid-column: 1 / -1;
   grid-row: 3;
