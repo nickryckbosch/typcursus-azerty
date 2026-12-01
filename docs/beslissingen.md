@@ -484,6 +484,8 @@ Fable speelde les 0 en 1 door op 1366 x 768 als een kind dat alles leest, een ki
 
 ## 12u. Les 0 is de oriëntatieles in het klein (28 november 2026)
 
+> **Herwerkt op 1 december 2026 (punt 31).** Na de klastest van 30 november zijn "Welkom in het toetsenbordhuis", "Licht aan in het huis" en "Links, rechts, duim" uit Start gehaald. Wat hieronder over die drie stappen staat, is geschiedenis; de andere stappen gelden nog.
+
 Opdracht van Nick. Les 0 herhaalde alleen het huis en de spatiebalk. De oriëntatieles zonder scherm (handleiding, fiche oriëntatieles) leert meer: goed zitten, het huis, vier toetsen bij naam, de bultjes voelen en droog tikken. Nu volgt les 0 in de app die les: dezelfde stappen, in dezelfde volgorde, met dezelfde woorden. Een klas die de oriëntatieles kreeg, herkent alles. Een kind thuis zonder leerkracht krijgt dezelfde les, want elke stap legt zichzelf uit.
 
 De volgorde, de teksten en het gedrag komen uit de proefversie van Nick. Het uitzicht is dat van de app (stijlgids, deel 12).
@@ -864,6 +866,8 @@ Opdracht: `docs/opdrachten/2026-11-30-oefenpagina.md`. De redenering staat in pr
 
 ## 27. Les 0: vingers thuis en de toets in de vingerkleur (30 november 2026)
 
+> **Bijgewerkt op 1 december 2026 (punt 31):** het slot van de bultjes is nu een eigen stap, "Vingers thuis". "Links, rechts, duim" is geschrapt.
+
 Gevraagd door Nick (projectdocument 42), gebouwd door de projectchat (Opus).
 
 - **Voel de bultjes, slot:** Fien en Jef staan samen in het midden, met hun zin in een tekstballon erboven en de knop Verder eronder (slotscherm, zoals de toetsenbordcheck; het toetsenbord blijft in beeld). Op het schermtoetsenbord branden de acht thuistoetsen (q s d f, j k l m) en de spatiebalk in de volle kleur van hun vinger, tot de volgende stap. **Waarom:** de kinderen zien dan echt hoe hun vingers liggen, en niet alleen in een zin. De hele hand in een keer, zoals op de wandplaat en in de oriëntatieles. Alleen de toetsen die ertoe doen krijgen kleur (K27).
@@ -900,3 +904,74 @@ Gevraagd door Nick, na het bekijken van Start op de testlink; gebouwd door de pr
 - **Goed zitten:** de drie kaartjes staan op dezelfde hoogte als de tekstballon en zijn even hoog; de knop Verder schuift mee (`lijnUit` in `weergave/passend.ts`). **Waarom:** vraag van Nick; wat naast elkaar staat, lijnt uit (K27, rust).
 - Er beweegt niets: de maten worden gezet voor het kind iets doet (K16).
 - **Steunt op:** eigen keuze (Nick). Test in tests/les0.test.ts.
+
+## 31. Start herdacht na de klastest van 30 november (1 december 2026)
+
+Beslist door Nick (projectdocument 44 "Les 0 herdacht", 45 "Les 1 na de nieuwe Start" en 51 "Verslag Fable 1 december"), gebouwd door Fable na een klikbare mock-up die Nick bekeek en goedkeurde ("Nu mag je alles zo uitwerken en klaarzetten.").
+
+**Aanleiding.** In de klastest van 30 november (vier kinderen, projectdocument 43) liepen drie stappen van Start vast:
+
+- "Welkom in het toetsenbordhuis": geen kind begreep wat het huis was.
+- "Licht aan in het huis": ze wisten niet hoe ze het licht moesten laten aangaan. De opdracht vroeg "Druk op een toets van de zolder" voor het kind wist wat de zolder is.
+- "Links, rechts, duim": zeer verwarrend.
+
+Wie al kon typen, raakte erdoor; wie het niet kon, niet. De oorzaak was telkens dezelfde: de app vroeg iets voor ze het getoond had.
+
+**De regel die hieruit volgt: eerst tonen, dan doen.** Elke stap van Start toont eerst wat het kind moet doen (het schermtoetsenbord wijst de toets of de rij aan), en vraagt het daarna pas zonder hulp. Elke stap bouwt voort op de vorige.
+
+**De negen stappen (samen ongeveer 6 minuten):**
+
+| Nr | Stap | Wat het kind doet | Stand |
+|---|---|---|---|
+| 1 | Dit zijn Fien en Jef | leest de strook van de strip | ongewijzigd |
+| 2 | Goed zitten | leest de drie kaartjes en gaat goed zitten | ongewijzigd; later een prent per kaartje |
+| 3 | Je toetsenbord nakijken | drukt de A en de 6 (als de browser de indeling niet kent) | ongewijzigd |
+| 4 | Jouw toetsenbord | drukt de spatiebalk en ziet ze op het scherm oplichten | nieuw |
+| 5 | Toetsenjacht | zoekt Enter, Backspace en Shift; daarna de vier door elkaar | de spatiebalk is al gekend |
+| 6 | Het toetsenbordhuis | ziet de drie rijen letters een voor een oplichten met hun naam, en drukt telkens een letter | nieuw |
+| 7 | De bultjes | eerst met open ogen, dan drie keer met de ogen dicht | de beurt met open ogen is nieuw |
+| 8 | Vingers thuis | legt alle vingers en drukt met de duim de spatiebalk | eigen stap (was het slot van de bultjes) |
+| 9 | Goed gedaan | sluit af | nieuwe tekst |
+
+**Wat eruit ging, en waarom.**
+
+- **Het introscherm "Welkom in het toetsenbordhuis" en het spel "Licht aan in het huis".** Ze zijn opgegaan in stap 6. De code van het spel is weg (`spellen/lichtaan.ts`, `lichtAanRondes`, de teksten `lichtaan.*`). De tekening met negen ramen (K21) staat nu in `weergave/huis.ts`; een intro met `prent: "huis"` kan ze nog tonen, maar geen les doet dat nog.
+- **"Links, rechts, duim"** (Nick, 30 november: "Je mag schrappen."). In de klas doet de leerkracht het droog tikken voor; op het scherm was het verwarrend. Het blok `tik` is weg uit de code. Les 1 neemt het over, met echte letters (zie onderaan).
+
+**Stap 4, Jouw toetsenbord (nieuw).** Fien en Jef: "Kijk naar je eigen toetsenbord. Op het scherm zie je het ook." Opdracht: "Druk op de spatiebalk: de lange toets onderaan." Het schermtoetsenbord wijst de spatiebalk aan. Na de druk blijft ze branden en zeggen Fien en Jef: "Zie je? Wat je drukt, licht hier op." Daarna licht elke toets die het kind drukt even op. **Waarom:** in de test keken kinderen niet naar het schermtoetsenbord, of wisten ze niet dat het hun eigen toetsenbord voorstelt. Alles wat volgt (de toetsenjacht, het huis, de bultjes) steunt daarop. De spatiebalk is de makkelijkste toets om te vinden.
+
+**Stap 5, Toetsenjacht.** De spatiebalk kent het kind al: de eerste ronde vraagt alleen Enter, Backspace en Shift. In de herhaling komt de spatiebalk terug, met haar naam en haar zin (veld `bekend` in de lesdata). Het slot blijft "Knap! Je kent al vier toetsen bij naam."
+
+**Stap 6, Het toetsenbordhuis (nieuw, idee van Nick).**
+
+- Het toetsenbord zelf is het beeld. Het staat groot onderaan, met de cijferrij erbij als een rij lege, vage toetsen (het dak; Nick: "Cijferrij is goed."). Rechts ernaast, op de plaats van de getekende rechterhand, staat de gevel van het huis: elke verdieping staat op de hoogte van haar rij. De getekende handen zijn in deze stap weg. **Waarom:** de link tussen rij en verdieping is dan te zien, niet te onthouden. Dat ontbrak in "Licht aan": het huis stond naast een klein toetsenbord.
+- Eerst zeggen Fien en Jef "Het toetsenbord is zoals een huis. Kijk maar." Dan per rij, van boven naar beneden: de rij licht op, de verdieping krijgt dezelfde rand en haar naam, en Fien en Jef zeggen "Dit is de zolder: de bovenste rij letters." Het kind drukt een letter van die rij en een raam gaat aan. Daarna dezelfde drie rijen door elkaar (kelder, zolder, woonkamer), zonder hulp vooraf: "Weet je het nog? Kijk naar het huis." Na een fout of na 3 seconden wachten licht de rij op.
+- Twee ramen per verdieping (Nick: "Twee ramen is goed."): elke rij komt twee keer voor, dus op het einde branden alle ramen. Het slot: "Je kent ons huis! In de woonkamer wonen je vingers." Dat is de brug naar de bultjes.
+- Een toets van een andere rij: "Nog niet. Kijk naar de rij die oplicht." in de hulpregel tussen de kaart en het toetsenbord, want daar kijkt het kind op dat moment. Daarna telt 0,9 seconde niets, zodat rammen niet helpt (zoals in "Licht aan", punt 12d). Een juiste toets gaat nooit verloren.
+- De gevel is een vectortekening in de code (`weergave/gevel.ts`), in de eenheid van het toetsenbord. Later kan er een prent van het huis achter komen; de ramen en de namen blijven van de app.
+
+**Stap 7, De bultjes.** Eerst een beurt met open ogen: "In de woonkamer zitten twee toetsen met een klein bultje. Leg je wijsvingers erop en druk ze allebei in." Het schermtoetsenbord wijst de twee toetsen aan tot ze gevonden zijn. Daarna drie keer met de ogen dicht, met het aftellen van punt 12y. **Waarom:** in de test zochten kinderen met de ogen dicht naar iets wat ze nog nooit gezien hadden. Na de laatste "Gevonden!" gaat de app na een seconde vanzelf naar "Vingers thuis" (Nick, 1 december: "Ja, vanzelf"). **Waarom:** de wijsvingers liggen dan nog op de bultjes; een knop Verder zou ze er weer afhalen.
+
+**Stap 8, Vingers thuis.** Het scherm van punt 27, nu als eigen stap met een handeling: "Je wijsvingers liggen op de bultjes. Leg je andere vingers op de gekleurde toetsen, en je duimen op de spatiebalk. Druk dan met je duim op de **spatiebalk**." ("met je duim" is een toevoeging van Nick op 1 december.) Alleen de spatiebalk telt; een andere toets doet niets en geeft geen fout, want de vingers liggen op de toetsen. Na de druk: "Zo liggen je vingers thuis. Nu ken je de hele startzin: voeten plat, rug recht, schouders los, vingers thuis!" **Waarom:** het kind doet iets met de houding die het net aannam, en de startzin van "Goed zitten" is nu af (projectdocument 44, K5).
+
+**Goed zitten (K5).** De drie kaartjes blijven. Elk kaartje heeft in de lesdata de naam van een prent (`voeten-plat`, `rug-recht`, `schouders-los`, in `src/beelden/houding/`). Zolang die bestanden er niet zijn, toont het kaartje geen prent en ook geen leeg vak: in een les staat nooit een leeg vak. De prenten staan in `docs/prentenlijst.md`.
+
+**Les 1 neemt het droog tikken over (projectdocument 45).**
+
+- De eerste drie kaarten van "Zoek Fien, zoek Jef" liggen vast: f, j, spatie. Zo komt elke vinger een keer aan de beurt voor de kaarten door elkaar komen.
+- De opdracht zegt nu: "Druk op de toets die je ziet. De vinger in de getekende handen en de toets op het scherm hebben dezelfde kleur."
+- In de klassikale start verwijzen drie zinnen naar "Start" in plaats van naar "Links, Rechts en Duim".
+
+**Nieuw in de code.** De blokken `eigen-toetsenbord`, `toetsenbordhuis` en `thuis`; `ctx.naastToetsenbord()` (iets rechts naast het schermtoetsenbord zetten; het lesscherm haalt het bij de volgende stap vanzelf weg); `toetsenbord.toonHuis()`; het veld `eerst` van de bultjes; het veld `bekend` van de toetsenjacht; het veld `prent` van een kaartje van Goed zitten.
+
+**Bewust niet gedaan.**
+
+- De oefening met de lamp (`zoek-toets` met alleen de spatiebalk) en het slot van de bultjes met een eigen slotzin blijven als bouwsteen bestaan, met hun tests. Geen les gebruikt ze nu.
+- Start heeft geen scherm "Tokkelen maar!" meer: dat was de knop van het introscherm. De strook van de strip is het eerste scherm.
+- De tabel "Tijd per les" op het leerkrachtscherm toont per les de laatste meting. Een meting van Start van voor 1 december staat er, tot Start op dat toestel opnieuw gedaan is, onder de nieuwe stapnamen; het totaal klopt, de tijden per stap horen bij de oude stappen (wie met de muis over een tijd gaat, ziet de oude titel). We zetten oude metingen niet om: het zijn testgegevens, en het leerkrachtscherm wordt nog herwerkt (projectdocument 36).
+
+**Steunt op:** waarneming in de klastest van 30 november (vier kinderen, een klas; geen onderzoek) en eigen keuzes van Nick. De regel "eerst tonen, dan doen" sluit aan bij voordoen en geleid inoefenen uit de directe instructie; we hebben dat niet zelf nagemeten.
+
+**Wat ons van mening zou doen veranderen:** kinderen die in de volgende klastest in stap 6 niet zien dat de verdieping bij de rij hoort, of die in stap 8 de spatiebalk drukken voor hun vingers liggen. Dan kijken we of de gevel groter moet, of dat stap 8 een knop nodig heeft. Duurt Start in de klas langer dan 8 minuten, dan gaat er een ronde uit stap 6 of 7.
+
+**Tests:** tests/les0.test.ts (elke stap, en twee tests op het echte lesscherm), tests/inhoud.test.ts (de teksten woord voor woord), tests/snel-typen.test.ts (geen aanslag gaat verloren in het toetsenbordhuis), tests/terug-naar-je-plek.test.ts (de eerste drie kaarten van les 1).

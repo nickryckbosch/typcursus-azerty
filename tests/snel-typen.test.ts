@@ -7,12 +7,12 @@
 
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { LESSEN } from "../src/content";
-import type { Blok, Les, ReeksBlok, SpelBlok, ZoekToetsBlok } from "../src/content/types";
+import type { Blok, HuisBlok, Les, ReeksBlok, SpelBlok, ZoekToetsBlok } from "../src/content/types";
 import type { BlokContext, BlokInstantie } from "../src/blokken/context";
+import { huis } from "../src/blokken/huis";
 import { zoekToets } from "../src/blokken/zoektoets";
 import { reeks } from "../src/blokken/reeks";
 import { beek } from "../src/spellen/beek";
-import { lichtAan } from "../src/spellen/lichtaan";
 import { nieuweVoortgang } from "../src/logica/voortgang";
 import { toetsVoorTeken } from "../src/logica/indeling";
 import type { TypOefening } from "../src/logica/typen";
@@ -29,7 +29,7 @@ function maakContext(les: Les) {
     app: { voortgang: nieuweVoortgang(), bewaar() {}, lessen: LESSEN } as unknown as BlokContext["app"],
     les,
     podium,
-    toetsenbord: { element: document.createElement("div"), markeer() {}, flits() {}, lichtOp() {}, doof() {}, lichtRijOp() {}, toonEnter() {}, benadruk() {}, toonRij: (r: string | null) => void rijen.push(r) } as unknown as BlokContext["toetsenbord"],
+    toetsenbord: { element: document.createElement("div"), markeer() {}, flits() {}, lichtOp() {}, doof() {}, lichtRijOp() {}, toonEnter() {}, benadruk() {}, toonHuis() {}, toonRij: (r: string | null) => void rijen.push(r) } as unknown as BlokContext["toetsenbord"],
     handen: { toon() {}, benadruk() {} } as unknown as BlokContext["handen"],
     toonHulp() {},
     toonFout() {},
@@ -47,6 +47,8 @@ function maakContext(les: Les) {
       return 1;
     },
     toonToetsenbord() {},
+    // wat een blok naast het toetsenbord zet (de gevel van het toetsenbordhuis), komt in het document
+    naastToetsenbord: (node) => void (node && document.body.append(node)),
     later: (fn, ms) => void setTimeout(fn, ms),
     sessie: {},
   };
@@ -164,20 +166,24 @@ describe("snel typen: geen enkele aanslag gaat verloren", () => {
     expect(ctx.podium.querySelector(".spel-regel .fout")).toBeNull();
   });
 
-  it("licht aan in het huis: zes juiste rijen 30 ms na elkaar, daarna branden alle ramen", () => {
+  it("het toetsenbordhuis: zes juiste rijen 30 ms na elkaar, daarna branden alle ramen", () => {
     const les = LESSEN[0];
-    const blok = vind<SpelBlok>(les, (b) => b.type === "spel" && b.spel === "licht-aan");
-    const { ctx } = maakContext(les);
-    const inst = lichtAan(blok, ctx);
+    const blok = vind<HuisBlok>(les, (b) => b.type === "toetsenbordhuis");
+    const { ctx, aantalVolgende } = maakContext(les);
+    const inst = huis(blok, ctx);
     const toetsVoorRij: Record<string, string> = { zolder: "e", woonkamer: "f", kelder: "c" };
-    expect(blok.rondes).toBe(6);
+    druk(inst, "Enter"); // het eerste scherm: "Kijk maar."
     for (let i = 0; i < 6; i++) {
       const opdracht = ctx.podium.querySelector(".opdracht-tekst")!.textContent!;
       const rij = Object.keys(toetsVoorRij).find((r) => opdracht.includes(r))!;
       druk(inst, toetsVoorRij[rij]);
     }
-    expect(ctx.podium.querySelectorAll(".raam.aan").length).toBe(9);
+    // twee ramen per verdieping, drie verdiepingen
+    expect(document.querySelectorAll(".gevel .raam.aan").length).toBe(6);
     expect(ctx.podium.querySelector(".enter-rij")!.classList.contains("onzichtbaar")).toBe(false);
+    expect(aantalVolgende()).toBe(0);
+    druk(inst, "Enter");
+    expect(aantalVolgende()).toBe(1);
   });
 
   it("te vroeg drukken bij de lamp: geen fout, wel de zin \"Wacht op de lamp.\"", () => {
@@ -220,19 +226,19 @@ describe("snel typen: geen enkele aanslag gaat verloren", () => {
     expect(lamp().classList.contains("aan")).toBe(true);
   });
 
-  it("licht aan: hulp in de eerste drie rondes, daarna alleen na een fout of na even wachten", () => {
+  it("het toetsenbordhuis: hulp in de eerste drie rondes, daarna alleen na een fout of na even wachten", () => {
     const les = LESSEN[0];
-    const blok = vind<SpelBlok>(les, (b) => b.type === "spel" && b.spel === "licht-aan");
+    const blok = vind<HuisBlok>(les, (b) => b.type === "toetsenbordhuis");
     const { ctx, laatsteRij } = maakContext(les);
-    const inst = lichtAan(blok, ctx);
+    const inst = huis(blok, ctx);
     const toetsVoorRij: Record<string, string> = { zolder: "e", woonkamer: "f", kelder: "c" };
     const opdracht = () => ctx.podium.querySelector(".opdracht-tekst")!.textContent!;
     const gevraagd = () => Object.keys(toetsVoorRij).find((r) => opdracht().includes(r))!;
-    // ronde 1 tot 3: woonkamer, zolder, kelder, telkens met hulp en met de plaats van de rij
-    for (const [rij, plaats] of [["woonkamer", "met de bultjes"], ["zolder", "boven de bultjes"], ["kelder", "onder de bultjes"]]) {
+    druk(inst, "Enter"); // het eerste scherm: "Kijk maar."
+    // ronde 1 tot 3: zolder, woonkamer, kelder, van boven naar beneden, telkens met hulp
+    for (const rij of ["zolder", "woonkamer", "kelder"]) {
       expect(gevraagd()).toBe(rij);
       expect(laatsteRij()).toBe(rij);
-      expect(opdracht()).toContain(plaats);
       druk(inst, toetsVoorRij[rij]);
     }
     // ronde 4: geen hulp

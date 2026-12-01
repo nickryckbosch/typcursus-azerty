@@ -19,7 +19,7 @@
   ],
   "klassikaal": {
     "duurMinuten": 9,
-    "materiaal": "Nodig: de Chromebooks en het gewone bord (krijt of whiteboard). Handig als je het hebt, maar niet nodig: een digibord, de klasplaat, losse toetsenborden, een doek of handdoek per kind. In de eerste sessie zitten de kinderen al aan hun Chromebook (na het online deel van les 0).",
+    "materiaal": "Nodig: de Chromebooks en het gewone bord (krijt of whiteboard). Handig als je het hebt, maar niet nodig: een digibord, de klasplaat, losse toetsenborden, een doek of handdoek per kind. In de eerste sessie zitten de kinderen al aan hun Chromebook (na Start in de app).",
     "stappen": [
       {
         "titel": "Herhaling van les 0 (alleen als les 1 een aparte sessie is)",
@@ -31,7 +31,7 @@
       {
         "titel": "Wie woont er op de bultjes?",
         "duurMinuten": 2,
-        "leerkracht": "\"Sluit je ogen en zoek de twee bultjes, zoals in de oriëntatieles. Gevonden? Daar wonen Fien en Jef: Fien op de F, Jef op de J.\" Wandel rond en kijk of elke wijsvinger op het bultje ligt. Herhaal: \"De andere vingers liggen ernaast in de woonkamer, de duimen op de spatiebalk.\"",
+        "leerkracht": "\"Sluit je ogen en zoek de twee bultjes, zoals in Start. Gevonden? Daar wonen Fien en Jef: Fien op de F, Jef op de J.\" Wandel rond en kijk of elke wijsvinger op het bultje ligt. Herhaal: \"De andere vingers liggen ernaast in de woonkamer, de duimen op de spatiebalk.\"",
         "kinderen": "Zoeken met gesloten ogen de bultjes, openen de ogen en lezen de letters: linkerwijsvinger op F, rechterwijsvinger op J. Een keer opnieuw: handen in de schoot, en weer zoeken."
       },
       {
@@ -43,7 +43,7 @@
       {
         "titel": "Droog typen",
         "duurMinuten": 4,
-        "leerkracht": "Zeg eerst: \"In les 0 tikte je op Links, Rechts en Duim. Nu hebben die toetsen een naam: Fien, Jef en Spatie.\" Laat dan het oefenbord van de app openen (dat toont alleen de toets die je drukt, groot en in kleur, zonder punten). Roep \"Fien!\", \"Jef!\" of \"Spatie!\". Eerst traag, met na elke toets \"Terug naar je plek!\", dan sneller, en eens een reeksje (\"Fien, Fien, Jef!\"). Kijk vooral naar de handen: welke vinger drukt?",
+        "leerkracht": "Zeg eerst: \"In Start legde je je vingers thuis. Nu krijgen de toetsen onder je wijsvingers een naam: Fien en Jef. Je duim drukt de spatie.\" Laat dan het oefenbord van de app openen (dat toont alleen de toets die je drukt, groot en in kleur, zonder punten). Roep \"Fien!\", \"Jef!\" of \"Spatie!\". Eerst traag, met na elke toets \"Terug naar je plek!\", dan sneller, en eens een reeksje (\"Fien, Fien, Jef!\"). Kijk vooral naar de handen: welke vinger drukt?",
         "kinderen": "Drukken de juiste toets met de juiste vinger en laten de vinger meteen terugvallen op het bultje. Ze kijken naar het scherm om te zien of het klopt."
       },
       {
@@ -81,7 +81,12 @@
         "j"
       ],
       "aantal": 20,
-      "tekst": "Druk op de toets die je ziet. De hand op het scherm toont welke vinger."
+      "begin": [
+        "f",
+        "j",
+        " "
+      ],
+      "tekst": "Druk op de toets die je ziet. De vinger in de getekende handen en de toets op het scherm hebben dezelfde kleur."
     },
     {
       "type": "reeks",

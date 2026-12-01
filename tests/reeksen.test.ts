@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { beekStenen, lichtAanRondes, woordRegels, zoekReeks } from "../src/logica/reeksen";
+import { beekStenen, woordRegels, zoekReeks } from "../src/logica/reeksen";
 
 // Eenvoudige voorspelbare toevalsgenerator voor de tests.
 function toeval(zaad = 1) {
@@ -26,14 +26,6 @@ describe("zoek-toets", () => {
 
   it("werkt met een enkele toets", () => {
     expect(zoekReeks([" "], undefined, 5)).toEqual([" ", " ", " ", " ", " "]);
-  });
-});
-
-describe("licht aan", () => {
-  it("start vast en geeft elke verdieping drie keer", () => {
-    const r = lichtAanRondes(["zolder", "woonkamer", "kelder"], 9, toeval(3));
-    expect(r.slice(0, 3)).toEqual(["woonkamer", "zolder", "kelder"]);
-    for (const rij of ["zolder", "woonkamer", "kelder"]) expect(r.filter((x) => x === rij)).toHaveLength(3);
   });
 });
 

@@ -1,7 +1,6 @@
 // Willekeurige reeksen voor de oefeningen en spelletjes.
 // De toevalsfunctie wordt meegegeven, zodat de tests voorspelbaar zijn.
 
-import type { Rij } from "./indeling";
 
 export type Toeval = () => number;
 
@@ -61,22 +60,6 @@ export function zoekReeks(
     uit.push(kies(lijst, rnd));
   }
   return uit;
-}
-
-/**
- * Rondes voor "Licht aan in het huis": de eerste drie in vaste volgorde
- * (woonkamer, zolder, kelder), daarna willekeurig. Elke verdieping heeft
- * drie ramen, dus elke rij komt in totaal even vaak voor.
- */
-export function lichtAanRondes(rijen: Rij[], rondes: number, rnd: Toeval = Math.random): Rij[] {
-  const vast: Rij[] = (["woonkamer", "zolder", "kelder"] as Rij[]).filter((r) => rijen.includes(r));
-  const perRij = Math.ceil(rondes / rijen.length);
-  const rest: Rij[] = [];
-  for (const r of rijen) {
-    const al = vast.filter((v) => v === r).length;
-    for (let i = al; i < perRij; i++) rest.push(r);
-  }
-  return [...vast, ...schud(rest, rnd)].slice(0, rondes);
 }
 
 /**

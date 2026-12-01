@@ -139,8 +139,19 @@ describe("de vaste eerste kaarten", () => {
     }
   });
 
-  it("les 1, 2 en 4 hebben geen vaste kaarten: daar verlaat geen vinger zijn plek", () => {
-    for (const id of [1, 2, 4]) expect(zoekBlok(lesMet(id))?.begin, `les ${id}`).toBeUndefined();
+  it("les 2 en 4 hebben geen vaste kaarten: daar verlaat geen vinger zijn plek", () => {
+    for (const id of [2, 4]) expect(zoekBlok(lesMet(id))?.begin, `les ${id}`).toBeUndefined();
+  });
+
+  // Les 1 neemt over wat "Links, rechts, duim" in Start deed (projectdocument
+  // 45; docs/beslissingen.md, punt 31): de eerste drie kaarten liggen vast, een
+  // per vinger. Geen van de drie vingers verlaat zijn plek.
+  it("les 1 begint met f, j en de spatie: linkerwijsvinger, rechterwijsvinger, duim", () => {
+    const blok = zoekBlok(lesMet(1))!;
+    expect(blok.begin).toEqual(["f", "j", " "]);
+    expect(blok.begin!.map((teken) => toets(teken).vinger)).toEqual(["linkerwijs", "rechterwijs", "duim"]);
+    for (const teken of blok.begin!) expect(terugNaar(toets(teken)), `"${teken}"`).toBeUndefined();
+    expect(blok.tekst).toBe("Druk op de toets die je ziet. De vinger in de getekende handen en de toets op het scherm hebben dezelfde kleur.");
   });
 });
 

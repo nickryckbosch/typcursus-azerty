@@ -5,10 +5,8 @@
 import type { BlokFunctie } from "../blokken/context";
 import type { SpelBlok } from "../content/types";
 import { beek, voorlopigSpel } from "./beek";
-import { lichtAan } from "./lichtaan";
 
 export const SPELLEN: Record<string, BlokFunctie<SpelBlok>> = {
-  "licht-aan": lichtAan,
   beek,
   // Voorlopig (zie beek.ts): de spellen van les 2 tot 5 gebruiken de stapstenen
   // van "Over de beek" tot ze hun eigen strook hebben.

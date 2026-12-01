@@ -6,6 +6,7 @@
 const TITELPRENTEN = import.meta.glob("../beelden/titelprenten/*.{png,webp,jpg}", { eager: true, import: "default" }) as Record<string, string>;
 const STRIPPRENTEN = import.meta.glob("../beelden/strip/*.{png,webp,jpg}", { eager: true, import: "default" }) as Record<string, string>;
 
+const HOUDINGSPRENTEN = import.meta.glob("../beelden/houding/*.{png,webp,jpg}", { eager: true, import: "default" }) as Record<string, string>;
 const OMSLAGEN = import.meta.glob("../beelden/verhaal/*.{png,webp,jpg}", { eager: true, import: "default" }) as Record<string, string>;
 const MACHINES = import.meta.glob("../beelden/machines/*.{png,webp,jpg}", { eager: true, import: "default" }) as Record<string, string>;
 
@@ -37,6 +38,16 @@ export function titelprent(naam: string | undefined, alt: string): HTMLImageElem
 export function stripprent(naam: string | undefined, alt: string): HTMLImageElement | undefined {
   const bron = zoek(STRIPPRENTEN, "strip", naam);
   return bron ? beeld(bron, alt, "strip-beeld") : undefined;
+}
+
+/**
+ * De prent boven de titel van een kaartje van "Goed zitten" (projectdocument
+ * 44, K5), of undefined als er (nog) geen is. Zonder prent blijft het kaartje
+ * zoals het is: in een les staat nooit een leeg vak.
+ */
+export function houdingsprent(naam: string | undefined, alt: string): HTMLImageElement | undefined {
+  const bron = zoek(HOUDINGSPRENTEN, "houding", naam);
+  return bron ? beeld(bron, alt, "zit-prent") : undefined;
 }
 
 /** De omslag van een hoofdstuk op het verhaaloverzicht, of undefined als er (nog) geen is. */

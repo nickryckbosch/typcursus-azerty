@@ -1208,7 +1208,7 @@ button {
   display: block;
 }
 
-/* De rij die aan de beurt is (hulp bij "Licht aan in het huis"): dezelfde rand
+/* De rij die aan de beurt is (hulp bij "Het toetsenbordhuis"): dezelfde rand
    als het woordvakje in het huis, zodat het kind ziet dat ze bij elkaar horen.
    Accentblauw: geen vingerkleur, en geen geel (geel betekent "licht aan"). */
 .tb-rij {
@@ -1366,8 +1366,6 @@ button {
   font-size: 1.1rem;
   text-align: center;
 }
-
-/* ---------- spel: licht aan ---------- */
 
 /* ---------- Het spelsjabloon (K22; src/spellen/sjabloon.ts) ----------
    Elk spel in een les gebruikt dezelfde zones in de witte kaart:
@@ -2068,7 +2066,9 @@ button {
 }
 
 
-/* ---------- Licht aan in het huis (K21, stijlgids deel 8) ----------
+/* ---------- Het huis en zijn ramen (K21, stijlgids deel 8) ----------
+   Het huis met negen ramen (weergave/huis.ts) en de ramen van de gevel van
+   "Het toetsenbordhuis" (weergave/gevel.ts) delen de raamkleuren.
    De raamkleuren zijn nagemeten tegen de vingerkleuren (palet C): verander ze
    niet zonder nieuwe meting. */
 
@@ -2473,29 +2473,6 @@ button {
   height: min(var(--h), 45cqh);
 }
 
-/* ---------- Fien en Jef dicht bij het huis (K27 fase 2) ----------
-   "Licht aan in het huis": Fien en Jef staan met hun tekstballon vlak links
-   naast het huis, en samen staan ze als een groep in het midden van de kaart.
-   De knop Verder komt op het einde op de plaats van de opdracht, zodat er
-   rechts geen lege zone nodig is.
-   De maten liggen vast: er verspringt niets (K20). */
-.podium .blok.oefenkaart.blok-lichtaan {
-  grid-template-columns: minmax(0, 1fr) auto auto minmax(0, 1fr);
-}
-
-.blok-lichtaan .zone-figuren {
-  grid-column: 2;
-}
-
-.blok-lichtaan .zone-veld {
-  grid-column: 3;
-}
-
-.blok-lichtaan .zone-voet {
-  display: none;
-}
-
-
 /* De knop Verder op de plaats van de opdracht: ze staan gestapeld. */
 .zone-opdracht.met-enter {
   display: grid;
@@ -2506,37 +2483,7 @@ button {
   grid-area: 1 / 1;
 }
 
-/* Het huis is zo hoog als zijn zone; de breedte volgt uit de tekening (538 op 316). */
-.blok-lichtaan .zone-veld .huis {
-  height: calc(74cqh - clamp(16px, 7cqh, 26px));
-  width: auto;
-  aspect-ratio: 538 / 316;
-}
-
-
-.blok-lichtaan .zone-figuren.met-doel {
-  align-items: flex-end;
-  padding: 0 clamp(8px, 1.4cqw, 20px) 0 0;
-}
-
-.blok-lichtaan .zone-figuren.met-doel {
-  width: clamp(240px, 29cqw, 380px);
-}
-
-.blok-lichtaan .zone-figuren.met-doel > * {
-  width: min(100%, 360px);
-}
-
-.blok-lichtaan .zone-figuren.met-doel .doel-ballon {
-  display: flex;
-  align-items: center;
-}
-
-.podium .blok-lichtaan .zone-figuren.met-doel .figuur {
-  object-position: top;
-}
-
-/* De slotzin in de tekstballon van de doelzin (einde van "Licht aan"): iets groter. */
+/* De slotzin in de tekstballon van de doelzin: iets groter. */
 .zone-figuren.met-doel .doel-ballon.is-slot {
   font-size: var(--ballon-tekst);
 }
@@ -2571,9 +2518,9 @@ html.als-dia #app {
   overflow: hidden auto;
 }
 
-/* ---------- Les 0, de oriëntatieles in het klein (docs/beslissingen.md, 12u) ----------
-   Goed zitten, Toetsenjacht, Voel de bultjes en Links, rechts, duim gebruiken
-   dezelfde opbouw als "Licht aan in het huis": Fien en Jef met hun tekstballon
+/* ---------- Start (les 0; docs/beslissingen.md, 12u en 31) ----------
+   Goed zitten, Jouw toetsenbord, Toetsenjacht en De bultjes gebruiken
+   dezelfde opbouw: Fien en Jef met hun tekstballon
    vlak links naast het voorwerp waar het om gaat, samen als een groep in het
    midden van de kaart. De knop Verder komt op het einde op de plaats van de
    opdracht. Alle maten liggen vast: er verspringt niets (K20). */
@@ -2662,6 +2609,16 @@ html.als-dia #app {
   line-height: 1.25;
 }
 
+/* De prent boven de titel (K5), zodra ze er is: een vaste hoogte, zodat de
+   drie kaartjes even hoog blijven. */
+.zit-kaartje .zit-prent {
+  display: block;
+  width: auto;
+  max-width: 100%;
+  height: clamp(60px, 34cqh, 130px);
+  object-fit: contain;
+}
+
 .zit-kaartje b {
   font-family: var(--kop);
   font-size: clamp(15px, 6.6cqh, 23px);
@@ -2724,22 +2681,9 @@ html.als-dia #app {
   justify-content: center;
 }
 
-.jacht-vak .vinkje,
-.tik-kaart .vinkje {
+.jacht-vak .vinkje {
   height: 70%;
   width: auto;
-}
-
-.tik-kaart.tik-klaar {
-  border-color: var(--rand-knop);
-  border-bottom-color: var(--rand-knop);
-}
-
-.tik-kaart span {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  height: 100%;
 }
 
 /* Voel de bultjes: twee toetsen met een bultje, zonder letter. Ingedrukt: blauw
@@ -2826,26 +2770,6 @@ html.als-dia #app {
   line-height: 1;
   text-align: center;
   font-variant-numeric: tabular-nums;
-  color: var(--tekst);
-}
-
-/* Links, rechts, duim: een kaart met een woord. */
-.tik-kaart {
-  flex: none;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  width: clamp(190px, 24cqw, 320px);
-  height: clamp(60px, 32cqh, 124px);
-  border: 3px solid var(--tekst);
-  border-bottom-width: clamp(6px, 3cqh, 11px);
-  border-bottom-color: var(--vol);
-  border-radius: 18px;
-  background: var(--vlak);
-  font-family: var(--kop);
-  font-size: clamp(26px, 16cqh, 58px);
-  font-weight: 800;
-  line-height: 1;
   color: var(--tekst);
 }
 
@@ -4203,4 +4127,88 @@ html.als-dia #app {
   min-height: clamp(38px, 8cqh, 52px);
   padding: 0 24px;
   font-size: clamp(15px, 3.2cqh, 18px);
+}
+
+/* ---------- Het toetsenbordhuis (les 0, stap 6; projectdocument 44) ----------
+   Het schermtoetsenbord krijgt de cijferrij erbij (lege, vage toetsen: het dak)
+   en de drie letterrijen zijn goed leesbaar. Rechts ernaast staat de gevel van
+   het huis, in de eenheden van het toetsenbord: elke verdieping staat op de
+   hoogte van haar rij. */
+.tb-rij-cijfers {
+  display: none;
+}
+
+.toetsenbord.met-huis .tb-rij-cijfers {
+  display: flex;
+}
+
+.toetsenbord.met-huis .toets[data-code]:not(.spatiebalk):not(.gedrukt) {
+  background: var(--vlak);
+  color: var(--tekst);
+  border-color: var(--rand-knop);
+}
+
+.gevel {
+  flex: none;
+  width: calc(var(--k) * 216 / 48);
+  height: calc(var(--k) * 286 / 48);
+  overflow: visible;
+}
+
+/* Het woord van een verdieping: pas te zien als ze voorgesteld is (eerst het ding, dan de naam). */
+.gevel-woord {
+  visibility: hidden;
+}
+
+.gevel-laag.genoemd .gevel-woord {
+  visibility: visible;
+}
+
+.gevel-woord rect {
+  fill: #ffffff;
+}
+
+.gevel-woord text {
+  font-family: var(--lees);
+  font-weight: 700;
+  font-size: 14.5px;
+  fill: #1b2a4a;
+}
+
+/* De verdieping die aan de beurt is: dezelfde rand en kleur als haar rij op het toetsenbord. */
+.gevel-rand {
+  fill: none;
+  stroke: none;
+}
+
+.gevel-laag.aan-de-beurt .gevel-rand {
+  fill: var(--accent-licht);
+  stroke: var(--accent);
+  stroke-width: 3;
+}
+
+/* Zonder handen, met de gevel ernaast: het toetsenbord is het grootste op het
+   scherm (Nick: "het toetsenbord in het groot in het midden"). */
+.typzone-rij.met-naast {
+  --k: clamp(28px, min(calc(4 * var(--vw)), calc(7.1 * var(--vh))), 64px);
+}
+
+.typzone-rij.met-naast .hand {
+  display: none;
+}
+
+/* De kaart: alleen Fien en Jef met hun tekstballon, in het midden. */
+.blok-huis .zone-veld {
+  width: 0;
+  overflow: hidden;
+}
+
+.blok-huis .zone-figuren.met-doel {
+  width: clamp(320px, 44cqw, 560px);
+  padding: 0;
+  align-items: center;
+}
+
+.blok-huis .zone-figuren.met-doel > .doel-ballon {
+  width: auto;
 }

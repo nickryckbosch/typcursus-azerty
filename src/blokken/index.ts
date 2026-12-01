@@ -8,7 +8,9 @@ import type { BlokFunctie } from "./context";
 import { afsluiter } from "./afsluiter";
 import { bultjes } from "./bultjes";
 import { houding } from "./houding";
-import { tik } from "./tik";
+import { eigenToetsenbord } from "./eigentoetsenbord";
+import { huis } from "./huis";
+import { thuis } from "./thuis";
 import { toetsenjacht } from "./toetsenjacht";
 import { eindoefening } from "./eindoefening";
 import { intro } from "./intro";
@@ -25,7 +27,9 @@ const BLOKKEN: Partial<Record<Blok["type"], BlokFunctie<never>>> = {
   houding,
   toetsenjacht,
   bultjes,
-  tik,
+  "eigen-toetsenbord": eigenToetsenbord,
+  toetsenbordhuis: huis,
+  thuis,
   toetsenbordcheck,
   "zoek-toets": zoekToets,
   reeks,

@@ -63,6 +63,12 @@ export interface BlokContext {
   bewaarPoging(regels: TypOefening[]): number;
   /** toon of verberg het schermtoetsenbord en de handen (bv. verbergen bij de afsluiter) */
   toonToetsenbord(aan: boolean): void;
+  /**
+   * Zet iets rechts naast het schermtoetsenbord, op de plaats van de getekende
+   * rechterhand (de gevel van het toetsenbordhuis). De handen zijn dan weg en
+   * het toetsenbord is wat groter. null: de handen staan er weer. Bij elk nieuw blok gaat dit vanzelf terug.
+   */
+  naastToetsenbord(node: Element | null): void;
   /** setTimeout die vanzelf stopt als het blok wisselt */
   later(fn: () => void, ms: number): void;
   /** wacht zo lang voor de hulp verschijnt, als de hulp niet altijd zichtbaar is */

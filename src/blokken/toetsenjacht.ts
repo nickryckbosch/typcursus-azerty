@@ -1,16 +1,18 @@
-// Toetsenjacht (les 0, stap 5): het kind leert vier toetsen bij naam: de
-// spatiebalk, Enter, Backspace en Shift. De toets staat groot getekend, zoals
-// op een Belgische Chromebook, met haar naam eronder. Fien en Jef zeggen in
-// hun tekstballon wat de toets doet.
+// Toetsenjacht (les 0, stap 5): het kind leert toetsen bij naam: Enter,
+// Backspace en Shift. De spatiebalk kent het al uit "Jouw toetsenbord" (stap
+// 4; projectdocument 44): ze staat in de lesdata bij "bekend" en komt alleen
+// in de herhaling terug. De toets staat groot getekend, zoals op een Belgische
+// Chromebook, met haar naam eronder. Fien en Jef zeggen in hun tekstballon wat
+// de toets doet.
 //
-// Eerst de vier toetsen in de volgorde van de lesdata: het schermtoetsenbord
+// Eerst de nieuwe toetsen in de volgorde van de lesdata: het schermtoetsenbord
 // wijst de toets aan. Daarna de herhaling, zonder hulp; pas na een verkeerde
 // toets wijst het toetsenbord ze aan. Een verkeerde toets is geen fout die
 // telt: de app wacht gewoon op de juiste.
 //
 // - De app werkt met toetscodes, los van de indeling. Linker en rechter Shift
 //   zijn allebei goed.
-// - Enter betekent in deze stap niet "Verder": het is een van de vier toetsen.
+// - Enter betekent in deze stap niet "Verder": het is een van de toetsen.
 //   Pas op het einde komt de knop Verder. De laatste gevraagde toets is nooit
 //   Enter (test in tests/inhoud.test.ts), zodat een Enter die nog bij de
 //   oefening hoorde het slot niet overslaat.
@@ -48,7 +50,7 @@ const TEKENING: Record<NaamToets, { vorm: string; teken: string }> = {
   shift: { vorm: rechthoek(70, 30, 220, 84), teken: "M 180 48 L 205 76 H 192 V 97 H 168 V 76 H 155 Z" },
 };
 
-function tekenToets(soort: NaamToets): SVGSVGElement {
+export function tekenToets(soort: NaamToets): SVGSVGElement {
   const { vorm, teken } = TEKENING[soort];
   return svg(
     "svg",
@@ -61,7 +63,8 @@ function tekenToets(soort: NaamToets): SVGSVGElement {
 }
 
 export const toetsenjacht: BlokFunctie<ToetsenjachtBlok> = (blok, ctx) => {
-  const perToets = new Map(blok.naamtoetsen.map((x) => [x.toets, x]));
+  // De naam en de zin per toets, ook van de toetsen die het kind al kent (alleen in de herhaling).
+  const perToets = new Map([...(blok.bekend ?? []), ...blok.naamtoetsen].map((x) => [x.toets, x]));
   const reeks: NaamToets[] = [...blok.naamtoetsen.map((x) => x.toets), ...blok.herhaling];
   const eersteRonde = blok.naamtoetsen.length;
   let i = 0;

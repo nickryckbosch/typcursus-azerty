@@ -166,6 +166,8 @@ export function lesScherm(app: App, les: Les, wortel: HTMLElement, opties: LesOp
 
   let index = startBlok ?? 0;
   let instantie: BlokInstantie | null = null;
+  /** wat een blok naast het toetsenbord zette (ctx.naastToetsenbord) */
+  let naast: Element | null = null;
   let timers: number[] = [];
   const sessie: BlokContext["sessie"] = {};
   const huidigType = () => blokken[index]?.type;
@@ -394,6 +396,14 @@ export function lesScherm(app: App, les: Les, wortel: HTMLElement, opties: LesOp
     toonToetsenbord(aan) {
       scherm.classList.toggle("zonder-toetsenbord", !aan);
     },
+    naastToetsenbord(node) {
+      naast?.remove();
+      naast = node;
+      // De handen zijn weg en het toetsenbord is wat groter: toetsenbord en gevel
+      // staan samen in het midden (stijl.css, "Het toetsenbordhuis").
+      toetsenbord.element.parentElement?.classList.toggle("met-naast", node !== null);
+      if (node) toetsenbord.element.after(node);
+    },
     later(fn, ms) {
       timers.push(window.setTimeout(fn, ms));
     },
@@ -422,6 +432,7 @@ export function lesScherm(app: App, les: Les, wortel: HTMLElement, opties: LesOp
     ctx.toonHulp(null);
     toetsenbord.toonEnter(false);
     ctx.toonToetsenbord(true);
+    ctx.naastToetsenbord(null);
     podium.replaceChildren();
     (document.activeElement as HTMLElement | null)?.blur?.();
     // In een hoofdstuk: de stroken zijn gelezen zodra het kind bij de machine is of op het einde.
