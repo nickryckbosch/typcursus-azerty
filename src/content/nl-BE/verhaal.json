@@ -13,8 +13,7 @@
       "titel": "Onder het laken",
       "zin": "Op zolder staat iets onder een oud laken. De hond vond het eerst.",
       "omslag": "omslag-2-zolder",
-      "naLes": 5,
-      "naLesLater": 6,
+      "naLes": 6,
       "stroken": [
         {
           "prenten": [
@@ -105,8 +104,7 @@
       "titel": "Iets op de weg",
       "zin": "In de boomgaard staat een machine. Ze beweegt niet. Wat nu?",
       "omslag": "omslag-3-boomgaard",
-      "naLes": 5,
-      "naLesLater": 7,
+      "naLes": 7,
       "machine": "speurhond",
       "stroken": [
         {

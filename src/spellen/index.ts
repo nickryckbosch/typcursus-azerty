@@ -5,6 +5,7 @@
 import type { BlokFunctie } from "../blokken/context";
 import type { SpelBlok } from "../content/types";
 import { beek, voorlopigSpel } from "./beek";
+import { appels, laken, lichtjes, markt } from "./woordspel";
 
 export const SPELLEN: Record<string, BlokFunctie<SpelBlok>> = {
   beek,
@@ -13,7 +14,13 @@ export const SPELLEN: Record<string, BlokFunctie<SpelBlok>> = {
   overgooien: voorlopigSpel,
   dijk: voorlopigSpel,
   slee: voorlopigSpel,
-  egel: voorlopigSpel,
+  // les 5: de hond met de koperen stofbril (vroeger de egel; docs/beslissingen.md, 36)
+  hond: voorlopigSpel,
+  // Les 6 tot 9: elk spel heeft zijn eigen strook (woordspel.ts).
+  laken,
+  appels,
+  markt,
+  lichtjes,
 };
 
 /** Is dit spel nog voorlopig (met de strook van de beek)? */

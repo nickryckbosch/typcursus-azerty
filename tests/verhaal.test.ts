@@ -96,14 +96,35 @@ describe("de inhoud van het verhaal", () => {
     for (const h of VERHAAL.hoofdstukken) expect(h.zin?.trim(), `hoofdstuk ${h.id}`).toBeTruthy();
   });
 
-  it("hoofdstuk 2 en 3 gaan in de proef open na de laatste les die er is; later na les 6 en 7", () => {
-    const laatste = Math.max(...LESSEN.map((l) => l.id));
-    for (const [id, later] of [[2, 6], [3, 7]]) {
-      const h = hoofdstuk(id);
-      expect(h.naLesLater).toBe(later);
-      // Bestaat de les van naLesLater, dan moet naLes die les worden en mag naLesLater weg.
-      expect(LESSEN.some((l) => l.id === later), `les ${later} bestaat: zet naLes van hoofdstuk ${id} op ${later}`).toBe(false);
-      expect(h.naLes).toBe(laatste);
+  // Projectdocument 53 en docs/beslissingen.md, 36: sinds les 6 tot 9 bestaan,
+  // gaat elk hoofdstuk open na zijn echte les.
+  it("hoofdstuk 2 gaat open na les 6, hoofdstuk 3 na les 7, hoofdstuk 4 na les 9 en hoofdstuk 5 na les 13", () => {
+    expect([2, 3, 4, 5].map((id) => hoofdstuk(id).naLes)).toEqual([6, 7, 9, 13]);
+  });
+
+  // naLesLater is een geheugensteun voor een hoofdstuk dat in de proef vroeger
+  // opengaat omdat zijn les nog niet bestaat. Bestaat die les, dan moet naLes
+  // die les worden en gaat naLesLater weg.
+  it("naLesLater staat alleen bij een hoofdstuk waarvan de echte les nog niet bestaat", () => {
+    for (const h of VERHAAL.hoofdstukken) {
+      if (h.naLesLater === undefined) continue;
+      expect(LESSEN.some((l) => l.id === h.naLesLater), `les ${h.naLesLater} bestaat: zet naLes van hoofdstuk ${h.id} op ${h.naLesLater}`).toBe(false);
+      expect(h.naLes, `hoofdstuk ${h.id}`).toBeLessThan(h.naLesLater);
+      expect(LESSEN.some((l) => l.id === h.naLes), `hoofdstuk ${h.id}: naLes moet een les zijn die er is`).toBe(true);
+    }
+    // nu les 6 en 7 er zijn, heeft geen hoofdstuk het veld nog
+    expect(VERHAAL.hoofdstukken.filter((h) => h.naLesLater !== undefined).map((h) => h.id)).toEqual([]);
+  });
+
+  it("de machine van een hoofdstuk vraagt alleen letters tot en met de les waarna het opengaat", () => {
+    for (const h of VERHAAL.hoofdstukken.filter((x) => x.machine && LESSEN.some((l) => l.id === x.naLes))) {
+      const les = lesVan(h, LESSEN);
+      expect(les.id, `hoofdstuk ${h.id}`).toBe(h.naLes);
+      for (const niveau of [1, 2, 3] as const) {
+        for (const woord of woordenVoor(niveau, LESSEN, les.id, vastToeval(h.id))) {
+          for (const letter of woord) expect(les.geleerdeToetsen, `hoofdstuk ${h.id}: "${woord}"`).toContain(letter);
+        }
+      }
     }
   });
 
@@ -173,10 +194,25 @@ describe("welke hoofdstukken open zijn", () => {
     for (const h of VERHAAL.hoofdstukken) expect(staatVan(h, v), `hoofdstuk ${h.id}`).toBe("nieuw");
   });
 
-  it("zonder \"Alle lessen openzetten\": hoofdstuk 4 tot 7 blijven dicht tot hun les er is", () => {
+  it("zonder \"Alle lessen openzetten\": hoofdstuk 5 tot 7 blijven dicht tot hun les er is", () => {
     const v = nieuweVoortgang();
     for (const l of LESSEN) lesVoortgang(v, l.id).eindeBereikt = true;
-    expect(VERHAAL.hoofdstukken.map((h) => staatVan(h, v))).toEqual(["nieuw", "nieuw", "nieuw", "dicht", "dicht", "dicht", "dicht"]);
+    expect(VERHAAL.hoofdstukken.map((h) => staatVan(h, v))).toEqual(["nieuw", "nieuw", "nieuw", "nieuw", "dicht", "dicht", "dicht"]);
+  });
+
+  it("na les 5 is alleen hoofdstuk 1 open; hoofdstuk 2 komt na les 6, hoofdstuk 3 na les 7, hoofdstuk 4 na les 9", () => {
+    const v = nieuweVoortgang();
+    const open = () => VERHAAL.hoofdstukken.filter((h) => staatVan(h, v) !== "dicht").map((h) => h.id);
+    for (const id of [0, 1, 2, 3, 4, 5]) lesVoortgang(v, id).eindeBereikt = true;
+    expect(open()).toEqual([1]);
+    lesVoortgang(v, 6).eindeBereikt = true;
+    expect(open()).toEqual([1, 2]);
+    lesVoortgang(v, 7).eindeBereikt = true;
+    expect(open()).toEqual([1, 2, 3]);
+    lesVoortgang(v, 8).eindeBereikt = true;
+    expect(open()).toEqual([1, 2, 3]);
+    lesVoortgang(v, 9).eindeBereikt = true;
+    expect(open()).toEqual([1, 2, 3, 4]);
   });
 
   it("kiest het eerste nieuwe hoofdstuk, anders het laatste dat open is", () => {

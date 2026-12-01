@@ -1,0 +1,203 @@
+{
+  "id": 6,
+  "lescode": "egel",
+  "titel": "De pinken doen mee",
+  "begroeting": "Hoi! Vandaag doen je pinken mee: de q en de m.",
+  "nieuweToetsen": [
+    "q",
+    "m"
+  ],
+  "geleerdeToetsen": [
+    "f",
+    "j",
+    "d",
+    "k",
+    "e",
+    "i",
+    "s",
+    "l",
+    "g",
+    "h",
+    "q",
+    "m",
+    " "
+  ],
+  "tussenstop": true,
+  "doelen": [
+    "Ik typ q en m met mijn pinken.",
+    "Ik ken nu alle letters van de woonkamer.",
+    "Ik typ woorden zoals melk, helm en film."
+  ],
+  "klassikaal": {
+    "duurMinuten": 12,
+    "materiaal": "Nodig: de Chromebooks en het gewone bord (krijt of whiteboard). Handig als je het hebt, maar niet nodig: een digibord, de klasplaat, losse toetsenborden, een doek of handdoek per kind.",
+    "stappen": [
+      {
+        "titel": "Startzin en zinnendictee",
+        "duurMinuten": 2,
+        "leerkracht": "Startzin. Zeg daarna langzaam de zin \"hij is de held\". De kinderen typen hem op het oefenbord.",
+        "kinderen": "Nemen de houding aan en typen de zin, met een spatie tussen elk woord."
+      },
+      {
+        "titel": "De kleinste vinger",
+        "duurMinuten": 3,
+        "leerkracht": "\"Je pink is je kleinste vinger. Vandaag krijgt hij ook een toets.\" Laat de handen plat op de bank leggen en alleen de pinken optillen, vijf keer. Daarna op het toetsenbord: \"Naast de S woont de Q, naast de L woont de M. Daar wonen je paarse pinken. Nu heeft elke vinger een plek in de woonkamer.\" Laat q en m een paar keer drukken. \"De q gebruik je bijna nooit in een Nederlands woord. Toch moet je pink zijn plek kennen: van daar vertrekt hij later naar andere letters.\"",
+        "kinderen": "Tillen met platte handen alleen de pinken op. Daarna drukken ze q en m, terwijl de wijsvingers op de bultjes blijven liggen."
+      },
+      {
+        "titel": "Welke hand? (stil spel)",
+        "duurMinuten": 2,
+        "leerkracht": "Het stille handenspel, nu met alle twaalf letters. Zeg een letter; de kinderen steken de juiste hand op en wiebelen met de juiste vinger. Kies vooral q en m, en de buren s en l.",
+        "kinderen": "Antwoorden zonder te spreken met hand en vinger."
+      },
+      {
+        "titel": "Woordenjagers met de M",
+        "duurMinuten": 4,
+        "leerkracht": "\"Welke woorden kan je nu maken met de M erin?\" Schrijf voorstellen op het bord (bijvoorbeeld melk, helm, film, slim, lijm). Laat er telkens een typen. Vraag daarna: \"Vindt iemand een woord met de q?\" Dat lukt niet met deze letters, en dat is juist.",
+        "kinderen": "Bedenken woorden, controleren of alle letters al geleerd zijn, en typen ze."
+      },
+      {
+        "titel": "Wat gaan we doen?",
+        "duurMinuten": 1,
+        "leerkracht": "\"Op de zolder van het huis van Fien en Jef ligt iets onder een oud laken. Vandaag trek jij het laken weg.\"",
+        "kinderen": "Starten met het online deel."
+      }
+    ]
+  },
+  "online": [
+    {
+      "type": "intro",
+      "titel": "De pinken",
+      "duurMinuten": 1,
+      "tekst": "Nu doen je pinken mee. Zij zijn paars en typen de Q en de M. Dan heeft elke vinger een plek in de woonkamer. Vandaag typ je woorden met de m, zoals melk en film!"
+    },
+    {
+      "type": "zoek-toets",
+      "titel": "Zoek de Q en de M",
+      "duurMinuten": 1,
+      "toetsen": [
+        "q",
+        "m",
+        "s",
+        "l",
+        "f",
+        "j"
+      ],
+      "nadruk": [
+        "q",
+        "m"
+      ],
+      "aantal": 16,
+      "tekst": "Druk op de letter die je ziet."
+    },
+    {
+      "type": "reeks",
+      "titel": "Oefenregels 1",
+      "duurMinuten": 3,
+      "tekst": "Typ wat je ziet. Je wijsvingers blijven op de bultjes.",
+      "regels": [
+        "qq mm qm mq qm mq",
+        "qs ml qs ml qf mj",
+        "qsq mlm qsq mlm",
+        "mee mes mei melk"
+      ],
+      "tip": "Je pinken zijn klein. Tik rustig, de andere vingers blijven liggen."
+    },
+    {
+      "type": "spel",
+      "titel": "Wat ligt er onder het laken?",
+      "spel": "laken",
+      "doel": "Op de zolder van ons huis ligt iets onder een oud laken. De hond rook het eerst. Elke goede letter trekt het laken een stukje weg.",
+      "slot": "Het laken is weg. Een oude koffer! Wat zou erin zitten?",
+      "tekst": "Typ wat je ziet.",
+      "duurMinuten": 3,
+      "tekens": [],
+      "woorden": [
+        "melk",
+        "helm",
+        "film",
+        "hemel",
+        "lijm",
+        "mes",
+        "slim",
+        "mee",
+        "meel",
+        "mei",
+        "hemd",
+        "mild",
+        "smid",
+        "kiem",
+        "egel",
+        "geel"
+      ],
+      "beschrijving": "Het spel gebruikt het spelsjabloon. De strook toont de zolder van het huis van Fien en Jef: in het midden staat een draagkoffer onder een oud laken, de hond met de koperen stofbril zit ervoor, Fien en Jef staan links. Het kind typt drie regels van drie woorden. Een juiste toets: het laken ligt een stukje verder van de koffer, zonder overgang. Er komt niets bij; het laken wordt alleen kleiner. Een foute toets: de letter krijgt een stippelrand, en de juiste toets en de juiste vinger lichten op. Na de laatste toets ligt het laken als een hoopje op de vloer en staat de koffer er helemaal, dicht. Fien en Jef staan dan rechts van de koffer. De koffer gaat niet open: dat gebeurt in de strip (hoofdstuk 2). Geen tijd, geen punten."
+    },
+    {
+      "type": "reeks",
+      "titel": "Oefenregels 2",
+      "duurMinuten": 3,
+      "tekst": "Echte woorden met de M.",
+      "regels": [
+        "mee mes mei meel",
+        "melk helm film slim",
+        "lijm hemel meisje"
+      ],
+      "tip": "Voel je de bultjes nog? Daar liggen je wijsvingers."
+    },
+    {
+      "type": "eindoefening",
+      "titel": "Eindoefening",
+      "duurMinuten": 3,
+      "doelNauwkeurigheid": 0.9,
+      "tekst": "De eindoefening. Rustig en juist.",
+      "regels": [
+        "qm mq qsq mlm",
+        "melk helm film lijm",
+        "slim hemel meisje",
+        "mee meel geel egel"
+      ],
+      "regelsKort": [
+        "qm mq qsq mlm",
+        "melk helm film"
+      ],
+      "tip": "Je kent de hele woonkamer. Toon wat je kan!"
+    },
+    {
+      "type": "afsluiter",
+      "titel": "Goed gedaan",
+      "duurMinuten": 1,
+      "tekst": "Elke vinger heeft nu een plek in de woonkamer. Je kent al twaalf letters!"
+    }
+  ],
+  "groepjes": [
+    "qm",
+    "mq",
+    "qs",
+    "sq",
+    "ml",
+    "lm",
+    "qsq",
+    "mlm"
+  ],
+  "woorden": [
+    "film",
+    "helm",
+    "hemd",
+    "hemel",
+    "kiem",
+    "lijm",
+    "mee",
+    "meel",
+    "mei",
+    "meid",
+    "meisje",
+    "melk",
+    "mes",
+    "mijl",
+    "mild",
+    "slim",
+    "smid"
+  ],
+  "zinnen": [],
+  "tipLeerkracht": "Typische fout: het kind typt q en m met de ringvinger, omdat de pink zwak is en de hele hand opschuift. Je ziet het aan een ringvinger die niet meer op de s of de l ligt, en daarna gaan s en q of l en m door elkaar. Laat dan de oefening van de kleinste vinger herhalen en zeg dat de pink traag mag. Andere fout: kinderen die thuis een ander toetsenbord kennen, zoeken de m in de kelder of typen een a waar de q moet komen. Zeg: \"Op ons toetsenbord wonen de q en de m in de woonkamer.\" De q komt in geen enkel woord van deze les voor; ze wordt alleen in groepjes geoefend. Deze les heeft nog geen zinnen."
+}

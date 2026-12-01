@@ -1522,6 +1522,42 @@ button {
   fill: rgba(60, 90, 30, 0.28);
 }
 
+/* ---------- een strook met een veilige zone (src/spellen/strook-basis.ts) ----------
+   De stroken van les 6 tot 9. Het decor is 3 op 1, met alles wat telt in een
+   band in het midden (docs/stijlgids.md, deel 7). Daarom krimpt het kader hier
+   niet mee: de kaart en de strook blijven op een lager scherm even breed, de
+   strook wordt alleen lager, en boven en onder valt er decor weg. */
+.podium .blok.spelkaart.spel-veilig {
+  --tekening-b: var(--ruimte);
+}
+
+.spel-veilig .strook {
+  aspect-ratio: auto;
+  height: var(--strook-h);
+  max-height: none;
+}
+
+.strook-schaduw {
+  fill: rgba(27, 42, 74, 0.2);
+}
+
+/* waar nog een stuk komt: een kleine, dunne kring. Op een licht decor donker
+   en doorzichtig; op het decor van de avond (de lichtjes) wit. */
+.strook-plek-later {
+  fill: none;
+  stroke: rgba(27, 42, 74, 0.45);
+  stroke-width: 2.2;
+}
+
+.lichtjes-strook .strook-plek-later {
+  stroke: rgba(255, 255, 255, 0.9);
+}
+
+/* de krans rond een lichtje dat brandt: ze staat stil */
+.lichtjes-krans {
+  fill: rgba(255, 238, 153, 0.35);
+}
+
 /* ---------- oefenbord ---------- */
 
 /* De grote toets op het oefenbord volgt dezelfde regel als de grote letter in
