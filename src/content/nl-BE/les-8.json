@@ -1,0 +1,296 @@
+{
+  "id": 8,
+  "lescode": "maan",
+  "titel": "Twee buren op de zolder",
+  "begroeting": "Hoi! Vandaag gaat je linkerwijsvinger naar de zolder: naar de r en de t.",
+  "nieuweToetsen": [
+    "r",
+    "t"
+  ],
+  "geleerdeToetsen": [
+    "f",
+    "j",
+    "d",
+    "k",
+    "e",
+    "i",
+    "s",
+    "l",
+    "g",
+    "h",
+    "q",
+    "m",
+    "a",
+    "n",
+    "r",
+    "t",
+    " "
+  ],
+  "doelen": [
+    "Ik typ r en t met mijn linkerwijsvinger, en kom terug op het bultje.",
+    "Ik typ woorden zoals trein, taart en markt.",
+    "Ik typ zinnen met het en met."
+  ],
+  "klassikaal": {
+    "duurMinuten": 12,
+    "materiaal": "Nodig: de Chromebooks en het gewone bord (krijt of whiteboard). Handig als je het hebt, maar niet nodig: een digibord, de klasplaat, losse toetsenborden, een doek of handdoek per kind. Schrijf op het bord: de kat is in de tent.",
+    "stappen": [
+      {
+        "titel": "Startzin en zinnendictee",
+        "duurMinuten": 2,
+        "leerkracht": "Startzin. Zeg daarna langzaam de zin \"de haas is snel\". De kinderen typen hem op het oefenbord.",
+        "kinderen": "Nemen de houding aan en typen de zin, met een spatie tussen elk woord."
+      },
+      {
+        "titel": "Twee buren op de zolder",
+        "duurMinuten": 3,
+        "leerkracht": "\"Boven de F wonen twee buren op de zolder: de R en de T. Je linkerwijsvinger typt ze allebei. Naar de R gaat hij naar boven, een klein beetje naar links. Naar de T gaat hij naar boven, een klein beetje naar rechts. En telkens terug naar het bultje.\" Laat traag typen: \"f - r - f\", \"f - t - f\".",
+        "kinderen": "Typen f, r, f en f, t, f op de maat, en voelen bij het terugkomen het bultje. De andere vingers blijven liggen."
+      },
+      {
+        "titel": "Welke hand? (stil spel)",
+        "duurMinuten": 2,
+        "leerkracht": "Het stille handenspel met alle zestien letters. Zeg een letter; de kinderen steken de juiste hand op en wiebelen met de juiste vinger. Kies vooral r en t, en de g: die drie zijn van de linkerwijsvinger.",
+        "kinderen": "Antwoorden zonder te spreken met hand en vinger."
+      },
+      {
+        "titel": "Woordenjagers met de R en de T",
+        "duurMinuten": 4,
+        "leerkracht": "\"Met de R en de T kan je plots heel veel woorden typen.\" Schrijf voorstellen op het bord (bijvoorbeeld het, met, kat, ster, trein, taart). Laat er een paar typen, en daarna de zin op het bord: de kat is in de tent.",
+        "kinderen": "Bedenken woorden, controleren of alle letters al geleerd zijn, typen woorden en de zin."
+      },
+      {
+        "titel": "Wat gaan we doen?",
+        "duurMinuten": 1,
+        "leerkracht": "\"Vandaag is het markt op het dorpsplein. Elke goede letter legt fruit of groenten op de kraam.\"",
+        "kinderen": "Starten met het online deel."
+      }
+    ]
+  },
+  "online": [
+    {
+      "type": "intro",
+      "titel": "De R en de T",
+      "duurMinuten": 1,
+      "tekst": "Vandaag gaat je linkerwijsvinger naar de zolder. Boven de F wonen de R en de T. Na elke letter kom je terug op het bultje. Met de r en de t typ je heel veel nieuwe woorden!"
+    },
+    {
+      "type": "zoek-toets",
+      "titel": "Zoek de R en de T",
+      "duurMinuten": 2,
+      "toetsen": [
+        "r",
+        "t",
+        "f",
+        "g",
+        "a",
+        "n"
+      ],
+      "nadruk": [
+        "r",
+        "t"
+      ],
+      "begin": [
+        "f",
+        "r",
+        "f",
+        "r",
+        "f",
+        "r",
+        "f",
+        "t",
+        "f",
+        "t",
+        "f",
+        "t",
+        "f"
+      ],
+      "aantal": 24,
+      "tekst": "Druk op de letter die je ziet."
+    },
+    {
+      "type": "reeks",
+      "titel": "Oefenregels 1",
+      "duurMinuten": 3,
+      "tekst": "Naar de zolder en terug. Typ wat je ziet.",
+      "regels": [
+        "frf ftf frf ftf",
+        "fr ft rf tf fr ft",
+        "rt tr rtr trt rt tr",
+        "het met dat ster"
+      ],
+      "tip": "Je wijsvinger gaat naar de zolder en komt terug naar het bultje."
+    },
+    {
+      "type": "spel",
+      "titel": "Markt op het dorpsplein",
+      "spel": "markt",
+      "doel": "Het is markt op het dorpsplein. De kraam is nog leeg. Elke goede letter legt fruit of groenten op de kraam.",
+      "slot": "De kraam ligt vol. De markt kan beginnen!",
+      "tekst": "Typ wat je ziet.",
+      "duurMinuten": 3,
+      "tekens": [],
+      "woorden": [
+        "markt",
+        "stad",
+        "taart",
+        "ster",
+        "trein",
+        "kat",
+        "tent",
+        "fiets",
+        "stam",
+        "feest",
+        "kers",
+        "friet",
+        "thee",
+        "tak",
+        "gras",
+        "sla"
+      ],
+      "beschrijving": "Het spel gebruikt het spelsjabloon. De strook toont het dorpsplein op een marktdag: in het midden staat een lege kraam met drie planken, Fien, Jef en de hond staan links. Het kind typt drie regels van drie woorden. Een juiste toets: er ligt een stuk fruit of een groente bij op de kraam, en de plaats van het volgende stuk krijgt een donkere rand. Een foute toets: de letter krijgt een stippelrand, en de juiste toets en de juiste vinger lichten op. Na de laatste toets ligt de kraam vol en staan Fien, Jef en de hond rechts van de kraam. Geen tijd, geen punten."
+    },
+    {
+      "type": "reeks",
+      "titel": "Oefenregels 2",
+      "duurMinuten": 3,
+      "tekst": "Echte woorden met de R en de T, en een zin.",
+      "regels": [
+        "het met dat niet",
+        "kat tent ster stad",
+        "trein taart markt",
+        "de kat is in de tent"
+      ],
+      "tip": "Voel je het bultje? Daar komt je wijsvinger telkens terug."
+    },
+    {
+      "type": "eindoefening",
+      "titel": "Eindoefening",
+      "duurMinuten": 3,
+      "doelNauwkeurigheid": 0.9,
+      "tekst": "De eindoefening, met zinnen. Rustig en juist.",
+      "regels": [
+        "ster stad trein fiets",
+        "de kat is in de tent",
+        "het is feest in de stad",
+        "fien en jef eten taart"
+      ],
+      "regelsKort": [
+        "ster stad trein",
+        "de kat is in de tent"
+      ],
+      "tip": "Lees de zin eerst. Typ hem dan rustig."
+    },
+    {
+      "type": "afsluiter",
+      "titel": "Goed gedaan",
+      "duurMinuten": 1,
+      "tekst": "Je kent al zestien letters! Volgende keer gaat je rechterhand naar de zolder."
+    }
+  ],
+  "groepjes": [],
+  "woorden": [
+    "daar",
+    "dat",
+    "dit",
+    "draak",
+    "drie",
+    "drinken",
+    "eerlijk",
+    "eieren",
+    "eten",
+    "feest",
+    "fiets",
+    "fietsen",
+    "friet",
+    "garage",
+    "geit",
+    "giraf",
+    "gras",
+    "grijs",
+    "haar",
+    "hamster",
+    "hard",
+    "heet",
+    "herfst",
+    "hert",
+    "het",
+    "hier",
+    "iets",
+    "jaar",
+    "kaart",
+    "kamer",
+    "kast",
+    "kasteel",
+    "kat",
+    "kelder",
+    "kers",
+    "kikker",
+    "kinderen",
+    "krijt",
+    "lat",
+    "lente",
+    "leren",
+    "letter",
+    "letters",
+    "maar",
+    "markt",
+    "meer",
+    "meester",
+    "merel",
+    "met",
+    "mier",
+    "mist",
+    "naar",
+    "nat",
+    "niet",
+    "niets",
+    "raam",
+    "ree",
+    "regen",
+    "reiger",
+    "rekenen",
+    "ridder",
+    "rijden",
+    "rijst",
+    "staan",
+    "stad",
+    "stam",
+    "steen",
+    "ster",
+    "stil",
+    "straat",
+    "strand",
+    "taal",
+    "taart",
+    "tafel",
+    "tak",
+    "tante",
+    "tas",
+    "tekenen",
+    "tekst",
+    "tellen",
+    "tent",
+    "thee",
+    "tien",
+    "tijger",
+    "tikken",
+    "traag",
+    "tram",
+    "trein",
+    "trekker"
+  ],
+  "zinnen": [
+    "de kat is in de tent",
+    "het is feest in de stad",
+    "fien en jef eten taart",
+    "het is markt in de stad",
+    "de kikker is nat",
+    "de tijger is in het gras",
+    "mijn fiets is niet snel",
+    "de lente is daar",
+    "een giraf is niet klein",
+    "de kinderen eten friet"
+  ],
+  "tipLeerkracht": "Typische fout: de wijsvinger gaat naar de r of de t en komt niet terug op het bultje. Daarna typt het kind r waar het f bedoelt, of g waar het t bedoelt. Je ziet het aan een linkerwijsvinger die boven de woonkamer blijft hangen. Stuur bij met \"Voel je het bultje?\" en laat \"f - r - f\" en \"f - t - f\" traag herhalen. Andere fout: de t met de middelvinger, of de r met de middelvinger omdat de e daar vlak naast ligt. De linkerwijsvinger heeft nu vier letters (f, g, r, t): dat is veel, dus traag is hier goed. Woorden met r en t na elkaar (trein, straat, markt) zijn zwaar voor een vinger; laat ze rustig typen."
+}

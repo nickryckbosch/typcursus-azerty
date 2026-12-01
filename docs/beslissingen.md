@@ -1003,8 +1003,14 @@ Beslist door Nick (projectdocument 34 "Hoe gaan de lessen open?", de opdracht `d
 |---|---|---|
 | 2 | fjjf | alleen f en j zijn gekend; er bestaat nog geen woord |
 | 3 | kjdf | f, j, d en k gekend; nog geen woord |
-| 4 | dik | het eerste echte woord met e en i erbij |
+| 4 | kei | een echt woord met e en i erbij. Tot 1 december 2026 (15.05 uur) was dit "dik"; zie hieronder |
 | 5 | slee | uit les 4 |
+| 6 | egel | uit les 5 |
+| 7 | melk | uit les 6 |
+| 8 | maan | uit les 7 |
+| 9 | trein | uit les 8 |
+
+**"kei" in plaats van "dik" (projectdocument 53).** Een woord dat de leerkracht voor de hele klas zegt of op het bord schrijft, mag niet over iemand kunnen gaan. "dik" en "dikke" blijven woorden om te typen ("de eik is dik"), maar nooit over een persoon, en niet als het woord van een les. De regel voor elk woord om een les te openen: alleen letters die de klas kent voor de les begint, geen twijfelgeval uit de woordenbank (projectdocument 46) en geen woord over het lichaam. `tests/les6-9.test.ts` waakt daarover.
 
 Nick kan ze aanpassen; een test waakt erover dat elk woord typbaar blijft. De woorden staan ook op het leerkrachtscherm (Nick, 1 december: "Ze mogen op het leerkrachtscherm staan. We gaan dit leerkrachtscherm nadien toch nog aanpakken.") en komen op de fiche van elke les (dat doet de projectchat).
 
@@ -1073,7 +1079,7 @@ Het script is van Fable (projectdocument 50), op de keuzes van Nick in projectdo
 
 - **Zeven hoofdstukken** in `verhaal.json`: De torens in de verte, Onder het laken, Iets op de weg, Verder langs de zandweg, Voor de wegwijzer, Het kaartje, De brug. Vier machines, een per stukje van het lied: de speurhond (3), de lantaarn (4), de verkenner (5) en de ridder (7).
 - **Lege vakken met hun beschrijving.** Alleen hoofdstuk 1 en de eerste prent van hoofdstuk 3 hebben een prent. Elk ander vak toont wat er moet komen (klein, grijs, schuin), met het vertelkader en de ballonnen er al bij. Dat geldt nu ook voor een wek-vak zonder machineprent. In een les blijft een leeg vak leeg (projectdocument 07).
-- **Wanneer een hoofdstuk opengaat.** Hoofdstuk 2 hoort na les 6 en hoofdstuk 3 na les 7. Die lessen bestaan nog niet; in de proef gaan ze open na les 5 (projectdocument 40, P4). Het veld `naLesLater` onthoudt de echte les, en een test herinnert eraan zodra les 6 of 7 bestaat. Hoofdstuk 4 tot 7 (na les 9, 13, 14 en 16) zijn alleen te lezen met "Alle lessen openzetten".
+- **Wanneer een hoofdstuk opengaat.** Hoofdstuk 2 hoort na les 6 en hoofdstuk 3 na les 7. Die lessen bestaan nog niet; in de proef gaan ze open na les 5 (projectdocument 40, P4). Het veld `naLesLater` onthoudt de echte les, en een test herinnert eraan zodra les 6 of 7 bestaat. Hoofdstuk 4 tot 7 (na les 9, 13, 14 en 16) zijn alleen te lezen met "Alle lessen openzetten". **Bijgewerkt in punt 36:** les 6 tot 9 bestaan nu; hoofdstuk 2 gaat open na les 6, hoofdstuk 3 na les 7 en hoofdstuk 4 na les 9, en `naLesLater` is weg.
 
 **Drie dingen die de app nu op een prent kan zetten.**
 
@@ -1087,7 +1093,7 @@ Het script is van Fable (projectdocument 50), op de keuzes van Nick in projectdo
 
 **Niet gedaan.**
 
-- De echte hond: in hoofdstuk 2 en 3 hoort hij er al bij, maar in les 5 staat nog de egel, tot de tekenronde (beslist op 1 december). Wie de proef leest, ziet de hond dus zonder dat hij voorgesteld is.
+- De echte hond: in hoofdstuk 2 en 3 hoort hij er al bij, maar in les 5 staat nog de egel, tot de tekenronde (beslist op 1 december). Wie de proef leest, ziet de hond dus zonder dat hij voorgesteld is. **Vervangen in punt 36:** de hond komt nu al in les 5.
 - De openingszinnen per les, de verhaalkaartjes en de voorleesversies: later, met Opus (projectdocument 47).
 - Geluid: het lied klinkt nog niet.
 
@@ -1138,3 +1144,76 @@ Opdracht en redenering: projectdocument 52. Nick zag eerst een klikbare mock-up 
 **Wat ons van mening zou doen veranderen:** kijken kinderen in de klastest naar de prent in plaats van naar de letters, of typen ze trager of met meer fouten dan in de oefenregels ervoor, dan wordt de strook weer lager of soberder. Missen kinderen het huis ("waar is ons huis?"), dan nemen we decor 2 of vragen we een nieuw decor met het huis lager. Zien kinderen de stenen niet liggen of weten ze niet hoe ver ze zijn, dan worden de stenen groter of komt er een ander pad. Vinden ze vier keer dezelfde beek saai (les 2 tot 5), dan krijgen die spellen eerst hun eigen strook (punt 12t).
 
 **Tests:** tests/beek-strook.test.ts (de drie lagen, een steen per juiste toets, de volgende plek, het einde, het pad voor elk aantal stenen, de doelzin, de slotzin aan de rechterrand). De breedte van de kaart in een lager venster staat in de stijl en is nagekeken met schermafbeeldingen, niet met een test en tests/snel-typen.test.ts (geen toets verloren, de volgende plek over de grens van een regel, de spellen van les 2 tot 5).
+
+## 36. Les 6 tot 9, de hond in les 5, en "kei" voor les 4 (1 december 2026)
+
+Opdracht en redenering: projectdocument 53 (de tabel per les is beslist door Nick op 1 december 2026, 18.26 uur: "Je voorstellen zijn goed en de hond mag er in."). Gebouwd door Fable. Dit is de eerste van twee stappen; les 10 tot 13 volgen.
+
+**Wat.**
+
+| Les | Nieuw | Plek | Spel | Woord om te openen |
+|---|---|---|---|---|
+| 6 | q, m | de zolder van het huis | Wat ligt er onder het laken? | egel |
+| 7 | a, n | de boomgaard | Appels plukken | melk |
+| 8 | r, t | het dorpsplein met de markt | Markt op het dorpsplein | maan |
+| 9 | o, u | de zandweg | Lichtjes langs de zandweg | trein |
+
+- **Dezelfde opbouw en dezelfde bouwstenen als les 2 tot 5:** de klassikale start (met het oefenbord), de intro met de titelprent, zoek de toets, oefenregels, een spel, oefenregels, de eindoefening met de korte versie, het slot. Er is geen enkele uitzondering per les gebouwd.
+- **Zoek de toets** begint in les 7, 8 en 9 met een vaste reeks die de vinger laat terugkeren (q a q ..., j n j ...; f r f r f r f t f t f t f; l o l ..., j u j ...). Les 6 heeft er geen: de q en de m zijn de plek van de pinken, er verlaat geen vinger zijn plek (zoals in les 2 en 4, punt 12w). In les 8 is het een reeks van dertien: een vinger typt de twee letters, en twee keer na elkaar dezelfde kaart mag niet (12t).
+- **De woorden** komen uit de woordenbank (projectdocument 46), van de les en de vorige lessen. De bank, de verboden woorden en de twijfelgevallen staan in `tests/woordenbank.ts`; een test laat geen ander woord toe.
+- **Zinnen vanaf les 7**, klein, zonder hoofdletter en zonder punt. Les 6 heeft er geen (zo beslist in de tabel), al hebben les 4 en 5 er wel.
+- **De q** zit in geen enkel woord. Ze wordt geoefend in "Zoek de toets", in de oefenregels (groepjes zoals "qsq") en in de eindoefening. Les 6 heeft daarom weer een lijst `groepjes`: zo komt de q ook in "Extra" terug.
+- **Een eigen spel per les**, op het spelsjabloon, met een strook in drie lagen. Het typen is voor elk spel dezelfde code (`src/spellen/typspel.ts`, ook voor "Over de beek"); een spel is een strook, de woorden en een slotzin.
+- **De hond met de koperen stofbril komt al in les 5**, in plaats van de egel: de klassikale start, de naam van het spel ("De hond vindt de weg"), de doelzin en de slotzin. De intro van les 5 noemde de egel niet en is niet veranderd. "egel" blijft een woord om te typen. De strook van les 5 blijft voorlopig de beek (12t). Vanaf les 6 staat de hond in elke strook, voorlopig als eenvoudige vorm.
+- **Les 4 gaat open met "kei"** in plaats van "dik" (punt 32).
+- **Het verhaal:** hoofdstuk 2 gaat open na les 6, hoofdstuk 3 na les 7, hoofdstuk 4 na les 9 (hoofdstuk 5 na les 13 stond al goed). `naLesLater` is weg uit `verhaal.json`. De openingszinnen blijven leeg.
+- **De tussenstop** na les 6 en na les 9: er is een plek, en ze toont niets. In de lesdata staat `"tussenstop": true`; het startscherm vraagt aan `src/logica/tussenstop.ts` of er een rij moet komen, en krijgt nee.
+- **Een tweede tabblad op het startscherm:** "2 · Meer letters" met les 6 tot 9. Tien rijen passen niet op een Chromebook zonder scrollen (12b).
+
+**Het laken van les 6: er gaat iets weg.** Op de zolder staat een draagkoffer onder een oud laken; de hond zit ervoor. Bij elke juiste toets ligt het laken een even groot stapje verder: schuin naar rechts en naar beneden, afgesneden bij de vloer. Eerst komen het handvat en de linkerhoek van de koffer tevoorschijn, op het einde ligt het laken als een hoopje op de vloer en staat de koffer er helemaal. Er zijn geen plekken en geen teller: het laken zelf toont hoe ver het kind is.
+
+- **Geen beweging (K16).** Het laken verspringt, zonder overgang, zoals een steen die erbij komt. Er schuift niets.
+- **De koffer blijft dicht.** De tabel zegt "tot de typemachine in haar draagkoffer staat". Het spel is het moment voor de strip (hoofdstuk 2), waar Jef de koffer openklikt en zegt: "Een typemachine!" Toont het spel de typemachine al, dan is die prent haar verrassing kwijt. Daarom eindigt het spel op de dichte koffer, met "Het laken is weg. Een oude koffer! Wat zou erin zitten?". **Dit is een keuze van Fable, voor te leggen aan Nick.** De koffer open tonen is een andere vorm en een andere slotzin, geen ander spel.
+
+**De stroken hebben een veilige zone** (stijlgids, deel 7 en 11). Alle plaatsen staan in de punten van een decor van 3 op 1 (2172 x 724), de maat waarin we de decors vragen. In een lager venster wordt de strook lager en valt er boven en onder decor weg; de kaart blijft even breed. Het krimpende kader van punt 35 geldt alleen nog voor de beek. Zolang de prenten er niet zijn, is het decor een egaal vlak en zijn de stukken eenvoudige vormen, zonder beschrijving in het vlak.
+
+**Kleine keuzes bij het bouwen.**
+
+- **Twee woorden per regel, vijf regels, woorden van hoogstens vijf letters.** Drie woorden op een regel raken de tekstballon met de doelzin (dat stond al als nadeel in punt 35).
+- **Fien en Jef staan op het einde rechts**, voorbij de koffer, de mand, de kraam of de lichtjes. In het midden zou de slotzin over de knop Verder vallen.
+- **De slotzin staat in de lesdata** (`slot` in het spel-blok), zodat alle tekst van een les op een plaats staat.
+- **De titels van les 7, 8 en 9 zijn kort** ("Twee vingers op stap", "Twee buren op de zolder", "Rechts naar de zolder"): een lange titel wordt onder de titelprent afgekapt.
+- **Het slot van les 6 en les 9 belooft geen volgende les:** daar komt eerst een tussenstop.
+
+**Waarom nu, en niet na de klastest** (projectdocument 53; Nick: "Voor mij mag het bouwen zo al beginnen.").
+
+- Een les is gegevens in de app. Een reeks erbij of eraf is weinig werk.
+- Wat de klastest over alle lessen kan zeggen, zit in de bouwstenen, en die veranderen hier niet.
+- De klastest heeft nog geen datum en geen toestemming, en een vlotte klas haalt het einde van les 5 snel.
+- De volgorde van de letters ligt vast (projectdocument 08), en de woordenbank per les is klaar (46).
+
+**Waarom de hond nu al in les 5.** Nick koos ervoor. Zo ontmoet een kind in les 6 geen hond die nooit is voorgesteld. De prent van de strook van les 5 wordt toch nieuw gemaakt (projectdocument 52): de hond komt daar meteen als knipsel, zodat er geen egel getekend wordt die later weer weg moet. Dit vervangt de afspraak van 1 december dat de egel pas bij de tekenronde de hond wordt (punt 34).
+
+**Tegen.**
+
+- Blijkt in de klastest dat twee letters per les te snel gaat, dan verschuiven lessen, en daarmee de tussenstops, de machines van het verhaal en de fiches. Ook dan is een extra herhaling de eerste oplossing.
+- De q wordt alleen in groepjes zonder betekenis geoefend.
+- Les 6 heeft geen zinnen, na twee lessen met zinnen. In "Extra" bij les 6 komen de zinnen uit les 4 en 5.
+- "De zolder" betekent in het spel van les 6 de echte zolder van het huis, en in de andere lessen een rij van het toetsenbord. De teksten zeggen "de zolder van ons huis", en les 6 noemt de rij niet. Toch kan een kind het door elkaar halen.
+- De vormen in de stroken zijn placeholders: een kind dat ze nu ziet, ziet cirkels en een rechthoek, geen appels en geen kraam.
+- Vijf regels van twee korte woorden is ongeveer evenveel typen als in de beek, maar met meer regels: de regel wisselt vaker.
+
+**Steunt op:** eigen keuze (Nick), op een voorstel van de projectchat; de vorm van het laken is een voorstel van Fable, te bekijken in de klikbare versie. Dat er tijdens het typen niets beweegt en dat versiering die niet bij de taak hoort afleidt: onderzoek, zie stijlgids deel 1 (Rey 2012; Sundararajan en Adesope 2020), met dezelfde kanttekening: dat onderzoek gaat over leren uit tekst, niet over typen. Geen onderzoek naar de volgorde q m, a n, r t, o u: die komt uit de leerlijn (projectdocument 08).
+
+**Wat ons van mening zou doen veranderen.**
+
+- Kijken kinderen naar het laken in plaats van naar de letters, of wachten ze na elke toets om het te zien verspringen: dan verspringt het laken per woord in plaats van per toets, of worden de stapjes kleiner.
+- Begrijpen kinderen niet dat hun toets het laken wegtrekt, of zien ze de stapjes niet: dan worden de stapjes groter, of komt er toch iets bij (bijvoorbeeld een plooi per toets).
+- Vragen kinderen "waar is de typemachine?" of vinden ze de dichte koffer een teleurstelling: dan gaat de koffer open op het einde.
+- Halen veel kinderen geen 90% in les 6 tot 9, of duurt een les veel langer dan de vorige: dan gaat het te snel en komt er een herhaling bij.
+- Verwarren kinderen de zolder van het huis met de zolder van het toetsenbord: dan krijgt de plek van les 6 een andere naam in de teksten.
+- Vinden leerkrachten "geen zinnen in les 6" een stap terug: dan krijgt les 6 er drie of vier ("jef is slim" kan al).
+
+**Niet in deze stap.** De tussenstops zelf, les 10 tot 16, de fiches van les 6 tot 9, de prenten (decors, knipsels, de hond, de titelprenten), en de openingszinnen van het verhaal.
+
+**Tests:** tests/les6-9.test.ts (de lesdata, de woorden uit de woordenbank, de zinnen, geen verboden woorden of twijfelgevallen, het woord per les, de hond in les 5, de drie lagen en de veilige zone van elke strook, het laken stap voor stap, de vier spellen tot het einde zonder een toets te verliezen, de tussenstop die niets toont, extra oefenen en de oefenpagina), tests/verhaal.test.ts (na welke les een hoofdstuk opengaat), tests/lessen-openen.test.ts (de woorden). Het lagere venster is nagekeken met schermafbeeldingen op 1366 x 768 en 1366 x 650, niet met een test. Niet getest op een echte Chromebook.

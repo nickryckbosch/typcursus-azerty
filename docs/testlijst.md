@@ -1,8 +1,8 @@
-# Testlijst prototype (les 0 tot 5)
+# Testlijst prototype (les 0 tot 9)
 
 Test op een Chromebook in Chrome. Noteer bij elk punt: in orde, of wat er misliep.
 
-Duur: les 0 en les 1 samen ongeveer 30 minuten, met de punten over vormgeving, het startscherm en extra oefenen. Les 2 tot 5 duren online elk ongeveer 15 minuten. Wie niet alles op een dag doet: eerst les 0 en 1, daarna les 2 tot 5.
+Duur: les 0 en les 1 samen ongeveer 30 minuten, met de punten over vormgeving, het startscherm en extra oefenen. Les 2 tot 9 duren online elk ongeveer 15 minuten. Wie niet alles op een dag doet: eerst les 0 en 1, daarna les 2 tot 5, daarna les 6 tot 9.
 
 ## Voor je begint
 
@@ -26,7 +26,7 @@ Duur: les 0 en les 1 samen ongeveer 30 minuten, met de punten over vormgeving, h
 - [ ] Links staan Fien en Jef, stil en zwaaiend, met hun tekstballon er vlak boven (met een staartje naar de figuurtjes), ook op een groot scherm.
 - [ ] De kaart "Verder waar je was" toont les 0, met de knop "Start de les". Enter start de les meteen.
 - [ ] Op het eerste scherm van elke les staat op de knop "Tokkelen maar!". Op alle andere schermen staat "Verder" of "Start".
-- [ ] Onder "Alle lessen" staat geen tabblad (er is maar een deel). Les 0 heet "Start" en is "nu aan de beurt" (blauwe stip), les 1 tot 5 staan op slot ("Na Start", "Na les 1" ...). In de kaart bovenaan staat "Begin hier".
+- [ ] Onder "Alle lessen" staan twee tabbladen: "1 · Eerste letters" (Start tot les 5) en "2 · Meer letters" (les 6 tot 9, met een slotje zolang geen les ervan open is). Les 0 heet "Start" en is "nu aan de beurt" (blauwe stip), les 1 tot 5 staan op slot ("Na Start", "Na les 1" ...). In de kaart bovenaan staat "Begin hier".
 - [ ] Zet voorlezen aan met de kleine knop bovenaan. Hoor je een Vlaamse of Nederlandse stem in de les? Klinkt ze goed genoeg voor de klas?
 
 ## Schermtoetsenbord en handen
@@ -106,12 +106,12 @@ Start is herdacht na de klastest van 30 november (beslissingen, punt 31): eerst 
 
 Les 2 tot 5 staan open met al hun oefeningen. Alleen het spel is voorlopig: telkens de stapstenen van "Over de beek", met de letters of woorden van de les. Elk spel krijgt later een eigen strook. Zeg dat vooraf tegen wie test.
 
-Sinds 1 december 2026 gaat een les vanaf les 2 open met het woord van de leerkracht (beslissingen, punt 32). De woorden: **les 2: fjjf, les 3: kjdf, les 4: dik, les 5: slee**.
+Sinds 1 december 2026 gaat een les vanaf les 2 open met het woord van de leerkracht (beslissingen, punt 32). De woorden: **les 2: fjjf, les 3: kjdf, les 4: kei, les 5: slee, les 6: egel, les 7: melk, les 8: maan, les 9: trein**.
 
 Wil je een les bekijken zonder de vorige te doen: leerkrachtscherm (Ctrl + Shift + L), knop "Alle lessen openzetten". Zet het daarna terug met "Lessen weer normaal". Doe de volgorde zeker een keer gewoon, zonder die knop.
 
 - [ ] **Slot, stand woord (de standaard):** blijft les 2 dicht na 90% in les 1, met de knop "Typ het woord" op de kaart en in de lijst? Staat op het slotscherm van les 1 geen knop "Naar les 2", wel de regel "Voor les 2 krijg je een woord van je juf of meester."?
-- [ ] **Het woord typen:** de woorden zijn **les 2: fjjf, les 3: kjdf, les 4: dik, les 5: slee** (ze staan ook op het leerkrachtscherm). Typ eerst een verkeerd woord: staat er rustig "Dat is niet het woord. Kijk nog eens op het bord.", zonder rood en zonder schudden, en begint de volgende letter een nieuw woord? Typ het woord van een latere les: "Die les komt later."? Typ het juiste woord en Enter: "Juist! Les 2 is open." en de knop "Start de les"?
+- [ ] **Het woord typen:** de woorden zijn **les 2: fjjf, les 3: kjdf, les 4: kei, les 5: slee** (ze staan ook op het leerkrachtscherm). Typ eerst een verkeerd woord: staat er rustig "Dat is niet het woord. Kijk nog eens op het bord.", zonder rood en zonder schudden, en begint de volgende letter een nieuw woord? Typ het woord van een latere les: "Die les komt later."? Typ het juiste woord en Enter: "Juist! Les 2 is open." en de knop "Start de les"?
 - [ ] **Het woord typen, in de klas:** begrijpt een kind zonder uitleg wat het moet doen? Vindt het de letters (het schermtoetsenbord wijst niets aan)? Geven kinderen het woord aan elkaar door, en is dat een probleem?
 - [ ] **Zonder 90% verder:** haal in les 2 geen 90%, ga naar het startscherm en typ het woord van les 3. Toont de kaart "Verder waar je was" les 3, en blijft les 2 in de lijst open met een open stip en "Opnieuw"? Staat op het leerkrachtscherm bij les 2 "nog geen 90%"?
 - [ ] **Slot, stand 90%:** zet op het leerkrachtscherm "Bij 90% (het kind mag doorwerken)". Gaat de volgende les nu open na 90% op de eindoefening, zonder woord, met de knop "Naar les ..." op het slotscherm?
@@ -120,11 +120,34 @@ Wil je een les bekijken zonder de vorige te doen: leerkrachtscherm (Ctrl + Shift
 - [ ] **Intro:** lichten de twee nieuwe toetsen en de juiste vingers op? Les 2: d en k. Les 3: e en i (op de zolder). Les 4: s en l. Les 5: g en h. Zegt de laatste zin wat de les brengt?
 - [ ] **Zoek de toets:** komen de nieuwe letters vaak genoeg terug? Les 2 heeft 20 kaarten, les 4 heeft er 12; les 3 en 5 hebben er 24, met eerst een vaste reeks (zie "Terug naar je plek").
 - [ ] **Oefenregels:** alleen letters die al geleerd zijn? Vanaf les 3 echte woorden, vanaf les 4 ook zinnen (in kleine letters, zonder punt).
-- [ ] **Spel (voorlopig):** staat bovenaan "Over de beek", met de doelzin over de stapstenen, en niet de doelzin van het echte spel (bal, keien, slee, egel)? Typt het kind de letters of woorden van de les? Eindigen Fien en Jef bij hun huis?
+- [ ] **Spel (voorlopig):** staat bovenaan "Over de beek", met de doelzin over de stapstenen, en niet de doelzin van het echte spel (bal, keien, slee, de hond)? Typt het kind de letters of woorden van de les? Eindigen Fien en Jef bij hun huis?
 - [ ] **Eindoefening:** begint ze pas na Start? Krijg je met veel fouten geen ster en de knop "Probeer de eindoefening opnieuw", en na twee keer een kortere versie?
 - [ ] **Afsluiter:** sterren, de zin van Fien en Jef, en een knop naar de volgende les?
 - [ ] **Extra oefenen** bij les 2 tot 5: tonen de tien kaarten vooral de nieuwe letters van de les? Komen de regels vooral uit de les zelf, met af en toe iets uit een vroegere les?
 - [ ] **Met een kind:** hoe lang duurt elke les? Merkt het kind dat het spel telkens hetzelfde is? Wat zegt het daarover?
+
+## Les 6 tot 9 (nieuw, 1 december 2026)
+
+Zie `docs/beslissingen.md`, punt 36. De woorden: **les 6: egel, les 7: melk, les 8: maan, les 9: trein**. De prenten zijn er nog niet: elke strook is een egaal vlak met eenvoudige vormen, en de hond is een eenvoudige vorm. Zeg dat vooraf tegen wie test.
+
+- [ ] **Startscherm:** staan les 6 tot 9 in het tabblad "2 · Meer letters"? Opent het startscherm in dat tabblad zodra les 6 aan de beurt is? Past elke lijst zonder scrollen?
+- [ ] **Les 5, de hond:** zegt de klassikale start "Vandaag vinden Fien en Jef een verdwaalde hond in de tuin"? (Het spel van les 5 toont voorlopig nog "Over de beek".)
+- [ ] **Per les dezelfde stappen** als les 2 tot 5, met 7 balkjes? Lichten in de intro de twee nieuwe toetsen en de juiste vingers op (les 6: q en m, de pinken; les 7: a en n; les 8: r en t; les 9: o en u)? Staat de titel onder de titelprent volledig, zonder puntjes?
+- [ ] **Zoek de toets:** les 6 heeft 16 kaarten door elkaar. Les 7: eerst q a q a q a q en j n j n j n j. Les 8: eerst f r f r f r f t f t f t f (dertien kaarten, nooit twee keer f na elkaar). Les 9: eerst l o l o l o l en j u j u j u j. Staat bij de a "Dan terug naar de q.", bij de n, de r, de t en de u "Dan terug naar het bultje.", bij de o "Dan terug naar de l."?
+- [ ] **Les 7, de kelder:** is de n de eerste letter in de kelder? Begrijpt een kind "de kelder, de rij onder de bultjes" zonder uitleg?
+- [ ] **Oefenregels en eindoefening:** alleen letters die al geleerd zijn? Les 6 zonder zinnen, les 7 tot 9 met zinnen in kleine letters, zonder punt ("de haas is snel", "de kat is in de tent", "de uil is in de toren")?
+- [ ] **Les 6, het laken:** ligt het laken bij de start over de koffer, zodat je de koffer niet ziet? Verspringt het laken bij elke goede toets een stapje, schuin naar rechts en naar beneden, zonder te schuiven? Komt de koffer stuk voor stuk tevoorschijn? Gebeurt er niets met het laken bij een foute toets? Ligt het laken op het einde als een hoopje op de vloer, staat de koffer er helemaal (dicht), en staan Fien en Jef rechts met "Het laken is weg. Een oude koffer! Wat zou erin zitten?"?
+- [ ] **Les 6, met een kind:** begrijpt het kind zonder uitleg dat zijn toetsen het laken wegtrekken? Kijkt het naar de letters of naar het laken? Wacht het na een toets om het laken te zien verspringen? Wat zegt het op het einde: wil het weten wat er in de koffer zit, of is het teleurgesteld dat hij dicht blijft?
+- [ ] **Les 6, het woord zolder:** haalt een kind de zolder van het huis (het spel) en de zolder van het toetsenbord door elkaar?
+- [ ] **Les 7, appels plukken:** ligt er bij elke goede toets een appel bij in de mand, eerst de onderste rij? Heeft de plek van de volgende appel een donkere rand? Is de mand op het einde vol, met "De mand is vol. Dank je wel!"?
+- [ ] **Les 8, de markt:** ligt er bij elke goede toets een stuk bij op de kraam, eerst de onderste plank? Ligt de kraam op het einde vol, met "De kraam ligt vol. De markt kan beginnen!"?
+- [ ] **Les 9, de lichtjes:** brandt er bij elke goede toets een lichtje bij, van links naar rechts? Zie je de witte kringen van de lichtjes die nog komen goed op de donkere achtergrond? Branden ze op het einde allemaal, met "Alle lichtjes branden. Zo vinden we de weg!"?
+- [ ] **Elk spel:** staat de regel van twee woorden vrij van de tekstballon links? Staat de slotzin rechts boven Fien en Jef, vrij van de knop Verder? Telt elke toets als je snel typt, ook bij een nieuwe regel?
+- [ ] **Elk spel op een lager scherm (Chromebook met adresbalk en tabbladen):** blijft de kaart even breed als bij de oefenregels (anders dan bij "Over de beek")? Wordt alleen de strook lager? Staan Fien en Jef, de hond en alle stukken nog volledig in beeld?
+- [ ] **De tussenstop:** zie je na les 6 en na les 9 nergens iets van een tussenstop (geen rij, geen scherm)? Zegt het slot van les 6 en les 9 niets over een volgende les?
+- [ ] **Het verhaal (proef aan):** blijft hoofdstuk 2 dicht na les 5 ("na les 6")? Gaat het open na les 6, hoofdstuk 3 na les 7 en hoofdstuk 4 na les 9? Vraagt de speurhond alleen woorden met letters tot les 7?
+- [ ] **Extra en de oefenpagina:** staat "Extra" bij les 6 tot 9 zodra de les tot het einde gedaan is? Komen er bij les 6 ook groepjes met de q ("qsq", "qm")? Heeft de oefenpagina bij "Een les" een knop 6, 7, 8 en 9, en staan de nieuwe letters op de kaart "Alle letters door elkaar"?
+- [ ] **Duur:** hoe lang duurt elke les (gepland: ongeveer 15 minuten online)? Is twee letters per les haalbaar? Halen de kinderen 90%?
 
 ## Extra oefenen
 

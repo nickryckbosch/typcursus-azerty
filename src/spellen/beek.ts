@@ -19,9 +19,8 @@ import { t } from "../content";
 import type { BlokFunctie } from "../blokken/context";
 import type { SpelBlok } from "../content/types";
 import { beekStenen, woordRegels } from "../logica/reeksen";
-import { nieuweOefening, teltAlsTeken, typ, volgendTeken, type TypOefening } from "../logica/typen";
 import { BEEK_FIGUREN, beekStrook } from "./beek-strook";
-import { spelscherm } from "./sjabloon";
+import { typSpel } from "./typspel";
 
 const STENEN = 12;
 const RIJEN = 3;
@@ -31,89 +30,17 @@ const RIJEN = 3;
  * een steen. `regels` zijn de regels die het kind typt, in volgorde.
  */
 function stenenSpel(blok: SpelBlok, ctx: Parameters<BlokFunctie<SpelBlok>>[1], regels: string[], doel: string) {
-  const totaal = regels.reduce((som, r) => som + r.length, 0);
-  let rij = 0;
-  let gelegd = 0;
-  let oef: TypOefening = nieuweOefening("");
-  let klaar = false;
-  let hulpTimer: number | undefined;
-  /** de afgewerkte rijen: samen een poging voor de metingen per toets */
-  const gedaan: TypOefening[] = [];
-
-  // Een steen per teken: het pad is altijd even lang, ook met meer of minder tekens.
-  const strook = beekStrook(totaal);
-  const scherm = spelscherm(ctx, {
-    opdracht: blok.tekst ?? blok.titel,
+  return typSpel(blok, ctx, regels, {
     doel,
-    strook: strook.element,
+    slot: t("beek.klaar"),
     figuren: BEEK_FIGUREN,
     klasse: "spel-beek",
+    // Een steen per teken: het pad is altijd even lang, ook met meer of minder tekens.
+    strook(totaal) {
+      const strook = beekStrook(totaal);
+      return { element: strook.element, zet: strook.zetStenen, toonEinde: strook.toonThuis };
+    },
   });
-
-  /** Hulp altijd zichtbaar (standaard), of pas na een tijdje wachten (instelling). */
-  function toonOfWacht(): void {
-    clearTimeout(hulpTimer);
-    if (ctx.hulpAltijd) {
-      ctx.toonHulp(volgendTeken(oef));
-    } else {
-      ctx.toonHulp(null);
-      hulpTimer = window.setTimeout(() => ctx.toonHulp(volgendTeken(oef)), ctx.hulpNaMs);
-    }
-  }
-
-  function teken(): void {
-    scherm.toonRegel(oef);
-    strook.zetStenen(gelegd + oef.positie);
-  }
-
-  function nieuweRij(): void {
-    oef = nieuweOefening(regels[rij]);
-    teken();
-    toonOfWacht();
-  }
-
-  nieuweRij();
-
-  return {
-    opToets(e: KeyboardEvent) {
-      if (klaar) {
-        if (e.key === "Enter" && !e.repeat) ctx.volgende();
-        return;
-      }
-      if (!teltAlsTeken(e)) return;
-      const { juist, klaar: rijKlaar } = typ(oef, e.key, performance.now());
-      if (!juist) {
-        clearTimeout(hulpTimer);
-        scherm.toonFout();
-        ctx.toonFout(volgendTeken(oef), e.key);
-        return;
-      }
-      if (!rijKlaar) {
-        teken();
-        toonOfWacht();
-        return;
-      }
-
-      clearTimeout(hulpTimer);
-      ctx.toonHulp(null);
-      gedaan.push(oef);
-      gelegd += oef.doel.length;
-      rij++;
-      if (rij < regels.length) {
-        // Meteen een nieuwe rij: de volgende toets telt al voor de eerste steen.
-        nieuweRij();
-      } else {
-        // Het einde: alle stenen liggen er, Fien en Jef staan bij hun huis.
-        klaar = true;
-        ctx.bewaarPoging(gedaan);
-        strook.toonThuis();
-        scherm.toonSlot(t("beek.klaar"), () => klaar && ctx.volgende());
-      }
-    },
-    opruimen() {
-      clearTimeout(hulpTimer);
-    },
-  };
 }
 
 /** "Over de beek" (les 1): drie regels van 12 tekens, elk derde teken is een spatie. */

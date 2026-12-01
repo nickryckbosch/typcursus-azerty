@@ -1,6 +1,6 @@
 # Lessen 0 tot 5: data voor de app
 
-> **Let op: dit document is niet meer de bron.** De lesinhoud staat in `src/content/nl-BE/` (les-0.json tot les-5.json). Daar gebeuren de aanpassingen; dit document kan dus een verouderde kopie zijn. Zo zijn de spelbeschrijvingen (K16: geen beweging), de tips en begroetingen, en de opdrachten en doelzinnen (K26: "terug naar je plek" in plaats van "terug naar huis") alleen in de JSON-bestanden aangepast.
+> **Let op: dit document is niet meer de bron.** De lesinhoud staat in `src/content/nl-BE/` (les-0.json tot les-9.json; les 6 tot 9 staan alleen daar). Daar gebeuren de aanpassingen; dit document kan dus een verouderde kopie zijn. Zo zijn de spelbeschrijvingen (K16: geen beweging), de tips en begroetingen, en de opdrachten en doelzinnen (K26: "terug naar je plek" in plaats van "terug naar huis") alleen in de JSON-bestanden aangepast.
 
 De inhoud van les 0 tot 5 in JSON, om in te lezen door de prototypechat. Voor leerkrachten staat dezelfde inhoud leesbaar in document 10 (in het claude.ai-project). Dit document is gemaakt met een script vanuit dezelfde bron als document 10, dus beide zijn gelijk.
 
@@ -12,15 +12,17 @@ Het formaat volgt het voorbeeld uit de opdracht. Deze velden zijn **erbij gekome
 
 | Veld | Waar | Betekenis |
 |---|---|---|
-| `lescode` | les 2 tot 5 | het woord van de leerkracht dat de les opent in de stand "woord" (beslissingen 32): fjjf, kjdf, dik, slee. Alleen letters van de lessen ervoor. Staat alleen in de JSON-bestanden |
+| `lescode` | les 2 tot 9 | het woord van de leerkracht dat de les opent in de stand "woord" (beslissingen 32 en 36): fjjf, kjdf, kei, slee, egel, melk, maan, trein. Alleen letters van de lessen ervoor. Staat alleen in de JSON-bestanden |
+| `tussenstop` | les 6 en 9 | na deze les komt een tussenstop (projectdocument 53). Nog niet gebouwd: de app toont er niets voor (`src/logica/tussenstop.ts`) |
+| `spel.slot` | spel vanaf les 5 | de slotzin: wat Fien en Jef in hun tekstballon zeggen als het spel klaar is |
 | `strip.prenten[].noten` | les 0 | de drie noten in de wind (beslissingen 34): waar de app ze in de prent tekent, in procent (`x`, `y`, `breedte`) |
 | `klassikaal.materiaal` | elke les | wat de leerkracht nodig heeft |
 | `klassikaal.stappen[].optioneel` | les 1 | stap die alleen nodig is als les 1 een aparte sessie is; telt niet mee in de duur |
 | `online[].titel`, `online[].duurMinuten` | elk blok | naam en duur van het blok |
 | `online[].tekst` | intro, zoek-toets, reeks, eindoefening, afsluiter | opdracht die voorgelezen wordt |
 | `zoek-toets.nadruk` | zoek-toets | toetsen die het vaakst moeten komen (ongeveer twee derde) |
-| `zoek-toets.begin` | zoek-toets in les 1, 3 en 5 | de eerste kaarten liggen vast (les 1: f, j, spatie) |
-| `spel.woorden` | spel in les 3 tot 5 | woorden die in het spel verschijnen |
+| `zoek-toets.begin` | zoek-toets in les 1, 3, 5, 7, 8 en 9 | de eerste kaarten liggen vast (les 1: f, j, spatie). Les 2, 4 en 6 hebben er geen: daar verlaat geen vinger zijn plek |
+| `spel.woorden` | spel vanaf les 3 | woorden die in het spel verschijnen. Vanaf les 6: hoogstens vijf letters, uit de woordenbank (projectdocument 46; `tests/woordenbank.ts`) |
 | `spel.doel` | elk spel | de doelzin (K26): waar werk je naartoe, en wat doet een goede toets; staat in de tekstballon. Alleen in de JSON-bestanden ingevuld |
 | `eindoefening.regelsKort` | les 1 tot 5 | kortere versie na twee mislukte pogingen |
 | type `houding` | les 0 | Goed zitten: `tekst` (opdracht), `zegt` (tekstballon), `kaartjes[]` met `titel`, `tekst` en `prent` (de naam van een latere prent). Er wordt niets nagekeken |

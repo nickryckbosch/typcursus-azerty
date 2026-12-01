@@ -56,7 +56,7 @@
       {
         "titel": "Wat gaan we doen?",
         "duurMinuten": 1,
-        "leerkracht": "\"Vandaag help je een egel de weg naar huis vinden.\"",
+        "leerkracht": "\"Vandaag vinden Fien en Jef een verdwaalde hond in de tuin. Jij helpt hem de weg naar hun huis vinden.\"",
         "kinderen": "Starten met het online deel."
       }
     ]
@@ -118,9 +118,10 @@
     },
     {
       "type": "spel",
-      "titel": "De egel gaat naar huis",
-      "spel": "egel",
-      "doel": "De egel zoekt zijn huisje in de tuin. Elk goed woord legt een tegel op zijn pad. Bij twaalf tegels is hij thuis.",
+      "titel": "De hond vindt de weg",
+      "spel": "hond",
+      "doel": "In de tuin loopt een verdwaalde hond met een koperen stofbril. Elk goed woord zet een pootafdruk op het pad naar ons huis. Bij twaalf pootafdrukken is hij veilig bij ons.",
+      "slot": "Welkom bij ons, hond! Hier ben je veilig.",
       "tekst": "Typ het woord dat je ziet.",
       "duurMinuten": 3,
       "tekens": [],
@@ -140,7 +141,7 @@
         "lig",
         "geef"
       ],
-      "beschrijving": "Bovenaan staat een vaste prent: Fien en Jef bij een egel in de tuin, met zijn huisje onder de heg. De prent verandert niet tijdens het spel. Onder de prent ligt een pad van 12 tegels. Op de tegel die aan de beurt is, staat een woord; die tegel is groter en heeft een blauwe rand. Het kind typt het woord, letter per letter; de getypte letters worden grijs. Is het woord af, dan wordt de tegel grijs met een vinkje en is de volgende aan de beurt. Een foute letter: er beweegt niets, alleen de juiste toets en de juiste vinger lichten op. Woorden willekeurig uit de lijst, elk woord hoogstens twee keer. Fien en Jef staan stil; pas na 12 tegels steken ze hun duim op en zeggen ze: \"Slaapwel, egel!\" Geen tijd, geen punten."
+      "beschrijving": "Bovenaan staat een vaste prent: Fien en Jef in de tuin bij een verdwaalde hond met een koperen stofbril, met hun huis achter de heg. De prent verandert niet tijdens het spel. Onder de prent ligt een pad van 12 plaatsen voor een pootafdruk. Op de plaats die aan de beurt is, staat een woord; die plaats is groter en heeft een donkere rand. Het kind typt het woord, letter per letter; de getypte letters worden grijs. Is het woord af, dan staat er een pootafdruk en is de volgende plaats aan de beurt. Een foute letter: er beweegt niets, alleen de juiste toets en de juiste vinger lichten op. Woorden willekeurig uit de lijst, elk woord hoogstens twee keer. Fien en Jef staan stil; pas na 12 pootafdrukken staat de hond bij hun huis en zeggen ze: \"Welkom bij ons, hond! Hier ben je veilig.\" Geen tijd, geen punten. (Voorlopig toont dit spel nog de strook van \"Over de beek\".)"
     },
     {
       "type": "reeks",

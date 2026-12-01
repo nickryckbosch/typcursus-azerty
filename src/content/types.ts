@@ -146,6 +146,12 @@ export interface SpelBlok extends BlokBasis {
    * Staat het hele spel in de tekstballon van Fien en Jef.
    */
   doel: string;
+  /**
+   * De slotzin: wat Fien en Jef zeggen als het spel klaar is, in hun tekstballon
+   * (K26: wat de tekst belooft, zie je gebeuren). Vanaf les 5 staat hij in de
+   * lesdata; "Over de beek" heeft zijn slotzin in teksten.json.
+   */
+  slot?: string;
   tekens: string[];
   woorden?: string[];
   beschrijving?: string;
@@ -317,6 +323,12 @@ export interface Les {
   openingszin?: string;
   nieuweToetsen: string[];
   geleerdeToetsen: string[];
+  /**
+   * Na deze les komt een tussenstop (projectdocument 53: na les 6, 9 en 13).
+   * De tussenstop zelf is nog niet gebouwd: de app toont er niets voor. Het veld
+   * houdt de plek vrij (logica/tussenstop.ts).
+   */
+  tussenstop?: boolean;
   doelen: string[];
   klassikaal: { duurMinuten: number; materiaal: string; stappen: KlassikaleStap[] };
   online: Blok[];
@@ -368,10 +380,12 @@ export interface Hoofdstuk {
   /** het hoofdstuk gaat open als deze les tot het einde gedaan is */
   naLes: number;
   /**
-   * De les waarna het hoofdstuk later opengaat, als die les er is (projectdocument
-   * 50: hoofdstuk 2 na les 6, hoofdstuk 3 na les 7). In de proef staat `naLes`
-   * dan op de laatste les die al bestaat (projectdocument 40, P4). De app
-   * gebruikt dit veld niet: het is een geheugensteun voor wie les 6 en 7 bouwt.
+   * De les waarna het hoofdstuk later opengaat, als die les nog niet bestaat.
+   * In de proef staat `naLes` dan op de laatste les die al bestaat
+   * (projectdocument 40, P4). De app gebruikt dit veld niet: het is een
+   * geheugensteun, en een test faalt zodra de les er is. Sinds les 6 tot 9
+   * bestaan, heeft geen hoofdstuk het nog nodig (hoofdstuk 2 na les 6,
+   * hoofdstuk 3 na les 7; docs/beslissingen.md, 36).
    */
   naLesLater?: number;
   /** de stroken zijn de strip-blokken van deze les (hoofdstuk 1 is de strook van les 0) */

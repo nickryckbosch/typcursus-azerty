@@ -12,6 +12,7 @@ import { heeftExtraOefenen } from "../logica/extraoefenen";
 import { oefenLessen } from "../logica/oefenen";
 import { kleurVanVinger, toetsVoorTeken } from "../logica/indeling";
 import { staatVan } from "../logica/verhaal";
+import { toontTussenstop } from "../logica/tussenstop";
 import { isExtraOpen, isLesOpen, legeLesVoortgang, lesAanDeBeurt, lesVoorLescode } from "../logica/voortgang";
 import { el, svg } from "../weergave/dom";
 import { samen, slotje, sterIcoon, vinkje } from "../weergave/figuren";
@@ -175,6 +176,16 @@ export function startScherm(app: App, wortel: HTMLElement): Scherm {
     );
   }
 
+  /**
+   * De plek voor de tussenstop na een les (projectdocument 53: na les 6, 9 en
+   * 13). De tussenstop is nog niet gebouwd: er komt geen rij, dus het kind ziet
+   * niets. Later tekent deze functie de rij tussen de twee lessen.
+   */
+  function tussenstopRij(les: Les): HTMLElement | null {
+    if (!toontTussenstop(les)) return null;
+    return el("li", { class: "les-rij tussenstop", "data-na-les": les.id });
+  }
+
   // ---------- tabbladen per deel ----------
 
   const lessenVan = (deel: Deel): Les[] => deel.lessen.map((id) => app.lessen.find((l) => l.id === id)).filter((l): l is Les => l !== undefined);
@@ -185,7 +196,8 @@ export function startScherm(app: App, wortel: HTMLElement): Scherm {
   const lijst = el("ul", { class: "les-rijen" });
   const tabs = el("div", { class: "tabs", role: "tablist", "aria-label": t("start.delen") });
   function kiesDeel(deel: Deel): void {
-    lijst.replaceChildren(...lessenVan(deel).map(lesRij));
+    // Na een les met een tussenstop is er een plek voor een rij; ze toont nog niets (logica/tussenstop.ts).
+    lijst.replaceChildren(...lessenVan(deel).flatMap((les) => [lesRij(les), tussenstopRij(les)].filter((rij): rij is HTMLElement => rij !== null)));
     for (const knop of tabs.children) {
       const gekozen = knop.getAttribute("data-deel") === String(deel.nummer);
       knop.setAttribute("aria-selected", String(gekozen));

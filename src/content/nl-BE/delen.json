@@ -3,5 +3,10 @@
     "nummer": 1,
     "titel": "Eerste letters",
     "lessen": [0, 1, 2, 3, 4, 5]
+  },
+  {
+    "nummer": 2,
+    "titel": "Meer letters",
+    "lessen": [6, 7, 8, 9]
   }
 ]

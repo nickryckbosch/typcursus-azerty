@@ -131,7 +131,7 @@ describe("de twee standen", () => {
     expect(lesVoorLescode(v, VOLGORDE)).toBe(3);
     registreerEindoefening(v, 2, 0.99, 5);
     expect(open(v)).toEqual([0, 1, 2]);
-    for (const id of [3, 4, 5]) openMetLescode(v, id);
+    for (const id of VOLGORDE.filter((x) => x >= 3)) openMetLescode(v, id);
     expect(open(v)).toEqual(VOLGORDE);
     expect(lesVoorLescode(v, VOLGORDE)).toBeNull();
   });
@@ -217,18 +217,19 @@ describe("de kaart \"Verder waar je was\" (de les aan de beurt)", () => {
   });
 
   it("stand woord: alles gedaan en gehaald: geen les meer aan de beurt", () => {
-    const v = gehaaldTot(5);
+    const v = gehaaldTot(Math.max(...VOLGORDE));
     for (const id of VOLGORDE) markeerEindeBereikt(v, id);
     expect(lesAanDeBeurt(v, VOLGORDE)).toBeNull();
   });
 });
 
 describe("de lescodes in de lesdata", () => {
-  it("Start en les 1 hebben geen lescode; les 2 tot 5 wel, allemaal verschillend", () => {
+  // Les 4: "kei" in plaats van "dik" (projectdocument 53); les 6 tot 9: docs/beslissingen.md, 36.
+  it("Start en les 1 hebben geen lescode; les 2 tot 9 wel, allemaal verschillend", () => {
     expect(les(0).lescode).toBeUndefined();
     expect(les(1).lescode).toBeUndefined();
     const codes = LESSEN.filter((l) => l.id >= 2).map((l) => l.lescode);
-    expect(codes).toEqual(["fjjf", "kjdf", "dik", "slee"]);
+    expect(codes).toEqual(["fjjf", "kjdf", "kei", "slee", "egel", "melk", "maan", "trein"]);
     expect(new Set(codes).size).toBe(codes.length);
   });
 
@@ -461,7 +462,7 @@ describe("het scherm om het woord te typen", () => {
 
   it("het woord van een latere les opent niets: \"Die les komt later.\"", () => {
     const { app, typ, druk, melding } = start();
-    typ("dik"); // het woord van les 4
+    typ("kei"); // het woord van les 4
     druk("Enter");
     expect(melding()).toBe("Die les komt later.");
     expect(open(app.voortgang)).toEqual([0, 1]);
@@ -617,7 +618,7 @@ describe("het leerkrachtscherm", () => {
   it("de woorden van de lessen staan erbij (Nick, 1 december: ze mogen op het leerkrachtscherm staan)", () => {
     const w = wortel();
     leerkrachtScherm(maakApp(nieuweVoortgang()) as never, w);
-    expect(w.querySelector(".lessen-openen")!.textContent).toContain("De woorden: les 2: fjjf, les 3: kjdf, les 4: dik, les 5: slee.");
+    expect(w.querySelector(".lessen-openen")!.textContent).toContain("De woorden: les 2: fjjf, les 3: kjdf, les 4: kei, les 5: slee, les 6: egel, les 7: melk, les 8: maan, les 9: trein.");
   });
 
   it("\"nog geen 90%\" bij de les waar het kind zonder 90% verder ging, en alleen daar", () => {
