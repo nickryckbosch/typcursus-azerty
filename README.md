@@ -1,21 +1,28 @@
 # Typcursus AZERTY
 
-Gratis typcursus op **Belgisch AZERTY** voor kinderen vanaf het vierde leerjaar (9 a 10 jaar). Kinderen leren blind typen met tien vingers, samen met Fien (die op de F woont) en Jef (die op de J woont).
+Typcursus op **Belgisch AZERTY** voor kinderen vanaf het vierde leerjaar (9 a 10 jaar), gratis voor leerlingen. Kinderen leren blind typen met tien vingers, samen met Fien (die op de F woont) en Jef (die op de J woont).
 
 - Werkt in de browser, ook op Chromebooks. Niets installeren, geen account.
 - Geen tracking, geen cookies, geen reclame, geen CDN's. De lettertypes zitten in de cursus zelf. De voortgang blijft op het toestel zelf.
 - Elke les heeft een klassikaal deel voor de leerkracht en een online deel voor het kind.
 
-**Stand van zaken:** prototype. Les 0 (kennismaking) en les 1 (f en j) zijn klaar om te testen, met extra oefenen bij les 1. Les 2 tot 5 staan al in de lesinhoud en volgen na de eerste klastest.
+**Stand van zaken:** prototype, in de testfase. Start (les 0) en les 1 tot 5 (f j, d k, e i, s l, g h) staan in de app. Start wordt na de Chromebooktest van 30 november herwerkt. Verder zijn er:
+
+- het tabblad **Oefenen**: per les alle geleerde letters door elkaar, en bij elke les de knop **Extra** met de oefeningen van die les;
+- een **proef van de verhaalmodus** (de strip lezen en een machine wakker typen), achter een schakelaar op het leerkrachtscherm die standaard uit staat;
+- vanaf les 2 een titelprent bij het begin van de les.
+
+Accounts en een leerkrachtoverzicht voor de hele klas komen later.
 
 ## Voor leerkrachten
 
-- Open de cursus op de Chromebook en begin bij les 0. Les 0 en les 1 doe je in dezelfde eerste sessie.
+- Open de cursus op de Chromebook en begin bij **Start** (les 0). Start en les 1 doe je in dezelfde eerste sessie.
 - Het klassikale deel van elke les (wat jij zegt en doet, wat de kinderen doen) staat in de app zelf. Druk op **Ctrl + Shift + L** om het leerkrachtscherm te openen. Daar vind je ook:
   - of het toestel op Belgisch AZERTY staat, en hoe je dat aanpast;
   - de voortgang per les, en per toets het aantal fouten, de toets die het kind het vaakst verkeerd typt (met spiegelfout of buurfout), de tijd en de lange pauzes. Het kind ziet die cijfers nooit;
   - de instelling voor de hulp op het schermtoetsenbord (standaard altijd zichtbaar);
   - een knop om alle lessen open te zetten (om te testen);
+  - de schakelaar voor de proef van het verhaal;
   - een knop om de voortgang te wissen (bijvoorbeeld als een ander kind de Chromebook krijgt).
 - Met **Esc** ga je altijd terug naar het begin.
 - Het oefenbord (kleine knop bovenaan het startscherm) gebruik je tijdens het klassikale deel: het toont alleen de toets die je drukt, groot en in de kleur van de vinger.
@@ -49,12 +56,12 @@ Andere commando's:
 ```
 docs/                  ontwerp, beslissingen, stijlgids, testlijst
 src/
-  content/nl-BE/       ALLE tekst: les-0.json ... les-5.json, delen.json en teksten.json
+  content/nl-BE/       ALLE tekst: les-0.json ... les-5.json, delen.json, teksten.json en verhaal.json
   lettertypes/         Andika en Nunito (met hun licenties)
   beelden/             de prenten van Fien en Jef en de beekprent
   logica/              de typ-logica, zonder scherm (met tests)
   weergave/            schermtoetsenbord, handen, Fien en Jef, voorlezen
-  schermen/            startscherm, les, oefenbord, leerkracht
+  schermen/            startscherm, les, oefenen, verhaal, oefenbord, leerkracht
   blokken/             de stappen van een les (intro, oefenregels, eindoefening, ...)
   spellen/             de spelletjes
 tests/                 de tests
@@ -74,7 +81,7 @@ Werkafspraken voor wie met toestemming aan de cursus werkt:
 
 ## Prenten
 
-Fien en Jef komen uit twaalf losse prenten in `docs/beelden/figuren/` (gemaakt met ChatGPT, vrij te gebruiken in dit project). De prenten in `src/beelden/` worden daaruit gemaakt met `scripts/maak-figuren.py` (Python 3 met Pillow). Het logo en het icoon van Fien en Jef staan in `docs/beelden/logo/` (de beelden van het vroegere logo Tokkelaar staan er nog bij, als geschiedenis). De prenten "duim omhoog" en de beekprent (`beek.webp`) zijn door Nick aangeleverd en verkleind. Fien en Jef staan altijd stil: zie [docs/stijlgids.md](docs/stijlgids.md).
+De prenten zijn gemaakt met ChatGPT. Sinds 30 november komen Fien en Jef uit twee houdingenbladen in `docs/beelden/houdingen/`. `scripts/knip-houdingen.py` knipt daar twaalf losse figuren uit (`docs/beelden/figuren/`), en `scripts/maak-figuren.py` maakt daarvan de prenten in `src/beelden/` (Python 3 met Pillow). De prenten van Fien en Jef samen (zwaaien, wijzen, trots) staan in `docs/beelden/samen/`. De strip, de omslagen van het verhaal en de machines staan in `src/beelden/strip/`, `src/beelden/verhaal/` en `src/beelden/machines/`. De meeste prenten zijn voorlopig: de definitieve tekeningen komen na de klastest. Het logo en het icoon van Fien en Jef staan in `docs/beelden/logo/` (de beelden van het vroegere logo Tokkelaar staan er nog bij, als geschiedenis). Fien en Jef staan altijd stil: zie [docs/stijlgids.md](docs/stijlgids.md).
 
 ## Lettertypes
 
