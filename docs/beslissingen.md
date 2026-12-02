@@ -1423,3 +1423,18 @@ Opdracht van Nick (2 december 2026), na punt 40: de twee spellen die niet met he
 - Vergeten kinderen de spatie na een woord en begrijpen ze niet waarom de slee blijft staan: dan gaat de slee al verder bij de laatste letter.
 
 **Tests:** tests/overgooien-en-slee.test.ts (de regels van Overgooien, de bal aan de juiste kant bij elke toets, de teller, de slee per woord, de baan en de veilige zone, beide spellen tot het einde zonder een toets te verliezen), tests/spelstroken.test.ts (elk spel van les 1 tot 12 heeft zijn eigen strook). Nagekeken met schermafbeeldingen op 1366 x 768 en 1366 x 620.
+
+## 42. De oefenpagina op een laag venster, en met dertien lessen (2 december 2026)
+
+Fout gemeld door Nick (2 december 2026, met een schermafbeelding): op de oefenpagina staken de kaarten "Een les" en "Alle letters door elkaar" onder de balk met "Wat typ je?" uit, en "Losse toetsen" en "5 min" stonden op twee regels. Zijn venster was ongeveer 1180 x 490 punten (een schermgrootte van 150%).
+
+- **De oorzaak:** de rij kaarten mocht lager worden dan wat erin staat (`.kies-raster` kon krimpen), en de knoppen in de balk mochten hun tekst afbreken. Op 1366 x 768 gebeurde het niet.
+- **Een tweede fout, gevonden bij het nakijken:** met dertien lessen stonden de lesnummers op drie rijen, elk met een lege rij erboven voor de letters van de gekozen les. Dan paste de pagina ook op 1366 x 768 niet meer.
+- **Wat veranderde** (alleen `src/stijl.css`):
+  - de rij kaarten is nooit lager dan haar inhoud;
+  - de knoppen in de balk houden hun tekst op een regel, en zijn op een smal venster wat smaller;
+  - de letters van de gekozen les staan op een vaste plek, rechts boven in de kaart "Een les", in plaats van boven elk lesnummer;
+  - "Een les" en "Alle letters door elkaar" zijn iets breder dan "Mijn moeilijke letters";
+  - op een venster lager dan 600 punten vallen het opschrift "Fien en Jef kiezen voor jou" en de zinnen in de kaarten weg; lager dan 540 punten ook "Of kies zelf", en de letters en lesnummers worden wat kleiner.
+- **Nagekeken** met schermafbeeldingen, met vijf en met dertien lessen open, op 1366 x 768, 1366 x 620, 1180 x 560, 1177 x 490 en 1024 x 600: de balk staat overal volledig in beeld en geen kaart steekt uit. Niet met een test: het is indeling.
+- **Niet nagekeken:** de kaart "Mijn moeilijke letters" met letters erin, op de laagste vensters.
