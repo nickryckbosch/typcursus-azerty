@@ -5,6 +5,7 @@ import type { BeurtenOpslag } from "./beurten";
 import type { LessenOpenen } from "./instellingen";
 import type { MetingenOpslag } from "./metingen";
 import type { OefenKeuze } from "./oefenen";
+import type { DicteeDoor, RustpuntenOpslag } from "./rustpunt";
 import type { TijdenOpslag } from "./tijden";
 import { sterren } from "./typen";
 
@@ -20,6 +21,8 @@ export const VERSIE = 2;
 // De oefenpagina (30 november 2026) voegde velden toe: `beurten`, `oefenkeuze`
 // en per les `eersteDag`. Oude gegevens worden niet anders gelezen, dus het
 // versienummer blijft 2; ontbreekt een veld, dan krijgt het zijn standaardwaarde.
+// De rustpunten (2 december 2026) voegden `rustpunten` en de instelling
+// `dictee` toe, op dezelfde manier.
 
 export const DOEL_NAUWKEURIGHEID = 0.9;
 
@@ -69,7 +72,7 @@ export interface VerhaalVoortgang {
 
 export type ToetsenbordStatus = "ok" | "fout" | "onbekend";
 
-export interface Voortgang extends MetingenOpslag, TijdenOpslag, BeurtenOpslag {
+export interface Voortgang extends MetingenOpslag, TijdenOpslag, BeurtenOpslag, RustpuntenOpslag {
   versie: number;
   lessen: Record<string, LesVoortgang>;
   instellingen: {
@@ -89,6 +92,13 @@ export interface Voortgang extends MetingenOpslag, TijdenOpslag, BeurtenOpslag {
     verhaalProef: boolean;
     /** Hoe de lessen opengaan op dit toestel: met het woord van de leerkracht (standaard) of bij 90%. */
     lessenOpenen: LessenOpenen;
+    /**
+     * Wie zegt het dictee van een rustpunt (projectdocument 68)? "app"
+     * (standaard, zo werkt het thuis; in de klas zijn oortjes nodig) of "juf":
+     * de juf of meester dicteert, de app spreekt niet. De schakelaar staat op
+     * het leerkrachtscherm, per toestel.
+     */
+    dictee: DicteeDoor;
   };
   /** Het verhaal: welke hoofdstukken gelezen zijn en welke machines wakker zijn. */
   verhaal: VerhaalVoortgang;
@@ -106,12 +116,13 @@ export function nieuweVoortgang(): Voortgang {
     metingen: [],
     metingenOuder: {},
     tijden: [],
-    instellingen: { voorlezen: false, hulpPasNaFout: false, verhaalProef: false, lessenOpenen: "woord" },
+    instellingen: { voorlezen: false, hulpPasNaFout: false, verhaalProef: false, lessenOpenen: "woord", dictee: "app" },
     verhaal: { gelezen: [], machines: {} },
     toetsenbord: "onbekend",
     allesOpen: false,
     beurten: [],
     oefenkeuze: null,
+    rustpunten: {},
   };
 }
 

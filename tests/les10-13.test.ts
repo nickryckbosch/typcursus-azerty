@@ -6,7 +6,7 @@
 //   woordenbank, de zinnen, het woord dat de les opent;
 // - de vaste placeholderstrook: een strook voor de vier spellen, tot de prent er is;
 // - de vier spellen: tot het einde, zonder dat er een toets verloren gaat;
-// - de tussenstop na les 13, het derde tabblad, extra oefenen en de oefenpagina.
+// - het rustpunt na les 13, het derde tabblad, extra oefenen en de oefenpagina.
 
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { DELEN, LESSEN } from "../src/content";
@@ -17,7 +17,7 @@ import { maakExtraBeurt } from "../src/logica/extraoefenen";
 import { terugNaar, toetsVoorTeken } from "../src/logica/indeling";
 import { oefenLessen, soortKnoppen } from "../src/logica/oefenen";
 import { controleerRegel } from "../src/logica/regelcheck";
-import { toontTussenstop } from "../src/logica/tussenstop";
+import { rustpuntNa } from "../src/logica/rustpunt";
 import type { TypOefening } from "../src/logica/typen";
 import { lesVoortgang, nieuweVoortgang } from "../src/logica/voortgang";
 import { SPELLEN } from "../src/spellen";
@@ -172,12 +172,11 @@ describe("les 10 tot 13: de lesdata", () => {
     for (const id of NIEUW) for (const zin of les(id).zinnen) expect(zin, `les ${id}`).not.toMatch(/speurhond|machine|ridder|wegwijzer/);
   });
 
-  it("het slot van les 13 belooft geen volgende les: daar komt eerst een tussenstop", () => {
-    expect(les(13).tussenstop).toBe(true);
-    expect(toontTussenstop(les(13))).toBe(false);
+  it("het slot van les 13 belooft geen volgende les: daar komt eerst een rustpunt", () => {
+    expect(rustpuntNa(les(13))).toBe(true);
     expect(les(13).online.at(-1)!.tekst).not.toMatch(/volgende keer/i);
     for (const id of [10, 11, 12]) {
-      expect(les(id).tussenstop).toBeUndefined();
+      expect(rustpuntNa(les(id))).toBe(false);
       expect(les(id).online.at(-1)!.tekst, `les ${id}`).toMatch(/Volgende keer/);
     }
   });

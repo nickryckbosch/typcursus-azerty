@@ -1,0 +1,59 @@
+[
+  {
+    "nummer": 1,
+    "naLes": 6,
+    "minuten": "vijf",
+    "fien": "Je kent al twaalf letters. Knap!",
+    "jef": "Doe rustig. Je kan niets verliezen.",
+    "letters": ["k", "f", "m", "e", "j", "s", "q", "h", "d", "l", "i", "g"],
+    "dictee": [
+      { "soort": "letter", "tekst": "m", "steun": "melk" },
+      { "soort": "letter", "tekst": "k", "steun": "kei" },
+      { "soort": "letter", "tekst": "h", "steun": "hek" },
+      { "soort": "letter", "tekst": "q", "steun": "quiz" },
+      { "soort": "woord", "tekst": "les", "steun": "De les begint." },
+      { "soort": "woord", "tekst": "fles", "steun": "Ik drink uit een fles." },
+      { "soort": "woord", "tekst": "melk", "steun": "De kat drinkt melk." },
+      { "soort": "woord", "tekst": "slim", "steun": "Dat is een slim idee." }
+    ],
+    "overtypen": ["hij is heel slim", "de fles melk is leeg", "ik geef de egel melk"]
+  },
+  {
+    "nummer": 2,
+    "naLes": 9,
+    "minuten": "zes",
+    "fien": "Je kent al achttien letters. Knap!",
+    "jef": "Doe rustig. Je kan niets verliezen.",
+    "letters": ["g", "m", "q", "u", "j", "f", "i", "r", "n", "a", "p", "h", "e", "s", "l", "b", "k", "d"],
+    "dictee": [
+      { "soort": "letter", "tekst": "p", "steun": "pen" },
+      { "soort": "letter", "tekst": "b", "steun": "bed" },
+      { "soort": "letter", "tekst": "u", "steun": "uil" },
+      { "soort": "woord", "tekst": "lamp", "steun": "De lamp geeft licht." },
+      { "soort": "woord", "tekst": "brug", "steun": "Wij lopen over de brug." },
+      { "soort": "woord", "tekst": "spin", "steun": "De spin maakt een web." },
+      { "soort": "woord", "tekst": "regen", "steun": "Buiten valt er regen." },
+      { "soort": "woord", "tekst": "bal", "steun": "Jef gooit de bal." }
+    ],
+    "overtypen": ["ik pak een appel", "fien en jef rennen naar de brug", "ik mag naar huis"]
+  },
+  {
+    "nummer": 3,
+    "naLes": 13,
+    "minuten": "zeven",
+    "fien": "Je kent nu alle letters. Knap!",
+    "jef": "Doe rustig. Je kan niets verliezen.",
+    "letters": ["t", "e", "s", "g", "b", "w", "n", "q", "y", "z", "c", "u", "l", "i", "k", "r", "a", "m", "h", "j", "p", "x", "v", "d", "f", "o"],
+    "dictee": [
+      { "soort": "letter", "tekst": "x", "steun": "taxi" },
+      { "soort": "letter", "tekst": "w", "steun": "water" },
+      { "soort": "woord", "tekst": "zon", "steun": "De zon schijnt." },
+      { "soort": "woord", "tekst": "vos", "steun": "De vos loopt in het bos." },
+      { "soort": "woord", "tekst": "wolk", "steun": "Er hangt een wolk in de lucht." },
+      { "soort": "woord", "tekst": "fiets", "steun": "Ik rijd op mijn fiets." },
+      { "soort": "woord", "tekst": "school", "steun": "Wij gaan naar school." },
+      { "soort": "zin", "tekst": "de taxi is zwart" }
+    ],
+    "overtypen": ["wij zwaaien naar de zwaan", "de vogel is in de lucht", "fien en jef typen"]
+  }
+]

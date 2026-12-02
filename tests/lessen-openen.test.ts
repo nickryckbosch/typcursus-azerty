@@ -270,7 +270,7 @@ describe("bewaren en oude voortgang", () => {
       instellingen: { voorlezen: false, hulpPasNaFout: true, verhaalProef: false },
     };
     const v = zetOm(oud);
-    expect(v.instellingen).toEqual({ voorlezen: false, hulpPasNaFout: true, verhaalProef: false, lessenOpenen: "woord" });
+    expect(v.instellingen).toEqual({ voorlezen: false, hulpPasNaFout: true, verhaalProef: false, lessenOpenen: "woord", dictee: "app" });
     expect(v.lessen["2"]).toMatchObject({ afgewerkt: true, sterren: 1, besteNauwkeurigheid: 0.92, geopend: false });
     // De lessen waar het kind al in was, blijven open (ook les 3, waar het bezig was); les 4 wacht op haar woord.
     expect(open(v)).toEqual([0, 1, 2, 3]);

@@ -152,7 +152,7 @@ Zie `docs/beslissingen.md`, punt 36, en punt 37 voor de gespiegelde lettervolgor
 - [ ] **Les 9, de lichtjes:** brandt er bij elke goede toets een lichtje bij, van links naar rechts? Zie je de witte kringen van de lichtjes die nog komen goed op de donkere achtergrond? Is de gloed van een brandend lichtje warm en goed te zien, ook op een dof scherm (beslissingen 44)? Branden ze op het einde allemaal, met "Alle lichtjes branden. Zo vinden we de weg!"?
 - [ ] **Elk spel:** staat de regel van twee woorden vrij van de tekstballon links? Staat de slotzin rechts boven Fien en Jef, vrij van de knop Verder? Telt elke toets als je snel typt, ook bij een nieuwe regel?
 - [ ] **Elk spel op een lager scherm (Chromebook met adresbalk en tabbladen):** blijft de kaart even breed als bij de oefenregels (anders dan bij "Over de beek")? Wordt alleen de strook lager? Staan Fien en Jef, de hond en alle stukken nog volledig in beeld?
-- [ ] **De tussenstop:** zie je na les 6 en na les 9 nergens iets van een tussenstop (geen rij, geen scherm)? Zegt het slot van les 6 en les 9 niets over een volgende les?
+- [ ] **Het slot van les 6 en les 9:** zegt het niets over een volgende les? (Daar komt eerst een rustpunt: zie "De rustpunten".)
 - [ ] **Het verhaal (proef aan):** blijft hoofdstuk 2 dicht na les 5 ("na les 6")? Gaat het open na les 6, hoofdstuk 3 na les 7 en hoofdstuk 4 na les 9? Vraagt de speurhond alleen woorden met letters tot les 7?
 - [ ] **Extra en de oefenpagina:** staat "Extra" bij les 6 tot 9 zodra de les tot het einde gedaan is? Komen er bij les 6 ook groepjes met de q ("qsq", "qm")? Heeft de oefenpagina bij "Een les" een knop 6, 7, 8 en 9, en staan de nieuwe letters op de kaart "Alle letters door elkaar"?
 - [ ] **Duur:** hoe lang duurt elke les (gepland: ongeveer 15 minuten online)? Is twee letters per les haalbaar? Halen de kinderen 90%?
@@ -173,10 +173,27 @@ Zie `docs/beslissingen.md`, punt 37 en 38. De letters: **les 10: t en y, les 11:
 - [ ] **Het spel, met een kind:** ziet het kind dat zijn letters de prent vullen, ook al komt er niet bij elke letter een stuk bij?
 - [ ] **Les 11, de vijver op een laag scherm:** staan alle zeven bladeren met hun dier volledig in beeld, ook het voorste, onderaan in het midden? Staan Fien en Jef met hun hoofd volledig in de strook (beslissingen 44)?
 - [ ] **Les 13, de wegwijzer herstellen:** staat er bij de start een kale paal? Komt er om de paar letters een bord bij aan de paal, van onder naar boven? Is het laatste bord de grote pijl bovenaan, naar links (naar het dorp)? Zegt Fien op het einde "De wegwijzer staat er weer. Maar hij wijst naar ons huis!"? Sluit hoofdstuk 5 daarop aan (proef van het verhaal aan)?
-- [ ] **De tussenstop:** zie je na les 13 nergens iets van een tussenstop? Zegt het slot van les 13 niets over een volgende les?
+- [ ] **Het slot van les 13:** zegt het niets over een volgende les? (Daar komt eerst rustpunt 3.)
 - [ ] **Het verhaal (proef aan):** gaat hoofdstuk 5 open na les 13, en niet eerder? Vraagt de verkenner woorden met alle letters?
 - [ ] **Extra en de oefenpagina:** staat "Extra" bij les 10 tot 13 zodra de les tot het einde gedaan is? Heeft de oefenpagina bij "Een les" een knop voor elke les, en past die rij op het scherm?
 - [ ] **Duur:** hoe lang duurt elke les? Halen de kinderen 90%?
+
+## De rustpunten (nieuw, 2 december 2026)
+
+Zie docs/beslissingen.md, punt 47. Rustpunt 1 komt na les 6, rustpunt 2 na les 9, rustpunt 3 na les 13.
+
+- [ ] **Het startscherm:** staat na les 6 "Rustpunt 1" in de kaart "Verder waar je was", en als rij tussen les 6 en les 7? Kan je les 7 toch gewoon openen (met het woord of de knop Start)? Staat er na het rustpunt een vinkje en de knop "Opnieuw"?
+- [ ] **Het eerste scherm:** begrijpt een kind wat er komt, en dat het geen punten en geen sterren krijgt? Klopt de duur (ongeveer vijf, zes of zeven minuten)?
+- [ ] **Letters:** is er geen schermtoetsenbord en zijn er geen handen? Krijgt de kaart een stippelrand bij een verkeerde toets, zonder rood? Komt de hulpzin ("Typ de m met je rechterpink") na twee missers op dezelfde letter? Staat er na de laatste letter de knop Verder?
+- [ ] **Luisteren, de app spreekt:** spreekt de stem pas na Start? Versta je de losse letters goed op een Chromebook ("de m van melk", "de q van quiz")? Is het tempo goed? Werkt "Nog eens horen"? Staat er na Enter "Juist!" of "Zo schrijf je het: ...", zonder rood? Doet een lege Enter niets, behalve de zin "Typ eerst wat je hoort."?
+- [ ] **Luisteren, zonder Nederlandse stem of zonder geluid:** wat hoort en ziet het kind dan? (Zonder stem werkt het dictee zoals in de stand "de juf of meester dicteert".)
+- [ ] **Luisteren, de juf of meester dicteert** (schakelaar op het leerkrachtscherm): spreekt de app niet? Is het vak leeg na Enter, zonder iets over juist of fout? Blijft de klas samen? Komt na het laatste woord het overzicht, zonder rood? Klopt de lijst om voor te lezen op het leerkrachtscherm met de volgorde in de app?
+- [ ] **Overtypen:** verschijnen de zinnen pas na Start? Is er geen schermtoetsenbord? Komt de hulpzin na drie missers op hetzelfde teken? Past de langste zin ("fien en jef rennen naar de brug", rustpunt 2) op een regel?
+- [ ] **Het slot:** staan er alleen letters, zonder sterren, cijfer of percent? Staan er hoogstens drie letters bij "Dit oefenen we nog even"? Gaat de knop "Oefen de q en de m" naar een korte beurt met die letters? Voelt het niet als een uitslag?
+- [ ] **Op een lager scherm (Chromebook met adresbalk en tabbladen):** past elk scherm van het rustpunt, ook het slot van rustpunt 3 met zesentwintig letters?
+- [ ] **Het leerkrachtscherm:** zie je per rustpunt de drie vakken (letters, luisteren en typen, overtypen) en het voorstel in een zin? Weet je in tien seconden wat dit kind best oefent?
+- [ ] **Duur:** hoe lang duurt elk rustpunt in de klas (gepland: 5 tot 7 minuten, hooguit 10)?
+- [ ] **Met een kind:** voelt het rustpunt als een examen? Wat doet een kind dat een woord niet verstaat?
 
 ## Extra oefenen
 

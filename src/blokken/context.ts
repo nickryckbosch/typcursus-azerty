@@ -3,6 +3,7 @@
 import type { App } from "../app";
 import type { Blok, Les } from "../content/types";
 import type { Vinger } from "../logica/indeling";
+import type { RustpuntSessie } from "../logica/rustpunt";
 import type { TypOefening } from "../logica/typen";
 import type { HandenWeergave } from "../weergave/handen";
 import type { ToetsenbordWeergave } from "../weergave/toetsenbord";
@@ -73,8 +74,8 @@ export interface BlokContext {
   later(fn: () => void, ms: number): void;
   /** wacht zo lang voor de hulp verschijnt, als de hulp niet altijd zichtbaar is */
   hulpNaMs: number;
-  /** gegevens die blokken binnen deze les doorgeven (eindoefening naar afsluiter) */
-  sessie: { resultaat?: EindResultaat };
+  /** gegevens die blokken binnen deze les doorgeven (eindoefening naar afsluiter; de delen van een rustpunt naar het slot) */
+  sessie: { resultaat?: EindResultaat; rustpunt?: RustpuntSessie };
   /**
    * Een beurt met een tijd (de oefenpagina): het kind drukte op Start. Vanaf nu
    * loopt de tijd. Alleen een blok met `metStart` roept dit aan.

@@ -65,6 +65,16 @@ export interface LesOpties {
     /** "Nog 5 minuten": een nieuwe, korte beurt met dezelfde keuze */
     nogEens(): void;
   };
+  /**
+   * Een rustpunt in plaats van de les (docs/beslissingen.md, 47): de vijf
+   * stappen van logica/rustpunt.ts, met het nummer van het rustpunt in de
+   * bovenbalk. Er is geen schermtoetsenbord. Er telt niets mee voor de les;
+   * de metingen per toets worden wel bewaard (blok "rustpunt").
+   */
+  rustpunt?: {
+    nummer: number;
+    blokken: Blok[];
+  };
 }
 
 /** Zoveel kaarten "druk op de toets die je ziet" aan het begin van een beurt extra oefenen. */
@@ -104,10 +114,11 @@ export function lesScherm(app: App, les: Les, wortel: HTMLElement, opties: LesOp
   const extra = opties.extra === true;
   const verhaal = opties.verhaal;
   const oefenen = opties.oefenen;
+  const rustpunt = opties.rustpunt;
   // Bij een beurt van de oefenpagina komen de blokken er een voor een bij (zie oefenBlok).
-  const blokken: Blok[] = verhaal ? verhaal.blokken : oefenen ? [] : extra ? extraBlokken(app, les) : les.online;
-  /** Telt dit scherm mee voor de les zelf? Niet bij extra oefenen, het verhaal of de oefenpagina. */
-  const teltVoorLes = !extra && !verhaal && !oefenen;
+  const blokken: Blok[] = rustpunt ? rustpunt.blokken : verhaal ? verhaal.blokken : oefenen ? [] : extra ? extraBlokken(app, les) : les.online;
+  /** Telt dit scherm mee voor de les zelf? Niet bij extra oefenen, het verhaal, de oefenpagina of een rustpunt. */
+  const teltVoorLes = !extra && !verhaal && !oefenen && !rustpunt;
   const toetsenbord = maakToetsenbord(les.geleerdeToetsen);
   const handen = maakHanden(t("hand.links"), t("hand.rechts"));
   const podium = el("main", { class: "podium", "aria-live": "polite" });
@@ -135,7 +146,8 @@ export function lesScherm(app: App, les: Les, wortel: HTMLElement, opties: LesOp
     toetsenbordMelding.hidden = app.voortgang.toetsenbord !== "fout" || huidigType() === "toetsenbordcheck";
   };
 
-  const scherm = el("div", { class: "scherm scherm-les" });
+  // Een rustpunt heeft geen schermtoetsenbord: de kaart vult het scherm, bij elke stap.
+  const scherm = el("div", { class: rustpunt ? "scherm scherm-les scherm-rustpunt zonder-toetsenbord" : "scherm scherm-les" });
   wortel.append(scherm);
   // De oefenpagina: geen balkjes, maar een smalle balk die volloopt, met eronder
   // "Nog ongeveer 6 minuten". Geen seconden en geen klok (zie werkTijdBij).
@@ -353,8 +365,8 @@ export function lesScherm(app: App, les: Les, wortel: HTMLElement, opties: LesOp
       toetsenbord.benadruk();
       handen.benadruk();
     },
-    // Ook op de oefenpagina telt niets mee voor de voortgang.
-    extra: extra || oefenen !== undefined,
+    // Ook op de oefenpagina en in een rustpunt telt niets mee voor de voortgang.
+    extra: extra || oefenen !== undefined || rustpunt !== undefined,
     opStart() {
       if (!oefenen) return;
       tijd.start();
@@ -389,13 +401,14 @@ export function lesScherm(app: App, les: Les, wortel: HTMLElement, opties: LesOp
       // Extra oefenen bewaart ook (blok "extra"), maar verandert niets aan sterren of slot.
       // Het verhaal bewaart ook (blok "machine"): de metingen per toets tellen mee, de les verandert niet.
       // Elke bewaarde poging krijgt de stand erbij (woord of 90%; projectdocument 34).
-      const poging = vatSamen(regels, { les: les.id, blok: extra ? "extra" : (blokken[index]?.type ?? ""), openen: app.voortgang.instellingen.lessenOpenen });
+      // Een rustpunt bewaart ook (blok "rustpunt"): de lettercheck en het overtypen tellen mee voor de moeilijke letters.
+      const poging = vatSamen(regels, { les: les.id, blok: rustpunt ? "rustpunt" : extra ? "extra" : (blokken[index]?.type ?? ""), openen: app.voortgang.instellingen.lessenOpenen });
       voegPogingToe(app.voortgang, poging);
       app.bewaar();
       return nauwkeurigheidVan(poging);
     },
     toonToetsenbord(aan) {
-      scherm.classList.toggle("zonder-toetsenbord", !aan);
+      scherm.classList.toggle("zonder-toetsenbord", !aan || rustpunt !== undefined);
     },
     naastToetsenbord(node) {
       naast?.remove();
@@ -455,8 +468,9 @@ export function lesScherm(app: App, les: Les, wortel: HTMLElement, opties: LesOp
     index = i;
     // De lesdag (voor de bolletjes "extra geoefend"): de dag waarop het kind de les voor het eerst opent.
     if (teltVoorLes) markeerLesdag(app.voortgang, les.id, dagVan(Date.now()));
-    if (oefenen) {
+    if (oefenen || rustpunt) {
       // De oefenpagina meet haar eigen tijd (ActieveTijd), niet de tijd per stap van een les.
+      // Een rustpunt meet geen tijd per stap: het is geen les.
     } else if (meter.isGestart) meter.naarBlok(i);
     else meter.start(blokken.map((b) => ({ type: b.type, titel: titelVan(b), geplandMin: b.duurMinuten })), i);
     // Bij de afsluiter is de les doorlopen: bewaar de tijd. Komt het kind er na een
@@ -480,7 +494,9 @@ export function lesScherm(app: App, les: Les, wortel: HTMLElement, opties: LesOp
     if (!oefenen) werkStapjesBij();
     werkToetsenbordMeldingBij();
     const blok = blokken[i];
-    titel.textContent = oefenen
+    titel.textContent = rustpunt
+      ? t("rustpunt.kop", { nummer: rustpunt.nummer, titel: titelVan(blok) })
+      : oefenen
       ? oefenen.titel
       : verhaal
       ? blok.type === "machine"

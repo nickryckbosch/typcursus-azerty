@@ -13,7 +13,7 @@ Het formaat volgt het voorbeeld uit de opdracht. Deze velden zijn **erbij gekome
 | Veld | Waar | Betekenis |
 |---|---|---|
 | `lescode` | les 2 tot 9 | het woord van de leerkracht dat de les opent in de stand "woord" (beslissingen 32 en 36): fjjf, kjdf, kei, slee, egel, melk, maan, trein. Alleen letters van de lessen ervoor. Staat alleen in de JSON-bestanden |
-| `tussenstop` | les 6 en 9 | na deze les komt een tussenstop (projectdocument 53). Nog niet gebouwd: de app toont er niets voor (`src/logica/tussenstop.ts`) |
+| `rustpunt` | les 6, 9 en 13 | na deze les komt een rustpunt (beslissingen 47). Wat het rustpunt vraagt (de letters, het dictee, de zinnen), staat in `src/content/nl-BE/rustpunten.json`; de regels in `src/logica/rustpunt.ts` |
 | `spel.slot` | spel vanaf les 5 | de slotzin: wat Fien en Jef in hun tekstballon zeggen als het spel klaar is |
 | `strip.prenten[].noten` | les 0 | de drie noten in de wind (beslissingen 34): waar de app ze in de prent tekent, in procent (`x`, `y`, `breedte`) |
 | `klassikaal.materiaal` | elke les | wat de leerkracht nodig heeft |

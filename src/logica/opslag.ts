@@ -9,6 +9,7 @@ import { leesTijden } from "./tijden";
 import { leesLessenOpenen } from "./instellingen";
 import { isDag, leesBeurten } from "./beurten";
 import { leesKeuze } from "./oefenen";
+import { leesDicteeDoor, leesRustpunten } from "./rustpunt";
 
 export const SLEUTEL = "typcursus-azerty";
 
@@ -194,5 +195,8 @@ export function zetOm(ruw: unknown): Voortgang {
   // De oefenpagina (30 november 2026): de beurten en de laatste keuze kwamen erbij. Oudere gegevens hebben ze niet.
   v.beurten = leesBeurten(ruw.beurten);
   v.oefenkeuze = leesKeuze(ruw.oefenkeuze);
+  // De rustpunten (2 december 2026): de resultaten en wie het dictee zegt. Oudere gegevens hebben ze niet.
+  v.rustpunten = leesRustpunten(ruw.rustpunten);
+  if (isObject(ruw.instellingen)) v.instellingen.dictee = leesDicteeDoor(ruw.instellingen.dictee) ?? "app";
   return v;
 }

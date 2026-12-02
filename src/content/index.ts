@@ -2,10 +2,11 @@
 // staat in JSON in src/content/<taal>/, niet in de code. Een Franstalige
 // versie krijgt later een map fr-BE met dezelfde bestanden.
 
-import type { Deel, Les, Verhaal } from "./types";
+import type { Deel, Les, Rustpunt, Verhaal } from "./types";
 import tekstenNl from "./nl-BE/teksten.json";
 import delenNl from "./nl-BE/delen.json";
 import verhaalNl from "./nl-BE/verhaal.json";
+import rustpuntenNl from "./nl-BE/rustpunten.json";
 
 const lesBestanden = import.meta.glob("./nl-BE/les-*.json", { eager: true, import: "default" });
 
@@ -21,6 +22,9 @@ export const DELEN: Deel[] = delenNl;
 
 /** Het verhaal: de hoofdstukken van de strip en de machines (projectdocument 39). */
 export const VERHAAL = verhaalNl as Verhaal;
+
+/** De rustpunten (projectdocumenten 65 en 67): na welke les, en wat ze vragen. */
+export const RUSTPUNTEN = rustpuntenNl as Rustpunt[];
 
 export type TekstSleutel = keyof typeof tekstenNl;
 
