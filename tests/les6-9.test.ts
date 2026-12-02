@@ -33,7 +33,7 @@ import { MARKT_PLEKKEN, marktStrook, plaatsOpKraam } from "../src/spellen/markt-
 import { DECOR, VEILIG, ZIJKANT, stukkenVoor, type Plek } from "../src/spellen/strook-basis";
 import type { SpelStrook } from "../src/spellen/typspel";
 import { WOORDSPEL } from "../src/spellen/woordspel";
-import { BUITEN_DE_BANK, LICHAAM, NOOIT_ALS_DEEL, NOOIT_ALS_WOORD, TWIJFEL, bankTot } from "./woordenbank";
+import { BUITEN_DE_BANK, LICHAAM, NIET_OVER_PERSOON, NOOIT_ALS_DEEL, NOOIT_ALS_WOORD, TWIJFEL, WACHT_OP_HOOFDLETTER, WOORDENBANK, bankTot } from "./woordenbank";
 
 const NIEUW = [6, 7, 8, 9];
 const les = (id: number) => LESSEN.find((l) => l.id === id)!;
@@ -298,6 +298,31 @@ describe("les 6 tot 9: de woorden en de zinnen", () => {
         expect(woorden, `les ${l.id}: "${zin}"`).not.toContain("mes");
       }
     }
+  });
+
+  it("dik, dun, slank, blind en lijf: in geen enkele zin, en nooit het woord om een les te openen (projectdocument 59)", () => {
+    // Een test kan niet raden of een zin over een persoon gaat. Daarom staan deze woorden in geen enkele zin.
+    // In een woordenrij (zoals "die dik fee kei") mogen ze wel.
+    // Een uitzondering: "de eik is dik" (les 4), het voorbeeld dat Nick op 1 december 2026 goedkeurde.
+    const UITZONDERING = ["de eik is dik"];
+    for (const l of LESSEN) {
+      expect(NIET_OVER_PERSOON, `les ${l.id}`).not.toContain(l.lescode);
+      for (const zin of l.zinnen) {
+        if (UITZONDERING.includes(zin)) continue;
+        for (const woord of zin.split(" ")) expect(NIET_OVER_PERSOON, `les ${l.id}: "${zin}"`).not.toContain(woord);
+      }
+    }
+  });
+
+  it("de woordenbank zelf: geen verboden woord, geen twijfelgeval, en pasen wacht op de hoofdletters", () => {
+    const alles = Object.values(WOORDENBANK).flatMap((w) => w.split(" "));
+    expect(new Set(alles).size, "elk woord staat maar bij een les").toBe(alles.length);
+    for (const woord of alles) {
+      expect([...NOOIT_ALS_WOORD, ...TWIJFEL, ...WACHT_OP_HOOFDLETTER], woord).not.toContain(woord);
+      for (const deel of NOOIT_ALS_DEEL) expect(woord, woord).not.toContain(deel);
+    }
+    for (const woord of [...LICHAAM, ...NIET_OVER_PERSOON]) if (woord !== "dikke") expect(alles, woord).toContain(woord);
+    expect(alles.length).toBe(788);
   });
 
   it("de regels van de oefenregels gelden voor alles wat het kind typt", () => {
