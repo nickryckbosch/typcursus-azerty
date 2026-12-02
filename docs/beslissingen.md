@@ -1474,7 +1474,7 @@ Beslist door Nick (2 december 2026, 12.05 tot 12.25 uur; projectdocument 59). Ge
 **Waarom.** Zonder t en o (pas in les 10 en 11, door de gespiegelde volgorde van punt 37) waren de zinnen van les 7 tot 9 arm: bijna allemaal "de ... is ...". Les 7 had maar 28 eigen woorden.
 
 **Wat.**
-- **De woordenbank** (`tests/woordenbank.ts`) is versie 3 van projectdocument 46: 787 woorden (was 581). Les 7 heeft er nu 81, les 8 139, les 9 144. Zeven woorden die al vroeger getypt kunnen worden, staan bij les 3 tot 5 (keek; klik, lelie, liedjes, liefde; geef, leg), en "kerst" bij les 10.
+- **De woordenbank** (`tests/woordenbank.ts`) is versie 3 van projectdocument 46: 788 woorden (was 581). Les 7 heeft er nu 81, les 8 140, les 9 144. Zeven woorden die al vroeger getypt kunnen worden, staan bij les 3 tot 5 (keek; klik, lelie, liedjes, liefde; geef, leg), en "kerst" bij les 10. Bij het voorleggen vroeg Nick er ook "speel" bij (les 8, 13.46 uur); de woordenlijsten worden later nog verder uitgebreid.
 - **De lijsten in de tests:**
   - `LICHAAM` heeft er tien lichaamsdelen bij;
   - nieuw is `NIET_OVER_PERSOON` (dik, dikke, lijf, dun, slank, blind): die woorden staan in geen enkele zin en zijn nooit het woord om een les te openen, zodat geen test moet raden of een zin over een persoon gaat. De enige uitzondering is "de eik is dik" (les 4), het voorbeeld dat Nick op 1 december goedkeurde;
@@ -1483,9 +1483,9 @@ Beslist door Nick (2 december 2026, 12.05 tot 12.25 uur; projectdocument 59). Ge
   - "pasen" wacht op de lessen met hoofdletters (`WACHT_OP_HOOFDLETTER`).
 - **De woordenlijsten van les 7 tot 10** zijn gelijk aan hun deel van de bank, zoals voordien.
 - **Twaalf zinnen per les erbij**, met de ik-vorm, de gebiedende wijs en het meervoud, die geen t nodig hebben. De bestaande zinnen blijven.
-- **Zeven zinnen van projectdocument 59 waren langer dan 25 tekens.** Een zin moet op een regel van extra oefenen passen (`EXTRA.maxLengte`), anders valt ze daar weg. Ze zijn ingekort en aan Nick voorgelegd: zie de pull request.
+- **Zeven zinnen van projectdocument 59 waren langer dan 25 tekens.** Een zin moet op een regel van extra oefenen passen (`EXTRA.maxLengte`), anders valt ze daar weg. Ze zijn ingekort, en Nick keurde de korte versies goed (13.46 uur): "kijk een egel bij de den", "fien en jef spelen samen", "plak een blad in de map", "apen hangen aan de balk", "ik ren naar de brug", "ik dans in de regen", "de reus en de uil dansen".
 - **In de oefenregels en de eindoefening** maken de zinnen met "is" voor een deel plaats voor de nieuwe zinnen: in elke les vervangt een nieuwe zin er een in "Oefenregels 2", en twee in de eindoefening. "fien is blij", "de banaan is geel" en "de uil is bruin" blijven in de eindoefening (punt 37). Een woordenrij in "Oefenregels 2" brengt nieuwe woorden (les 7: binnen midden geen; les 8: papegaai laken plein; les 9: brief bril kar pluim). Oefenregels 1, de korte versie van de eindoefening en de woorden van het spel blijven gelijk.
 
 **Nagekeken.** Elke regel, zin en elk woord met `controleerRegel`. De handen blijven in evenwicht over de les (oefenregels, spel en eindoefening): 49 tot 51% links, ruim binnen 35 tot 65% (K10). De nieuwe letters van de les: les 7 35% van de tekens (was 32%), les 8 43% (was 42%), les 9 35% (gelijk). Het aantal tekens blijft ongeveer gelijk (225 tot 241 per les).
 
-**Tests:** tests/les6-9.test.ts (de nieuwe lijst, en de bank zelf: geen dubbel woord, geen verboden woord, 787 woorden), tests/les10-13.test.ts en tests/inhoud.test.ts (de nieuwe tellingen).
+**Tests:** tests/les6-9.test.ts (de nieuwe lijst, en de bank zelf: geen dubbel woord, geen verboden woord, 788 woorden), tests/les10-13.test.ts en tests/inhoud.test.ts (de nieuwe tellingen).

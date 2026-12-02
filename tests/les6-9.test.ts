@@ -322,7 +322,7 @@ describe("les 6 tot 9: de woorden en de zinnen", () => {
       for (const deel of NOOIT_ALS_DEEL) expect(woord, woord).not.toContain(deel);
     }
     for (const woord of [...LICHAAM, ...NIET_OVER_PERSOON]) if (woord !== "dikke") expect(alles, woord).toContain(woord);
-    expect(alles.length).toBe(787);
+    expect(alles.length).toBe(788);
   });
 
   it("de regels van de oefenregels gelden voor alles wat het kind typt", () => {
