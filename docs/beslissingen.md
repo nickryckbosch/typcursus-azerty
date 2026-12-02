@@ -1456,3 +1456,13 @@ Beslist door Nick (2 december 2026, 10.40 uur). Gebouwd door Opus.
 **Ook beslist door Nick (10.40 uur):** de voorbeeldzinnen van les 11 en 12 die punt 38 verving ("de zomer is mooi", "de vis is in de vijver") zijn goed, en de naam van het derde tabblad, "3 · Alle letters", ook.
 
 **Tests:** tests/les10-13.test.ts (zeven borden, elk aan de paal en in de veilige zone, van onder naar boven, het laatste de grootste en naar links; de doelzin en de slotzin; het spel tot het einde). Nagekeken met schermafbeeldingen op 1366 x 768 en 1366 x 620.
+
+## 44. Drie kleine aanpassingen aan les 4, 9 en 11 (2 december 2026)
+
+Beslist door Nick (2 december 2026, 10.40 tot 11.02 uur, bij het overlopen van de lijst na les 13). Gebouwd door Opus.
+
+- **Les 4, de vlaggetjes:** een vlaggetje waar de slee nog niet geweest is, is niet meer grijs maar bleek: zijn eigen kleur, flauw en wat lichter (`.slee-vlag.is-bleek` in `src/stijl.css`). Is de slee er, dan is het fel. Grijs was op een dof scherm bijna niet te zien op de sneeuw, en zo ziet het kind al welke kleur er komt. De vlaggetjes bovenaan de helling zijn groter dan eerst (92 in plaats van 78 hoog; beneden 106), zodat ze zichtbaar blijven. De witte ovaal blijft het enige teken van waar de slee naartoe gaat.
+- **Les 9, de lichtjes:** een lampje dat aangaat heeft een warmere, sterkere gloed: het glas is oranje met een dieper gele kern, en de krans is groter (drie keer de maat van het glas, eerst 2,2) en heeft twee lagen. Er beweegt niets.
+- **Les 11, de vijver:** op 1366 x 620 viel het voorste blad half weg, met zijn dier. Het blad ligt laag in het decor (tot y 542), en op dat venster toont de strook maar 313 van de hoogte. Daarom ligt de band van deze strook 30 lager in het decor (`zakken` in `strookBasis` en `prentStrook`), en staan Fien, Jef en de hond 12 lager in het gras (y 512): alleen de band laten zakken zou hun hoofd afsnijden. Bovenaan valt alleen lucht en boomkruin weg. Op 1366 x 768 en op 1366 x 620 staan nu alle zeven bladeren en de figuren volledig in beeld. Het voorste blad leeg laten was dus niet nodig. De andere stroken liggen nog in het midden.
+
+**Nagekeken** met schermafbeeldingen voor en na, op 1366 x 768 en 1366 x 620 (begin, midden en einde van elk spel). **Niet nagekeken:** vensters lager dan 620 punten voor les 11, en een echt dof scherm voor les 4.

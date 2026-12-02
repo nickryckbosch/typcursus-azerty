@@ -4,7 +4,7 @@
 // gaan ze een voor een aan, van links naar rechts.
 //
 // Het knipsel "lampje" is een hele lantaarnpaal en past niet op de paaltjes van
-// het decor. Daarom tekent de app het licht zelf: een gele gloed op het glas.
+// het decor. Daarom tekent de app het licht zelf: een warme gloed op het glas.
 // Het spel zegt niets over de lantaarn op poten: die is voor de strip (hoofdstuk 4).
 
 import decor from "../beelden/spel/zandweg/decor.webp";
@@ -37,12 +37,15 @@ export function plaatsVanLichtje(nummer: number): Plek {
 
 function lichtje(plek: Plek, _nummer: number, soort: "stuk" | "plek"): SVGElement {
   if (soort === "plek") return svg("ellipse", { cx: plek.x, cy: plek.y, rx: plek.r * 0.8, ry: plek.r, ...PLEK_NU });
-  // een lampje dat brandt: warm geel glas met een zachte krans; die staat stil
+  // een lampje dat brandt: het glas warm, van dieper geel in het midden naar
+  // oranje aan de rand, met een krans in twee lagen; alles staat stil (beslissingen 44)
   return svg(
     "g",
-    {},
-    svg("circle", { cx: plek.x, cy: plek.y, r: plek.r * 2.2, class: "lichtjes-krans" }),
-    svg("ellipse", { cx: plek.x, cy: plek.y, rx: plek.r * 0.72, ry: plek.r * 0.95, fill: "#ffe680", stroke: LIJN, "stroke-width": 2 }),
+    { class: "lichtje-aan" },
+    svg("circle", { cx: plek.x, cy: plek.y, r: plek.r * 3, class: "lichtjes-krans" }),
+    svg("circle", { cx: plek.x, cy: plek.y, r: plek.r * 1.9, class: "lichtjes-krans-binnen" }),
+    svg("ellipse", { cx: plek.x, cy: plek.y, rx: plek.r * 0.72, ry: plek.r * 0.95, class: "lichtjes-glas", stroke: LIJN, "stroke-width": 2 }),
+    svg("ellipse", { cx: plek.x, cy: plek.y - plek.r * 0.1, rx: plek.r * 0.4, ry: plek.r * 0.55, class: "lichtjes-kern" }),
   );
 }
 

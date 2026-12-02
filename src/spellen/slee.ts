@@ -3,10 +3,10 @@
 //
 // Dit spel werkt anders dan de andere: de stap is een woord, geen letter, en
 // Jef staat niet naast Fien. Jef zit op de slee, bovenaan de helling; Fien
-// wacht beneden. Langs de baan staan tien vlaggetjes, eerst grijs. Het kind
+// wacht beneden. Langs de baan staan tien vlaggetjes, eerst bleek. Het kind
 // typt tien woorden, een per regel. Is een woord af (met zijn spatie: een
 // woord, een duim), dan staat de slee bij het volgende vlaggetje en krijgt dat
-// vlaggetje zijn kleur. Na tien woorden is Jef beneden, bij Fien.
+// vlaggetje zijn volle kleur. Na tien woorden is Jef beneden, bij Fien.
 //
 // Er beweegt niets (K16): de slee verspringt per woord, zonder overgang. Bij
 // een foute letter verandert de strook niet: de slee kantelt nooit.
@@ -60,8 +60,11 @@ export function baan(x: number): number {
  * beneden is ze zo groot als bij Fien past (Fien is 270 hoog).
  */
 const SLEE_PRENT = { vanX: 520, totX: 1640, hoogteBoven: 116, hoogteBeneden: 170, verhouding: 0.854, onderBaan: 16 };
-/** Een vlaggetje staat net voorbij de plek waar de slee stopt, aan de overkant van de baan; ook het vlaggetje is beneden groter. */
-const VLAG = { naSlee: 18, hoogteBoven: 78, hoogteBeneden: 104, bovenBaan: 6 };
+/**
+ * Een vlaggetje staat net voorbij de plek waar de slee stopt, aan de overkant van de baan; ook het vlaggetje is beneden groter.
+ * Bovenaan is het niet zo klein als de afstand zou vragen, zodat het op een dof scherm zichtbaar blijft (docs/beslissingen.md, 44).
+ */
+const VLAG = { naSlee: 18, hoogteBoven: 92, hoogteBeneden: 106, bovenBaan: 6 };
 /** Hoe ver beneden is x? 0 bovenaan (waar de slee begint), 1 beneden (waar ze eindigt). */
 const beneden = (x: number) => Math.max(0, Math.min(1, (x - SLEE_PRENT.vanX) / (SLEE_PRENT.totX - SLEE_PRENT.vanX)));
 /** De hoogte van de slee met Jef op x. */
@@ -114,7 +117,7 @@ export function sleeStrook(einden: number[]): SpelStrook {
       // het vlaggetje waar de slee naartoe gaat: een witte ovaal met een donkere rand aan zijn voet, nooit blauw
       if (i === woorden && metVolgende) delen.push(svg("ellipse", { cx: x, cy: voet + 2, rx: 20, ry: 8, ...PLEK_NU, "stroke-width": 3, class: "strook-plek-nu" }));
       // de stok staat links in het knipsel: de voet van de stok op x
-      delen.push(svg("image", { href: v.href, x: x - b * 0.06, y: voet - h, width: b, height: h, class: i < woorden ? "slee-vlag is-gekleurd" : "slee-vlag is-grijs" }));
+      delen.push(svg("image", { href: v.href, x: x - b * 0.06, y: voet - h, width: b, height: h, class: i < woorden ? "slee-vlag is-gekleurd" : "slee-vlag is-bleek" }));
     }
     vlaggen.replaceChildren(...delen);
     const { x, onder } = plaatsVanSlee(woorden, aantal);

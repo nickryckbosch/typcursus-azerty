@@ -24,6 +24,8 @@ export interface PrentStrookOpties {
   vorm?: (plek: Plek, nummer: number, soort: "stuk" | "plek") => SVGElement;
   start: Staan;
   einde: Staan;
+  /** zoveel ligt de band lager in het decor (strookBasis); zonder: in het midden */
+  zakken?: number;
 }
 
 export interface PrentStrookSpel {
@@ -36,7 +38,7 @@ export function prentStrook(o: PrentStrookOpties): PrentStrookSpel {
   return {
     figuren: { start: middenVan(o.start), einde: middenVan(o.einde) },
     strook(aantal) {
-      const basis = strookBasis(`${o.naam}-strook`, o.decor);
+      const basis = strookBasis(`${o.naam}-strook`, o.decor, o.zakken);
       const laag = svg("g", {});
       basis.stukken.append(laag);
       const leg = stappenLaag(laag, aantal, o.plekken, o.plaats, vorm);

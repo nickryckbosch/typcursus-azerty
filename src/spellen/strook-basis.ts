@@ -98,15 +98,18 @@ export interface StrookBasis {
  * @param klasse de klasse van dit spel op de strook (bv. "laken-strook")
  * @param decor de prent van het decor (een bestand uit src/beelden/spel/), of
  *   een kleur: het egale vlak zolang de prent er niet is (de vaste placeholderstrook)
+ * @param zakken zoveel ligt de band lager in het decor dan in het midden. Voor een
+ *   decor waar onderaan iets telt dat op een laag venster anders wegvalt (les 11);
+ *   bovenaan valt dan evenveel lucht weg.
  */
-export function strookBasis(klasse: string, decor: string): StrookBasis {
+export function strookBasis(klasse: string, decor: string, zakken = 0): StrookBasis {
   const metPrent = !decor.startsWith("#");
   const stukken = svg("g", { class: "strook-stukken" });
   const figuren = svg("g", { class: "strook-figuren" });
   const element = svg(
     "svg",
     // "slice": de strook is altijd zo breed als de kaart; op een lager scherm valt boven en onder decor weg.
-    { class: `strook strook-veilig ${klasse}`, viewBox: `0 ${BAND_BOVEN} ${DECOR.breedte} ${BAND_HOOGTE}`, preserveAspectRatio: "xMidYMid slice", role: "img" },
+    { class: `strook strook-veilig ${klasse}`, viewBox: `0 ${BAND_BOVEN + zakken} ${DECOR.breedte} ${BAND_HOOGTE}`, preserveAspectRatio: "xMidYMid slice", role: "img" },
     metPrent
       ? svg("image", { class: "strook-decor", href: decor, x: 0, y: 0, width: DECOR.breedte, height: DECOR.hoogte, preserveAspectRatio: "none" })
       : svg("rect", { class: "strook-decor", x: 0, y: 0, width: DECOR.breedte, height: DECOR.hoogte, fill: decor }),

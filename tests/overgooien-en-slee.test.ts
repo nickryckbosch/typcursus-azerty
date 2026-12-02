@@ -184,7 +184,7 @@ describe("Met de slee naar beneden (les 4): de strook", () => {
       expect(strook.element.dataset.woorden, `na ${gedaan} tekens`).toBe(String(woorden));
       expect(sleeX(strook.element)).toBeCloseTo(plaatsVanSlee(woorden, 10).x, 5);
       expect(tel(strook.element, ".slee-vlag.is-gekleurd")).toBe(woorden);
-      expect(tel(strook.element, ".slee-vlag.is-grijs")).toBe(10 - woorden);
+      expect(tel(strook.element, ".slee-vlag.is-bleek")).toBe(10 - woorden);
       // het vlaggetje waar de slee naartoe gaat, is er altijd precies een, tot het laatste woord af is
       expect(tel(strook.element, ".strook-plek-nu")).toBe(woorden < 10 ? 1 : 0);
     }
