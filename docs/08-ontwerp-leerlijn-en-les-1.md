@@ -37,7 +37,7 @@ Een paar dingen bepalen de volgorde, en maken een Belgische cursus echt anders d
 
 ## 4. Volgorde van de toetsen (hele basiscursus)
 
-Principe: eerst de ankerpunten op de thuisrij, zo vroeg mogelijk de e en de i zodat er echte woorden komen, daarna per rij in de volgorde van hoe vaak de letters voorkomen in het Nederlands. Twee nieuwe toetsen per les.
+Principe: eerst de ankerpunten op de thuisrij, zo vroeg mogelijk de e en de i zodat er echte woorden komen. Vanaf les 7 doen beide handen per les dezelfde beweging met dezelfde vinger (de gespiegelde volgorde, beslist door Nick op 2 december 2026; projectdocument 56 en docs/beslissingen.md, punt 37). Twee nieuwe toetsen per les.
 
 | Les | Nieuwe toetsen | Rij | Waarom nu |
 |---|---|---|---|
@@ -48,13 +48,13 @@ Principe: eerst de ankerpunten op de thuisrij, zo vroeg mogelijk de e en de i zo
 | 4 | s, l | thuisrij | Ringvingers |
 | 5 | g, h | thuisrij | Wijsvingers opzij |
 | 6 | q, m | thuisrij | Pinken; thuisrij compleet |
-| 7 | a, n | boven en onder | Twee van de meest gebruikte letters in het Nederlands |
-| 8 | r, t | bovenste rij | Veelgebruikt, wijsvinger naar boven |
-| 9 | o, u | bovenste rij | Laatste klinkers |
-| 10 | v, b | onderste rij | Wijsvinger naar onder |
-| 11 | z, p | bovenste rij | |
-| 12 | w, c | boven en onder | |
-| 13 | x, y | | Weinig gebruikt |
+| 7 | n, b | onderste rij | Beide wijsvingers schuin naar de kelder; "fien" kan vanaf hier |
+| 8 | a, p | bovenste rij | Beide pinken naar de zolder |
+| 9 | r, u | bovenste rij | Beide wijsvingers naar de zolder |
+| 10 | t, y | bovenste rij | Beide wijsvingers schuin naar de zolder |
+| 11 | o, z | bovenste rij | Beide ringvingers naar de zolder |
+| 12 | v, c | onderste rij | Alleen links: wijsvinger en middelvinger naar de kelder |
+| 13 | w, x | onderste rij | Alleen links: pink en ringvinger naar de kelder |
 | 14 | komma, punt | onderste rij | Punt met Shift |
 | 15 | Shift voor hoofdletters | | |
 | 16 | Herhaling en eindtoets | | |

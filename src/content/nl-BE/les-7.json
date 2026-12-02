@@ -1,11 +1,11 @@
 {
   "id": 7,
   "lescode": "melk",
-  "titel": "Twee vingers op stap",
-  "begroeting": "Hoi! Vandaag leer je de a en de n: een op de zolder, een in de kelder.",
+  "titel": "Samen naar de kelder",
+  "begroeting": "Hoi! Vandaag gaan je wijsvingers naar de kelder: naar de n en de b.",
   "nieuweToetsen": [
-    "a",
-    "n"
+    "n",
+    "b"
   ],
   "geleerdeToetsen": [
     "f",
@@ -20,18 +20,18 @@
     "h",
     "q",
     "m",
-    "a",
     "n",
+    "b",
     " "
   ],
   "doelen": [
-    "Ik typ a: mijn linkerpink gaat naar de zolder en komt terug op de q.",
-    "Ik typ n: mijn rechterwijsvinger gaat naar de kelder en komt terug op het bultje.",
-    "Ik typ korte zinnen, zoals: de haas is snel."
+    "Ik typ n: mijn rechterwijsvinger gaat schuin naar de kelder en komt terug op het bultje.",
+    "Ik typ b: mijn linkerwijsvinger gaat schuin naar de kelder en komt terug op het bultje.",
+    "Ik typ korte zinnen, zoals: fien is blij."
   ],
   "klassikaal": {
     "duurMinuten": 12,
-    "materiaal": "Nodig: de Chromebooks en het gewone bord (krijt of whiteboard). Handig als je het hebt, maar niet nodig: een digibord, de klasplaat, losse toetsenborden, een doek of handdoek per kind. Schrijf op het bord: de haas is snel.",
+    "materiaal": "Nodig: de Chromebooks en het gewone bord (krijt of whiteboard). Handig als je het hebt, maar niet nodig: een digibord, de klasplaat, losse toetsenborden, een doek of handdoek per kind. Schrijf op het bord: fien is blij.",
     "stappen": [
       {
         "titel": "Startzin en woorddictee",
@@ -40,21 +40,21 @@
         "kinderen": "Nemen de houding aan en typen de woorden zonder naar hun handen te kijken."
       },
       {
-        "titel": "Naar de zolder, naar de kelder",
+        "titel": "Samen naar de kelder",
         "duurMinuten": 3,
-        "leerkracht": "\"Vandaag gaan twee vingers op stap. Je linkerpink gaat naar de zolder: boven de Q woont de A. Je rechterwijsvinger gaat voor het eerst naar de kelder, de rij onder de bultjes: daar woont de N. En telkens meteen terug naar je plek.\" Doe het voor met je hand in de lucht. Laat traag typen: \"q - a - q\", \"j - n - j\". \"Hoe weet je wijsvinger dat hij terug is? Hij voelt het bultje.\"",
-        "kinderen": "Typen q, a, q en j, n, j op de maat. De andere vingers blijven liggen."
+        "leerkracht": "\"Vandaag doen je twee wijsvingers hetzelfde. Ze gaan voor het eerst naar de kelder, de rij onder de bultjes. Ze gaan schuin naar het midden: rechts naar de N, links naar de B. En telkens meteen terug naar het bultje.\" Doe het voor met je handen in de lucht. Laat traag typen: \"j - n - j\", \"f - b - f\". \"De B ligt wat verder dan de N: je linkerwijsvinger strekt zich. Je hand blijft liggen.\"",
+        "kinderen": "Typen j, n, j en f, b, f op de maat, en voelen bij het terugkomen het bultje. De andere vingers blijven liggen."
       },
       {
         "titel": "Welke hand? (stil spel)",
         "duurMinuten": 2,
-        "leerkracht": "Het stille handenspel met alle veertien letters. Zeg een letter; de kinderen steken de juiste hand op en wiebelen met de juiste vinger. Kies vooral a en n, en q en j (de plek waar de vinger naar terugkeert).",
+        "leerkracht": "Het stille handenspel met alle veertien letters. Zeg een letter; de kinderen steken de juiste hand op en wiebelen met de juiste vinger. Kies vooral n en b, en de g en de h: die zijn ook van de wijsvingers.",
         "kinderen": "Antwoorden zonder te spreken met hand en vinger."
       },
       {
-        "titel": "Woordenjagers met de A en de N",
+        "titel": "Woordenjagers met de N en de B",
         "duurMinuten": 4,
-        "leerkracht": "\"Welke woorden kan je nu maken met de A of de N erin?\" Schrijf voorstellen op het bord (bijvoorbeeld kaas, maan, hand, dans, klein). Laat er een paar typen, en daarna de zin op het bord: de haas is snel. \"Zonder hoofdletter en zonder punt: die leren we later.\"",
+        "leerkracht": "\"Welke woorden kan je nu maken met de N of de B erin?\" Schrijf voorstellen op het bord (bijvoorbeeld bed, bij, kind, klein, snel). \"Met de N kan je nu ook fien typen.\" Laat er een paar typen, en daarna de zin op het bord: fien is blij. \"Zonder hoofdletter en zonder punt: die leren we later.\"",
         "kinderen": "Bedenken woorden, controleren of alle letters al geleerd zijn, typen woorden en de zin."
       },
       {
@@ -68,41 +68,41 @@
   "online": [
     {
       "type": "intro",
-      "titel": "De A en de N",
+      "titel": "De N en de B",
       "duurMinuten": 1,
-      "tekst": "Vandaag gaan twee vingers op stap. Je linkerpink gaat naar de zolder, naar de A. Je rechterwijsvinger gaat naar de kelder, de rij onder de bultjes: daar woont de N. Daarna gaan ze meteen terug naar hun plek. Vandaag typ je de a, de n en weer zinnen!"
+      "tekst": "Vandaag gaan je wijsvingers voor het eerst naar de kelder, de rij onder de bultjes. Ze gaan schuin naar het midden: rechts naar de N, links naar de B. Daarna gaan ze meteen terug naar het bultje. Vandaag typ je de n, de b en weer zinnen!"
     },
     {
       "type": "zoek-toets",
-      "titel": "Zoek de A en de N",
+      "titel": "Zoek de N en de B",
       "duurMinuten": 2,
       "toetsen": [
-        "a",
         "n",
-        "q",
+        "b",
         "j",
-        "s",
-        "l"
+        "f",
+        "h",
+        "g"
       ],
       "nadruk": [
-        "a",
-        "n"
+        "n",
+        "b"
       ],
       "begin": [
-        "q",
-        "a",
-        "q",
-        "a",
-        "q",
-        "a",
-        "q",
         "j",
         "n",
         "j",
         "n",
         "j",
         "n",
-        "j"
+        "j",
+        "f",
+        "b",
+        "f",
+        "b",
+        "f",
+        "b",
+        "f"
       ],
       "aantal": 24,
       "tekst": "Druk op de letter die je ziet."
@@ -111,14 +111,14 @@
       "type": "reeks",
       "titel": "Oefenregels 1",
       "duurMinuten": 3,
-      "tekst": "Weg en terug. Typ wat je ziet.",
+      "tekst": "Naar de kelder en terug. Typ wat je ziet.",
       "regels": [
-        "qaq jnj qaq jnj",
-        "qa jn aq nj qa jn",
-        "an na ana nan an na",
-        "aan een dan dag"
+        "jnj fbf jnj fbf",
+        "jn fb nj bf jn fb",
+        "nb bn nbn bnb nb bn",
+        "een bij bed bel"
       ],
-      "tip": "Je pink gaat naar de zolder en komt terug naar de q."
+      "tip": "Je wijsvinger gaat schuin naar de kelder en komt terug naar het bultje."
     },
     {
       "type": "spel",
@@ -130,22 +130,22 @@
       "duurMinuten": 3,
       "tekens": [],
       "woorden": [
-        "kaas",
-        "haan",
-        "dans",
-        "maan",
-        "slak",
-        "hand",
+        "bed",
+        "beek",
+        "bel",
+        "bij",
+        "blij",
+        "eend",
+        "kind",
         "klein",
         "snel",
         "fien",
-        "dag",
-        "gans",
-        "eend",
-        "slang",
-        "jam",
-        "mama",
-        "lang"
+        "fijn",
+        "mens",
+        "mijn",
+        "deken",
+        "negen",
+        "nemen"
       ],
       "beschrijving": "Het spel gebruikt het spelsjabloon. De strook toont de boomgaard: in het midden staat een brede mand, Fien, Jef en de hond staan links. Het kind typt drie regels van drie woorden. Een juiste toets: er ligt een appel bij in de mand, en de plaats van de volgende appel krijgt een donkere rand. Een foute toets: de letter krijgt een stippelrand, en de juiste toets en de juiste vinger lichten op. Na de laatste toets is de mand vol en staan Fien, Jef en de hond rechts van de mand. De speurhond komt niet in het spel: die is voor de strip (hoofdstuk 3). Geen tijd, geen punten."
     },
@@ -153,14 +153,14 @@
       "type": "reeks",
       "titel": "Oefenregels 2",
       "duurMinuten": 3,
-      "tekst": "Echte woorden met de A en de N, en een zin.",
+      "tekst": "Echte woorden met de N en de B, en een zin.",
       "regels": [
-        "aan een dan dag na",
-        "kaas haan maan hand",
-        "klein snel fijn lang",
-        "de haas is snel"
+        "een en in bij nee",
+        "bed bel beek blij",
+        "kind klein snel fijn",
+        "fien is blij"
       ],
-      "tip": "Na de n gaat je wijsvinger terug naar het bultje."
+      "tip": "Voel je het bultje? Daar komt je wijsvinger telkens terug."
     },
     {
       "type": "eindoefening",
@@ -169,14 +169,14 @@
       "doelNauwkeurigheid": 0.9,
       "tekst": "De eindoefening, met zinnen. Rustig en juist.",
       "regels": [
-        "kaas haan maan dans",
-        "de haas is snel",
-        "fien en jef dansen",
-        "de slak is klein"
+        "bed bel eend kind",
+        "fien is blij",
+        "de eend is in de beek",
+        "de bliksem is fel"
       ],
       "regelsKort": [
-        "kaas haan maan",
-        "de haas is snel"
+        "bed eend kind",
+        "fien is blij"
       ],
       "tip": "Lees de zin eerst. Typ hem dan rustig."
     },
@@ -184,83 +184,51 @@
       "type": "afsluiter",
       "titel": "Goed gedaan",
       "duurMinuten": 1,
-      "tekst": "Je was op de zolder en in de kelder, en je kent al veertien letters! Volgende keer gaat je linkerwijsvinger naar de zolder."
+      "tekst": "Je was voor het eerst in de kelder, en je kent al veertien letters! Volgende keer gaan je pinken naar de zolder."
     }
   ],
   "groepjes": [],
   "woorden": [
-    "aan",
-    "al",
-    "alle",
-    "als",
-    "dag",
-    "dak",
-    "dal",
-    "dan",
-    "dans",
-    "dansen",
-    "das",
+    "bed",
+    "beek",
+    "bel",
+    "bij",
+    "blij",
+    "bliksem",
     "deken",
     "denken",
     "een",
     "eend",
     "en",
-    "familie",
     "fien",
     "fijn",
-    "gaan",
-    "gang",
-    "gans",
-    "haag",
-    "haan",
-    "haas",
-    "hal",
-    "ham",
-    "hand",
-    "handen",
+    "hebben",
     "in",
-    "ja",
-    "jam",
-    "kaas",
-    "kalf",
     "kennen",
     "kijken",
     "kind",
-    "klas",
     "klein",
     "klimmen",
-    "laag",
-    "lam",
-    "lang",
     "liggen",
-    "maan",
-    "maken",
-    "makkelijk",
-    "mama",
     "mens",
     "mensen",
-    "middag",
     "mijn",
-    "na",
     "nee",
     "negen",
     "nemen",
-    "sla",
-    "slak",
-    "slang",
     "snel"
   ],
   "zinnen": [
-    "de haas is snel",
-    "de slak is klein",
-    "fien en jef dansen",
-    "de maan is geel",
-    "de kaas is geel",
-    "een slang is lang",
-    "de gans is in de gang",
-    "alle mensen dansen",
-    "fien is snel en slim",
-    "de eend is klein en geel"
+    "fien is blij",
+    "de eend is klein",
+    "de eend is in de beek",
+    "de bliksem is fel",
+    "mijn bed is leeg",
+    "fien en jef kijken",
+    "de bij is klein en geel",
+    "een egel is klein",
+    "mijn deken is geel",
+    "jef en fien klimmen"
   ],
-  "tipLeerkracht": "Typische fout bij de a: de hele linkerhand schuift mee naar boven, en daarna liggen alle vingers een rij te hoog (het kind typt dan e waar het d bedoelt). Laat \"q - a - q\" traag herhalen, met de wijsvinger op het bultje. Typische fout bij de n: de wijsvinger blijft in de kelder hangen of komt terug op de h in plaats van op de j. Stuur bij met \"Voel je het bultje?\". Sommige kinderen typen de n met de middelvinger: de n is van de wijsvinger. Bij de zinnen: een woord, een duim. Hoofdletters en punten komen later; de spelling in de klas blijft natuurlijk met hoofdletter."
+  "tipLeerkracht": "Typische fout: een wijsvinger blijft in de kelder hangen, of komt terug op de g of de h in plaats van op het bultje. Stuur bij met \"Voel je het bultje?\" en laat \"j - n - j\" en \"f - b - f\" traag herhalen. De b ligt verder dan de n: sommige kinderen schuiven de hele linkerhand mee, en daarna liggen alle vingers een toets te ver naar rechts. Laat de pink op de q liggen. De n en de b zijn elkaars spiegel: wie een b typt waar een n staat, gebruikt de juiste vinger van de verkeerde hand. Zeg dan \"andere hand\". Bij de zinnen: een woord, een duim. Hoofdletters en punten komen later; de spelling in de klas blijft natuurlijk met hoofdletter."
 }

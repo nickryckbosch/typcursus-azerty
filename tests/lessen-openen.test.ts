@@ -224,12 +224,12 @@ describe("de kaart \"Verder waar je was\" (de les aan de beurt)", () => {
 });
 
 describe("de lescodes in de lesdata", () => {
-  // Les 4: "kei" in plaats van "dik" (projectdocument 53); les 6 tot 9: docs/beslissingen.md, 36.
+  // Les 4: "kei" in plaats van "dik" (projectdocument 53); les 6 tot 9: docs/beslissingen.md, 36 en 37.
   it("Start en les 1 hebben geen lescode; les 2 tot 9 wel, allemaal verschillend", () => {
     expect(les(0).lescode).toBeUndefined();
     expect(les(1).lescode).toBeUndefined();
     const codes = LESSEN.filter((l) => l.id >= 2).map((l) => l.lescode);
-    expect(codes).toEqual(["fjjf", "kjdf", "kei", "slee", "egel", "melk", "maan", "trein"]);
+    expect(codes).toEqual(["fjjf", "kjdf", "kei", "slee", "egel", "melk", "blij", "lamp"]);
     expect(new Set(codes).size).toBe(codes.length);
   });
 
@@ -618,7 +618,7 @@ describe("het leerkrachtscherm", () => {
   it("de woorden van de lessen staan erbij (Nick, 1 december: ze mogen op het leerkrachtscherm staan)", () => {
     const w = wortel();
     leerkrachtScherm(maakApp(nieuweVoortgang()) as never, w);
-    expect(w.querySelector(".lessen-openen")!.textContent).toContain("De woorden: les 2: fjjf, les 3: kjdf, les 4: kei, les 5: slee, les 6: egel, les 7: melk, les 8: maan, les 9: trein.");
+    expect(w.querySelector(".lessen-openen")!.textContent).toContain("De woorden: les 2: fjjf, les 3: kjdf, les 4: kei, les 5: slee, les 6: egel, les 7: melk, les 8: blij, les 9: lamp.");
   });
 
   it("\"nog geen 90%\" bij de les waar het kind zonder 90% verder ging, en alleen daar", () => {
