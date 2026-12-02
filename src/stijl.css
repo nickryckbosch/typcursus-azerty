@@ -3934,10 +3934,14 @@ html.als-dia #app {
 /* Altijd drie even brede vakken, ook als er maar twee kaarten zijn: het derde
    vak blijft dan leeg, en de andere kaarten houden hun breedte. */
 .kies-raster {
-  flex: 0 1 clamp(104px, calc(28 * var(--vh)), 230px);
-  min-height: 0;
+  /* Nooit lager dan wat erin staat: anders steekt de inhoud van een kaart onder
+     de balk uit (beslissingen 42). Op een laag venster wordt de inhoud kleiner. */
+  flex: 0 0 auto;
+  min-height: clamp(104px, calc(28 * var(--vh)), 230px);
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
+  /* "Een les" en "Alle letters" zijn breder dan "Mijn moeilijke letters": dertien
+     lessen passen zo op twee rijen en zesentwintig letters op drie (beslissingen 42). */
+  grid-template-columns: minmax(0, 1.2fr) minmax(0, 1.2fr) minmax(0, 0.8fr);
   gap: clamp(8px, calc(1 * var(--vw)), 14px);
 }
 
@@ -3962,6 +3966,8 @@ html.als-dia #app {
   font-family: var(--kop);
   font-size: 15px;
   font-weight: 800;
+  /* "Losse toetsen" en "5 min" blijven op een regel: twee regels maken de balk hoger */
+  white-space: nowrap;
   cursor: pointer;
 }
 
@@ -3988,42 +3994,29 @@ html.als-dia #app {
   padding: 0 6px;
 }
 
-/* Een lesnummer met erboven de nieuwe letters van die les. De letters staan er
-   alleen bij de gekozen les; de rij houdt altijd haar hoogte (niets verspringt).
-   Ze mogen breder zijn dan de knop: gecentreerd steken ze links en rechts wat
-   uit, bij de eerste les staan ze links uitgelijnd. */
-.les-kolom {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 4px;
+/* Een lesnummer, en de nieuwe letters van de gekozen les. De letters staan op
+   een vaste plek, rechts boven in de kaart, naast de titel: zo vraagt een
+   tweede rij lessen geen extra hoogte (beslissingen 42), en er verspringt niets. */
+.kies-les {
+  position: relative;
 }
 
-.les-kolom-eerste {
-  align-items: flex-start;
+.les-kolom {
+  display: flex;
 }
 
 .les-boven {
+  position: absolute;
+  top: clamp(8px, calc(2 * var(--vh)), 16px);
+  right: 20px;
   display: flex;
   gap: 4px;
-  height: 30px;
   white-space: nowrap;
   visibility: hidden;
 }
 
 .les-kolom.toon-letters .les-boven {
   visibility: visible;
-}
-
-/* De letters boven een knop mogen over de buurknoppen heen hangen, zonder ze opzij te duwen. */
-.les-kolom > .les-boven {
-  width: 0;
-  justify-content: center;
-  overflow: visible;
-}
-
-.les-kolom-eerste > .les-boven {
-  justify-content: flex-start;
 }
 
 /* De balk onderaan: hij staat altijd tegen de onderrand van de kolom. */
@@ -4541,4 +4534,42 @@ html.als-dia #app {
 .slee-vlag.is-grijs {
   filter: grayscale(1);
   opacity: 0.7;
+}
+
+/* ---------- De oefenpagina op een laag venster (beslissingen 42) ----------
+   Een Chromebook met de schermgrootte op 125% of 150%, of een klein venster.
+   De kaarten houden hun inhoud; wat alleen uitleg is, valt weg, en de knoppen
+   worden wat smaller. Niets verspringt tijdens het kiezen. */
+@media (max-height: 600px) {
+  .kies-vandaag .verder-label,
+  .kies-raster .kies-zin {
+    display: none;
+  }
+}
+
+@media (max-width: 1250px) {
+  .oefen-balk .keuze-knop {
+    padding: 0 9px;
+  }
+
+  .oefen-balk .keuze-knop[data-soort="woorden"] {
+    min-width: 88px;
+  }
+
+  .oefen-start {
+    min-width: 168px;
+  }
+}
+
+/* Nog lager (een schermgrootte van 150%): het opschrift "Of kies zelf" valt weg
+   en de letters en lesnummers in de kaarten worden wat kleiner. */
+@media (max-height: 540px) {
+  .scherm-oefenen .oefen-label {
+    display: none;
+  }
+
+  .kies-raster .kies-letters,
+  .kies-raster .les-knoppen {
+    zoom: 0.82;
+  }
 }
