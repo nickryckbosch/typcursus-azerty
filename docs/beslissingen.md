@@ -1466,3 +1466,26 @@ Beslist door Nick (2 december 2026, 10.40 tot 11.02 uur, bij het overlopen van d
 - **Les 11, de vijver:** op 1366 x 620 viel het voorste blad half weg, met zijn dier. Het blad ligt laag in het decor (tot y 542), en op dat venster toont de strook maar 313 van de hoogte. Daarom ligt de band van deze strook 30 lager in het decor (`zakken` in `strookBasis` en `prentStrook`), en staan Fien, Jef en de hond 12 lager in het gras (y 512): alleen de band laten zakken zou hun hoofd afsnijden. Bovenaan valt alleen lucht en boomkruin weg. Op 1366 x 768 en op 1366 x 620 staan nu alle zeven bladeren en de figuren volledig in beeld. Het voorste blad leeg laten was dus niet nodig. De andere stroken liggen nog in het midden.
 
 **Nagekeken** met schermafbeeldingen voor en na, op 1366 x 768 en 1366 x 620 (begin, midden en einde van elk spel). **Niet nagekeken:** vensters lager dan 620 punten voor les 11, en een echt dof scherm voor les 4.
+
+## 45. Extra woorden en zinnen voor les 7 tot 9: woordenbank versie 3 (2 december 2026)
+
+Beslist door Nick (2 december 2026, 12.05 tot 12.25 uur; projectdocument 59). Gebouwd door Opus.
+
+**Waarom.** Zonder t en o (pas in les 10 en 11, door de gespiegelde volgorde van punt 37) waren de zinnen van les 7 tot 9 arm: bijna allemaal "de ... is ...". Les 7 had maar 28 eigen woorden.
+
+**Wat.**
+- **De woordenbank** (`tests/woordenbank.ts`) is versie 3 van projectdocument 46: 787 woorden (was 581). Les 7 heeft er nu 81, les 8 139, les 9 144. Zeven woorden die al vroeger getypt kunnen worden, staan bij les 3 tot 5 (keek; klik, lelie, liedjes, liefde; geef, leg), en "kerst" bij les 10.
+- **De lijsten in de tests:**
+  - `LICHAAM` heeft er tien lichaamsdelen bij;
+  - nieuw is `NIET_OVER_PERSOON` (dik, dikke, lijf, dun, slank, blind): die woorden staan in geen enkele zin en zijn nooit het woord om een les te openen, zodat geen test moet raden of een zin over een persoon gaat. De enige uitzondering is "de eik is dik" (les 4), het voorbeeld dat Nick op 1 december goedkeurde;
+  - kerk en kerst zijn geen twijfelgeval meer;
+  - god, bidden, bende, gemeen, lieg, klap, lui, huilen, blaas en kaal staan bij `NOOIT_ALS_WOORD`;
+  - "pasen" wacht op de lessen met hoofdletters (`WACHT_OP_HOOFDLETTER`).
+- **De woordenlijsten van les 7 tot 10** zijn gelijk aan hun deel van de bank, zoals voordien.
+- **Twaalf zinnen per les erbij**, met de ik-vorm, de gebiedende wijs en het meervoud, die geen t nodig hebben. De bestaande zinnen blijven.
+- **Zeven zinnen van projectdocument 59 waren langer dan 25 tekens.** Een zin moet op een regel van extra oefenen passen (`EXTRA.maxLengte`), anders valt ze daar weg. Ze zijn ingekort en aan Nick voorgelegd: zie de pull request.
+- **In de oefenregels en de eindoefening** maken de zinnen met "is" voor een deel plaats voor de nieuwe zinnen: in elke les vervangt een nieuwe zin er een in "Oefenregels 2", en twee in de eindoefening. "fien is blij", "de banaan is geel" en "de uil is bruin" blijven in de eindoefening (punt 37). Een woordenrij in "Oefenregels 2" brengt nieuwe woorden (les 7: binnen midden geen; les 8: papegaai laken plein; les 9: brief bril kar pluim). Oefenregels 1, de korte versie van de eindoefening en de woorden van het spel blijven gelijk.
+
+**Nagekeken.** Elke regel, zin en elk woord met `controleerRegel`. De handen blijven in evenwicht over de les (oefenregels, spel en eindoefening): 49 tot 51% links, ruim binnen 35 tot 65% (K10). De nieuwe letters van de les: les 7 35% van de tekens (was 32%), les 8 43% (was 42%), les 9 35% (gelijk). Het aantal tekens blijft ongeveer gelijk (225 tot 241 per les).
+
+**Tests:** tests/les6-9.test.ts (de nieuwe lijst, en de bank zelf: geen dubbel woord, geen verboden woord, 787 woorden), tests/les10-13.test.ts en tests/inhoud.test.ts (de nieuwe tellingen).
