@@ -155,7 +155,7 @@
         "zand",
         "ezel"
       ],
-      "beschrijving": "Het spel gebruikt het spelsjabloon. Tot de prent er is, toont de strook de vaste placeholder: een egaal vlak met een rij plekken, Fien, Jef en de hond links. Het kind typt vijf regels van twee woorden. Een juiste toets: er is een plek bij gevuld, en de volgende plek krijgt een donkere rand. Een foute toets: de letter krijgt een stippelrand, en de juiste toets en de juiste vinger lichten op. Na de laatste toets zijn alle plekken gevuld en staan Fien, Jef en de hond rechts. Met de prent: de strook toont de vijver buiten het dorp, met lege bladeren op het water; elke juiste toets laat een eend of een kikker op een blad komen. Geen tijd, geen punten."
+      "beschrijving": "Het spel gebruikt het spelsjabloon, met de strook met prent (projectdocument 57): de vijver met zeven lege bladeren. Met de goede letters komt er op elk blad een dier, om en om een eend en een kikker. Op het einde staan Fien, Jef en de hond rechts. Het kind typt vijf regels van twee woorden. Een foute toets: de letter krijgt een stippelrand, en de juiste toets en de juiste vinger lichten op; de strook verandert niet. Geen tijd, geen punten."
     },
     {
       "type": "reeks",

@@ -149,7 +149,7 @@
         "spin",
         "pad"
       ],
-      "beschrijving": "Het spel gebruikt het spelsjabloon. De strook toont het dorpsplein op een marktdag: in het midden staat een lege kraam met drie planken, Fien, Jef en de hond staan links. Het kind typt drie regels van drie woorden. Een juiste toets: er ligt een stuk fruit of een groente bij op de kraam, en de plaats van het volgende stuk krijgt een donkere rand. Een foute toets: de letter krijgt een stippelrand, en de juiste toets en de juiste vinger lichten op. Na de laatste toets ligt de kraam vol en staan Fien, Jef en de hond rechts van de kraam. Geen tijd, geen punten."
+      "beschrijving": "Het spel gebruikt het spelsjabloon, met de strook met prent (projectdocument 57): het dorpsplein met een lege kraam met drie planken. Met de goede letters komen er 24 stukken fruit en groenten op de kraam, eerst de plank vooraan: om de paar letters een stuk. Op het einde staan Fien, Jef en de hond rechts. Het kind typt vijf regels van twee woorden. Een foute toets: de letter krijgt een stippelrand, en de juiste toets en de juiste vinger lichten op; de strook verandert niet. Geen tijd, geen punten."
     },
     {
       "type": "reeks",

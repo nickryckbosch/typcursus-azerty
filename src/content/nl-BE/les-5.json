@@ -121,7 +121,7 @@
       "type": "spel",
       "titel": "De hond vindt de weg",
       "spel": "hond",
-      "doel": "In de tuin loopt een verdwaalde hond met een koperen stofbril. Elk goed woord zet een pootafdruk op het pad naar ons huis. Bij twaalf pootafdrukken is hij veilig bij ons.",
+      "doel": "In de tuin loopt een verdwaalde hond met een koperen stofbril. Met je goede letters leg je tegels op het pad naar ons huis. Bij twaalf tegels is hij veilig bij ons.",
       "slot": "Welkom bij ons, hond! Hier ben je veilig.",
       "tekst": "Typ het woord dat je ziet.",
       "duurMinuten": 3,
@@ -142,7 +142,7 @@
         "lig",
         "geef"
       ],
-      "beschrijving": "Bovenaan staat een vaste prent: Fien en Jef in de tuin bij een verdwaalde hond met een koperen stofbril, met hun huis achter de heg. De prent verandert niet tijdens het spel. Onder de prent ligt een pad van 12 plaatsen voor een pootafdruk. Op de plaats die aan de beurt is, staat een woord; die plaats is groter en heeft een donkere rand. Het kind typt het woord, letter per letter; de getypte letters worden grijs. Is het woord af, dan staat er een pootafdruk en is de volgende plaats aan de beurt. Een foute letter: er beweegt niets, alleen de juiste toets en de juiste vinger lichten op. Woorden willekeurig uit de lijst, elk woord hoogstens twee keer. Fien en Jef staan stil; pas na 12 pootafdrukken staat de hond bij hun huis en zeggen ze: \"Welkom bij ons, hond! Hier ben je veilig.\" Geen tijd, geen punten. (Voorlopig toont dit spel nog de strook van \"Over de beek\".)"
+      "beschrijving": "Het spel gebruikt het spelsjabloon, met de strook met prent (projectdocument 57): de tuin bij het huis. Met de goede letters komen er twaalf tegels op het pad naar het huis: om de paar letters een tegel. De hond met de koperen stofbril snuffelt eerst links; op het einde zit hij bij Fien en Jef, voor het huis. Het kind typt vijf regels van twee woorden. Een foute toets: de letter krijgt een stippelrand, en de juiste toets en de juiste vinger lichten op; de strook verandert niet. Geen tijd, geen punten."
     },
     {
       "type": "reeks",

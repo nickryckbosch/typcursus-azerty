@@ -25,12 +25,12 @@ import type { TypOefening } from "../src/logica/typen";
 import { lesVoortgang, nieuweVoortgang } from "../src/logica/voortgang";
 import { startScherm } from "../src/schermen/start";
 import { SPELLEN, isVoorlopig } from "../src/spellen";
-import { appelsStrook, plaatsVanAppel } from "../src/spellen/appels-strook";
+import { APPELS_PLEKKEN, appelsStrook, plaatsVanAppel } from "../src/spellen/appels-strook";
 import { BREEDTE, HOOGTE } from "../src/spellen/beek-strook";
 import { LAKEN_WEG, lakenStrook } from "../src/spellen/laken-strook";
-import { lichtjesStrook, plaatsVanLichtje } from "../src/spellen/lichtjes-strook";
-import { marktStrook, plaatsOpKraam } from "../src/spellen/markt-strook";
-import { DECOR, VEILIG, ZIJKANT, type Plek } from "../src/spellen/strook-basis";
+import { LICHTJES_PLEKKEN, lichtjesStrook, plaatsVanLichtje } from "../src/spellen/lichtjes-strook";
+import { MARKT_PLEKKEN, marktStrook, plaatsOpKraam } from "../src/spellen/markt-strook";
+import { DECOR, VEILIG, ZIJKANT, stukkenVoor, type Plek } from "../src/spellen/strook-basis";
 import type { SpelStrook } from "../src/spellen/typspel";
 import { WOORDSPEL } from "../src/spellen/woordspel";
 import { BUITEN_DE_BANK, LICHAAM, NOOIT_ALS_DEEL, NOOIT_ALS_WOORD, TWIJFEL, bankTot } from "./woordenbank";
@@ -334,7 +334,8 @@ describe("les 5: de hond met de koperen stofbril in plaats van de egel", () => {
       spel.slot ?? "",
       spel.beschrijving ?? "",
     ];
-    for (const tekst of teksten) expect(tekst.toLowerCase()).not.toContain("egel");
+    // \\b: "tegel" is geen egel
+    for (const tekst of teksten) expect(tekst.toLowerCase()).not.toMatch(/\begel/);
     expect(l.klassikaal.stappen.at(-1)!.leerkracht).toContain("verdwaalde hond");
   });
 
@@ -348,9 +349,10 @@ describe("les 5: de hond met de koperen stofbril in plaats van de egel", () => {
     expect(l.geleerdeToetsen).not.toContain("o");
   });
 
-  it("de strook van les 5 blijft voorlopig de beek", () => {
-    expect(isVoorlopig("hond")).toBe(true);
-    expect(titelVan(spel)).toBe("Over de beek");
+  it("les 5 heeft sinds 2 december haar eigen strook: de tuin met tegels (projectdocument 57)", () => {
+    expect(isVoorlopig("hond")).toBe(false);
+    expect(titelVan(spel)).toBe("De hond vindt de weg");
+    expect(spel.doel).toContain("tegels");
   });
 
   it("vanaf les 6 mag de hond in de teksten: hij heeft geen naam", () => {
@@ -361,11 +363,13 @@ describe("les 5: de hond met de koperen stofbril in plaats van de egel", () => {
 
 // ---------------------------------------------------------------- de stroken
 
-const STROKEN: { id: number; spel: string; maak: (aantal: number) => SpelStrook; plaats?: (i: number, n: number) => Plek }[] = [
+// Sinds 2 december 2026 (projectdocument 57; docs/beslissingen.md, 40) liggen de
+// stukken op vaste plekken in de prent: er komt er een bij om de aantal/plekken tekens.
+const STROKEN: { id: number; spel: string; maak: (aantal: number) => SpelStrook; plaats?: (i: number) => Plek; plekken?: number }[] = [
   { id: 6, spel: "laken", maak: lakenStrook },
-  { id: 7, spel: "appels", maak: appelsStrook, plaats: plaatsVanAppel },
-  { id: 8, spel: "markt", maak: marktStrook, plaats: plaatsOpKraam },
-  { id: 9, spel: "lichtjes", maak: lichtjesStrook, plaats: plaatsVanLichtje },
+  { id: 7, spel: "appels", maak: appelsStrook, plaats: plaatsVanAppel, plekken: APPELS_PLEKKEN },
+  { id: 8, spel: "markt", maak: marktStrook, plaats: plaatsOpKraam, plekken: MARKT_PLEKKEN },
+  { id: 9, spel: "lichtjes", maak: lichtjesStrook, plaats: plaatsVanLichtje, plekken: LICHTJES_PLEKKEN },
 ];
 const tel = (e: Element, kies: string) => e.querySelectorAll(kies).length;
 const getal = (e: Element | null, naam: string) => Number(e!.getAttribute(naam));
@@ -380,14 +384,15 @@ describe("de stroken van les 6 tot 9", () => {
     expect(new Set(STROKEN.map((s) => SPELLEN[s.spel])).size).toBe(4);
   });
 
-  it("drie lagen: het decor (een egaal vlak), de stukken, en Fien, Jef en de hond", () => {
+  it("drie lagen: het decor (de prent), de stukken, en Fien, Jef en de hond (als prent)", () => {
     for (const s of STROKEN) {
       const { element } = s.maak(50);
       const lagen = [...element.children];
       expect(lagen, s.spel).toHaveLength(3);
-      expect(lagen[0].tagName).toBe("rect");
+      expect(lagen[0].tagName).toBe("image");
       expect(lagen[0].classList.contains("strook-decor")).toBe(true);
-      expect(lagen[0].getAttribute("fill")).toMatch(/^#[0-9a-f]{6}$/);
+      expect(lagen[0].getAttribute("href"), s.spel).toBeTruthy();
+      expect(lagen[2].querySelector(".strook-hond")!.tagName, s.spel).toBe("image");
       expect(lagen[1].classList.contains("strook-stukken")).toBe(true);
       expect(lagen[2].querySelector(".strook-fien")).not.toBeNull();
       expect(lagen[2].querySelector(".strook-jef")).not.toBeNull();
@@ -449,34 +454,42 @@ describe("de stroken van les 6 tot 9", () => {
     }
   });
 
-  it("de stukken die erbij komen: een per juiste toets, altijd precies een volgende plek, alles in de veilige zone", () => {
+  it("de stukken liggen op vaste plekken in de prent, alles in de veilige zone; er komt er een bij om de aantal/plekken tekens", () => {
     for (const s of STROKEN.filter((x) => x.plaats)) {
-      for (const aantal of [1, 2, 30, 45, 54, 60, 70]) {
-        const plekken = Array.from({ length: aantal }, (_, i) => s.plaats!(i, aantal));
-        for (const [i, p] of plekken.entries()) {
-          expect(Number.isFinite(p.x) && Number.isFinite(p.y) && p.r > 4, `${s.spel} ${aantal}`).toBe(true);
-          expect(p.y - p.r, `${s.spel} ${aantal}: stuk ${i} te hoog`).toBeGreaterThanOrEqual(VEILIG.boven);
-          expect(p.y + p.r, `${s.spel} ${aantal}: stuk ${i} te laag`).toBeLessThanOrEqual(VEILIG.onder);
-          expect(p.x - p.r, `${s.spel} ${aantal}`).toBeGreaterThanOrEqual(ZIJKANT);
-          expect(p.x + p.r, `${s.spel} ${aantal}`).toBeLessThanOrEqual(DECOR.breedte - ZIJKANT);
-          // twee stukken liggen nooit op dezelfde plaats
-          for (const q of plekken.slice(0, i)) expect(Math.hypot(p.x - q.x, p.y - q.y), `${s.spel} ${aantal}: stuk ${i}`).toBeGreaterThan(p.r);
-        }
+      const n = s.plekken!;
+      const plekken = Array.from({ length: n }, (_, i) => s.plaats!(i));
+      for (const [i, p] of plekken.entries()) {
+        expect(Number.isFinite(p.x) && Number.isFinite(p.y) && p.r > 4, s.spel).toBe(true);
+        expect(p.y - p.r, `${s.spel}: stuk ${i} te hoog`).toBeGreaterThanOrEqual(VEILIG.boven);
+        expect(p.y + p.r, `${s.spel}: stuk ${i} te laag`).toBeLessThanOrEqual(VEILIG.onder);
+        expect(p.x - p.r, s.spel).toBeGreaterThanOrEqual(ZIJKANT);
+        expect(p.x + p.r, s.spel).toBeLessThanOrEqual(DECOR.breedte - ZIJKANT);
+        // twee stukken liggen nooit op dezelfde plaats
+        for (const q of plekken.slice(0, i)) expect(Math.hypot(p.x - q.x, p.y - q.y), `${s.spel}: stuk ${i}`).toBeGreaterThan(p.r);
       }
-      const strook = s.maak(54);
-      for (let gelegd = 0; gelegd < 54; gelegd++) {
-        strook.zet(gelegd);
-        expect(tel(strook.element, ".strook-stuk"), s.spel).toBe(gelegd);
-        expect(tel(strook.element, ".strook-plek-nu"), s.spel).toBe(1);
-        expect(tel(strook.element, ".strook-plek-later"), s.spel).toBe(53 - gelegd);
+      for (const aantal of [n, 54, 70]) {
+        const strook = s.maak(aantal);
+        let vorige = 0;
+        for (let gedaan = 0; gedaan < aantal; gedaan++) {
+          strook.zet(gedaan);
+          const stukken = tel(strook.element, ".strook-stuk");
+          expect(stukken, `${s.spel} ${aantal}`).toBe(stukkenVoor(gedaan, aantal, n));
+          // nooit een stuk minder, en hoogstens een erbij per toets
+          expect(stukken - vorige, `${s.spel} ${aantal}`).toBeGreaterThanOrEqual(0);
+          expect(stukken - vorige, `${s.spel} ${aantal}`).toBeLessThanOrEqual(1);
+          vorige = stukken;
+          expect(tel(strook.element, ".strook-plek-nu"), s.spel).toBe(stukken < n ? 1 : 0);
+          expect(strook.element.dataset.stap).toBe(String(gedaan));
+        }
+        strook.toonEinde();
+        expect(tel(strook.element, ".strook-stuk")).toBe(n);
+        expect(tel(strook.element, ".strook-plek-nu, .strook-plek-later")).toBe(0);
       }
       // de plek die aan de beurt is: wit met een donkere rand, nooit blauw
+      const strook = s.maak(54);
       const nu = strook.element.querySelector(".strook-plek-nu")!;
       expect(nu.getAttribute("fill")).toBe("#ffffff");
       expect(nu.getAttribute("stroke")).toBe("#1b2a4a");
-      strook.toonEinde();
-      expect(tel(strook.element, ".strook-stuk")).toBe(54);
-      expect(tel(strook.element, ".strook-plek-nu, .strook-plek-later")).toBe(0);
     }
   });
 
@@ -496,7 +509,7 @@ describe("de stroken van les 6 tot 9", () => {
       expect(element.querySelector(".laken-hoopje")).toBeNull();
     });
 
-    it("elke juiste toets legt het laken een even groot stapje verder: naar rechts en naar beneden", () => {
+    it("elke juiste toets legt het laken een even groot stapje verder: naar rechts, over de vloer (beslissingen 40)", () => {
       const strook = lakenStrook(50);
       let vorige = plaats(strook.element);
       for (let gedaan = 1; gedaan <= 50; gedaan++) {
@@ -601,9 +614,9 @@ describe("de spellen van les 6 tot 9: tot het einde, zonder een toets te verliez
   beforeEach(() => vi.useFakeTimers());
   afterEach(() => vi.useRealTimers());
 
-  /** Hoe ver staat de strook? Het aantal stukken, of bij het laken het aantal stapjes. */
-  const stand = (podium: HTMLElement, spel: string) =>
-    spel === "laken" ? Number((podium.querySelector(".strook") as SVGSVGElement).dataset.stap) : podium.querySelectorAll(".strook-stuk").length;
+  /** Hoe ver staat de strook? Het aantal tekens dat al juist getypt is (data-stap). */
+  const stand = (podium: HTMLElement, _spel: string) =>
+    Number((podium.querySelector(".strook") as SVGSVGElement).dataset.stap);
 
   for (const s of STROKEN) {
     it(`les ${s.id} (${s.spel}): elke toets 30 ms na de vorige telt, ook over de grens van een regel`, () => {
