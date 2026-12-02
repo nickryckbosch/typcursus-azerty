@@ -1489,3 +1489,7 @@ Beslist door Nick (2 december 2026, 12.05 tot 12.25 uur; projectdocument 59). Ge
 **Nagekeken.** Elke regel, zin en elk woord met `controleerRegel`. De handen blijven in evenwicht over de les (oefenregels, spel en eindoefening): 49 tot 51% links, ruim binnen 35 tot 65% (K10). De nieuwe letters van de les: les 7 35% van de tekens (was 32%), les 8 43% (was 42%), les 9 35% (gelijk). Het aantal tekens blijft ongeveer gelijk (225 tot 241 per les).
 
 **Tests:** tests/les6-9.test.ts (de nieuwe lijst, en de bank zelf: geen dubbel woord, geen verboden woord, 788 woorden), tests/les10-13.test.ts en tests/inhoud.test.ts (de nieuwe tellingen).
+
+## 46. De kop van het slotscherm hangt af van het resultaat (2 december 2026)
+
+Beslist door Nick op 2 december 2026 (projectdocumenten 62 en 63). Is het doel van de eindoefening niet gehaald, dan staat in de kop "{les} · Nog eens proberen" (`eind.titelNietGehaald` in teksten.json), zoals de ballon en de knop "Opnieuw". Bij een gehaald doel blijft de kop "{les} · Goed gedaan". Een les zonder meting, extra oefenen en de oefenpagina veranderen niet. De kop wordt een keer gezet bij het tonen van het slotscherm (`kopTitel` in src/schermen/les.ts). Het resultaat staat dan al vast, dus de kop verspringt niet; na "Opnieuw" wordt hij opnieuw gezet. Test: tests/kop-slotscherm.test.ts.
