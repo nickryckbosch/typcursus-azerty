@@ -145,6 +145,8 @@
   "markt.einde": "De kraam ligt vol fruit en groenten. Fien, Jef en de hond staan ernaast.",
   "lichtjes.strook": "De zandweg bij avond. Er branden {gedaan} van de {totaal} lichtjes.",
   "lichtjes.einde": "Alle lichtjes langs de zandweg branden. Fien, Jef en de hond staan aan het einde van de rij.",
+  "plek.strook": "Een strook met {totaal} plekken. Er zijn er {gedaan} gevuld. Fien, Jef en de hond staan links.",
+  "plek.einde": "Alle plekken zijn gevuld. Fien, Jef en de hond staan rechts.",
 
   "oefenbord.titel": "Oefenbord",
   "oefenbord.uitleg": "Druk op een toets. Je ziet welke toets het is en welke vinger hem typt.",

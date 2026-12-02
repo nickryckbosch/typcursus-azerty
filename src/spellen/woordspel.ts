@@ -14,6 +14,7 @@ import { APPELS_FIGUREN, appelsStrook } from "./appels-strook";
 import { LAKEN_FIGUREN, lakenStrook } from "./laken-strook";
 import { LICHTJES_FIGUREN, lichtjesStrook } from "./lichtjes-strook";
 import { MARKT_FIGUREN, marktStrook } from "./markt-strook";
+import { PLEK_FIGUREN, plekStrook } from "./plek-strook";
 import { typSpel, type SpelStrook } from "./typspel";
 
 export const WOORDSPEL = { regels: 5, woordenPerRegel: 2 };
@@ -38,3 +39,19 @@ export const appels = woordSpel("appels", appelsStrook, APPELS_FIGUREN);
 export const markt = woordSpel("markt", marktStrook, MARKT_FIGUREN);
 /** Les 9: elke juiste toets steekt een lichtje aan langs de zandweg. */
 export const lichtjes = woordSpel("lichtjes", lichtjesStrook, LICHTJES_FIGUREN);
+
+// Les 10 tot 13: eerst de oefening. Tot de prent er is, gebruikt elk spel de
+// vaste placeholderstrook (plek-strook.ts; docs/beslissingen.md, 38). De naam,
+// de doelzin en de slotzin verschillen per les en staan in de lesdata.
+const metPlekken = (naam: string) => woordSpel(naam, plekStrook, PLEK_FIGUREN);
+/** Les 10: later zet elke juiste toets een zak meel op de kar bij de molen. */
+export const molen = metPlekken("molen");
+/** Les 11: later komt er bij elke juiste toets een eend of een kikker op een blad. */
+export const vijver = metPlekken("vijver");
+/** Les 12: later zet elke juiste toets een schaap in de wei. */
+export const boerderij = metPlekken("boerderij");
+/** Les 13: later draait de wegwijzer bij elke juiste toets een stukje terug (een ander soort spel: wacht op zijn prent). */
+export const wegwijzer = metPlekken("wegwijzer");
+
+/** De spellen die nog op hun prent wachten en de vaste placeholderstrook tonen. */
+export const MET_PLACEHOLDERSTROOK = ["molen", "vijver", "boerderij", "wegwijzer"];

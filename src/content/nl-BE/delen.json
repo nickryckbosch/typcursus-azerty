@@ -8,5 +8,10 @@
     "nummer": 2,
     "titel": "Meer letters",
     "lessen": [6, 7, 8, 9]
+  },
+  {
+    "nummer": 3,
+    "titel": "Alle letters",
+    "lessen": [10, 11, 12, 13]
   }
 ]

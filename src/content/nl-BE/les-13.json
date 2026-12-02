@@ -1,0 +1,278 @@
+{
+  "id": 13,
+  "lescode": "schaap",
+  "titel": "De laatste twee letters",
+  "begroeting": "Hoi! Vandaag leer je de laatste twee letters: de w en de x.",
+  "nieuweToetsen": [
+    "w",
+    "x"
+  ],
+  "geleerdeToetsen": [
+    "f",
+    "j",
+    "d",
+    "k",
+    "e",
+    "i",
+    "s",
+    "l",
+    "g",
+    "h",
+    "q",
+    "m",
+    "n",
+    "b",
+    "a",
+    "p",
+    "r",
+    "u",
+    "t",
+    "y",
+    "o",
+    "z",
+    "v",
+    "c",
+    "w",
+    "x",
+    " "
+  ],
+  "doelen": [
+    "Ik typ w: mijn linkerpink gaat naar de kelder en komt terug op de q.",
+    "Ik typ x: mijn linkerringvinger gaat naar de kelder en komt terug op de s.",
+    "Ik ken nu alle letters van het toetsenbord."
+  ],
+  "tussenstop": true,
+  "klassikaal": {
+    "duurMinuten": 12,
+    "materiaal": "Nodig: de Chromebooks en het gewone bord (krijt of whiteboard). Handig als je het hebt, maar niet nodig: een digibord, de klasplaat, losse toetsenborden, een doek of handdoek per kind. Schrijf op het bord: wij zwaaien naar de zwaan.",
+    "stappen": [
+      {
+        "titel": "Startzin en zinnendictee",
+        "duurMinuten": 2,
+        "leerkracht": "Startzin. Zeg daarna langzaam de zin \"de vis is in de vijver\". De kinderen typen hem op het oefenbord.",
+        "kinderen": "Nemen de houding aan en typen de zin, met een spatie tussen elk woord."
+      },
+      {
+        "titel": "De laatste twee letters",
+        "duurMinuten": 3,
+        "leerkracht": "\"Vandaag leer je de laatste twee letters, weer met je linkerhand. Je pink gaat naar de kelder, naar de W, en komt terug op de Q. Je ringvinger gaat naar de kelder, naar de X, en komt terug op de S.\" Doe het voor met je hand in de lucht. Laat traag typen: \"q - w - q\", \"s - x - s\". \"De w gebruik je vaak, de x bijna nooit. Toch moet je ringvinger de weg kennen.\"",
+        "kinderen": "Typen q, w, q en s, x, s op de maat. De wijsvingers blijven op de bultjes liggen."
+      },
+      {
+        "titel": "Welke hand? (stil spel)",
+        "duurMinuten": 2,
+        "leerkracht": "Het stille handenspel met alle zesentwintig letters. Zeg een letter; de kinderen steken de juiste hand op en wiebelen met de juiste vinger. Kies vooral w en x, en de c en de v: die wonen ook in de kelder.",
+        "kinderen": "Antwoorden zonder te spreken met hand en vinger."
+      },
+      {
+        "titel": "Woordenjagers met de W en de X",
+        "duurMinuten": 4,
+        "leerkracht": "\"Welke woorden kan je nu maken met de W of de X erin?\" Schrijf voorstellen op het bord (bijvoorbeeld water, wolk, wind, wei, twee, zwaan, taxi). \"Met de x zijn er maar weinig woorden. Wie vindt er een?\" Laat er een paar typen, en daarna de zin op het bord: wij zwaaien naar de zwaan.",
+        "kinderen": "Bedenken woorden, controleren of alle letters al geleerd zijn, typen woorden en de zin."
+      },
+      {
+        "titel": "Wat gaan we doen?",
+        "duurMinuten": 1,
+        "leerkracht": "\"Vandaag sta je bij de wegwijzer. Hij wijst de verkeerde kant op. Elke goede letter draait hem een stukje terug.\"",
+        "kinderen": "Starten met het online deel."
+      }
+    ]
+  },
+  "online": [
+    {
+      "type": "intro",
+      "titel": "De W en de X",
+      "duurMinuten": 1,
+      "tekst": "Vandaag leer je de laatste twee letters, met je linkerhand. Je pink typt de W, je ringvinger typt de X. Ze wonen in de kelder, de rij onder de bultjes. Daarna gaan ze terug naar hun plek. Dan ken je alle letters!"
+    },
+    {
+      "type": "zoek-toets",
+      "titel": "Zoek de W en de X",
+      "duurMinuten": 2,
+      "toetsen": [
+        "w",
+        "x",
+        "q",
+        "s",
+        "c",
+        "v"
+      ],
+      "nadruk": [
+        "w",
+        "x"
+      ],
+      "begin": [
+        "q",
+        "w",
+        "q",
+        "w",
+        "q",
+        "w",
+        "q",
+        "s",
+        "x",
+        "s",
+        "x",
+        "s",
+        "x",
+        "s"
+      ],
+      "aantal": 24,
+      "tekst": "Druk op de letter die je ziet."
+    },
+    {
+      "type": "reeks",
+      "titel": "Oefenregels 1",
+      "duurMinuten": 3,
+      "tekst": "Naar de kelder en terug. Typ wat je ziet.",
+      "regels": [
+        "qwq sxs qwq sxs",
+        "qw sx wq xs qw sx",
+        "wx xw wxw xwx wx xw",
+        "we wat wie taxi"
+      ],
+      "tip": "Je vinger gaat naar de kelder en komt terug naar zijn plek."
+    },
+    {
+      "type": "spel",
+      "titel": "De wegwijzer draait terug",
+      "spel": "wegwijzer",
+      "doel": "De wegwijzer wijst de verkeerde kant op. Elke goede letter draait hem een stukje terug. Wijst hij straks weer naar de stad?",
+      "slot": "De wegwijzer wijst weer naar de stad. Goed gedaan!",
+      "tekst": "Typ wat je ziet.",
+      "duurMinuten": 3,
+      "tekens": [],
+      "woorden": [
+        "water",
+        "wolk",
+        "wind",
+        "wei",
+        "twee",
+        "zwaan",
+        "taxi",
+        "extra",
+        "luxe",
+        "mixen",
+        "wit",
+        "warm",
+        "week",
+        "weg",
+        "worm",
+        "touw"
+      ],
+      "beschrijving": "Het spel gebruikt het spelsjabloon. Tot de prent er is, toont de strook de vaste placeholder: een egaal vlak met een rij plekken, Fien, Jef en de hond links. Het kind typt vijf regels van twee woorden. Een juiste toets: er is een plek bij gevuld, en de volgende plek krijgt een donkere rand. Een foute toets: de letter krijgt een stippelrand, en de juiste toets en de juiste vinger lichten op. Na de laatste toets zijn alle plekken gevuld en staan Fien, Jef en de hond rechts. Met de prent: de strook toont de wegwijzer op het kruispunt; er komt niets bij, de wegwijzer draait bij elke juiste toets een klein stapje terug, tot hij weer naar de stad wijst. Dat spel werkt anders dan de andere en wacht op zijn prent. Geen tijd, geen punten."
+    },
+    {
+      "type": "reeks",
+      "titel": "Oefenregels 2",
+      "duurMinuten": 3,
+      "tekst": "Echte woorden met de W en de X, en een zin.",
+      "regels": [
+        "we wij wat wie wel waar",
+        "water wolk wind wei",
+        "taxi extra luxe mixen",
+        "wij zwaaien naar de zwaan"
+      ],
+      "tip": "Na de w gaat je pink terug naar de q. Na de x terug naar de s."
+    },
+    {
+      "type": "eindoefening",
+      "titel": "Eindoefening",
+      "duurMinuten": 3,
+      "doelNauwkeurigheid": 0.9,
+      "tekst": "De eindoefening, met zinnen. Rustig en juist.",
+      "regels": [
+        "water wolk taxi extra",
+        "wij zwaaien naar de zwaan",
+        "het water is warm",
+        "de taxi is zwart"
+      ],
+      "regelsKort": [
+        "wolk taxi twee",
+        "wij zwaaien naar de zwaan"
+      ],
+      "tip": "Lees de zin eerst. Typ hem dan rustig."
+    },
+    {
+      "type": "afsluiter",
+      "titel": "Goed gedaan",
+      "duurMinuten": 1,
+      "tekst": "Je kent nu alle zesentwintig letters! Daarmee typ je elk woord dat je wil."
+    }
+  ],
+  "groepjes": [],
+  "woorden": [
+    "antwoorden",
+    "blauw",
+    "bouwen",
+    "erwt",
+    "excuus",
+    "extra",
+    "jouw",
+    "leeuw",
+    "luxe",
+    "meeuw",
+    "mixen",
+    "nieuw",
+    "onweer",
+    "sneeuw",
+    "tandwiel",
+    "taxi",
+    "touw",
+    "twaalf",
+    "twee",
+    "uurwerk",
+    "waar",
+    "wachten",
+    "walvis",
+    "warm",
+    "wassen",
+    "wat",
+    "water",
+    "we",
+    "week",
+    "weg",
+    "wegwijzer",
+    "wei",
+    "weinig",
+    "wel",
+    "werken",
+    "wesp",
+    "weten",
+    "wie",
+    "wij",
+    "wijzen",
+    "willen",
+    "wind",
+    "winkel",
+    "winter",
+    "wit",
+    "wolk",
+    "woord",
+    "woorden",
+    "worm",
+    "wortel",
+    "xylofoon",
+    "zandweg",
+    "zwaaien",
+    "zwaan",
+    "zwart",
+    "zwembad",
+    "zwemmen"
+  ],
+  "zinnen": [
+    "wij zwaaien naar de zwaan",
+    "het water is warm",
+    "de taxi is zwart",
+    "de wolk is wit",
+    "de sneeuw is wit",
+    "de leeuw is groot",
+    "het is koud in de winter",
+    "de worm is in de wei",
+    "de walvis is groot",
+    "de weg is nieuw",
+    "de wind is koud",
+    "twee en twee is vier"
+  ],
+  "tipLeerkracht": "Typische fout: de pink bereikt de w niet en de ringvinger neemt het over; daarna typt het kind de x met de middelvinger. De w is van de pink, de x van de ringvinger. Laat \"q - w - q\" en \"s - x - s\" traag herhalen, met de wijsvinger op het bultje. De w en de x zijn buren en worden vaak verwisseld. Deze les is niet gespiegeld: alleen de linkerhand leert iets nieuws. De x zit in weinig woorden (taxi, extra, luxe, mixen): de groepjes in de oefenregels geven de ringvinger toch genoeg oefening. Na deze les kent de klas alle zesentwintig letters. Hoofdletters, de komma en de punt komen later."
+}

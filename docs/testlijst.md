@@ -151,6 +151,25 @@ Zie `docs/beslissingen.md`, punt 36, en punt 37 voor de gespiegelde lettervolgor
 - [ ] **Extra en de oefenpagina:** staat "Extra" bij les 6 tot 9 zodra de les tot het einde gedaan is? Komen er bij les 6 ook groepjes met de q ("qsq", "qm")? Heeft de oefenpagina bij "Een les" een knop 6, 7, 8 en 9, en staan de nieuwe letters op de kaart "Alle letters door elkaar"?
 - [ ] **Duur:** hoe lang duurt elke les (gepland: ongeveer 15 minuten online)? Is twee letters per les haalbaar? Halen de kinderen 90%?
 
+## Les 10 tot 13 (nieuw, 2 december 2026)
+
+Zie `docs/beslissingen.md`, punt 37 en 38. De letters: **les 10: t en y, les 11: o en z, les 12: v en c, les 13: w en x**. De woorden: **les 10: huis, les 11: typen, les 12: zon, les 13: schaap**. De vier spellen tonen nog dezelfde strook: een egaal vlak met een rij plekken. Zeg dat vooraf tegen wie test.
+
+- [ ] **Startscherm:** staan les 10 tot 13 in het tabblad "3 · Alle letters"? Opent het startscherm in dat tabblad zodra les 10 aan de beurt is? Past elke lijst zonder scrollen?
+- [ ] **Per les dezelfde stappen** als les 2 tot 9, met 7 balkjes? Lichten in de intro de twee nieuwe toetsen en de juiste vingers op (les 10: t en y, de wijsvingers; les 11: o en z, de ringvingers; les 12: v en c, de linkerwijsvinger en de linkermiddelvinger; les 13: w en x, de linkerpink en de linkerringvinger)? Staat de titel onder de titelprent volledig?
+- [ ] **Zoek de toets:** les 10: eerst f t f t f t f en j y j y j y j. Les 11: eerst l o l o l o l en s z s z s z s. Les 12: eerst f v f v f v f en d c d c d c d. Les 13: eerst q w q w q w q en s x s x s x s. Staat bij de t, de y en de v "Dan terug naar het bultje.", bij de o "naar de l", bij de z en de x "naar de s", bij de c "naar de d", bij de w "naar de q"?
+- [ ] **Les 10, schuin naar de zolder:** vindt de rechterwijsvinger de y (die ligt verder dan de t)? Typt een kind de y met de linkerhand?
+- [ ] **Les 12 en 13, alleen links:** begrijpt een kind dat alleen de linkerhand iets nieuws leert? Blijft de rechterhand liggen? Schuift de hele linkerhand mee naar de kelder?
+- [ ] **Les 12, de v en de b:** haalt een kind de v en de b door elkaar (allebei van de linkerwijsvinger)?
+- [ ] **Les 13, de x:** raakt de ringvinger bij de x? Zijn vier woorden met een x (taxi, extra, luxe, mixen) genoeg?
+- [ ] **Oefenregels en eindoefening:** alleen letters die al geleerd zijn? Zinnen in kleine letters, zonder punt ("fien en jef typen", "de zomer is mooi", "de vis is in de vijver", "wij zwaaien naar de zwaan")?
+- [ ] **Het spel, elke les:** komt er bij elke goede toets een gevulde plek bij, van links naar rechts? Heeft de volgende plek een donkere rand? Staan Fien, Jef en de hond op het einde rechts, met de slotzin van de les? Past de titel "Een eend of een kikker op een blad" (les 11) bovenaan?
+- [ ] **Het spel, met een kind:** stoort het dat de strook in vier lessen dezelfde is, en dat de doelzin over zakken meel of schapen gaat terwijl er plekken staan?
+- [ ] **De tussenstop:** zie je na les 13 nergens iets van een tussenstop? Zegt het slot van les 13 niets over een volgende les?
+- [ ] **Het verhaal (proef aan):** gaat hoofdstuk 5 open na les 13, en niet eerder? Vraagt de verkenner woorden met alle letters?
+- [ ] **Extra en de oefenpagina:** staat "Extra" bij les 10 tot 13 zodra de les tot het einde gedaan is? Heeft de oefenpagina bij "Een les" een knop voor elke les, en past die rij op het scherm?
+- [ ] **Duur:** hoe lang duurt elke les? Halen de kinderen 90%?
+
 ## Extra oefenen
 
 - [ ] Les 0 heeft geen "Extra oefenen".

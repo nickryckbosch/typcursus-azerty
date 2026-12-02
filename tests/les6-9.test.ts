@@ -684,8 +684,8 @@ describe("de spellen van les 6 tot 9: tot het einde, zonder een toets te verliez
 // ---------------------------------------------------------------- de tussenstop
 
 describe("de plek voor de tussenstop", () => {
-  it("na les 6 en na les 9 (na les 13 komt er een bij met les 10 tot 13)", () => {
-    expect(tussenstops(LESSEN)).toEqual([6, 9]);
+  it("na les 6, na les 9 en na les 13", () => {
+    expect(tussenstops(LESSEN)).toEqual([6, 9, 13]);
   });
 
   it("de tussenstop is nog niet gebouwd: de app toont er niets voor", () => {
@@ -696,7 +696,7 @@ describe("de plek voor de tussenstop", () => {
     const wortel = document.createElement("div");
     const app = { voortgang: v, lessen: LESSEN, bewaar() {}, zetVoorlezen() {}, naarStart() {}, naarLes() {}, naarLescode() {}, naarExtra() {}, naarOefenen() {}, naarOefenbord() {}, naarLeerkracht() {}, naarVerhaal() {} };
     startScherm(app as never, wortel);
-    // in elk tabblad toont de lijst alleen lessen: samen tien rijen, van Start tot les 9
+    // in elk tabblad toont de lijst alleen lessen: samen veertien rijen, van Start tot les 13
     let rijen = 0;
     for (const tab of wortel.querySelectorAll<HTMLButtonElement>(".tabs .tab")) {
       tab.click();
@@ -707,8 +707,8 @@ describe("de plek voor de tussenstop", () => {
     expect(wortel.textContent).not.toMatch(/tussenstop/i);
   });
 
-  it("les 6 tot 9 staan in een tweede tabblad: tien rijen passen niet op een Chromebook", () => {
-    expect(DELEN.map((d) => d.lessen)).toEqual([[0, 1, 2, 3, 4, 5], [6, 7, 8, 9]]);
+  it("les 6 tot 9 staan in een tweede tabblad en les 10 tot 13 in een derde: meer dan zeven rijen passen niet op een Chromebook", () => {
+    expect(DELEN.map((d) => d.lessen)).toEqual([[0, 1, 2, 3, 4, 5], [6, 7, 8, 9], [10, 11, 12, 13]]);
     for (const deel of DELEN) expect(deel.lessen.length).toBeLessThanOrEqual(7);
   });
 });
