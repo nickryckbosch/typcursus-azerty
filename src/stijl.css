@@ -5220,7 +5220,9 @@ html.als-dia #app {
 
 /* Een spel met lange regels (les 15: een zin per regel): kleinere letters, zodat de regel naast de tekstballon past. */
 .podium .spel-lange-regel .spel-regel {
-  font-size: clamp(18px, 8.4cqh, 34px);
+  /* 24 tekens ("Wij hebben iets gevonden") moeten rechts van de tekstballon passen,
+     die tot 30% van de kaart breed is */
+  font-size: clamp(18px, 7.4cqh, 30px);
 }
 
 .scherm-leerkracht .shift-lk h3 {
