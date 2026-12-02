@@ -1,0 +1,816 @@
+{
+ "decors": {
+  "les-01-beek": {
+   "bron": "Pastoraal landschap met beek en boerderij.png",
+   "maat": [
+    2172,
+    724
+   ]
+  },
+  "les-02-wei": {
+   "bron": "Zonnige weide met knotwilgen en huisje.png",
+   "maat": [
+    2172,
+    724
+   ]
+  },
+  "les-03-dijk": {
+   "bron": "Verhoogde groene dijk langs het water.png",
+   "maat": [
+    2172,
+    724
+   ]
+  },
+  "les-04-sneeuw": {
+   "bron": "Winterlandschap met Tokkeldorpdorpje.png",
+   "maat": [
+    2172,
+    724
+   ]
+  },
+  "les-05-tuin": {
+   "bron": "Idyllische tuin met appelboom en cottage.png",
+   "maat": [
+    2172,
+    724
+   ]
+  },
+  "les-06-zolder": {
+   "bron": "Ruime zolder met rond raam.png",
+   "maat": [
+    2172,
+    724
+   ]
+  },
+  "les-07-boomgaard": {
+   "bron": "Appelboomgaard met mand en huisjes.png",
+   "maat": [
+    2172,
+    724
+   ]
+  },
+  "les-08-markt": {
+   "bron": "Dorpsmarkt met gestreepte marktkraam.png",
+   "maat": [
+    2172,
+    724
+   ]
+  },
+  "les-09-zandweg": {
+   "bron": "Schemering met verlichte lantaarnpalen.png",
+   "maat": [
+    2172,
+    724
+   ]
+  },
+  "les-10-molen": {
+   "bron": "Boerenkar bij de windmolen.png",
+   "maat": [
+    2172,
+    724
+   ]
+  },
+  "les-11-vijver": {
+   "bron": "Rustige vijver met wilgen en waterlelies.png",
+   "maat": [
+    2172,
+    724
+   ]
+  },
+  "les-12-boerderij": {
+   "bron": "Landelijke boerderij met open hek.png",
+   "maat": [
+    2172,
+    724
+   ]
+  },
+  "les-13-wegwijzer": {
+   "bron": "Kruispunt met een houten paal.png",
+   "maat": [
+    2172,
+    724
+   ]
+  }
+ },
+ "knipsels": {
+  "beek/stapsteen-1": {
+   "bron": "Zes speelse stenen en ballen.png",
+   "plek_op_blad": [
+    41,
+    280,
+    400,
+    484
+   ],
+   "maat": [
+    359,
+    204
+   ]
+  },
+  "beek/stapsteen-2": {
+   "bron": "Zes speelse stenen en ballen.png",
+   "plek_op_blad": [
+    456,
+    293,
+    796,
+    480
+   ],
+   "maat": [
+    340,
+    187
+   ]
+  },
+  "beek/stapsteen-3": {
+   "bron": "Zes speelse stenen en ballen.png",
+   "plek_op_blad": [
+    832,
+    292,
+    1181,
+    478
+   ],
+   "maat": [
+    349,
+    186
+   ]
+  },
+  "beek/stapsteen-4": {
+   "bron": "Zes speelse stenen en ballen.png",
+   "plek_op_blad": [
+    1230,
+    296,
+    1564,
+    479
+   ],
+   "maat": [
+    334,
+    183
+   ]
+  },
+  "wei/bal-groot": {
+   "bron": "Zes speelse stenen en ballen.png",
+   "plek_op_blad": [
+    1640,
+    249,
+    1876,
+    491
+   ],
+   "maat": [
+    236,
+    242
+   ]
+  },
+  "wei/bal-klein": {
+   "bron": "Zes speelse stenen en ballen.png",
+   "plek_op_blad": [
+    1956,
+    306,
+    2127,
+    487
+   ],
+   "maat": [
+    171,
+    181
+   ]
+  },
+  "dijk/kei-1": {
+   "bron": "Vier stenen en kleurrijke vlaggetjes.png",
+   "plek_op_blad": [
+    25,
+    227,
+    295,
+    543
+   ],
+   "maat": [
+    270,
+    316
+   ]
+  },
+  "dijk/kei-2": {
+   "bron": "Vier stenen en kleurrijke vlaggetjes.png",
+   "plek_op_blad": [
+    312,
+    285,
+    609,
+    544
+   ],
+   "maat": [
+    297,
+    259
+   ]
+  },
+  "dijk/kei-3": {
+   "bron": "Vier stenen en kleurrijke vlaggetjes.png",
+   "plek_op_blad": [
+    626,
+    222,
+    886,
+    544
+   ],
+   "maat": [
+    260,
+    322
+   ]
+  },
+  "dijk/kei-4": {
+   "bron": "Vier stenen en kleurrijke vlaggetjes.png",
+   "plek_op_blad": [
+    903,
+    296,
+    1204,
+    544
+   ],
+   "maat": [
+    301,
+    248
+   ]
+  },
+  "sneeuw/vlag-rood": {
+   "bron": "Vier stenen en kleurrijke vlaggetjes.png",
+   "plek_op_blad": [
+    1259,
+    216,
+    1467,
+    546
+   ],
+   "maat": [
+    208,
+    330
+   ]
+  },
+  "sneeuw/vlag-blauw": {
+   "bron": "Vier stenen en kleurrijke vlaggetjes.png",
+   "plek_op_blad": [
+    1491,
+    210,
+    1701,
+    543
+   ],
+   "maat": [
+    210,
+    333
+   ]
+  },
+  "sneeuw/vlag-geel": {
+   "bron": "Vier stenen en kleurrijke vlaggetjes.png",
+   "plek_op_blad": [
+    1721,
+    212,
+    1929,
+    544
+   ],
+   "maat": [
+    208,
+    332
+   ]
+  },
+  "sneeuw/vlag-groen": {
+   "bron": "Vier stenen en kleurrijke vlaggetjes.png",
+   "plek_op_blad": [
+    1948,
+    212,
+    2156,
+    540
+   ],
+   "maat": [
+    208,
+    328
+   ]
+  },
+  "tuin/tegel-1": {
+   "bron": "Stenen staptegels en vintage koffers.png",
+   "plek_op_blad": [
+    9,
+    312,
+    272,
+    506
+   ],
+   "maat": [
+    263,
+    194
+   ]
+  },
+  "tuin/tegel-2": {
+   "bron": "Stenen staptegels en vintage koffers.png",
+   "plek_op_blad": [
+    266,
+    312,
+    512,
+    507
+   ],
+   "maat": [
+    246,
+    195
+   ]
+  },
+  "tuin/tegel-3": {
+   "bron": "Stenen staptegels en vintage koffers.png",
+   "plek_op_blad": [
+    520,
+    312,
+    759,
+    507
+   ],
+   "maat": [
+    239,
+    195
+   ]
+  },
+  "tuin/tegel-4": {
+   "bron": "Stenen staptegels en vintage koffers.png",
+   "plek_op_blad": [
+    763,
+    313,
+    1008,
+    508
+   ],
+   "maat": [
+    245,
+    195
+   ]
+  },
+  "zolder/koffer": {
+   "bron": "Stenen staptegels en vintage koffers.png",
+   "plek_op_blad": [
+    1018,
+    219,
+    1389,
+    509
+   ],
+   "maat": [
+    371,
+    290
+   ]
+  },
+  "zolder/laken-over-koffer": {
+   "bron": "Stenen staptegels en vintage koffers.png",
+   "plek_op_blad": [
+    1399,
+    222,
+    1793,
+    521
+   ],
+   "maat": [
+    394,
+    299
+   ]
+  },
+  "zolder/laken-hoopje": {
+   "bron": "Stenen staptegels en vintage koffers.png",
+   "plek_op_blad": [
+    1797,
+    324,
+    2162,
+    518
+   ],
+   "maat": [
+    365,
+    194
+   ]
+  },
+  "boomgaard/appel-rood": {
+   "bron": "Gees en groenten met mandrand.png",
+   "plek_op_blad": [
+    35,
+    206,
+    290,
+    500
+   ],
+   "maat": [
+    255,
+    294
+   ]
+  },
+  "boomgaard/appel-geel": {
+   "bron": "Gees en groenten met mandrand.png",
+   "plek_op_blad": [
+    289,
+    232,
+    531,
+    499
+   ],
+   "maat": [
+    242,
+    267
+   ]
+  },
+  "boomgaard/mand": {
+   "bron": "Gees en groenten met mandrand.png",
+   "plek_op_blad": [
+    550,
+    295,
+    1019,
+    503
+   ],
+   "maat": [
+    469,
+    208
+   ]
+  },
+  "markt/tomaat": {
+   "bron": "Gees en groenten met mandrand.png",
+   "plek_op_blad": [
+    1030,
+    234,
+    1289,
+    497
+   ],
+   "maat": [
+    259,
+    263
+   ]
+  },
+  "markt/komkommer": {
+   "bron": "Gees en groenten met mandrand.png",
+   "plek_op_blad": [
+    1295,
+    272,
+    1609,
+    493
+   ],
+   "maat": [
+    314,
+    221
+   ]
+  },
+  "markt/citroen": {
+   "bron": "Gees en groenten met mandrand.png",
+   "plek_op_blad": [
+    1599,
+    285,
+    1858,
+    489
+   ],
+   "maat": [
+    259,
+    204
+   ]
+  },
+  "markt/aubergine": {
+   "bron": "Gees en groenten met mandrand.png",
+   "plek_op_blad": [
+    1854,
+    205,
+    2124,
+    512
+   ],
+   "maat": [
+    270,
+    307
+   ]
+  },
+  "zandweg/lampje-groot": {
+   "bron": "Vintage Cartoon Icons  Lantaarns Zakken en Dieren.png",
+   "plek_op_blad": [
+    17,
+    153,
+    287,
+    536
+   ],
+   "maat": [
+    270,
+    383
+   ]
+  },
+  "zandweg/lampje-klein": {
+   "bron": "Vintage Cartoon Icons  Lantaarns Zakken en Dieren.png",
+   "plek_op_blad": [
+    288,
+    226,
+    482,
+    523
+   ],
+   "maat": [
+    194,
+    297
+   ]
+  },
+  "molen/zak-meel-1": {
+   "bron": "Vintage Cartoon Icons  Lantaarns Zakken en Dieren.png",
+   "plek_op_blad": [
+    482,
+    205,
+    755,
+    524
+   ],
+   "maat": [
+    273,
+    319
+   ]
+  },
+  "molen/zak-meel-2": {
+   "bron": "Vintage Cartoon Icons  Lantaarns Zakken en Dieren.png",
+   "plek_op_blad": [
+    759,
+    184,
+    1038,
+    522
+   ],
+   "maat": [
+    279,
+    338
+   ]
+  },
+  "vijver/eend": {
+   "bron": "Vintage Cartoon Icons  Lantaarns Zakken en Dieren.png",
+   "plek_op_blad": [
+    1049,
+    243,
+    1406,
+    497
+   ],
+   "maat": [
+    357,
+    254
+   ]
+  },
+  "vijver/kikker": {
+   "bron": "Vintage Cartoon Icons  Lantaarns Zakken en Dieren.png",
+   "plek_op_blad": [
+    1409,
+    259,
+    1722,
+    495
+   ],
+   "maat": [
+    313,
+    236
+   ]
+  },
+  "boerderij/schaap": {
+   "bron": "Vintage Cartoon Icons  Lantaarns Zakken en Dieren.png",
+   "plek_op_blad": [
+    1739,
+    170,
+    2154,
+    520
+   ],
+   "maat": [
+    415,
+    350
+   ]
+  },
+  "wegwijzer/paal": {
+   "bron": "Houten wegwijzerpijlen op transparante achtergrond.png",
+   "plek_op_blad": [
+    247,
+    21,
+    360,
+    711
+   ],
+   "maat": [
+    113,
+    690
+   ]
+  },
+  "wegwijzer/bord-rechts": {
+   "bron": "Houten wegwijzerpijlen op transparante achtergrond.png",
+   "plek_op_blad": [
+    545,
+    264,
+    1039,
+    481
+   ],
+   "maat": [
+    494,
+    217
+   ]
+  },
+  "wegwijzer/bord-links": {
+   "bron": "Houten wegwijzerpijlen op transparante achtergrond.png",
+   "plek_op_blad": [
+    1149,
+    266,
+    1639,
+    484
+   ],
+   "maat": [
+    490,
+    218
+   ]
+  },
+  "wegwijzer/bord-voren": {
+   "bron": "Houten wegwijzerpijlen op transparante achtergrond.png",
+   "plek_op_blad": [
+    1814,
+    260,
+    1942,
+    482
+   ],
+   "maat": [
+    128,
+    222
+   ]
+  },
+  "sneeuw/jef-op-slee": {
+   "bron": "Vrolijke jongen op houten slee.png",
+   "plek_op_blad": [
+    636,
+    7,
+    1467,
+    720
+   ],
+   "maat": [
+    831,
+    713
+   ]
+  }
+ },
+ "figuren": {
+  "hond-staand": {
+   "bron": "Drie Cavalier-hondjes met pilotenbrillen.png",
+   "maat": [
+    701,
+    563
+   ]
+  },
+  "hond-zittend": {
+   "bron": "Drie Cavalier-hondjes met pilotenbrillen.png",
+   "maat": [
+    580,
+    611
+   ]
+  },
+  "hond-snuffelend": {
+   "bron": "Drie Cavalier-hondjes met pilotenbrillen.png",
+   "maat": [
+    733,
+    494
+   ]
+  },
+  "fien-zwaai": {
+   "bron": "Fien in vijf vrolijke poses.png",
+   "maat": [
+    313,
+    719
+   ]
+  },
+  "fien-blij": {
+   "bron": "Fien in vijf vrolijke poses.png",
+   "maat": [
+    285,
+    720
+   ]
+  },
+  "fien-duim": {
+   "bron": "Fien in vijf vrolijke poses.png",
+   "maat": [
+    299,
+    719
+   ]
+  },
+  "fien-nadenkend": {
+   "bron": "Fien in vijf vrolijke poses.png",
+   "maat": [
+    281,
+    724
+   ]
+  },
+  "fien-aanmoedigend": {
+   "bron": "Fien in vijf vrolijke poses.png",
+   "maat": [
+    440,
+    720
+   ]
+  },
+  "jef-zwaai": {
+   "bron": "Stripfiguurjongen in vijf vrolijke poses.png",
+   "maat": [
+    285,
+    720
+   ]
+  },
+  "jef-blij": {
+   "bron": "Stripfiguurjongen in vijf vrolijke poses.png",
+   "maat": [
+    252,
+    719
+   ]
+  },
+  "jef-duim": {
+   "bron": "Stripfiguurjongen in vijf vrolijke poses.png",
+   "maat": [
+    319,
+    718
+   ]
+  },
+  "jef-nadenkend": {
+   "bron": "Stripfiguurjongen in vijf vrolijke poses.png",
+   "maat": [
+    239,
+    719
+   ]
+  },
+  "jef-aanmoedigend": {
+   "bron": "Stripfiguurjongen in vijf vrolijke poses.png",
+   "maat": [
+    456,
+    718
+   ]
+  },
+  "samen-wijzen": {
+   "bron": "Vrolijke stripfiguren in drie poses.png",
+   "maat": [
+    600,
+    697
+   ]
+  },
+  "samen-zwaaien": {
+   "bron": "Vrolijke stripfiguren in drie poses.png",
+   "maat": [
+    561,
+    697
+   ]
+  },
+  "samen-trots": {
+   "bron": "Vrolijke stripfiguren in drie poses.png",
+   "maat": [
+    503,
+    698
+   ]
+  }
+ },
+ "machines": {
+  "lantaarn": {
+   "bron": "Steampunk lantaarn op drie poten.png",
+   "maat": [
+    600,
+    600
+   ],
+   "sleutelgat_ongeveer": {
+    "links_pct": 55,
+    "boven_pct": 47
+   }
+  },
+  "verkenner": {
+   "bron": "Steampunk vliegende machine op papier.png",
+   "maat": [
+    600,
+    600
+   ],
+   "sleutelgat_ongeveer": {
+    "links_pct": 62,
+    "boven_pct": 63
+   }
+  },
+  "ridder": {
+   "bron": "Verkleinde steampunkklokwerkridder op papier.png",
+   "maat": [
+    600,
+    600
+   ],
+   "sleutelgat_ongeveer": {
+    "links_pct": 59,
+    "boven_pct": 34
+   }
+  }
+ },
+ "titelprenten": {
+  "les-2-buren": {
+   "bron": "Fien en Jef in Tokkeldorp.png",
+   "maat": [
+    810,
+    540
+   ]
+  },
+  "les-3-zolder": {
+   "bron": "Fien en Jef op zolder.png",
+   "maat": [
+    810,
+    540
+   ]
+  },
+  "les-4-ringvingers": {
+   "bron": "Vintage striptafereel met vrolijke ochtendstretch.png",
+   "maat": [
+    810,
+    540
+   ]
+  },
+  "les-5-op-bezoek": {
+   "bron": "Dorpsidylle met Appels en Wilde Bloemen.png",
+   "maat": [
+    810,
+    540
+   ]
+  }
+ },
+ "houding": {
+  "voeten-plat": {
+   "maat": [
+    477,
+    717
+   ]
+  },
+  "rug-recht": {
+   "maat": [
+    496,
+    719
+   ]
+  },
+  "schouders-los": {
+   "maat": [
+    471,
+    708
+   ]
+  }
+ }
+}
