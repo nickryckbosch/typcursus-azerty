@@ -117,7 +117,7 @@
       "type": "spel",
       "titel": "Keien voor de dijk",
       "spel": "dijk",
-      "doel": "Na de regen staat de beek hoog. Elk goed woord is een kei voor de dijk. Bij tien keien is het huis veilig.",
+      "doel": "Na de regen staat de beek hoog. Met je goede letters leg je keien op de dijk. Bij tien keien is het huis veilig.",
       "tekst": "Typ het woord dat je ziet.",
       "duurMinuten": 3,
       "tekens": [],
@@ -138,7 +138,7 @@
         "keek",
         "deed"
       ],
-      "beschrijving": "Bovenaan staat een vaste prent: Fien en Jef bij de dijk langs de beek. De prent verandert niet tijdens het spel. Onder de prent ligt een rij van 10 stenen. Op de steen die aan de beurt is, staat een woord; die steen is groter en heeft een blauwe rand. Het kind typt het woord, letter per letter; de getypte letters worden grijs. Is het woord af, dan staat de steen gewoon op zijn plaats, grijs met een vinkje, en is de volgende steen aan de beurt. Een foute letter: er beweegt niets, alleen de juiste toets en de juiste vinger lichten op. Na 10 stenen (woorden willekeurig uit de lijst, elk woord hoogstens twee keer) is de dijk klaar. Fien en Jef staan stil; pas op het einde steken ze hun duim op. Geen tijd, geen punten."
+      "beschrijving": "Het spel gebruikt het spelsjabloon, met de strook met prent (projectdocument 57): de dijk langs de hoge beek. Met de goede letters komen er tien keien op de rand van de dijk, van links naar rechts: om de paar letters een kei, op het einde liggen ze er alle tien en staan Fien en Jef rechts. De hond is er nog niet. Het kind typt vijf regels van twee woorden. Een foute toets: de letter krijgt een stippelrand, en de juiste toets en de juiste vinger lichten op; de strook verandert niet. Geen tijd, geen punten."
     },
     {
       "type": "reeks",

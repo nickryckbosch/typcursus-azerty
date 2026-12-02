@@ -34,7 +34,7 @@ function stenenSpel(blok: SpelBlok, ctx: Parameters<BlokFunctie<SpelBlok>>[1], r
     doel,
     slot: t("beek.klaar"),
     figuren: BEEK_FIGUREN,
-    klasse: "spel-beek",
+    klasse: "spel-beek spel-veilig",
     // Een steen per teken: het pad is altijd even lang, ook met meer of minder tekens.
     strook(totaal) {
       const strook = beekStrook(totaal);

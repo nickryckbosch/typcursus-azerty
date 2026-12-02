@@ -12,7 +12,8 @@ import { describe, expect, it } from "vitest";
 import { LESSEN } from "../src/content";
 import type { SpelBlok } from "../src/content/types";
 import { spelscherm } from "../src/spellen/sjabloon";
-import { BEEK_FIGUREN, BREEDTE, HOOGTE, beekStrook, plaatsVanSteen } from "../src/spellen/beek-strook";
+import { BEEK_FIGUREN, BREEDTE, HOOGTE, PAD, beekStrook, plaatsVanSteen } from "../src/spellen/beek-strook";
+import { VEILIG } from "../src/spellen/strook-basis";
 
 const tel = (e: Element, klasse: string) => e.querySelectorAll(klasse).length;
 
@@ -55,8 +56,8 @@ describe("de strook van Over de beek", () => {
     strook.zetStenen(7);
     const plek = strook.element.querySelector(".beek-plek-nu")!;
     const { x, breedte } = plaatsVanSteen(7, 36);
-    expect(Number(plek.getAttribute("x")) + Number(plek.getAttribute("width")) / 2).toBeCloseTo(x, 5);
-    expect(Number(plek.getAttribute("width"))).toBeCloseTo(breedte, 5);
+    expect(Number(plek.getAttribute("cx"))).toBeCloseTo(x, 5);
+    expect(Number(plek.getAttribute("rx")) * 2).toBeCloseTo(breedte, 5);
   });
 
   it("het einde: alle stenen, geen plek meer, Fien en Jef staan rechts bij het huis", () => {
@@ -86,10 +87,12 @@ describe("de strook van Over de beek", () => {
       const plaatsen = Array.from({ length: aantal }, (_, i) => plaatsVanSteen(i, aantal));
       for (const [i, p] of plaatsen.entries()) {
         expect(Number.isFinite(p.x) && Number.isFinite(p.y)).toBe(true);
-        // tussen de linkeroever en de oever onder het paadje, en boven de onderrand van de band
-        expect(p.x).toBeGreaterThanOrEqual(846);
-        expect(p.x).toBeLessThanOrEqual(1508);
-        expect(p.y + p.breedte / 2).toBeLessThan(730);
+        // tussen de twee oevers, en in de veilige zone (beslissingen 40)
+        expect(p.x).toBeGreaterThanOrEqual(PAD.vanX);
+        expect(p.x).toBeLessThanOrEqual(PAD.totX);
+        // een steen is ongeveer half zo hoog als breed
+        expect(p.y + p.breedte * 0.28).toBeLessThanOrEqual(VEILIG.onder);
+        expect(p.y - p.breedte * 0.28).toBeGreaterThan(VEILIG.boven);
         if (i > 0) expect(p.x).toBeGreaterThan(plaatsen[i - 1].x);
       }
       const strook = beekStrook(aantal);
@@ -106,10 +109,15 @@ describe("de strook van Over de beek", () => {
     expect(blok.doel.split(/[.!?]\s*/).filter(Boolean).length).toBeLessThanOrEqual(3);
   });
 
-  // De indeling zelf (de kaart zo breed als de prent, een lager venster) staat
-  // in src/stijl.css en is nagekeken met schermafbeeldingen op 1366 x 768, 650
-  // en 600. Deze test bewaakt wat het spel daarvoor aan de stijl doorgeeft.
-  describe("het kader krimpt mee met de prent (beslissing 35)", () => {
+  it("het decor is 3 op 1 met de veilige zone, zoals de andere stroken (beslissingen 40)", () => {
+    const { element } = beekStrook(36);
+    expect(element.classList.contains("strook-veilig")).toBe(true);
+    expect(element.getAttribute("preserveAspectRatio")).toBe("xMidYMid slice");
+    expect(element.children[0].classList.contains("strook-decor")).toBe(true);
+  });
+
+  // Deze test bewaakt wat het spel aan de stijl doorgeeft.
+  describe("de slotzin volgt Fien en Jef", () => {
     it("de kaart weet dat Fien en Jef op het einde rechts staan: de slotzin hangt dan aan de rechterrand", () => {
       const podium = document.createElement("main");
       const ctx = { podium, zeg() {}, toetsenbord: { toonEnter() {} } };

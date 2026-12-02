@@ -157,7 +157,7 @@
         "schip",
         "verf"
       ],
-      "beschrijving": "Het spel gebruikt het spelsjabloon. Tot de prent er is, toont de strook de vaste placeholder: een egaal vlak met een rij plekken, Fien, Jef en de hond links. Het kind typt vijf regels van twee woorden. Een juiste toets: er is een plek bij gevuld, en de volgende plek krijgt een donkere rand. Een foute toets: de letter krijgt een stippelrand, en de juiste toets en de juiste vinger lichten op. Na de laatste toets zijn alle plekken gevuld en staan Fien, Jef en de hond rechts. Met de prent: de strook toont de boerderij met de wei; elke juiste toets zet een schaap in de wei. Geen tijd, geen punten."
+      "beschrijving": "Het spel gebruikt het spelsjabloon, met de strook met prent (projectdocument 57): de boerderij met een lege wei. Met de goede letters komen er twaalf schapen in de wei, eerst achteraan. Op het einde staan Fien, Jef en de hond rechts. Het kind typt vijf regels van twee woorden. Een foute toets: de letter krijgt een stippelrand, en de juiste toets en de juiste vinger lichten op; de strook verandert niet. Geen tijd, geen punten."
     },
     {
       "type": "reeks",

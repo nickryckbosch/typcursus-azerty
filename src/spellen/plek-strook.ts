@@ -51,6 +51,7 @@ export function plekStrook(aantal: number): SpelStrook {
 
   function zet(gevuld: number, metVolgende = true): void {
     vul(gevuld, metVolgende);
+    basis.element.dataset.stap = String(Math.min(gevuld, aantal));
     basis.zetLabel(t("plek.strook", { gedaan: Math.min(gevuld, aantal), totaal: aantal }));
   }
 

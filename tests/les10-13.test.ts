@@ -23,6 +23,9 @@ import { lesVoortgang, nieuweVoortgang } from "../src/logica/voortgang";
 import { SPELLEN, isVoorlopig } from "../src/spellen";
 import { BREEDTE, HOOGTE } from "../src/spellen/beek-strook";
 import { plaatsVanPlek, plekStrook } from "../src/spellen/plek-strook";
+import { BOERDERIJ_PLEKKEN, boerderijStrook, plaatsVanSchaap } from "../src/spellen/boerderij-strook";
+import { MOLEN_PLEKKEN, molenStrook, plaatsVanZak } from "../src/spellen/molen-strook";
+import { VIJVER_PLEKKEN, plaatsOpBlad, vijverStrook } from "../src/spellen/vijver-strook";
 import { DECOR, VEILIG, ZIJKANT } from "../src/spellen/strook-basis";
 import { MET_PLACEHOLDERSTROOK, WOORDSPEL } from "../src/spellen/woordspel";
 import { BUITEN_DE_BANK, LICHAAM, NOOIT_ALS_DEEL, NOOIT_ALS_WOORD, TWIJFEL, bankTot } from "./woordenbank";
@@ -275,12 +278,13 @@ describe("les 10 tot 13: de woorden en de zinnen", () => {
 
 // ---------------------------------------------------------------- de vaste placeholderstrook
 
-describe("de vaste placeholderstrook van les 10 tot 13", () => {
+describe("de stroken van les 10 tot 13: les 10 tot 12 met prent, les 13 met de vaste placeholderstrook", () => {
   const tel = (e: Element, kies: string) => e.querySelectorAll(kies).length;
   const getal = (e: Element | null, naam: string) => Number(e!.getAttribute(naam));
 
-  it("elke les heeft haar eigen spel met een eigen naam, doelzin en slotzin, en alle vier tonen ze dezelfde strook", () => {
-    expect(NIEUW.map((id) => spelVan(les(id)).spel)).toEqual(MET_PLACEHOLDERSTROOK);
+  it("elke les heeft haar eigen spel met een eigen naam, doelzin en slotzin; alleen de wegwijzer wacht nog op zijn strook", () => {
+    expect(NIEUW.map((id) => spelVan(les(id)).spel)).toEqual(["molen", "vijver", "boerderij", "wegwijzer"]);
+    expect(MET_PLACEHOLDERSTROOK).toEqual(["wegwijzer"]);
     for (const id of NIEUW) {
       const spel = spelVan(les(id));
       expect(SPELLEN[spel.spel], spel.spel).toBeDefined();
@@ -290,7 +294,35 @@ describe("de vaste placeholderstrook van les 10 tot 13", () => {
     for (const veld of ["titel", "doel", "slot"] as const) expect(new Set(NIEUW.map((id) => spelVan(les(id))[veld])).size, veld).toBe(4);
   });
 
-  it("drie lagen: een egaal vlak, de plekken, en Fien, Jef en de hond; geen tekst in het vlak", () => {
+  it("les 10 tot 12: het decor is de prent, de stukken liggen op vaste plekken in de prent, er komt er een bij om de aantal/plekken tekens", () => {
+    const stroken = [
+      { maak: molenStrook, plaats: plaatsVanZak, n: MOLEN_PLEKKEN },
+      { maak: vijverStrook, plaats: plaatsOpBlad, n: VIJVER_PLEKKEN },
+      { maak: boerderijStrook, plaats: plaatsVanSchaap, n: BOERDERIJ_PLEKKEN },
+    ];
+    expect(stroken.map((s) => s.n)).toEqual([12, 7, 12]);
+    for (const s of stroken) {
+      const strook = s.maak(54);
+      expect(strook.element.children[0].tagName).toBe("image");
+      expect(strook.element.querySelector(".strook-hond")!.tagName).toBe("image");
+      for (let i = 0; i < s.n; i++) {
+        const p = s.plaats(i);
+        expect(p.y - p.r).toBeGreaterThanOrEqual(VEILIG.boven);
+        // het blad vooraan in de vijver ligt op 517: het dier staat er met zijn onderkant op (beslissingen 40)
+        expect(p.y + p.r).toBeLessThanOrEqual(VEILIG.onder + 10);
+        expect(p.x - p.r).toBeGreaterThanOrEqual(ZIJKANT);
+      }
+      for (let gedaan = 0; gedaan < 54; gedaan++) {
+        strook.zet(gedaan);
+        expect(tel(strook.element, ".strook-stuk")).toBe(Math.floor((gedaan * s.n) / 54));
+      }
+      strook.toonEinde();
+      expect(tel(strook.element, ".strook-stuk")).toBe(s.n);
+      expect(strook.element.textContent).toBe("");
+    }
+  });
+
+  it("de placeholderstrook (les 13): drie lagen, een egaal vlak, de plekken, en Fien, Jef en de hond; geen tekst in het vlak", () => {
     const strook = plekStrook(50);
     const lagen = [...strook.element.children];
     expect(lagen).toHaveLength(3);
@@ -411,7 +443,7 @@ describe("de spellen van les 10 tot 13: tot het einde, zonder een toets te verli
   beforeEach(() => vi.useFakeTimers());
   afterEach(() => vi.useRealTimers());
 
-  const stand = (podium: HTMLElement) => podium.querySelectorAll(".strook-stuk").length;
+  const stand = (podium: HTMLElement) => Number((podium.querySelector(".strook") as SVGSVGElement).dataset.stap);
 
   for (const id of NIEUW) {
     it(`les ${id}: elke toets 30 ms na de vorige telt, ook over de grens van een regel`, () => {
@@ -422,7 +454,7 @@ describe("de spellen van les 10 tot 13: tot het einde, zonder een toets te verli
       expect(podium.querySelector(".opdracht-tekst")!.textContent).toBe("Typ wat je ziet.");
       expect(podium.querySelector(".spel-doel")!.textContent).toBe(blok.doel);
       expect(podium.querySelector(".spelkaart")!.classList.contains("spel-veilig")).toBe(true);
-      expect(podium.querySelector(".strook")!.classList.contains("plek-strook")).toBe(true);
+      expect(podium.querySelector(".strook")!.classList.contains(id === 13 ? "plek-strook" : `${blok.spel}-strook`)).toBe(true);
       let getypt = 0;
       while (bezig(podium)) {
         expect(stand(podium), `voor toets ${getypt + 1}`).toBe(getypt);

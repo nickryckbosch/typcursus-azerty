@@ -1334,3 +1334,55 @@ Opdracht: projectdocument 57, pull request A. De prenten staan sinds pull reques
 **Tests:** tests/titelprent.test.ts (les 2 tot 5 tonen hun prent; les 6 toont het lege vak), tests/les0.test.ts (de drie kaartjes hebben een prent), tests/verhaal-scherm.test.ts (de lantaarn heeft een prent en een sleutel; het slot komt na het toverspoor).
 
 **Steunt op:** projectdocument 57 en de beslissingen over de prenten (projectdocumenten 52, 54 en 55).
+
+## 40. De spelstroken met prent: les 1, 3 en 5 tot 12 (2 december 2026)
+
+Opdracht: projectdocument 57, pull request B. De prenten staan in `docs/beelden/prenten-2-december/` (pull request 51; stijl en meetpunten in projectdocumenten 54 en 55). Gebouwd door Opus.
+
+**Wat.**
+
+| Les | Spel | Wat erbij komt | Plekken |
+|---|---|---|---|
+| 1 | Over de beek | een stapsteen per toets, dwars over het water | een per teken (zoals voordien) |
+| 3 | Keien voor de dijk | keien op de rand van de dijk | 10 |
+| 5 | De hond vindt de weg | tegels op het pad naar het huis | 12 |
+| 6 | Wat ligt er onder het laken? | het laken schuift per toets naar rechts | een stapje per teken (zoals voordien) |
+| 7 | Appels plukken | appels op de mand, als een hoop | 15 |
+| 8 | Markt op het dorpsplein | fruit en groenten op de kraam, acht per plank | 24 |
+| 9 | Lichtjes langs de zandweg | de lampjes van het decor gaan aan | 10 |
+| 10 | Een zak meel op de kar | zakken meel op de kar | 12 |
+| 11 | Een eend of een kikker op een blad | een dier op elk blad | 7 |
+| 12 | Een schaap in de wei | schapen in de wei | 12 |
+
+- **Het decor is de prent**, de stukken zijn knipsels, en de hond is een prent in drie houdingen (staand; snuffelend in les 5 en 6; zittend op het einde van les 5). De app tekent in de strook niets meer zelf, behalve de plek die aan de beurt is (een witte ovaal met een donkere rand) en het licht van de lampjes in les 9.
+- **De plaatsen zijn gemeten op de echte prent** (de rasters in `docs/beelden/prenten-2-december/raster/`), niet overgenomen van de placeholders. Ze staan bovenaan elke strookmodule.
+- **Een strook met prent is een decor, knipsels en een lijst plekken** (`src/spellen/prentstrook.ts`). Het typen blijft `typspel.ts`.
+- **De prenten voor de app** maakt `scripts/maak-spelstroken.py`: decors in `src/beelden/spel/<plek>/decor.webp`, knipsels strak bijgesneden en hoogstens 240 breed, de hond op een vaste schaal. `scripts/maak-beekstrook.py` en de beek van 1 december (`src/beelden/beek/`) zijn weg.
+- **De beek heeft nu de veilige zone** van de andere stroken: het decor is 3 op 1, de kaart blijft op een lager scherm even breed, en het krimpende kader van punt 35 is niet meer nodig.
+- **De doelzin van les 3 en 5** past bij de strook: "Met je goede letters leg je keien op de dijk. Bij tien keien is het huis veilig." en "Met je goede letters leg je tegels op het pad naar ons huis. Bij twaalf tegels is hij veilig bij ons." (eerst: een kei per woord, en pootafdrukken).
+
+**Een stuk om de paar tekens, niet meer een per teken (les 3, 5, 7 tot 12).** Dit is de grootste verandering, en Nick kan ze terugdraaien.
+
+- **Waarom:** de prenten hebben een vast aantal plekken: tien paaltjes met een lampje, zeven bladeren, een kar, een wei. Een spel telt ongeveer 45 tot 60 tekens. Een stuk per teken zou betekenen: knipsels van een paar pixels breed (een appel van 8 pixels op het scherm), of stukken die niet in de prent passen.
+- **Hoe:** bij `aantal` tekens en `plekken` plekken komt er een stuk bij telkens als het kind een even groot deel juist typte (`stukkenVoor` in `strook-basis.ts`). Op het einde liggen ze er allemaal. Er komt er nooit meer dan een bij per toets, en er gaat er nooit een weg.
+- **Wat per toets blijft:** de letter in de regel wordt juist, en de tekst en de strook verspringen samen naar de volgende letter. De strook toont hoe ver het kind is, niet elke toets.
+- **De beek (les 1) en het laken (les 6) blijven per teken:** een stapsteen past per teken in het water, en het laken schuift per teken een stapje.
+- **Wat ons van mening zou doen veranderen:** zien kinderen in de klastest niet dat hun letters de strook vullen, of wachten ze op een stuk: dan meer, kleinere plekken, of een stuk per woord.
+
+**Keuzes per spel.**
+
+- **Les 7, de mand:** de mand staat in het decor, en ze is een lage mand zonder losse voorrand (projectdocument 55). De appels liggen er bovenop, als een hoop van vijf, vier, drie, twee en een. De voorkant als aparte laag uitsnijden zou betekenen: het decor bewerken.
+- **Les 9, de lampjes:** het knipsel "lampje" is een hele lantaarnpaal en past niet op de paaltjes van het decor. De app tekent daarom het licht zelf: een gele gloed op het glas van het lampje in het decor.
+- **Les 6, het laken:** het laken schuift naar rechts, over de vloer, tot waar het hoopje komt. Schuin naar beneden (zoals met de vormen van 1 december) zakte het knipsel in de vloer.
+- **Les 11, het blad vooraan** ligt op 517, net onder de veilige zone: het dier staat er met zijn onderkant op. Op een laag scherm valt de onderkant van dat dier soms weg.
+- **Les 12, het poortje** staat links, waar Fien en Jef bij de start staan. Ze staan ervoor.
+
+**Niet gedaan, en waarom.**
+
+- **Les 2 (Overgooien):** de bal gaat over en weer tussen Fien en Jef. Dat is geen stuk dat erbij komt, maar een ander soort spel. Les 2 blijft voorlopig de beek.
+- **Les 4 (de slee):** Jef zit op de slee, en de slee schuift mee. Dan staat Jef niet naast Fien, en dat vraagt een andere laag figuren dan in elke andere strook. Les 4 blijft voorlopig de beek.
+- **Les 13 (de wegwijzer):** het draaien is een nieuw mechanisme (projectdocument 07: Fable), en eerst moet de tegenspraak met hoofdstuk 5 rechtgezet worden. Les 13 houdt de vaste placeholderstrook.
+
+**Tests:** tests/spelstroken.test.ts (les 3 en 5: de strook, de plekken, de hond, het spel tot het einde), tests/les6-9.test.ts en tests/les10-13.test.ts (het decor en de hond zijn prenten, de plekken in de veilige zone, een stuk om de aantal/plekken tekens), tests/beek-strook.test.ts (het nieuwe pad, de veilige zone). Nagekeken met schermafbeeldingen op 1366 x 768 en 1366 x 620.
+
+**Steunt op:** projectdocument 57 en de keuzes over de spelstroken (projectdocumenten 52 en 55); het stuk om de paar tekens is een eigen keuze van Opus, te bekijken door Nick.

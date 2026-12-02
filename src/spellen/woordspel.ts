@@ -11,6 +11,11 @@ import type { BlokFunctie } from "../blokken/context";
 import type { SpelBlok } from "../content/types";
 import { woordRegels } from "../logica/reeksen";
 import { APPELS_FIGUREN, appelsStrook } from "./appels-strook";
+import { BOERDERIJ_FIGUREN, boerderijStrook } from "./boerderij-strook";
+import { DIJK_FIGUREN, dijkStrook } from "./dijk-strook";
+import { MOLEN_FIGUREN, molenStrook } from "./molen-strook";
+import { TUIN_FIGUREN, tuinStrook } from "./tuin-strook";
+import { VIJVER_FIGUREN, vijverStrook } from "./vijver-strook";
 import { LAKEN_FIGUREN, lakenStrook } from "./laken-strook";
 import { LICHTJES_FIGUREN, lichtjesStrook } from "./lichtjes-strook";
 import { MARKT_FIGUREN, marktStrook } from "./markt-strook";
@@ -40,18 +45,22 @@ export const markt = woordSpel("markt", marktStrook, MARKT_FIGUREN);
 /** Les 9: elke juiste toets steekt een lichtje aan langs de zandweg. */
 export const lichtjes = woordSpel("lichtjes", lichtjesStrook, LICHTJES_FIGUREN);
 
-// Les 10 tot 13: eerst de oefening. Tot de prent er is, gebruikt elk spel de
-// vaste placeholderstrook (plek-strook.ts; docs/beslissingen.md, 38). De naam,
-// de doelzin en de slotzin verschillen per les en staan in de lesdata.
-const metPlekken = (naam: string) => woordSpel(naam, plekStrook, PLEK_FIGUREN);
-/** Les 10: later zet elke juiste toets een zak meel op de kar bij de molen. */
-export const molen = metPlekken("molen");
-/** Les 11: later komt er bij elke juiste toets een eend of een kikker op een blad. */
-export const vijver = metPlekken("vijver");
-/** Les 12: later zet elke juiste toets een schaap in de wei. */
-export const boerderij = metPlekken("boerderij");
-/** Les 13: later draait de wegwijzer bij elke juiste toets een stukje terug (een ander soort spel: wacht op zijn prent). */
-export const wegwijzer = metPlekken("wegwijzer");
+/** Les 3: met de goede letters komen er tien keien op de dijk (projectdocument 57). */
+export const dijk = woordSpel("dijk", dijkStrook, DIJK_FIGUREN);
+/** Les 5: met de goede letters komen er tegels op het pad naar het huis, en de hond vindt de weg. */
+export const hond = woordSpel("tuin", tuinStrook, TUIN_FIGUREN);
+/** Les 10: met de goede letters komen er zakken meel op de kar bij de molen. */
+export const molen = woordSpel("molen", molenStrook, MOLEN_FIGUREN);
+/** Les 11: met de goede letters komt er op elk blad een eend of een kikker. */
+export const vijver = woordSpel("vijver", vijverStrook, VIJVER_FIGUREN);
+/** Les 12: met de goede letters komen er schapen in de wei. */
+export const boerderij = woordSpel("boerderij", boerderijStrook, BOERDERIJ_FIGUREN);
+
+// Les 13: de wegwijzer draait terug, een ander soort spel (projectdocument 07:
+// Fable, met een klikbare versie). Tot dan de vaste placeholderstrook
+// (plek-strook.ts; docs/beslissingen.md, 38).
+/** Les 13: later draait de wegwijzer bij elke juiste toets een stukje terug. */
+export const wegwijzer = woordSpel("wegwijzer", plekStrook, PLEK_FIGUREN);
 
 /** De spellen die nog op hun prent wachten en de vaste placeholderstrook tonen. */
-export const MET_PLACEHOLDERSTROOK = ["molen", "vijver", "boerderij", "wegwijzer"];
+export const MET_PLACEHOLDERSTROOK = ["wegwijzer"];
