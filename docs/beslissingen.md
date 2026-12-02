@@ -1438,3 +1438,21 @@ Fout gemeld door Nick (2 december 2026, met een schermafbeelding): op de oefenpa
   - op een venster lager dan 600 punten vallen het opschrift "Fien en Jef kiezen voor jou" en de zinnen in de kaarten weg; lager dan 540 punten ook "Of kies zelf", en de letters en lesnummers worden wat kleiner.
 - **Nagekeken** met schermafbeeldingen, met vijf en met dertien lessen open, op 1366 x 768, 1366 x 620, 1180 x 560, 1177 x 490 en 1024 x 600: de balk staat overal volledig in beeld en geen kaart steekt uit. Niet met een test: het is indeling.
 - **Niet nagekeken:** de kaart "Mijn moeilijke letters" met letters erin, op de laagste vensters.
+
+## 43. Les 13: de wegwijzer herstellen (2 december 2026)
+
+Beslist door Nick (2 december 2026, 10.40 uur). Gebouwd door Opus.
+
+**Wat.** Het spel van les 13 is geen draaispel meer, maar "De wegwijzer herstellen". Het decor (`les-13-wegwijzer`) toont een kale paal op het kruispunt. Met de goede letters komt er om de paar tekens een bord bij aan de paal: zeven borden, van onder naar boven, om en om naar links en naar rechts, en een klein bord van voren (`src/spellen/wegwijzer-strook.ts`). Het laatste bord is de grote pijl bovenaan, en die wijst naar links: naar het dorp. Hetzelfde mechanisme als in les 3 en 5 tot 12 (punt 40).
+
+- **Doelzin:** "De borden van de wegwijzer zijn weg. Hang de borden terug aan de wegwijzer: met je goede letters komt er telkens een bord bij."
+- **Slotzin** (Fien): "De wegwijzer staat er weer. Maar hij wijst naar ons huis!"
+- **Waarom zo:** het spel eindigde eerst met "De wegwijzer wijst weer naar de stad", terwijl hoofdstuk 5 daarna opent met "De wegwijzer wijst de verkeerde kant op. Wie heeft hem gedraaid?". Nu staat de wegwijzer er na het spel weer, maar wijst hij naar het dorp: daar sluit hoofdstuk 5 meteen op aan, en de verkenner zet hem daarna goed, zoals in het script (projectdocument 50). De stad staat in het decor rechts aan de horizon; de grote pijl wijst er dus net van weg.
+- **Een draaispel is niet nodig:** het herstellen werkt met het bestaande mechanisme, en het draaien hoort bij de verkenner in het verhaal.
+- **De klassikale start** ("Wat gaan we doen?") is aangepast: "Vandaag sta je bij de wegwijzer. Zijn borden zijn weg. Elke goede letter helpt je een bord terug aan de paal te hangen."
+- **De vaste placeholderstrook** (punt 38) gebruikt nu geen enkele les meer. Ze blijft in de code voor een nieuwe les die nog op haar prent wacht (projectdocument 07).
+- **Het knipsel `paal`** is niet gebruikt: de paal staat al in het decor.
+
+**Ook beslist door Nick (10.40 uur):** de voorbeeldzinnen van les 11 en 12 die punt 38 verving ("de zomer is mooi", "de vis is in de vijver") zijn goed, en de naam van het derde tabblad, "3 · Alle letters", ook.
+
+**Tests:** tests/les10-13.test.ts (zeven borden, elk aan de paal en in de veilige zone, van onder naar boven, het laatste de grootste en naar links; de doelzin en de slotzin; het spel tot het einde). Nagekeken met schermafbeeldingen op 1366 x 768 en 1366 x 620.

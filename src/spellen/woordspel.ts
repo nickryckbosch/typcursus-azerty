@@ -16,10 +16,10 @@ import { DIJK_FIGUREN, dijkStrook } from "./dijk-strook";
 import { MOLEN_FIGUREN, molenStrook } from "./molen-strook";
 import { TUIN_FIGUREN, tuinStrook } from "./tuin-strook";
 import { VIJVER_FIGUREN, vijverStrook } from "./vijver-strook";
+import { WEGWIJZER_FIGUREN, wegwijzerStrook } from "./wegwijzer-strook";
 import { LAKEN_FIGUREN, lakenStrook } from "./laken-strook";
 import { LICHTJES_FIGUREN, lichtjesStrook } from "./lichtjes-strook";
 import { MARKT_FIGUREN, marktStrook } from "./markt-strook";
-import { PLEK_FIGUREN, plekStrook } from "./plek-strook";
 import { typSpel, type SpelStrook } from "./typspel";
 
 export const WOORDSPEL = { regels: 5, woordenPerRegel: 2 };
@@ -56,11 +56,10 @@ export const vijver = woordSpel("vijver", vijverStrook, VIJVER_FIGUREN);
 /** Les 12: met de goede letters komen er schapen in de wei. */
 export const boerderij = woordSpel("boerderij", boerderijStrook, BOERDERIJ_FIGUREN);
 
-// Les 13: de wegwijzer draait terug, een ander soort spel (projectdocument 07:
-// Fable, met een klikbare versie). Tot dan de vaste placeholderstrook
-// (plek-strook.ts; docs/beslissingen.md, 38).
-/** Les 13: later draait de wegwijzer bij elke juiste toets een stukje terug. */
-export const wegwijzer = woordSpel("wegwijzer", plekStrook, PLEK_FIGUREN);
+/** Les 13: met de goede letters komen de borden terug aan de wegwijzer (beslissingen 43). */
+export const wegwijzer = woordSpel("wegwijzer", wegwijzerStrook, WEGWIJZER_FIGUREN);
 
+// De vaste placeholderstrook (plek-strook.ts) blijft voor een nieuwe les die nog
+// op haar prent wacht (projectdocument 07). Nu gebruikt geen enkele les ze.
 /** De spellen die nog op hun prent wachten en de vaste placeholderstrook tonen. */
-export const MET_PLACEHOLDERSTROOK = ["wegwijzer"];
+export const MET_PLACEHOLDERSTROOK: string[] = [];

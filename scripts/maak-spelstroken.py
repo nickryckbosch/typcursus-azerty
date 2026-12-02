@@ -25,8 +25,9 @@ KNIPSEL_BREEDTE = 240
 HOND_HOOGTE = 320
 MIN_ALFA = 8
 # Knipsels die de app niet gebruikt (docs/beslissingen.md, 40): de mand staat al in
-# het decor, en het lampje is een hele lantaarnpaal die niet op de paaltjes past.
-NIET_GEBRUIKT = {"mand", "lampje-groot", "lampje-klein"}
+# het decor, het lampje is een hele lantaarnpaal die niet op de paaltjes past, en
+# de paal van de wegwijzer staat al in het decor van les 13.
+NIET_GEBRUIKT = {"mand", "lampje-groot", "lampje-klein", "paal"}
 
 DECORS = {
     "beek": "les-01-beek",
@@ -41,6 +42,7 @@ DECORS = {
     "molen": "les-10-molen",
     "vijver": "les-11-vijver",
     "boerderij": "les-12-boerderij",
+    "wegwijzer": "les-13-wegwijzer",
 }
 
 

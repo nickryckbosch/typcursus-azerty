@@ -171,6 +171,7 @@ Zie `docs/beslissingen.md`, punt 37 en 38. De letters: **les 10: t en y, les 11:
 - [ ] **Oefenregels en eindoefening:** alleen letters die al geleerd zijn? Zinnen in kleine letters, zonder punt ("fien en jef typen", "de zomer is mooi", "de vis is in de vijver", "wij zwaaien naar de zwaan")?
 - [ ] **Het spel, elke les:** komt er bij elke goede toets een gevulde plek bij, van links naar rechts? Heeft de volgende plek een donkere rand? Staan Fien, Jef en de hond op het einde rechts, met de slotzin van de les? Past de titel "Een eend of een kikker op een blad" (les 11) bovenaan?
 - [ ] **Het spel, met een kind:** stoort het dat de strook in vier lessen dezelfde is, en dat de doelzin over zakken meel of schapen gaat terwijl er plekken staan?
+- [ ] **Les 13, de wegwijzer herstellen:** staat er bij de start een kale paal? Komt er om de paar letters een bord bij aan de paal, van onder naar boven? Is het laatste bord de grote pijl bovenaan, naar links (naar het dorp)? Zegt Fien op het einde "De wegwijzer staat er weer. Maar hij wijst naar ons huis!"? Sluit hoofdstuk 5 daarop aan (proef van het verhaal aan)?
 - [ ] **De tussenstop:** zie je na les 13 nergens iets van een tussenstop? Zegt het slot van les 13 niets over een volgende les?
 - [ ] **Het verhaal (proef aan):** gaat hoofdstuk 5 open na les 13, en niet eerder? Vraagt de verkenner woorden met alle letters?
 - [ ] **Extra en de oefenpagina:** staat "Extra" bij les 10 tot 13 zodra de les tot het einde gedaan is? Heeft de oefenpagina bij "Een les" een knop voor elke les, en past die rij op het scherm?
