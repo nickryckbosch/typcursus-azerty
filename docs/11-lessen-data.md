@@ -17,6 +17,8 @@ Het formaat volgt het voorbeeld uit de opdracht. Deze velden zijn **erbij gekome
 | `"Shift"` in `nieuweToetsen` en `geleerdeToetsen` | vanaf les 14 | het kind kan hoofdletters typen en de tekens die bovenaan op een toets staan (de punt). Een hoofdletter mag in de lesdata zodra "Shift" en haar kleine letter geleerd zijn (`isGeleerd` in `src/logica/indeling.ts`; beslissingen 48) |
 | `strengeShift` | zoek-toets, les 14 | een hoofdletter telt alleen met de Shift van de andere hand |
 | `spel.regels` | spel van les 14 en 15 | vaste regels in volgorde, in plaats van woorden door elkaar; de app zet elke regel die af is als tekst op de strook |
+| `nieuweToetsen: []` | les 16 | een herhalingsles leert niets nieuws; het startscherm toont dan geen toetsen en de zin "Herhaling: ..." |
+| `reispas` in `rustpunten.json` | rustpunt 4 | het laatste rustpunt: na het slot komt een zesde stap (de reispas), en de leerkracht ziet het doel van de cursus naast het overtypen (beslissingen 49) |
 | `spel.slot` | spel vanaf les 5 | de slotzin: wat Fien en Jef in hun tekstballon zeggen als het spel klaar is |
 | `strip.prenten[].noten` | les 0 | de drie noten in de wind (beslissingen 34): waar de app ze in de prent tekent, in procent (`x`, `y`, `breedte`) |
 | `klassikaal.materiaal` | elke les | wat de leerkracht nodig heeft |

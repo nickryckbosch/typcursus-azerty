@@ -1,7 +1,7 @@
 // De app: houdt de voortgang bij, wisselt tussen schermen en verdeelt de
 // toetsaanslagen. Er is altijd precies een scherm actief.
 
-import { LESSEN, VERHAAL, t } from "./content";
+import { LESSEN, RUSTPUNTEN, VERHAAL, t } from "./content";
 import type { Hoofdstuk, Les, Rustpunt } from "./content/types";
 import { bewaarVoortgang, leesVoortgang } from "./logica/opslag";
 import { verraadtVerkeerdeIndeling } from "./logica/toetsenbordcheck";
@@ -9,7 +9,7 @@ import { teltAlsTeken } from "./logica/typen";
 import { blokkenVan, lesVan, markeerGelezen, staatVan } from "./logica/verhaal";
 import { geldigeKeuze, geleerdeLetters, maakPlan, moeilijkeLetters, oefenLessen, type OefenKeuze } from "./logica/oefenen";
 import { OEFENEN } from "./logica/instellingen";
-import { rustpuntBlokken } from "./logica/rustpunt";
+import { REISPAS_STAP, rustpuntBlokken } from "./logica/rustpunt";
 import { vergeetShift, volgShift } from "./logica/shift";
 import type { Voortgang } from "./logica/voortgang";
 import { el } from "./weergave/dom";
@@ -137,6 +137,7 @@ export class App {
       dictee: t("rustpunt.stap.dictee"),
       overtypen: t("rustpunt.stap.overtypen"),
       slot: t("rustpunt.stap.slot"),
+      reispas: t("rustpunt.stap.reispas"),
     });
     // De opdracht van elk deel komt uit teksten.json, niet uit rustpunten.json: ze is voor elk rustpunt dezelfde.
     for (const b of blokken) {
@@ -144,6 +145,16 @@ export class App {
       if (b.type === "overtypen") b.tekst = t("overtypen.uitleg");
     }
     this.toon("rustpunt", (w) => lesScherm(this, les, w, { startBlok: blok, rustpunt: { nummer: rustpunt.nummer, blokken } }));
+  }
+
+  /**
+   * De reispas (docs/beslissingen.md, 49): de laatste stap van het rustpunt met
+   * de reispas, voor een kind dat dat rustpunt al deed. Anders: naar de lessen.
+   */
+  naarReispas(): void {
+    const rustpunt = RUSTPUNTEN.find((r) => r.reispas === true);
+    if (!rustpunt || this.voortgang.rustpunten[String(rustpunt.nummer)] === undefined) return this.naarStart();
+    this.naarRustpunt(rustpunt, REISPAS_STAP);
   }
 
   /** Het scherm om het woord van de leerkracht te typen (stand "woord", projectdocument 34). */

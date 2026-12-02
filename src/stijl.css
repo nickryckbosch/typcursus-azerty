@@ -4962,8 +4962,12 @@ html.als-dia #app {
   text-align: left;
 }
 
+/* De letters zijn zo groot als kan, maar de langste zin van de stap (--tekens,
+   gezet in overtypen.ts) past op een regel: een teken is ongeveer 0,56 em breed,
+   en de regel is ongeveer de helft van het podium breed. */
 .podium .blok-overtypen .typregel {
-  font-size: clamp(22px, 7.4cqh, 46px);
+  flex-wrap: nowrap;
+  font-size: min(clamp(22px, 7.4cqh, 46px), calc(50cqw / (var(--tekens, 20) * 0.56)));
 }
 
 .podium .blok-overtypen .regel-klaar,
@@ -5242,4 +5246,258 @@ html.als-dia #app {
 /* Oefenregels met een lange zin (vanaf les 14): kleinere letters, zodat de zin op een regel past. */
 .podium .typkaart.lange-regels .typregel {
   font-size: clamp(18px, 10.4cqh, 36px);
+}
+
+/* ---------- les 16: een spel met hele zinnen (src/spellen/tekststrook.ts) ----------
+   Een zin van 25 tekens of meer past niet in het midden naast de tekstballon.
+   De regel staat dan in het vlak rechts van de ballon, met dezelfde letters als
+   de andere spellen met lange regels. */
+.spel-zin-regel .spel-veld {
+  grid-column: 1 / -1;
+  /* de ballon is hoogstens 30% van de kaart breed (zie .spel-doel) */
+  padding-left: calc(var(--ballon-links) + min(400px, var(--tekening-b) * 0.3) + 14px);
+  padding-right: clamp(8px, 1.4cqw, 20px);
+}
+
+.podium .spel-zin-regel .spel-regel {
+  font-size: clamp(18px, 8.4cqh, 34px);
+}
+
+/* het slot: de knop Verder staat in het midden, zoals in elk spel */
+.spel-zin-regel.is-slot .spel-veld {
+  grid-column: 2;
+  padding-left: 0;
+  padding-right: 0;
+}
+
+/* ---------- de reispas (src/blokken/reispas.ts, src/weergave/reispas.ts) ----------
+   Na rustpunt 4: Fien en Jef met hun tekstballon, ernaast het vak voor de naam
+   of de reispas zelf. Alles heeft een vaste plaats: de ballon, de rij, de
+   knoppen en de melding staan er van bij het begin (K20). */
+.blok-reispas {
+  align-items: center;
+  justify-content: center;
+  gap: clamp(8px, 3cqh, 20px);
+}
+
+.podium .reispas-ballon {
+  width: min(720px, 92%);
+  font-size: clamp(15px, 4.4cqh, 24px);
+  text-align: center;
+}
+
+/* het staartje wijst naar Fien en Jef, links in de rij (de rij staat in het midden, onder de ballon) */
+.reispas-ballon.staart-onder::after {
+  left: max(24px, calc(50% - (min(560px, 46cqw) + clamp(16px, 3cqw, 40px)) / 2));
+}
+
+.reispas-rij {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(16px, 3cqw, 40px);
+  min-height: 0;
+}
+
+.podium .blok-reispas .figuur-heel {
+  height: min(var(--h), 42cqh);
+}
+
+.reispas-naast {
+  /* even breed voor het naamvak en voor de reispas: er verspringt niets */
+  width: min(560px, 46cqw);
+  min-height: min(250px, 42cqh);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.reispas-invoer {
+  width: min(440px, 100%);
+  height: clamp(52px, 13cqh, 84px);
+  padding: 0 16px;
+  border: 2px solid var(--rand-knop);
+  border-bottom: 5px solid var(--accent);
+  border-radius: 16px;
+  background: var(--vlak);
+  color: var(--tekst);
+  font-family: var(--lees);
+  font-size: clamp(22px, 7cqh, 40px);
+  font-weight: 700;
+  text-align: center;
+}
+
+.reispas-invoer:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 3px;
+}
+
+.reispas-melding {
+  min-height: 1.5em;
+  margin: 0;
+  font-family: var(--lees);
+  font-size: clamp(14px, 3.4cqh, 18px);
+  color: var(--zacht);
+  text-align: center;
+}
+
+.reispas {
+  width: 100%;
+  max-width: 560px;
+  display: grid;
+  gap: clamp(4px, 1.6cqh, 10px);
+  padding: clamp(10px, 3cqh, 18px) clamp(14px, 2cqw, 24px) clamp(8px, 2.6cqh, 16px);
+  border: 2px solid #1f1f1f;
+  border-radius: 16px;
+  background: #fffaf0;
+  color: var(--tekst);
+  text-align: left;
+}
+
+.reispas-boven {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+  padding-bottom: 6px;
+  border-bottom: 2px solid #1f1f1f;
+}
+
+.reispas-boven b {
+  font-family: var(--kop);
+  font-size: clamp(18px, 4.6cqh, 26px);
+  font-weight: 800;
+  letter-spacing: 0.06em;
+}
+
+.reispas-boven span,
+.reispas-datum {
+  font-family: var(--lees);
+  font-size: clamp(12px, 2.8cqh, 16px);
+  font-weight: 400;
+}
+
+.reispas-naam {
+  margin: 0;
+  min-height: 1.2em;
+  font-family: var(--lees);
+  font-size: clamp(22px, 6cqh, 34px);
+  font-weight: 700;
+  line-height: 1.2;
+  overflow-wrap: anywhere;
+}
+
+.reispas-regels {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: grid;
+  gap: 2px;
+  font-family: var(--lees);
+  font-size: clamp(13px, 3cqh, 17px);
+  font-weight: 400;
+}
+
+.reispas-regels li::before {
+  content: "\2713\00a0\00a0";
+  color: var(--goed);
+  font-family: var(--kop);
+  font-weight: 800;
+}
+
+.reispas-onder {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.reispas-stempels {
+  display: flex;
+  gap: clamp(6px, 1cqw, 12px);
+}
+
+.reispas-stempel {
+  width: clamp(34px, 9cqh, 54px);
+  height: clamp(34px, 9cqh, 54px);
+}
+
+.reispas-datum {
+  margin: 0;
+  display: grid;
+  gap: 4px;
+  color: var(--zacht);
+  text-align: right;
+  line-height: 1.5;
+}
+
+/* het leerkrachtscherm: de reispas op een vaste maat (daar is geen podium) */
+.scherm-leerkracht .reispas-lk .reispas {
+  margin: 0.6rem 0;
+  gap: 10px;
+  padding: 18px 24px 16px;
+}
+
+.scherm-leerkracht .reispas-lk .reispas-boven b { font-size: 26px; }
+.scherm-leerkracht .reispas-lk .reispas-boven span,
+.scherm-leerkracht .reispas-lk .reispas-datum { font-size: 16px; }
+.scherm-leerkracht .reispas-lk .reispas-naam { font-size: 34px; }
+.scherm-leerkracht .reispas-lk .reispas-regels { font-size: 17px; }
+.scherm-leerkracht .reispas-lk .reispas-stempel { width: 54px; height: 54px; }
+.scherm-leerkracht .reispas-lk .knoppen { justify-content: flex-start; }
+
+/* ---------- afdrukken: de reispas op een blad (liggend A5) ----------
+   Alleen terwijl de leerkracht de reispas afdrukt (weergave/reispas.ts): de app
+   zelf staat dan niet op het blad. */
+.afdruk {
+  display: none;
+}
+
+@media print {
+  html.drukt-af body > *:not(.afdruk) {
+    display: none !important;
+  }
+
+  html.drukt-af,
+  html.drukt-af body {
+    margin: 0;
+    padding: 0;
+    background: #fff;
+  }
+
+  html.drukt-af .afdruk {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    min-height: 100vh;
+  }
+
+  html.drukt-af .afdruk .reispas {
+    width: 170mm;
+    max-width: none;
+    gap: 5mm;
+    padding: 9mm 11mm 8mm;
+    border-width: 0.7mm;
+    border-radius: 5mm;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+
+  html.drukt-af .afdruk .reispas-boven b { font-size: 26pt; }
+  html.drukt-af .afdruk .reispas-boven span,
+  html.drukt-af .afdruk .reispas-datum { font-size: 12pt; }
+  html.drukt-af .afdruk .reispas-naam { font-size: 30pt; }
+  html.drukt-af .afdruk .reispas-regels { font-size: 14pt; gap: 1.5mm; }
+  html.drukt-af .afdruk .reispas-stempel { width: 17mm; height: 17mm; }
+  html.drukt-af .afdruk .reispas-stempels { gap: 4mm; }
+}
+
+@page reispas {
+  size: A5 landscape;
+  margin: 10mm;
+}
+
+.afdruk-reispas {
+  page: reispas;
 }

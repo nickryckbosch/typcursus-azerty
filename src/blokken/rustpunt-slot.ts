@@ -14,12 +14,19 @@ import { oefenLessen } from "../logica/oefenen";
 import { bewaarRustpunt, uitslag } from "../logica/rustpunt";
 import { el } from "../weergave/dom";
 import { toetsChip } from "../weergave/chip";
+import { tekenInZin } from "../weergave/hulpzin";
 import type { BlokFunctie } from "./context";
 import { slotscherm } from "./oefenscherm";
 
+/** "de q", "de komma", "de hoofdletter A": een teken van een rustpunt, in een zin. */
+export function tekenInRustpunt(teken: string): string {
+  if (teken !== teken.toLowerCase()) return t("rustpunt.deHoofdletter", { letter: teken });
+  return t("rustpunt.deLetter", { letter: tekenInZin(teken) });
+}
+
 /** "de q", "de q en de m", "de q, de m en de k" */
 export function lettersInZin(letters: string[]): string {
-  const delen = letters.map((l) => t("rustpunt.deLetter", { letter: l }));
+  const delen = letters.map(tekenInRustpunt);
   if (delen.length <= 1) return delen[0] ?? "";
   return `${delen.slice(0, -1).join(", ")} ${t("rustpunt.en")} ${delen[delen.length - 1]}`;
 }
@@ -39,14 +46,17 @@ export const rustpuntSlot: BlokFunctie<RustpuntSlotBlok> = (blok, ctx) => {
     app.bewaar();
   }
 
-  const zin =
-    oefenen.length === 0
+  // Het laatste rustpunt: na dit scherm komt de reispas, voor elk kind (docs/beslissingen.md, 49).
+  const metReispas = blok.reispas === true;
+  const zin = metReispas
+    ? t("rustpunt.slotReispas")
+    : oefenen.length === 0
       ? t("rustpunt.slotAlles")
       : kent.length >= 2
         ? t("rustpunt.slot", { aantal: getalWoord(kent.length).replace(/^./, (c) => c.toUpperCase()) })
         : t("rustpunt.slotKort");
 
-  // Veel letters (rustpunt 3: zesentwintig): kleinere toetsjes, zodat ze in het vak passen.
+  // Veel letters (rustpunt 3: zesentwintig, rustpunt 4: tweeëndertig): kleinere toetsjes, zodat ze in het vak passen.
   const veel = kent.length > 18;
   const vak = (klasse: string, titel: string, letters: string[], leeg: string, onder?: string) =>
     el(
@@ -58,16 +68,19 @@ export const rustpuntSlot: BlokFunctie<RustpuntSlotBlok> = (blok, ctx) => {
     );
 
   // De hoofdknop oefent meteen de letters, als de oefenpagina open is; anders is er een knop.
-  const kanOefenen = oefenen.length > 0 && oefenLessen(app.voortgang, app.lessen).length > 0;
+  // Bij het laatste rustpunt gaat de hoofdknop naar de reispas; oefenen kan daarna, vanaf de oefenpagina.
+  const kanOefenen = !metReispas && oefenen.length > 0 && oefenLessen(app.voortgang, app.lessen).length > 0;
   const scherm = slotscherm(ctx, {
     figuren: "duim",
     zin,
     klasse: "blok-rustpunt-slot",
     naast: vak("vak-oefenen", t("rustpunt.oefenen"), oefenen, t("rustpunt.oefenenNiets"), t("rustpunt.oefenenGewoon")),
-    knoppen: [
-      ...(kanOefenen ? [{ tekst: t("rustpunt.oefenKnop", { letters: lettersInZin(oefenen) }), actie: () => app.naarOefenLetters(oefenen) }] : []),
-      { tekst: t("knop.naarBegin"), actie: () => app.naarStart() },
-    ],
+    knoppen: metReispas
+      ? [{ tekst: t("rustpunt.naarReispas"), actie: () => ctx.volgende(), enter: true }]
+      : [
+          ...(kanOefenen ? [{ tekst: t("rustpunt.oefenKnop", { letters: lettersInZin(oefenen) }), actie: () => app.naarOefenLetters(oefenen) }] : []),
+          { tekst: t("knop.naarBegin"), actie: () => app.naarStart() },
+        ],
   });
   // Links van Fien en Jef: wat de vingers kennen. Rechts (optie "naast"): wat nog oefening vraagt.
   scherm.element.querySelector(".slot-rij")?.prepend(vak("vak-kent", t("rustpunt.kent"), kent, t("rustpunt.kentNiets")));

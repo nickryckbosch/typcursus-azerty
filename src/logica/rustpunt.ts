@@ -1,5 +1,5 @@
 // De rustpunten (projectdocumenten 62, 65, 67 en 68; docs/beslissingen.md, 47).
-// Na les 6, 9 en 13 (later ook na les 16) komt een rustpunt: geen les en geen
+// Na les 6, 9, 13 en 16 komt een rustpunt: geen les en geen
 // toets, maar een meting van wat de vingers al kennen. Drie delen: letters
 // (elke geleerde letter een keer, zonder schermtoetsenbord), luisteren en typen
 // (een dictee, door de stem van de app of door de juf of meester) en overtypen
@@ -282,15 +282,22 @@ export interface RustpuntTitels {
   dictee: string;
   overtypen: string;
   slot: string;
+  /** alleen voor het rustpunt met de reispas */
+  reispas?: string;
 }
 
-/** De vijf stappen van een rustpunt, als blokken voor het lesscherm. */
+/** In welke stap staat de reispas (rustpunt 4)? De zesde, na het slot. */
+export const REISPAS_STAP = 5;
+
+/** De vijf stappen van een rustpunt, als blokken voor het lesscherm. Het laatste rustpunt heeft er een zesde bij: de reispas. */
 export function rustpuntBlokken(rustpunt: Rustpunt, titels: RustpuntTitels): Blok[] {
+  const reispas = rustpunt.reispas === true;
   return [
-    { type: "rustpunt-start", titel: titels.start, duurMinuten: 0.5, fien: rustpunt.fien, jef: rustpunt.jef, minuten: rustpunt.minuten },
+    { type: "rustpunt-start", titel: titels.start, duurMinuten: 0.5, fien: rustpunt.fien, jef: rustpunt.jef, minuten: rustpunt.minuten, ...(rustpunt.dictee.some((i) => i.soort === "letter") ? {} : { zonderLetters: true }) },
     { type: "lettercheck", titel: titels.letters, duurMinuten: 1.5, letters: rustpunt.letters },
     { type: "dictee", titel: titels.dictee, duurMinuten: 2, items: rustpunt.dictee },
     { type: "overtypen", titel: titels.overtypen, duurMinuten: 1.5, zinnen: rustpunt.overtypen },
-    { type: "rustpunt-slot", titel: titels.slot, duurMinuten: 0.5, nummer: rustpunt.nummer, letters: rustpunt.letters },
+    { type: "rustpunt-slot", titel: titels.slot, duurMinuten: 0.5, nummer: rustpunt.nummer, letters: rustpunt.letters, ...(reispas ? { reispas: true } : {}) },
+    ...(reispas ? [{ type: "reispas" as const, titel: titels.reispas ?? "", duurMinuten: 1 }] : []),
   ];
 }

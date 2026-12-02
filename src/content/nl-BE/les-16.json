@@ -1,0 +1,196 @@
+{
+  "id": 16,
+  "lescode": "Tokkelstad",
+  "titel": "Alles door elkaar",
+  "begroeting": "Hoi! Vandaag oefen je alles door elkaar: letters, hoofdletters, de komma en de punt.",
+  "nieuweToetsen": [],
+  "geleerdeToetsen": [
+    "f",
+    "j",
+    "d",
+    "k",
+    "e",
+    "i",
+    "s",
+    "l",
+    "g",
+    "h",
+    "q",
+    "m",
+    "n",
+    "b",
+    "a",
+    "p",
+    "r",
+    "u",
+    "t",
+    "y",
+    "o",
+    "z",
+    "v",
+    "c",
+    "w",
+    "x",
+    " ",
+    "Shift",
+    ",",
+    "."
+  ],
+  "doelen": [
+    "Ik typ alle letters, hoofdletters, de komma en de punt door elkaar.",
+    "Ik begin een zin met een hoofdletter en sluit ze met een punt.",
+    "Ik ben klaar voor het laatste rustpunt."
+  ],
+  "rustpunt": true,
+  "klassikaal": {
+    "duurMinuten": 10,
+    "materiaal": "Nodig: de Chromebooks en het gewone bord (krijt of whiteboard). Handig als je het hebt, maar niet nodig: een digibord, de klasplaat, losse toetsenborden, een doek of handdoek per kind. Schrijf op het bord: Fien en Jef typen.",
+    "stappen": [
+      {
+        "titel": "Startzin en zinnendictee",
+        "duurMinuten": 2,
+        "leerkracht": "Startzin. Zeg daarna langzaam de zin \"Fien en Jef typen.\" De kinderen typen hem op het oefenbord, met de hoofdletters en de punt.",
+        "kinderen": "Nemen de houding aan en typen de zin, met hoofdletters en een punt."
+      },
+      {
+        "titel": "Welke hand? (stil spel)",
+        "duurMinuten": 3,
+        "leerkracht": "Het stille handenspel, nu met hoofdletters. \"De hoofdletter T: welke hand typt, welke pink houdt Shift vast?\" De kinderen steken de hand op die typt en wiebelen met de pink van de andere hand. Doe ook de J, de F en de M, en daarna de komma en de punt.",
+        "kinderen": "Antwoorden zonder te spreken met hand en pink."
+      },
+      {
+        "titel": "Oefenbord: de pinken en de kelder",
+        "duurMinuten": 4,
+        "leerkracht": "Laat traag en op de maat typen: a q w, daarna p m, daarna x c v b n. Eerst met de ogen open, dan met de ogen dicht. De wijsvingers zoeken telkens het bultje terug. Wandel rond en kijk naar de pinken.",
+        "kinderen": "Typen op de maat op het oefenbord."
+      },
+      {
+        "titel": "Wat gaan we doen?",
+        "duurMinuten": 1,
+        "leerkracht": "\"Vandaag oefen je alles nog een keer. Volgende keer doe je het laatste rustpunt, en dan krijg je je reispas voor Tokkelstad.\"",
+        "kinderen": "Starten met het online deel."
+      }
+    ]
+  },
+  "online": [
+    {
+      "type": "intro",
+      "titel": "Alles door elkaar",
+      "duurMinuten": 1,
+      "tekst": "Je kent alle letters, de hoofdletters, de komma en de punt. Vandaag oefen je alles door elkaar. Daarna ben je klaar voor het laatste rustpunt."
+    },
+    {
+      "type": "zoek-toets",
+      "titel": "Zoek de toets, door elkaar",
+      "duurMinuten": 2,
+      "toetsen": [
+        "a",
+        "q",
+        "w",
+        "p",
+        "m",
+        "x",
+        "c",
+        "v",
+        "b",
+        "n",
+        "T",
+        "D",
+        "W",
+        "J",
+        "M",
+        "K",
+        ",",
+        "."
+      ],
+      "aantal": 24,
+      "tekst": "Druk op de toets die je ziet. Voor een hoofdletter en voor de punt hou je Shift vast."
+    },
+    {
+      "type": "reeks",
+      "titel": "Oefenregels 1",
+      "duurMinuten": 3,
+      "tekst": "Echte zinnen, met alle letters. Typ wat je ziet.",
+      "regels": [
+        "De quiz was leuk, extra leuk.",
+        "De baby heeft een yoyo.",
+        "Wij wachten bij de brug.",
+        "De hond loopt mee."
+      ],
+      "tip": "Een zin begint met een hoofdletter en eindigt met een punt."
+    },
+    {
+      "type": "spel",
+      "titel": "Naar de brug",
+      "spel": "brug",
+      "doel": "Met elke goede zin kom je dichter bij de brug.",
+      "slot": "Daar is de brug!",
+      "tekst": "Typ wat je ziet.",
+      "duurMinuten": 3,
+      "tekens": [],
+      "regels": [
+        "Fien pakt de koffer.",
+        "Jef pakt de kaart.",
+        "De molen, de vijver en de wei.",
+        "De weg naar Tokkelstad is lang.",
+        "Bij de brug is het stil."
+      ],
+      "beschrijving": "De zandweg naar de brug, met vijf paaltjes langs de weg. Met elke zin die het kind typt, loopt de hond een paaltje verder. Op het einde staan Fien, Jef en de hond bij de brug."
+    },
+    {
+      "type": "reeks",
+      "titel": "Oefenregels 2",
+      "duurMinuten": 3,
+      "tekst": "Nog vier zinnen. Let op de komma en de punt.",
+      "regels": [
+        "Jef typt fijn en juist.",
+        "Fien zegt ja, Jef zegt nee.",
+        "Van Tokkeldorp naar Tokkelstad.",
+        "Morgen is het zover."
+      ],
+      "tip": "Na een komma en na een punt komt een spatie."
+    },
+    {
+      "type": "eindoefening",
+      "titel": "Eindoefening",
+      "duurMinuten": 3,
+      "doelNauwkeurigheid": 0.9,
+      "tekst": "De eindoefening, met echte zinnen. Rustig en juist.",
+      "regels": [
+        "De quiz was leuk, extra leuk.",
+        "Wij wachten bij de brug.",
+        "De molen, de vijver en de wei.",
+        "Morgen is het zover."
+      ],
+      "regelsKort": [
+        "Wij wachten bij de brug.",
+        "Morgen is het zover."
+      ],
+      "tip": "Lees de zin eerst. Typ hem dan rustig."
+    },
+    {
+      "type": "afsluiter",
+      "titel": "Goed gedaan",
+      "duurMinuten": 1,
+      "tekst": "Je bent klaar voor het laatste rustpunt."
+    }
+  ],
+  "groepjes": [],
+  "woorden": [],
+  "zinnen": [
+    "De quiz was leuk, extra leuk.",
+    "De baby heeft een yoyo.",
+    "Wij wachten bij de brug.",
+    "De hond loopt mee.",
+    "Fien pakt de koffer.",
+    "Jef pakt de kaart.",
+    "De molen, de vijver en de wei.",
+    "De weg naar Tokkelstad is lang.",
+    "Bij de brug is het stil.",
+    "Jef typt fijn en juist.",
+    "Fien zegt ja, Jef zegt nee.",
+    "Van Tokkeldorp naar Tokkelstad.",
+    "Morgen is het zover."
+  ],
+  "tipLeerkracht": "Deze les leert niets nieuws: ze herhaalt alle letters, de hoofdletters, de komma en de punt. Kijk vooral naar de pinken (a, q, w, p, m en Shift) en naar de vingers die naar de kelder gaan. Wie hier vlot doorheen gaat, is klaar voor rustpunt 4. Wie nog vaak Shift vergeet of de puntkomma typt, oefent best eerst les 14 of 15 opnieuw met Extra. Na deze les komt rustpunt 4, met de reispas: plan er een eigen moment voor."
+}

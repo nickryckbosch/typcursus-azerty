@@ -10,6 +10,7 @@ import { leesLessenOpenen } from "./instellingen";
 import { isDag, leesBeurten } from "./beurten";
 import { leesKeuze } from "./oefenen";
 import { leesDicteeDoor, leesRustpunten } from "./rustpunt";
+import { leesReispas } from "./reispas";
 
 export const SLEUTEL = "typcursus-azerty";
 
@@ -200,5 +201,7 @@ export function zetOm(ruw: unknown): Voortgang {
   if (isObject(ruw.instellingen)) v.instellingen.dictee = leesDicteeDoor(ruw.instellingen.dictee) ?? "app";
   // Shift (2 december 2026): de tellingen voor de leerkracht. Oudere gegevens hebben ze niet.
   if (isObject(ruw.shift)) v.shift = { metShift: Math.max(0, getal(ruw.shift.metShift, 0)), zelfdeHand: Math.max(0, getal(ruw.shift.zelfdeHand, 0)) };
+  // De reispas (2 december 2026): de naam die het kind typte na rustpunt 4. Oudere gegevens hebben ze niet.
+  v.reispas = leesReispas(ruw.reispas);
   return v;
 }

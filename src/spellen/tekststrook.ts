@@ -1,6 +1,7 @@
-// De spellen van les 14 en 15 (projectdocument 67): het kind typt vaste regels
-// in volgorde, en met elke regel die af is, zet de app die regel als tekst op
-// de strook: een naam op een bord (les 14), een zin op het kaartje (les 15).
+// De spellen van les 14, 15 en 16 (projectdocument 67): het kind typt vaste
+// regels in volgorde. Met elke regel die af is, zet de app die regel als tekst
+// op de strook: een naam op een bord (les 14), een zin op het kaartje (les 15).
+// In les 16 loopt de hond met elke zin een paaltje verder naar de brug.
 //
 // Beide stroken zijn de vaste placeholderstrook (projectdocument 07): een
 // egaal vlak, tot de prent er is. De app schrijft de tekst zelf (geen knipsel):
@@ -22,6 +23,9 @@ const GROND = 500;
 const START: Staan = { fien: 250, jef: 370, hond: 510, voeten: GROND, hoogte: 270 };
 const EINDE: Staan = { fien: 1850, jef: 1965, hond: 1725, voeten: GROND, hoogte: 270 };
 export const TEKST_FIGUREN = { start: middenVan(START), einde: middenVan(EINDE) };
+/** Les 16: op het einde staan Fien, Jef en de hond voor de brug. */
+const BRUG_EINDE: Staan = { fien: 1580, jef: 1690, hond: 1468, voeten: GROND, hoogte: 270 };
+export const BRUG_FIGUREN = { start: middenVan(START), einde: middenVan(BRUG_EINDE) };
 const LETTER = "Andika, system-ui, sans-serif";
 
 /** Na hoeveel tekens is elke regel af? (zoals woordEinden in slee.ts) */
@@ -158,17 +162,96 @@ export function kaartjeStrook(regels: string[], einden: number[]): SpelStrook {
   };
 }
 
-// ---------------------------------------------------------------- de twee spellen
+// ---------------------------------------------------------------- les 16: naar de brug
 
-function tekstSpel(naam: string, strook: (regels: string[], einden: number[]) => SpelStrook): BlokFunctie<SpelBlok> {
+/** Waar de hond staat voor de eerste zin: bij Fien en Jef. */
+const HOND_START = START.hond ?? 510;
+/** De brug, rechts in de strook: een boog over de volle hoogte van de veilige zone. */
+const BRUG = { links: 1790, rechts: 2040, dek: GROND - 34, top: 296 };
+
+/** Waar paaltje `nummer` staat (0 is het eerste): op een rij langs de zandweg, tussen Fien en Jef en de brug. */
+export function plaatsVanPaal(nummer: number, aantal: number): number {
+  const eerste = 690;
+  const laatste = 1370;
+  return aantal <= 1 ? laatste : eerste + (nummer * (laatste - eerste)) / (aantal - 1);
+}
+
+function paal(x: number, staat: "gedaan" | "nu" | "later"): SVGElement {
+  const breedte = 30;
+  const hoogte = 96;
+  const vorm = svg("rect", { x: x - breedte / 2, y: GROND - hoogte, width: breedte, height: hoogte, rx: 8 });
+  const stijl =
+    staat === "gedaan"
+      ? { fill: "#c9a36b", stroke: LIJN, "stroke-width": 3 }
+      : staat === "nu"
+        ? PLEK_NU
+        : { fill: "#eef1e6", stroke: "#9aa38b", "stroke-width": 2.5, "stroke-dasharray": "10 8" };
+  for (const [k, v] of Object.entries(stijl)) vorm.setAttribute(k, String(v));
+  return svg("g", { class: `brug-paal is-${staat}` }, vorm);
+}
+
+/**
+ * Vijf zinnen, vijf paaltjes langs de zandweg. Met elke zin die af is, loopt de
+ * hond een paaltje verder; Fien en Jef blijven bij hun tekstballon staan tot
+ * het einde. Dan staan ze met de hond bij de brug.
+ * @param regels de zinnen in volgorde: een per paaltje
+ */
+export function brugStrook(regels: string[], einden: number[]): SpelStrook {
+  const aantal = regels.length;
+  const basis = strookBasis("brug-strook", "#e3e8d8");
+  const laag = svg("g", {});
+  const { links, rechts, dek, top } = BRUG;
+  const midden = (links + rechts) / 2;
+  basis.stukken.append(
+    // de brug, als placeholder: een boog en een dek, zonder tekst. De prent komt later (docs/prentenlijst.md, P16).
+    svg("path", { class: "brug-boog", d: `M ${links} ${dek} Q ${midden} ${2 * top - dek} ${rechts} ${dek}`, fill: "none", stroke: LIJN, "stroke-width": 5, "stroke-linecap": "round" }),
+    ...[0.25, 0.5, 0.75].map((deel) => {
+      const x = links + deel * (rechts - links);
+      // de hoogte van de boog boven dit punt van het dek (een kwadratische kromme)
+      const y = dek + 2 * deel * (1 - deel) * (2 * top - 2 * dek);
+      return svg("line", { x1: x, x2: x, y1: y, y2: dek, stroke: LIJN, "stroke-width": 3 });
+    }),
+    svg("rect", { class: "brug-dek", x: links - 25, y: dek, width: rechts - links + 47, height: 34, rx: 6, fill: "#d7dccb", stroke: LIJN, "stroke-width": 3 }),
+    laag,
+  );
+
+  function zet(gedaan: number, einde = false): void {
+    const af = einden.filter((e) => e <= gedaan).length;
+    laag.replaceChildren(...regels.map((_, i) => paal(plaatsVanPaal(i, aantal), i < af ? "gedaan" : !einde && i === af ? "nu" : "later")));
+    basis.element.dataset.stap = String(af);
+    if (einde) return;
+    // De hond staat naast het laatste paaltje dat klaar is (iets ervoor, zodat het paaltje zichtbaar blijft).
+    basis.zetFiguren({ ...START, hond: af === 0 ? HOND_START : plaatsVanPaal(af - 1, aantal) + 80 });
+    basis.zetLabel(t("brug.strook", { gedaan: af, totaal: aantal }));
+  }
+  zet(0);
+  return {
+    element: basis.element,
+    zet: (gedaan) => zet(gedaan),
+    toonEinde() {
+      zet(einden[aantal - 1] ?? 0, true);
+      basis.zetFiguren(BRUG_EINDE);
+      basis.element.dataset.einde = "ja";
+      basis.zetLabel(t("brug.einde"));
+    },
+  };
+}
+
+// ---------------------------------------------------------------- de spellen
+
+/** Vanaf zoveel tekens staat een regel niet meer in het midden, maar rechts van de tekstballon (les 16: hele zinnen). */
+export const ZIN_REGEL = 25;
+
+function tekstSpel(naam: string, strook: (regels: string[], einden: number[]) => SpelStrook, figuren = TEKST_FIGUREN): BlokFunctie<SpelBlok> {
   return (blok, ctx) => {
     const regels = blok.regels ?? [];
+    const langste = Math.max(0, ...regels.map((r) => r.length));
     return typSpel(blok, ctx, regels, {
       doel: blok.doel,
       slot: blok.slot ?? t("spel.klaar"),
       strook: () => strook(regels, regelEinden(regels)),
-      figuren: TEKST_FIGUREN,
-      klasse: `spel-veilig spel-${naam} ${regels.some((r) => r.length > 14) ? "spel-lange-regel" : ""}`,
+      figuren,
+      klasse: `spel-veilig spel-${naam} ${langste >= ZIN_REGEL ? "spel-zin-regel" : langste > 14 ? "spel-lange-regel" : ""}`,
     });
   };
 }
@@ -177,3 +260,5 @@ function tekstSpel(naam: string, strook: (regels: string[], einden: number[]) =>
 export const borden = tekstSpel("borden", bordenStrook);
 /** Les 15: elke zin die het kind typt, komt op het kaartje voor de stad. */
 export const kaartje = tekstSpel("kaartje", kaartjeStrook);
+/** Les 16: met elke zin die het kind typt, loopt de hond een paaltje verder naar de brug. */
+export const brug = tekstSpel("brug", brugStrook, BRUG_FIGUREN);

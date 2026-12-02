@@ -207,7 +207,7 @@ describe("les 14 en 15: de lesdata", () => {
     expect(les(15).nieuweToetsen).toEqual([",", "."]);
     expect(les(14).geleerdeToetsen).toEqual([...les(13).geleerdeToetsen, SHIFT]);
     expect(les(15).geleerdeToetsen).toEqual([...les(14).geleerdeToetsen, ",", "."]);
-    expect(DELEN.at(-1)).toEqual({ nummer: 4, titel: "Zinnen", lessen: [14, 15] });
+    expect(DELEN.at(-1)).toEqual({ nummer: 4, titel: "Zinnen", lessen: [14, 15, 16] });
     expect(les(14).lescode).toBe("wolk");
     expect(les(15).lescode).toBe("Fien");
     for (const id of [14, 15]) {
@@ -409,6 +409,6 @@ describe("het woord, het toetsenbord en het startscherm", () => {
     expect(wortel.querySelector(".verder-titel")!.textContent).toContain("Les 14");
     expect(wortel.querySelector(".verder-uitleg")!.textContent).toBe(t("start.nieuw.shift"));
     expect(wortel.querySelector('.tab[aria-selected="true"]')!.textContent).toContain("Zinnen");
-    expect([...wortel.querySelectorAll(".les-rijen .rij-toetsen")].map((x) => x.textContent)).toEqual(["Shift", ",."]);
+    expect([...wortel.querySelectorAll(".les-rijen .rij-toetsen")].map((x) => x.textContent)).toEqual(["Shift", ",.", ""]);
   });
 });

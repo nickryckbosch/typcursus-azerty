@@ -23,6 +23,8 @@ type Toestand = "klaar" | "nu" | "slot" | "binnenkort";
 
 /** "Nieuwe letters voor je middelvingers": afgeleid uit de vingers van de nieuwe toetsen. */
 function nieuwVoor(les: Les): string {
+  // Een herhalingsles leert niets nieuws (les 16).
+  if (les.nieuweToetsen.length === 0) return t("start.nieuw.herhaling");
   // Shift en de leestekens zijn geen letters: ze krijgen hun eigen zin (les 14 en 15).
   if (les.nieuweToetsen.includes(SHIFT)) return t("start.nieuw.shift");
   if (les.nieuweToetsen.includes(",") || les.nieuweToetsen.includes(".")) return t("start.nieuw.leestekens");
@@ -59,6 +61,10 @@ export function startScherm(app: App, wortel: HTMLElement): Scherm {
   // (RP1): de volgende les staat gewoon in de lijst.
   const rustpuntNu = rustpuntAanDeBeurt(app.voortgang, RUSTPUNTEN, volgorde);
 
+  // De reispas (docs/beslissingen.md, 49): te bekijken zodra het rustpunt met de reispas gedaan is.
+  const magReispas = RUSTPUNTEN.some((r) => r.reispas === true && isRustpuntGedaan(app.voortgang, r));
+  const heeftReispas = magReispas && app.voortgang.reispas != null;
+
   // ---------- kaart "Verder waar je was" ----------
 
   function verderKaart(): HTMLElement {
@@ -78,7 +84,9 @@ export function startScherm(app: App, wortel: HTMLElement): Scherm {
         ),
       );
     } else if (!beurt) {
-      inhoud = [el("h2", { class: "verder-titel" }, t("start.allesKlaar")), el("p", { class: "verder-uitleg" }, t("start.allesKlaarUitleg"))];
+      // Alle lessen zijn klaar. Deed het kind ook het laatste rustpunt, dan kan het zijn reispas bekijken.
+      inhoud = [el("h2", { class: "verder-titel" }, t("start.allesKlaar")), el("p", { class: "verder-uitleg" }, t(heeftReispas ? "start.allesKlaarReispas" : "start.allesKlaarUitleg"))];
+      if (magReispas) knoppen.push(el("button", { class: "knop knop-hoofd knop-start", type: "button", onclick: () => app.naarReispas() }, t("reispas.bekijk")));
     } else {
       const staat = toestand(beurt);
       const bezig = lv(beurt).bezigBij;
@@ -227,7 +235,13 @@ export function startScherm(app: App, wortel: HTMLElement): Scherm {
       icoon,
       el("span", { class: "rij-nummer" }, t("rustpunt.naam", { nummer: rustpunt.nummer })),
       el("span", { class: "rij-titel" }, t("rustpunt.rijTitel")),
-      el("span", { class: "rij-acties" }, actie),
+      el(
+        "span",
+        { class: "rij-acties" },
+        // Het rustpunt met de reispas, als het gedaan is: de reispas is van hieruit opnieuw te bekijken.
+        gedaan && rustpunt.reispas ? el("button", { class: "knop knop-rij", type: "button", onclick: () => app.naarReispas() }, t("rustpunt.rijReispas")) : null,
+        actie,
+      ),
     );
   }
 

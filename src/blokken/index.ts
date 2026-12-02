@@ -23,6 +23,7 @@ import { lettercheck } from "./lettercheck";
 import { dictee } from "./dictee";
 import { overtypen } from "./overtypen";
 import { rustpuntSlot } from "./rustpunt-slot";
+import { reispas } from "./reispas";
 
 const BLOKKEN: Partial<Record<Blok["type"], BlokFunctie<never>>> = {
   intro,
@@ -45,6 +46,7 @@ const BLOKKEN: Partial<Record<Blok["type"], BlokFunctie<never>>> = {
   dictee,
   overtypen,
   "rustpunt-slot": rustpuntSlot,
+  reispas,
 };
 
 export function blokFunctie(blok: Blok): BlokFunctie | undefined {

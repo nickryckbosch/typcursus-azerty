@@ -55,5 +55,25 @@
       { "soort": "zin", "tekst": "de taxi is zwart" }
     ],
     "overtypen": ["wij zwaaien naar de zwaan", "de vogel is in de lucht", "fien en jef typen"]
+  },
+  {
+    "nummer": 4,
+    "naLes": 16,
+    "minuten": "negen",
+    "reispas": true,
+    "fien": "Dit is het laatste rustpunt. Daarna krijg je je reispas!",
+    "jef": "Doe rustig. Je kan niets verliezen.",
+    "letters": ["b", ".", "m", "y", "i", "q", "s", ",", "d", "p", "A", "j", "v", "u", "g", "c", "F", "x", "f", "w", "J", "e", "M", "h", "l", "o", "t", "a", "z", "r", "n", "k"],
+    "dictee": [
+      { "soort": "woord", "tekst": "Fien", "steun": "Fien woont in Tokkeldorp." },
+      { "soort": "woord", "tekst": "Tokkelstad", "steun": "Wij gaan naar Tokkelstad." },
+      { "soort": "woord", "tekst": "brug", "steun": "Wij wachten bij de brug." },
+      { "soort": "woord", "tekst": "molen", "steun": "De molen draait." },
+      { "soort": "woord", "tekst": "zomer", "steun": "De zomer is mooi." },
+      { "soort": "zin", "tekst": "De klok is groot." },
+      { "soort": "zin", "tekst": "Fien en Jef typen." },
+      { "soort": "zin", "tekst": "Ja, wij komen." }
+    ],
+    "overtypen": ["Fien en Jef staan op de brug.", "Ze zien de torens, de klok en de poort.", "Morgen gaan wij naar Tokkelstad."]
   }
 ]

@@ -325,6 +325,12 @@ export interface Rustpunt {
   dictee: DicteeItem[];
   /** de zinnen om over te typen, zonder schermtoetsenbord */
   overtypen: string[];
+  /**
+   * Het laatste rustpunt (rustpunt 4): na het slot typt het kind zijn naam en
+   * krijgt het de reispas, en de leerkracht ziet het doel van de cursus naast
+   * het overtypen (docs/beslissingen.md, 49).
+   */
+  reispas?: boolean;
 }
 
 /** Het eerste scherm van een rustpunt: wat er komt, en de knop Start. */
@@ -333,6 +339,8 @@ export interface RustpuntStartBlok extends BlokBasis {
   fien: string;
   jef: string;
   minuten: string;
+  /** true: het dictee heeft geen losse letters (rustpunt 4): "een woord of een zin" */
+  zonderLetters?: boolean;
 }
 
 /** Rustpunt, deel 1: een letter op een kaart, zonder schermtoetsenbord. */
@@ -359,6 +367,13 @@ export interface RustpuntSlotBlok extends BlokBasis {
   nummer: number;
   /** alle letters van de lettercheck */
   letters: string[];
+  /** true: na dit slot komt de reispas (rustpunt 4); de hoofdknop gaat ernaartoe */
+  reispas?: boolean;
+}
+
+/** Na rustpunt 4: het kind typt zijn naam en krijgt de reispas (src/blokken/reispas.ts). */
+export interface ReispasBlok extends BlokBasis {
+  type: "reispas";
 }
 
 export type Blok =
@@ -381,7 +396,8 @@ export type Blok =
   | LettercheckBlok
   | DicteeBlok
   | OvertypenBlok
-  | RustpuntSlotBlok;
+  | RustpuntSlotBlok
+  | ReispasBlok;
 
 export interface Les {
   id: number;

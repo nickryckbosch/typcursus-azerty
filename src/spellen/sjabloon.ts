@@ -134,6 +134,8 @@ export function spelscherm(ctx: BlokContext, opties: SpelschermOpties): Spelsche
     },
     toonSlot(zin, verder) {
       verderActie = verder;
+      // Het slot: de knop staat altijd in het midden, ook als de regel ernaast stond (stijl.css, .spel-zin-regel).
+      element.classList.add("is-slot");
       toon(opdracht, false);
       toon(ballon, false);
       slotBallon.textContent = zin;
