@@ -24,7 +24,7 @@ export const SPELLEN: Record<string, BlokFunctie<SpelBlok>> = {
   appels,
   markt,
   lichtjes,
-  // Les 10 tot 12 met prent; les 13 met de vaste placeholderstrook (plek-strook.ts).
+  // Les 10 tot 13 met prent.
   molen,
   vijver,
   boerderij,

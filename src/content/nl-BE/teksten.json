@@ -156,6 +156,8 @@
   "vijver.einde": "Op elk blad zit een dier. Fien, Jef en de hond staan rechts.",
   "boerderij.strook": "De boerderij. In de wei staan {gedaan} van de {totaal} schapen.",
   "boerderij.einde": "Alle schapen staan in de wei. Fien, Jef en de hond staan rechts.",
+  "wegwijzer.strook": "Het kruispunt. Aan de paal van de wegwijzer hangen {gedaan} van de {totaal} borden.",
+  "wegwijzer.einde": "De wegwijzer staat er weer, met al zijn borden. De grote pijl wijst naar het dorp. Fien, Jef en de hond staan rechts.",
   "lichtjes.strook": "De zandweg bij avond. Er branden {gedaan} van de {totaal} lichtjes.",
   "lichtjes.einde": "Alle lichtjes langs de zandweg branden. Fien, Jef en de hond staan aan het einde van de rij.",
   "plek.strook": "Een strook met {totaal} plekken. Er zijn er {gedaan} gevuld. Fien, Jef en de hond staan links.",

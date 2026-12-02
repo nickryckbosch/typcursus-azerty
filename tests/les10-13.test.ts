@@ -26,6 +26,7 @@ import { plaatsVanPlek, plekStrook } from "../src/spellen/plek-strook";
 import { BOERDERIJ_PLEKKEN, boerderijStrook, plaatsVanSchaap } from "../src/spellen/boerderij-strook";
 import { MOLEN_PLEKKEN, molenStrook, plaatsVanZak } from "../src/spellen/molen-strook";
 import { VIJVER_PLEKKEN, plaatsOpBlad, vijverStrook } from "../src/spellen/vijver-strook";
+import { WEGWIJZER_PLEKKEN, hoogteVanBord, plaatsVanBord, soortVanBord, wegwijzerStrook } from "../src/spellen/wegwijzer-strook";
 import { DECOR, VEILIG, ZIJKANT } from "../src/spellen/strook-basis";
 import { MET_PLACEHOLDERSTROOK, WOORDSPEL } from "../src/spellen/woordspel";
 import { BUITEN_DE_BANK, LICHAAM, NOOIT_ALS_DEEL, NOOIT_ALS_WOORD, TWIJFEL, bankTot } from "./woordenbank";
@@ -282,9 +283,9 @@ describe("de stroken van les 10 tot 13: les 10 tot 12 met prent, les 13 met de v
   const tel = (e: Element, kies: string) => e.querySelectorAll(kies).length;
   const getal = (e: Element | null, naam: string) => Number(e!.getAttribute(naam));
 
-  it("elke les heeft haar eigen spel met een eigen naam, doelzin en slotzin; alleen de wegwijzer wacht nog op zijn strook", () => {
+  it("elke les heeft haar eigen spel met een eigen naam, doelzin en slotzin, en haar eigen strook met prent", () => {
     expect(NIEUW.map((id) => spelVan(les(id)).spel)).toEqual(["molen", "vijver", "boerderij", "wegwijzer"]);
-    expect(MET_PLACEHOLDERSTROOK).toEqual(["wegwijzer"]);
+    expect(MET_PLACEHOLDERSTROOK).toEqual([]);
     for (const id of NIEUW) {
       const spel = spelVan(les(id));
       expect(SPELLEN[spel.spel], spel.spel).toBeDefined();
@@ -321,7 +322,45 @@ describe("de stroken van les 10 tot 13: les 10 tot 12 met prent, les 13 met de v
     }
   });
 
-  it("de placeholderstrook (les 13): drie lagen, een egaal vlak, de plekken, en Fien, Jef en de hond; geen tekst in het vlak", () => {
+  it("les 13: de wegwijzer herstellen (beslissingen 43): zeven borden aan de paal, van onder naar boven; het laatste is de grote pijl naar links", () => {
+    expect(WEGWIJZER_PLEKKEN).toBe(7);
+    const borden = Array.from({ length: WEGWIJZER_PLEKKEN }, (_, i) => ({ p: plaatsVanBord(i), soort: soortVanBord(i) }));
+    for (const [i, { p, soort }] of borden.entries()) {
+      // elk bord hangt aan de paal (het midden op 1105): een bord naar links eindigt rechts aan de paal, een bord naar rechts begint er
+      if (soort === "links") expect(p.x + p.r, `bord ${i}`).toBeGreaterThan(1105);
+      if (soort === "rechts") expect(p.x - p.r, `bord ${i}`).toBeLessThan(1105);
+      const { boven, onder } = hoogteVanBord(i);
+      expect(onder, `bord ${i}`).toBeLessThanOrEqual(VEILIG.onder);
+      expect(boven, `bord ${i}`).toBeGreaterThanOrEqual(VEILIG.boven);
+      // de plek (en dus de kleine kring van een bord dat later komt) ligt op het bord zelf
+      expect(p.y).toBeGreaterThan(boven);
+      expect(p.y).toBeLessThan(onder);
+      // van onder naar boven
+      if (i > 0) expect(onder, `bord ${i}`).toBeLessThanOrEqual(hoogteVanBord(i - 1).onder);
+    }
+    const laatste = borden.at(-1)!;
+    expect(laatste.soort).toBe("links");
+    expect(laatste.p.r).toBe(Math.max(...borden.map((b) => b.p.r)));
+    const strook = wegwijzerStrook(54);
+    expect(strook.element.children[0].tagName).toBe("image");
+    for (let gedaan = 0; gedaan < 54; gedaan++) {
+      strook.zet(gedaan);
+      expect(tel(strook.element, ".wegwijzer-bord")).toBe(Math.floor((gedaan * 7) / 54));
+    }
+    strook.toonEinde();
+    expect(tel(strook.element, ".wegwijzer-bord")).toBe(7);
+    expect(tel(strook.element, ".bord-links")).toBe(3);
+    expect(strook.element.getAttribute("aria-label")).toContain("naar het dorp");
+  });
+
+  it("les 13: de slotzin sluit aan bij hoofdstuk 5 (de wegwijzer wijst de verkeerde kant op)", () => {
+    const spel = spelVan(les(13));
+    expect(spel.titel).toBe("De wegwijzer herstellen");
+    expect(spel.doel).toContain("Hang de borden terug aan de wegwijzer");
+    expect(spel.slot).toBe("De wegwijzer staat er weer. Maar hij wijst naar ons huis!");
+  });
+
+  it("de placeholderstrook (voor een les die nog op haar prent wacht): drie lagen, een egaal vlak, de plekken, en Fien, Jef en de hond; geen tekst in het vlak", () => {
     const strook = plekStrook(50);
     const lagen = [...strook.element.children];
     expect(lagen).toHaveLength(3);
@@ -453,7 +492,7 @@ describe("de spellen van les 10 tot 13: tot het einde, zonder een toets te verli
       expect(podium.querySelector(".opdracht-tekst")!.textContent).toBe("Typ wat je ziet.");
       expect(podium.querySelector(".spel-doel")!.textContent).toBe(blok.doel);
       expect(podium.querySelector(".spelkaart")!.classList.contains("spel-veilig")).toBe(true);
-      expect(podium.querySelector(".strook")!.classList.contains(id === 13 ? "plek-strook" : `${blok.spel}-strook`)).toBe(true);
+      expect(podium.querySelector(".strook")!.classList.contains(`${blok.spel}-strook`)).toBe(true);
       let getypt = 0;
       while (bezig(podium)) {
         expect(stand(podium), `voor toets ${getypt + 1}`).toBe(getypt);

@@ -159,7 +159,7 @@ Zie `docs/beslissingen.md`, punt 36, en punt 37 voor de gespiegelde lettervolgor
 
 ## Les 10 tot 13 (nieuw, 2 december 2026)
 
-Zie `docs/beslissingen.md`, punt 37 en 38. De letters: **les 10: t en y, les 11: o en z, les 12: v en c, les 13: w en x**. De woorden: **les 10: huis, les 11: typen, les 12: zon, les 13: schaap**. De vier spellen tonen nog dezelfde strook: een egaal vlak met een rij plekken. Zeg dat vooraf tegen wie test.
+Zie `docs/beslissingen.md`, punt 37 en 38. De letters: **les 10: t en y, les 11: o en z, les 12: v en c, les 13: w en x**. De woorden: **les 10: huis, les 11: typen, les 12: zon, les 13: schaap**. Sinds 2 december heeft elk spel zijn strook met prent (punt 40 en 43): zakken meel op de kar, een dier op elk blad, schapen in de wei, borden aan de wegwijzer.
 
 - [ ] **Startscherm:** staan les 10 tot 13 in het tabblad "3 · Alle letters"? Opent het startscherm in dat tabblad zodra les 10 aan de beurt is? Past elke lijst zonder scrollen?
 - [ ] **Per les dezelfde stappen** als les 2 tot 9, met 7 balkjes? Lichten in de intro de twee nieuwe toetsen en de juiste vingers op (les 10: t en y, de wijsvingers; les 11: o en z, de ringvingers; les 12: v en c, de linkerwijsvinger en de linkermiddelvinger; les 13: w en x, de linkerpink en de linkerringvinger)? Staat de titel onder de titelprent volledig?
@@ -169,8 +169,9 @@ Zie `docs/beslissingen.md`, punt 37 en 38. De letters: **les 10: t en y, les 11:
 - [ ] **Les 12, de v en de b:** haalt een kind de v en de b door elkaar (allebei van de linkerwijsvinger)?
 - [ ] **Les 13, de x:** raakt de ringvinger bij de x? Zijn vier woorden met een x (taxi, extra, luxe, mixen) genoeg?
 - [ ] **Oefenregels en eindoefening:** alleen letters die al geleerd zijn? Zinnen in kleine letters, zonder punt ("fien en jef typen", "de zomer is mooi", "de vis is in de vijver", "wij zwaaien naar de zwaan")?
-- [ ] **Het spel, elke les:** komt er bij elke goede toets een gevulde plek bij, van links naar rechts? Heeft de volgende plek een donkere rand? Staan Fien, Jef en de hond op het einde rechts, met de slotzin van de les? Past de titel "Een eend of een kikker op een blad" (les 11) bovenaan?
-- [ ] **Het spel, met een kind:** stoort het dat de strook in vier lessen dezelfde is, en dat de doelzin over zakken meel of schapen gaat terwijl er plekken staan?
+- [ ] **Het spel, elke les:** komt er om de paar goede letters een stuk bij in de prent? Heeft de plek van het volgende stuk een witte rand? Staan Fien, Jef en de hond op het einde rechts, met de slotzin van de les? Past de titel "Een eend of een kikker op een blad" (les 11) bovenaan?
+- [ ] **Het spel, met een kind:** ziet het kind dat zijn letters de prent vullen, ook al komt er niet bij elke letter een stuk bij?
+- [ ] **Les 13, de wegwijzer herstellen:** staat er bij de start een kale paal? Komt er om de paar letters een bord bij aan de paal, van onder naar boven? Is het laatste bord de grote pijl bovenaan, naar links (naar het dorp)? Zegt Fien op het einde "De wegwijzer staat er weer. Maar hij wijst naar ons huis!"? Sluit hoofdstuk 5 daarop aan (proef van het verhaal aan)?
 - [ ] **De tussenstop:** zie je na les 13 nergens iets van een tussenstop? Zegt het slot van les 13 niets over een volgende les?
 - [ ] **Het verhaal (proef aan):** gaat hoofdstuk 5 open na les 13, en niet eerder? Vraagt de verkenner woorden met alle letters?
 - [ ] **Extra en de oefenpagina:** staat "Extra" bij les 10 tot 13 zodra de les tot het einde gedaan is? Heeft de oefenpagina bij "Een les" een knop voor elke les, en past die rij op het scherm?

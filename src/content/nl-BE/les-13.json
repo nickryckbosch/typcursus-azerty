@@ -73,7 +73,7 @@
       {
         "titel": "Wat gaan we doen?",
         "duurMinuten": 1,
-        "leerkracht": "\"Vandaag sta je bij de wegwijzer. Hij wijst de verkeerde kant op. Elke goede letter draait hem een stukje terug.\"",
+        "leerkracht": "\"Vandaag sta je bij de wegwijzer. Zijn borden zijn weg. Elke goede letter helpt je een bord terug aan de paal te hangen.\"",
         "kinderen": "Starten met het online deel."
       }
     ]
@@ -135,10 +135,10 @@
     },
     {
       "type": "spel",
-      "titel": "De wegwijzer draait terug",
+      "titel": "De wegwijzer herstellen",
       "spel": "wegwijzer",
-      "doel": "De wegwijzer wijst de verkeerde kant op. Elke goede letter draait hem een stukje terug. Wijst hij straks weer naar de stad?",
-      "slot": "De wegwijzer wijst weer naar de stad. Goed gedaan!",
+      "doel": "De borden van de wegwijzer zijn weg. Hang de borden terug aan de wegwijzer: met je goede letters komt er telkens een bord bij.",
+      "slot": "De wegwijzer staat er weer. Maar hij wijst naar ons huis!",
       "tekst": "Typ wat je ziet.",
       "duurMinuten": 3,
       "tekens": [],
@@ -160,7 +160,7 @@
         "worm",
         "touw"
       ],
-      "beschrijving": "Het spel gebruikt het spelsjabloon. Tot de prent er is, toont de strook de vaste placeholder: een egaal vlak met een rij plekken, Fien, Jef en de hond links. Het kind typt vijf regels van twee woorden. Een juiste toets: er is een plek bij gevuld, en de volgende plek krijgt een donkere rand. Een foute toets: de letter krijgt een stippelrand, en de juiste toets en de juiste vinger lichten op. Na de laatste toets zijn alle plekken gevuld en staan Fien, Jef en de hond rechts. Met de prent: de strook toont de wegwijzer op het kruispunt; er komt niets bij, de wegwijzer draait bij elke juiste toets een klein stapje terug, tot hij weer naar de stad wijst. Dat spel werkt anders dan de andere en wacht op zijn prent. Geen tijd, geen punten."
+      "beschrijving": "Het spel gebruikt het spelsjabloon, met de strook met prent (projectdocument 57; beslissingen 43): het kruispunt met een kale paal. Met de goede letters komen er zeven borden aan de paal, van onder naar boven, om en om naar links en naar rechts: om de paar letters een bord. Het laatste bord is de grote pijl bovenaan, naar links: naar het dorp. Op het einde staan Fien, Jef en de hond rechts, en zegt Fien dat de wegwijzer naar hun huis wijst. Daar sluit hoofdstuk 5 op aan. Het kind typt vijf regels van twee woorden. Een foute toets: de letter krijgt een stippelrand, en de juiste toets en de juiste vinger lichten op; de strook verandert niet. Geen tijd, geen punten."
     },
     {
       "type": "reeks",
