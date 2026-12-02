@@ -12,7 +12,7 @@ import { blokFunctie, titelVan } from "../src/blokken";
 import { toetsVoorTeken } from "../src/logica/indeling";
 import type { TypOefening } from "../src/logica/typen";
 import { nieuweVoortgang } from "../src/logica/voortgang";
-import { SPELLEN, isVoorlopig } from "../src/spellen";
+import { SPELLEN } from "../src/spellen";
 import { DIJK_PLEKKEN, dijkStrook, plaatsVanKei } from "../src/spellen/dijk-strook";
 import { TUIN_PLEKKEN, plaatsVanTegel, tuinStrook } from "../src/spellen/tuin-strook";
 import { DECOR, VEILIG, ZIJKANT, stukkenVoor } from "../src/spellen/strook-basis";
@@ -22,14 +22,15 @@ const les = (id: number) => LESSEN.find((l) => l.id === id)!;
 const spelVan = (l: Les) => l.online.find((b): b is SpelBlok => b.type === "spel")!;
 const tel = (e: Element, kies: string) => e.querySelectorAll(kies).length;
 
-describe("les 2 tot 5: welke spellen hun eigen strook hebben", () => {
-  it("les 3 (de dijk) en les 5 (de tuin) hebben hun eigen strook; les 2 en 4 blijven voorlopig de beek", () => {
-    expect(isVoorlopig("dijk")).toBe(false);
-    expect(isVoorlopig("hond")).toBe(false);
-    expect(isVoorlopig("overgooien")).toBe(true);
-    expect(isVoorlopig("slee")).toBe(true);
-    expect(titelVan(spelVan(les(3)))).toBe("Keien voor de dijk");
-    expect(titelVan(spelVan(les(2)))).toBe("Over de beek");
+describe("les 2 tot 5: elk spel heeft zijn eigen strook", () => {
+  it("geen enkel spel toont nog de strook van de beek, behalve de beek zelf (les 1)", () => {
+    expect(LESSEN.filter((l) => l.id >= 1 && l.id <= 5).map((l) => spelVan(l).spel)).toEqual(["beek", "overgooien", "dijk", "slee", "hond"]);
+    for (const l of LESSEN.filter((x) => x.id >= 1)) {
+      const spel = spelVan(l);
+      expect(SPELLEN[spel.spel], `les ${l.id}`).toBeDefined();
+      expect(titelVan(spel)).toBe(spel.titel);
+    }
+    expect(new Set(LESSEN.filter((l) => l.id >= 1 && l.id <= 12).map((l) => SPELLEN[spelVan(l).spel])).size).toBe(12);
   });
 
   it("de doelzin past bij de strook: tien keien, twaalf tegels", () => {

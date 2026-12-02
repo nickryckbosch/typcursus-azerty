@@ -98,7 +98,8 @@
       "type": "spel",
       "titel": "Overgooien",
       "spel": "overgooien",
-      "doel": "Fien en Jef gooien een bal over. Elke goede letter is een bal die gevangen wordt. Vang hem dertig keer!",
+      "doel": "Fien en Jef gooien een bal over. De bal ligt bij wie aan de beurt is: links of rechts. Vang hem dertig keer!",
+      "slot": "Dertig keer gevangen!",
       "tekst": "Typ de letter die je ziet.",
       "duurMinuten": 4,
       "tekens": [
@@ -107,7 +108,7 @@
         "f",
         "j"
       ],
-      "beschrijving": "Bovenaan staat een vaste prent: Fien links en Jef rechts, met een bal. De prent verandert niet tijdens het spel. Onder de prent ligt een rij van 10 ballen. Op elke bal staat een letter: om de beurt een letter van de linkerhand (d of f, de kant van Fien) en een letter van de rechterhand (k of j, de kant van Jef). De bal die aan de beurt is, is groter en heeft een blauwe rand. Een juiste toets: de bal wordt grijs met een vinkje en de volgende bal is aan de beurt. Een foute toets: er beweegt niets, alleen de juiste toets en de juiste vinger lichten op. Drie rijen van 10 ballen: eerst alleen d en k, daarna alle vier de letters. Fien en Jef staan stil; pas op het einde steken ze hun duim op: \"De bal is niet een keer gevallen!\" Geen tijd, geen punten."
+      "beschrijving": "Het spel gebruikt het spelsjabloon, met de strook met prent (projectdocument 19; beslissingen 41): de wei, Fien links en Jef rechts, ver uit elkaar. Het kind typt drie regels van tien letters, om en om een letter van de linkerhand (d of f) en een van de rechterhand (k of j); de eerste regel alleen d en k. De bal ligt bij wie aan de beurt is: bij Fien voor de linkerhand, bij Jef voor de rechterhand. Een juiste toets: de bal ligt aan de andere kant, zonder vlucht, en tussen Fien en Jef komt er een kleine bal bij in de teller (drie rijen van tien). Een foute toets: de letter krijgt een stippelrand, de juiste toets en de juiste vinger lichten op, en de bal blijft liggen. Na dertig worpen staat Fien bij Jef, rechts, met de bal. Geen tijd, geen punten."
     },
     {
       "type": "reeks",

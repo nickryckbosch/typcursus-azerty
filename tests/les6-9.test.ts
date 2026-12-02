@@ -24,7 +24,7 @@ import { TUSSENSTOP_GEBOUWD, toontTussenstop, tussenstops } from "../src/logica/
 import type { TypOefening } from "../src/logica/typen";
 import { lesVoortgang, nieuweVoortgang } from "../src/logica/voortgang";
 import { startScherm } from "../src/schermen/start";
-import { SPELLEN, isVoorlopig } from "../src/spellen";
+import { SPELLEN } from "../src/spellen";
 import { APPELS_PLEKKEN, appelsStrook, plaatsVanAppel } from "../src/spellen/appels-strook";
 import { BREEDTE, HOOGTE } from "../src/spellen/beek-strook";
 import { LAKEN_WEG, lakenStrook } from "../src/spellen/laken-strook";
@@ -350,7 +350,6 @@ describe("les 5: de hond met de koperen stofbril in plaats van de egel", () => {
   });
 
   it("les 5 heeft sinds 2 december haar eigen strook: de tuin met tegels (projectdocument 57)", () => {
-    expect(isVoorlopig("hond")).toBe(false);
     expect(titelVan(spel)).toBe("De hond vindt de weg");
     expect(spel.doel).toContain("tegels");
   });
@@ -378,7 +377,6 @@ describe("de stroken van les 6 tot 9", () => {
   it("elke les heeft haar eigen spel, niet meer de beek", () => {
     expect(NIEUW.map((id) => spelVan(les(id)).spel)).toEqual(STROKEN.map((s) => s.spel));
     for (const s of STROKEN) {
-      expect(isVoorlopig(s.spel), s.spel).toBe(false);
       expect(titelVan(spelVan(les(s.id)))).toBe(spelVan(les(s.id)).titel);
     }
     expect(new Set(STROKEN.map((s) => SPELLEN[s.spel])).size).toBe(4);
