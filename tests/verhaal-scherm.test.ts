@@ -354,17 +354,22 @@ describe("een hoofdstuk met een machine", () => {
     expect(vi.getTimerCount()).toBe(0);
   });
 
-  it("een machine zonder prent en zonder sleutel (de lantaarn): geen spoor, en het slot komt meteen na het laatste woord", () => {
+  it("de lantaarn heeft sinds 2 december een prent en een sleutel op de gemeten plek (M2, projectdocument 57)", () => {
     const h4 = VERHAAL.hoofdstukken.find((h) => h.id === 4)!;
     const v = nieuweVoortgang();
     const { scherm } = openBijWekvak(v, h4);
-    // het wek-vak heeft nog geen prent: in het verhaal staat de beschrijving erin
-    expect(wortel.querySelector(".wek-vak .wek-schets")?.textContent).toContain("lantaarn");
+    // het wek-vak toont de prent van de lantaarn, niet meer de beschrijving
+    expect(wortel.querySelector(".wek-vak img.machine-beeld")).not.toBeNull();
+    expect(wortel.querySelector(".wek-vak .wek-schets")).toBeNull();
     scherm.opToets!(toets("Enter"));
     wortel.querySelector<HTMLButtonElement>('.niveau-kaart[data-niveau="1"]')!.click();
-    expect(wortel.querySelector(".sleutel")).toBeNull();
-    expect(wortel.querySelector(".spoor-laag")).toBeNull();
+    const sleutel = wortel.querySelector<SVGSVGElement>(".sleutel")!;
+    expect(sleutel).not.toBeNull();
+    expect(sleutel.style.left).toBe("55%");
+    expect(sleutel.style.top).toBe("46%");
     for (let i = 0; i < NIVEAUS[1].woorden; i++) typWoord(scherm);
+    // eerst het toverspoor naar de sleutel, dan het slot (zoals bij de speurhond)
+    vi.advanceTimersByTime(2000);
     expect(v.verhaal.machines).toEqual({ lantaarn: 1 });
     expect(wortel.querySelector(".machine-einde .ballon")?.textContent).toBe("Ze doet het weer!");
   });

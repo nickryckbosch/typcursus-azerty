@@ -14,9 +14,20 @@ const opbouw = (e: Element): string => [...e.children].map((k) => k.className.sp
 
 describe("de titelprent", () => {
   const les2 = LESSEN.find((l) => l.id === 2)!;
+  // les 6 heeft nog geen titelprent (projectdocument 57: T2 tot T5 zijn er sinds 2 december)
+  const les6 = LESSEN.find((l) => l.id === 6)!;
+
+  it("les 2 tot 5 tonen hun prent, zonder leeg vak", () => {
+    for (const id of [2, 3, 4, 5]) {
+      const les = LESSEN.find((l) => l.id === id)!;
+      const vak = maakTitelprent(les).querySelector(".titelprent-vak")!;
+      expect(vak.classList.contains("is-leeg"), `les ${id}`).toBe(false);
+      expect(vak.querySelector("img.titelprent-beeld")?.getAttribute("alt"), `les ${id}`).toBe(les.titel);
+    }
+  });
 
   it("toont zonder prent het lege vak met Fien en Jef erin, zonder tekst", () => {
-    const blok = maakTitelprent(les2);
+    const blok = maakTitelprent(les6);
     const vak = blok.querySelector(".titelprent-vak")!;
     expect(vak.classList.contains("is-leeg")).toBe(true);
     expect(vak.querySelector("img")?.getAttribute("alt")).toBe("Fien en Jef");
@@ -42,6 +53,7 @@ describe("de titelprent", () => {
     const blok = maakTitelprent({ ...les2, titelprent: "bestaat-niet" } as Les);
     expect(blok.querySelector(".titelprent-vak")!.classList.contains("is-leeg")).toBe(true);
     expect(opbouw(blok)).toBe(opbouw(maakTitelprent(les2)));
+    expect(opbouw(blok)).toBe(opbouw(maakTitelprent(les6)));
   });
 });
 

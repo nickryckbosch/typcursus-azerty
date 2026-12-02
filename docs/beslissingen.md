@@ -1316,3 +1316,21 @@ Opdracht en redenering: projectdocument 56 (de lettervolgorde, beslist door Nick
 **Niet in deze stap.** De stroken met prent (projectdocument 57), de tussenstops zelf, les 14 tot 16, de fiches en de openingszinnen van het verhaal.
 
 **Tests:** tests/les10-13.test.ts (de letters en de beweging per les, de vaste reeksen, de woorden uit de woordenbank, de zinnen, de woorden om te openen, de placeholderstrook, de vier spellen tot het einde zonder een toets te verliezen, het derde tabblad, extra oefenen en de oefenpagina), tests/verhaal.test.ts (hoofdstuk 5 na les 13), tests/lessen-openen.test.ts (de woorden), tests/inhoud.test.ts (1159 items).
+
+## 39. De prenten van 2 december in de app: figuren, titelprenten, houding en machines (2 december 2026)
+
+Opdracht: projectdocument 57, pull request A. De prenten staan sinds pull request 51 in `docs/beelden/prenten-2-december/` (README daar; de stijl in projectdocumenten 54 en 55). Gebouwd door Opus.
+
+**Wat.**
+
+- **Fien, Jef en samen.** De nieuwe bronprenten (zwaai, blij, duim, nadenkend, aanmoedigend; samen wijzen, zwaaien, trots) staan nu in `docs/beelden/figuren/` en `docs/beelden/samen/`, en `scripts/maak-figuren.py` maakt er de prenten van de app van, zoals voordien: dezelfde lichaamslengte per kind, de voeten op dezelfde lijn, het bovenlijf op de helft afgesneden. Zo verspringt er niets als een houding wisselt (K20).
+- **fien-trots en jef-trots** hebben geen nieuwe prent en blijven de prent van 30 november. **samen-trots-lijf** is wel nieuw: het script snijdt het uit samen-trots, dus het volgt de nieuwe prent.
+- **De breedte van de zwaaiprenten** in de stroken (`FIEN_BREEDTE`, `JEF_BREEDTE` in `strook-basis.ts` en `beek-strook.ts`) is 297/720 en 277/720.
+- **Op samen-wijzen wijst nu Jef**, niet Fien. Fien staat nog altijd links.
+- **Titelprenten T2 tot T5** (`src/beelden/titelprenten/`, 810 x 540 voor een vak van 405 x 270), met het veld `titelprent` in `les-2.json` tot `les-5.json`.
+- **Houdingsprenten H1 tot H3** (`src/beelden/houding/`) op de kaartjes van Goed zitten. De stijl (`.zit-prent`) maakt ze even hoog. Ze hebben een leeg `alt`: de titel van het kaartje staat eronder.
+- **Machineprenten M2 tot M4** (`src/beelden/machines/`) en de plek van de sleutel in `verhaal.json`, gemeten op de prent: lantaarn 55% en 46%, verkenner 62% en 63%, ridder 60% en 34%. De maat van de sleutel: 18 voor de lantaarn en de verkenner, 14 voor de ridder (zijn sleutelgat is kleiner). Nagekeken op het wekscherm.
+
+**Tests:** tests/titelprent.test.ts (les 2 tot 5 tonen hun prent; les 6 toont het lege vak), tests/les0.test.ts (de drie kaartjes hebben een prent), tests/verhaal-scherm.test.ts (de lantaarn heeft een prent en een sleutel; het slot komt na het toverspoor).
+
+**Steunt op:** projectdocument 57 en de beslissingen over de prenten (projectdocumenten 52, 54 en 55).

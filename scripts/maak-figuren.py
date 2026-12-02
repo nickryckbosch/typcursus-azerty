@@ -3,6 +3,10 @@
 Gebruik (vanuit de hoofdmap van het project, Python 3 met Pillow):
     python3 scripts/maak-figuren.py
 
+Sinds 2 december 2026 komen zwaai, blij, duim, nadenkend en aanmoedigend, en de
+drie prenten samen, uit docs/beelden/prenten-2-december/figuren/ (gekopieerd naar
+de invoermappen hieronder). Trots is nog de prent van 30 november.
+
 Invoer:  docs/beelden/figuren/<kind>-<houding>.webp
          (twaalf bronprenten, elk een hele figuur op een doorzichtige
          achtergrond; sinds 30 november geknipt uit de houdingenbladen met

@@ -77,8 +77,8 @@ export function plaatsVanSteen(nummer: number, aantal: number): Plaats {
 
 // Breedte gedeeld door hoogte van de zwaaiprenten (scripts/maak-figuren.py):
 // pas ze aan als de prenten veranderen.
-const FIEN_BREEDTE = 271 / 720;
-const JEF_BREEDTE = 291 / 720;
+const FIEN_BREEDTE = 297 / 720;
+const JEF_BREEDTE = 277 / 720;
 
 /** Waar Fien en Jef staan: x van het midden van elk, y van de voeten, hun hoogte. */
 interface Figuren {
