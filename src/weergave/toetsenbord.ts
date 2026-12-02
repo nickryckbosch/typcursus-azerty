@@ -4,7 +4,7 @@
 // het toestel op een andere indeling staat.
 // De regels voor het uitzicht staan in docs/stijlgids.md, deel 5.
 
-import { kleurVanVinger, RIJEN, type Rij, type Toets } from "../logica/indeling";
+import { kleurVanVinger, RIJEN, SHIFT, type Rij, type Toets } from "../logica/indeling";
 import { t, type TekstSleutel } from "../content";
 import { el } from "./dom";
 
@@ -47,6 +47,11 @@ export interface ToetsenbordWeergave {
    */
   toonRijnamen(aan: boolean): void;
   /**
+   * Het kind houdt deze Shift vast en het is de juiste (S4, projectdocument
+   * 67): de toets kleurt vol. null: geen Shift is vast.
+   */
+  zetVast(code: "ShiftLeft" | "ShiftRight" | null): void;
+  /**
    * Het toetsenbordhuis (les 0): toon de cijferrij als een rij lege, vage
    * toetsen boven de zolder (het dak van het huis), en maak de toetsen van de
    * drie letterrijen goed leesbaar, ook al zijn ze nog niet geleerd.
@@ -74,8 +79,23 @@ const RIJ_OPMAAK: { rij: Rij; voor: number; na: number; enter?: "boven" | "onder
 // staat deze ene toets erbij. Elke rij is 820 breed.
 const BACKSPACE = { inspringen: 715, breedte: 105 };
 
-function label(toets: Toets): HTMLElement {
-  // Kleine letters, zoals het kind ze leest en typt.
+/** Is dit een lettertoets? Een andere toets (de komma, de punt) kan twee tekens tonen. */
+const isLetter = (toets: Toets) => toets.basis.toLowerCase() !== toets.basis.toUpperCase();
+
+function label(toets: Toets, geleerd: ReadonlySet<string>): HTMLElement {
+  // Een toets waarvan het kind een teken leerde dat geen letter is (de komma,
+  // de punt; vanaf les 15): twee tekens, zoals op de echte toets (S8). Boven wat
+  // je met Shift typt, onder wat je zonder typt. Het teken dat nog niet geleerd
+  // is, staat er vaag bij.
+  if (!isLetter(toets) && (geleerd.has(toets.basis) || geleerd.has(toets.shift))) {
+    return el(
+      "span",
+      { class: "toets-label toets-twee" },
+      el("span", { class: geleerd.has(toets.shift) ? "" : "is-vaag" }, toets.shift),
+      el("span", { class: geleerd.has(toets.basis) ? "" : "is-vaag" }, toets.basis),
+    );
+  }
+  // Kleine letters, zoals het kind ze leest en typt. Ook met Shift ingedrukt (S5).
   return el("span", { class: "toets-label" }, toets.basis);
 }
 
@@ -94,14 +114,14 @@ export function maakToetsenbord(geleerd: string[]): ToetsenbordWeergave {
         class: [
           "toets",
           `kleur-${kleurVanVinger(toets.vinger)}`,
-          geleerdSet.has(toets.basis) ? "geleerd" : "",
+          geleerdSet.has(toets.basis) || (!isLetter(toets) && geleerdSet.has(toets.shift)) ? "geleerd" : "",
           toets.bultje ? "bultje" : "",
           toets.code === "Space" ? "spatiebalk" : "",
         ].join(" "),
         style: `--w:${breedte}`,
         "data-code": toets.code,
       },
-      toets.code === "Space" ? t("teken.spatie") : label(toets),
+      toets.code === "Space" ? t("teken.spatie") : label(toets, geleerdSet),
     );
     perCode.set(toets.code, [toetsEl]);
     return toetsEl;
@@ -167,7 +187,8 @@ export function maakToetsenbord(geleerd: string[]): ToetsenbordWeergave {
     ...Array.from({ length: 13 }, () => el("div", { class: "toets toets-rand", style: `--w:${TOETS}` })),
     el("div", { class: "toets toets-rand", style: `--w:${BACKSPACE.breedte}` }),
   );
-  const element = el("div", { class: "toetsenbord", "aria-hidden": "true" }, backspaceRij, cijferRij, ...rijElementen, spatieRij);
+  // Vanaf de les met Shift (les 14) hebben de twee Shift-toetsen hun naam en de kleur van de pink (S3).
+  const element = el("div", { class: geleerdSet.has(SHIFT) ? "toetsenbord met-shift" : "toetsenbord", "aria-hidden": "true" }, backspaceRij, cijferRij, ...rijElementen, spatieRij);
   let gemarkeerd: HTMLElement[] = [];
   let nadrukTimer: number | undefined;
   const doofTimers = new Map<string, number>();
@@ -210,6 +231,9 @@ export function maakToetsenbord(geleerd: string[]): ToetsenbordWeergave {
       for (const id of doofTimers.values()) clearTimeout(id);
       doofTimers.clear();
       for (const toets of perCode.values()) for (const deel of toets) deel.classList.remove("gedrukt");
+    },
+    zetVast(code) {
+      for (const shift of ["ShiftLeft", "ShiftRight"]) for (const deel of delen(shift)) deel.classList.toggle("vast", shift === code);
     },
     toonNaamtoetsen(aan) {
       element.classList.toggle("met-naamtoetsen", aan);

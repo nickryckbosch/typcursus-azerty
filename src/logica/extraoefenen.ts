@@ -141,6 +141,9 @@ function stelRegelSamen(b: Bronnen, bron: RegelBron, vorige: string | null, rnd:
   // In een les met zinnen begint ongeveer de helft van de regels met een zin.
   const heeftZinnen = b.zinnen.huidig.length + b.zinnen.vroeger.length > 0;
   if (bron.soort === "gemengd" && heeftZinnen && rnd() < EXTRA.aandeelZinRegels) voegToe(kiesItem(b.zinnen, rnd, bron.gericht));
+  // Een zin met een punt (vanaf les 15) is af: er komen geen losse woorden meer achter.
+  // Anders zou er na de punt een woord met een kleine letter staan.
+  if (items.length === 1 && /[.,]$/.test(items[0].tekst)) return items;
 
   // Vul aan met groepjes of woorden tot de regel lang genoeg is.
   for (let i = 0; i < 40 && lengte < EXTRA.minLengte; i++) voegToe(kiesItem(b.kort, rnd, bron.gericht));

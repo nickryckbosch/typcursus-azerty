@@ -24,6 +24,7 @@ import { t, type TekstSleutel } from "../content";
 import { OEFENEN } from "../logica/instellingen";
 import { geldigeKeuze, geleerdeLetters, moeilijkeLetters, oefenLessen, soortKnoppen, type OefenKeuze, type Soort } from "../logica/oefenen";
 import { toetsChip } from "../weergave/chip";
+import { tekenInZin } from "../weergave/hulpzin";
 import { el } from "../weergave/dom";
 import { samen } from "../weergave/figuren";
 import { spreek } from "../weergave/spraak";
@@ -146,7 +147,7 @@ export function oefenScherm(app: App, wortel: HTMLElement): Scherm {
   function ballonTekst(): string {
     if (keuze.bron === "les") {
       const les = open.find((l) => l.id === keuze.les);
-      return t("oefenen.ballon.les", { nummer: keuze.les ?? "", letters: opsomming((les?.nieuweToetsen ?? []).filter((x) => x !== " ")) });
+      return t("oefenen.ballon.les", { nummer: keuze.les ?? "", letters: opsomming((les?.nieuweToetsen ?? []).filter((x) => x !== " ").map(tekenInZin)) });
     }
     if (keuze.bron === "alles") return t("oefenen.ballon.alles");
     if (keuze.bron === "moeilijk") return t(moeilijk.length === 1 ? "oefenen.ballon.moeilijk1" : "oefenen.ballon.moeilijk2", { letters: opsomming(moeilijk) });

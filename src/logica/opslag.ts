@@ -198,5 +198,7 @@ export function zetOm(ruw: unknown): Voortgang {
   // De rustpunten (2 december 2026): de resultaten en wie het dictee zegt. Oudere gegevens hebben ze niet.
   v.rustpunten = leesRustpunten(ruw.rustpunten);
   if (isObject(ruw.instellingen)) v.instellingen.dictee = leesDicteeDoor(ruw.instellingen.dictee) ?? "app";
+  // Shift (2 december 2026): de tellingen voor de leerkracht. Oudere gegevens hebben ze niet.
+  if (isObject(ruw.shift)) v.shift = { metShift: Math.max(0, getal(ruw.shift.metShift, 0)), zelfdeHand: Math.max(0, getal(ruw.shift.zelfdeHand, 0)) };
   return v;
 }

@@ -1,0 +1,209 @@
+{
+  "id": 15,
+  "lescode": "Fien",
+  "titel": "De komma en de punt",
+  "begroeting": "Hoi! Vandaag leer je de komma en de punt. Dan typ je echte zinnen.",
+  "nieuweToetsen": [
+    ",",
+    "."
+  ],
+  "geleerdeToetsen": [
+    "f",
+    "j",
+    "d",
+    "k",
+    "e",
+    "i",
+    "s",
+    "l",
+    "g",
+    "h",
+    "q",
+    "m",
+    "n",
+    "b",
+    "a",
+    "p",
+    "r",
+    "u",
+    "t",
+    "y",
+    "o",
+    "z",
+    "v",
+    "c",
+    "w",
+    "x",
+    " ",
+    "Shift",
+    ",",
+    "."
+  ],
+  "doelen": [
+    "Ik typ de komma: mijn rechterwijsvinger gaat naar de kelder en komt terug op het bultje.",
+    "Ik typ de punt: mijn linkerpink houdt Shift vast en mijn rechtermiddelvinger tikt.",
+    "Ik zet een spatie na een komma en na een punt, en niet ervoor."
+  ],
+  "klassikaal": {
+    "duurMinuten": 10,
+    "materiaal": "Nodig: de Chromebooks en het gewone bord (krijt of whiteboard). Handig als je het hebt, maar niet nodig: een digibord, de klasplaat, losse toetsenborden, een doek of handdoek per kind. Schrijf op het bord: wij zwaaien naar de zwaan.",
+    "stappen": [
+      {
+        "titel": "Startzin en dictee",
+        "duurMinuten": 2,
+        "leerkracht": "Startzin. Zeg daarna langzaam \"Naar Tokkelstad\" en \"Fien en Jef\". De kinderen typen ze op het oefenbord, met hoofdletters.",
+        "kinderen": "Nemen de houding aan en typen met hoofdletters."
+      },
+      {
+        "titel": "De komma en de punt",
+        "duurMinuten": 4,
+        "leerkracht": "\"Vandaag doet je rechterhand wat je linkerhand deed bij de V en de C. Je wijsvinger gaat naar de kelder, naar de komma, en komt terug op het bultje.\" Laat typen: j , j , j. \"De punt staat bovenaan op haar toets. Wat bovenaan op een toets staat, typ je met Shift. Je linkerpink houdt Shift vast, je middelvinger tikt.\" Laat typen: k . k . k. Daarna met de ogen dicht.",
+        "kinderen": "Typen op de maat op het oefenbord."
+      },
+      {
+        "titel": "Spatie erna",
+        "duurMinuten": 1,
+        "leerkracht": "Schrijf op het bord: Ja, ja, ja. \"Na een komma en na een punt komt een spatie. Ervoor niet.\"",
+        "kinderen": "Typen de regel."
+      },
+      {
+        "titel": "Zinnenbouwers",
+        "duurMinuten": 2,
+        "leerkracht": "\"Wie maakt een zin met een komma?\" (bijvoorbeeld een opsomming: een kat, een hond en een vis). Schrijf er een op het bord.",
+        "kinderen": "Bedenken en typen een zin."
+      },
+      {
+        "titel": "Wat gaan we doen?",
+        "duurMinuten": 1,
+        "leerkracht": "\"Fien typt een kaartje voor de stad. Jij typt mee. Vergeet de punt niet!\"",
+        "kinderen": "Starten met het online deel."
+      }
+    ]
+  },
+  "online": [
+    {
+      "type": "intro",
+      "titel": "De komma en de punt",
+      "duurMinuten": 1,
+      "tekst": "Vandaag leer je de komma en de punt, met je rechterhand. Ze wonen in de kelder. De komma typ je met je wijsvinger. De punt staat bovenaan op haar toets: hou Shift vast met je linkerpink en tik met je middelvinger."
+    },
+    {
+      "type": "zoek-toets",
+      "titel": "Zoek de komma en de punt",
+      "duurMinuten": 3,
+      "toetsen": [
+        ",",
+        ".",
+        "n",
+        "j",
+        "k",
+        "l"
+      ],
+      "nadruk": [
+        ",",
+        "."
+      ],
+      "begin": [
+        "j",
+        ",",
+        "j",
+        ",",
+        "j",
+        ",",
+        "j",
+        "k",
+        ".",
+        "k",
+        ".",
+        "k",
+        ".",
+        "k"
+      ],
+      "aantal": 24,
+      "tekst": "Druk op de toets die je ziet. Wat bovenaan op een toets staat, typ je met Shift."
+    },
+    {
+      "type": "reeks",
+      "titel": "Oefenregels 1",
+      "duurMinuten": 3,
+      "tekst": "Naar de kelder en terug. Na een komma en na een punt komt een spatie.",
+      "regels": [
+        "Ja, ja, ja.",
+        "Een, twee, drie.",
+        "Kom, wij gaan.",
+        "Fien typt, Jef kijkt."
+      ],
+      "tip": "Na de komma gaat je wijsvinger terug naar het bultje."
+    },
+    {
+      "type": "spel",
+      "titel": "Het kaartje",
+      "spel": "kaartje",
+      "doel": "Fien typt een kaartje voor de stad. Elke goede zin komt op het kaartje.",
+      "slot": "Het kaartje is klaar. Maar hoe raakt het in de stad?",
+      "tekst": "Typ wat je ziet.",
+      "duurMinuten": 3,
+      "tekens": [],
+      "regels": [
+        "Dag Tokkelstad,",
+        "Wij zijn Fien en Jef.",
+        "Wij hebben iets gevonden",
+        "dat van jullie is."
+      ],
+      "beschrijving": "Een leeg kaartje bij de brievenbus. Elke regel die het kind typt, zet de app op het kaartje."
+    },
+    {
+      "type": "reeks",
+      "titel": "Oefenregels 2",
+      "duurMinuten": 3,
+      "tekst": "Echte zinnen: met een hoofdletter, een komma en een punt.",
+      "regels": [
+        "Een kat, een hond en een vis.",
+        "Appels, peren en noten.",
+        "De molen draait. De wind is koud.",
+        "Fien typt een kaartje."
+      ],
+      "tip": "Voor de punt hou je Shift vast met je linkerpink."
+    },
+    {
+      "type": "eindoefening",
+      "titel": "Eindoefening",
+      "duurMinuten": 3,
+      "doelNauwkeurigheid": 0.9,
+      "tekst": "De eindoefening, met echte zinnen. Rustig en juist.",
+      "regels": [
+        "Fien typt, Jef kijkt.",
+        "Een appel, een peer en een banaan.",
+        "Het kaartje is klaar.",
+        "Wij zijn Fien en Jef."
+      ],
+      "regelsKort": [
+        "Ja, ja, ja.",
+        "Het kaartje is klaar."
+      ],
+      "tip": "Na een komma en na een punt komt een spatie."
+    },
+    {
+      "type": "afsluiter",
+      "titel": "Goed gedaan",
+      "duurMinuten": 1,
+      "tekst": "Je typt nu echte zinnen: met een hoofdletter, een komma en een punt."
+    }
+  ],
+  "groepjes": [],
+  "woorden": [],
+  "zinnen": [
+    "Ja, ja, ja.",
+    "Een, twee, drie.",
+    "Kom, wij gaan.",
+    "Fien typt, Jef kijkt.",
+    "Een kat, een hond en een vis.",
+    "Appels, peren en noten.",
+    "De molen draait. De wind is koud.",
+    "Fien typt een kaartje.",
+    "Een appel, een peer en een banaan.",
+    "Het kaartje is klaar.",
+    "Wij zijn Fien en Jef."
+  ],
+  "tipLeerkracht": "Typische fout: de puntkomma (Shift vergeten) of het vraagteken (Shift te lang vast). De komma en de n zijn buren: de wijsvinger gaat voor de n schuin naar links, voor de komma recht naar onder. Let op de spatie na de komma en na de punt."
+}

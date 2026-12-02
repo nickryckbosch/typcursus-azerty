@@ -149,6 +149,40 @@ export function terugNaar(toets: Toets): Toets | undefined {
   return thuis && thuis.code !== toets.code ? thuis : undefined;
 }
 
+/**
+ * "Shift" in de lijst van geleerde toetsen (vanaf les 14): het kind kan
+ * hoofdletters typen, en de tekens die bovenaan op een toets staan (de punt).
+ */
+export const SHIFT = "Shift";
+
+export type ShiftCode = "ShiftLeft" | "ShiftRight";
+
+/**
+ * Welke Shift hoort bij dit teken (S1, projectdocument 67)? De andere hand
+ * houdt Shift vast: een teken van de rechterhand vraagt de linker-Shift met de
+ * linkerpink, een teken van de linkerhand de rechter-Shift met de rechterpink.
+ * undefined: het teken vraagt geen Shift.
+ */
+export function shiftVoor(teken: string): { code: ShiftCode; vinger: Vinger; kant: "links" | "rechts" } | undefined {
+  const gevonden = toetsVoorTeken(teken);
+  if (!gevonden?.shift) return undefined;
+  return handVanVinger(gevonden.toets.vinger) === "rechts"
+    ? { code: "ShiftLeft", vinger: "linkerpink", kant: "links" }
+    : { code: "ShiftRight", vinger: "rechterpink", kant: "rechts" };
+}
+
+/**
+ * Mag het kind dit teken al typen? Een teken met Shift (een hoofdletter, de
+ * punt) vraagt "Shift" in de lijst; een hoofdletter vraagt daarbij haar kleine
+ * letter, een ander teken (de punt) staat zelf in de lijst.
+ */
+export function isGeleerd(teken: string, geleerd: ReadonlySet<string>): boolean {
+  const gevonden = toetsVoorTeken(teken);
+  if (!gevonden?.shift) return geleerd.has(teken);
+  if (!geleerd.has(SHIFT)) return false;
+  return geleerd.has(teken) || (teken.toLowerCase() !== teken && geleerd.has(gevonden.toets.basis));
+}
+
 export function kleurVanVinger(vinger: Vinger): Kleur {
   if (vinger === "duim") return "grijs";
   if (vinger.endsWith("wijs")) return "blauw";

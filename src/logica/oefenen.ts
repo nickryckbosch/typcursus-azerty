@@ -17,6 +17,7 @@ import { EXTRA, heeftExtraOefenen, maakOefenRegels, type ExtraItem, type RegelBr
 import { soortFout } from "./foutsoort";
 import { OEFENEN } from "./instellingen";
 import { mediaan, meestVerkeerd, type MetingenOpslag } from "./metingen";
+import { SHIFT } from "./indeling";
 import { zoekReeks, type Toeval } from "./reeksen";
 import { isExtraOpen, type Voortgang } from "./voortgang";
 
@@ -40,9 +41,12 @@ export function oefenLessen(v: Voortgang, lessen: Les[]): Les[] {
   return lessen.filter((les) => heeftExtraOefenen(les) && isExtraOpen(v, les.id));
 }
 
-/** De letters die het kind in deze lessen leerde, in de volgorde van de lessen. Zonder de spatie. */
+/**
+ * De letters en tekens die het kind in deze lessen leerde, in de volgorde van
+ * de lessen. Zonder de spatie en zonder "Shift": dat is geen teken dat je typt.
+ */
 export function geleerdeLetters(lessen: Les[]): string[] {
-  return [...new Set(lessen.flatMap((les) => les.geleerdeToetsen))].filter((x) => x !== " ");
+  return [...new Set(lessen.flatMap((les) => les.geleerdeToetsen))].filter((x) => x !== " " && x !== SHIFT);
 }
 
 /** Wat de laatste oefeningen zeggen over een toets (projectdocument 12, hoofdstuk 5). */

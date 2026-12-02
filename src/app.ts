@@ -10,6 +10,7 @@ import { blokkenVan, lesVan, markeerGelezen, staatVan } from "./logica/verhaal";
 import { geldigeKeuze, geleerdeLetters, maakPlan, moeilijkeLetters, oefenLessen, type OefenKeuze } from "./logica/oefenen";
 import { OEFENEN } from "./logica/instellingen";
 import { rustpuntBlokken } from "./logica/rustpunt";
+import { vergeetShift, volgShift } from "./logica/shift";
 import type { Voortgang } from "./logica/voortgang";
 import { el } from "./weergave/dom";
 import { stopVoorlezen, zetVoorlezen } from "./weergave/spraak";
@@ -51,7 +52,12 @@ export class App {
     wortel.replaceChildren(this.hoofdletterMelding, this.inhoud);
     zetVoorlezen(this.voortgang.instellingen.voorlezen);
     window.addEventListener("keydown", (e) => this.opToets(e));
-    window.addEventListener("keyup", (e) => this.werkHoofdlettersBij(e));
+    window.addEventListener("keyup", (e) => {
+      volgShift(e);
+      this.werkHoofdlettersBij(e);
+    });
+    // Verliest het venster de focus, dan mist de app het loslaten van een Shift.
+    window.addEventListener("blur", vergeetShift);
   }
 
   bewaar(): void {
@@ -204,6 +210,8 @@ export class App {
   }
 
   private opToets(e: KeyboardEvent): void {
+    // Welke Shift houdt het kind vast (logica/shift.ts)? Voor de hulp en voor "Zoek de hoofdletter".
+    volgShift(e);
     this.werkHoofdlettersBij(e);
 
     // Verborgen ingang voor de leerkracht.

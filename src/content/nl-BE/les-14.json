@@ -1,0 +1,263 @@
+{
+  "id": 14,
+  "lescode": "wolk",
+  "titel": "Hoofdletters met Shift",
+  "begroeting": "Hoi! Vandaag leer je hoofdletters typen. Daarvoor heb je Shift nodig.",
+  "nieuweToetsen": [
+    "Shift"
+  ],
+  "geleerdeToetsen": [
+    "f",
+    "j",
+    "d",
+    "k",
+    "e",
+    "i",
+    "s",
+    "l",
+    "g",
+    "h",
+    "q",
+    "m",
+    "n",
+    "b",
+    "a",
+    "p",
+    "r",
+    "u",
+    "t",
+    "y",
+    "o",
+    "z",
+    "v",
+    "c",
+    "w",
+    "x",
+    " ",
+    "Shift"
+  ],
+  "doelen": [
+    "Ik typ een hoofdletter: de pink van mijn andere hand houdt Shift vast.",
+    "Ik laat Shift los en mijn pink gaat terug naar de q of de m.",
+    "Ik weet dat een naam met een hoofdletter begint."
+  ],
+  "klassikaal": {
+    "duurMinuten": 10,
+    "materiaal": "Nodig: de Chromebooks en het gewone bord (krijt of whiteboard). Handig als je het hebt, maar niet nodig: een digibord, de klasplaat, losse toetsenborden, een doek of handdoek per kind. Schrijf op het bord: wij zwaaien naar de zwaan.",
+    "stappen": [
+      {
+        "titel": "Startzin en zinnendictee",
+        "duurMinuten": 2,
+        "leerkracht": "Startzin. Zeg daarna langzaam de zin \"wij zwaaien naar de zwaan\". De kinderen typen hem op het oefenbord.",
+        "kinderen": "Nemen de houding aan en typen de zin, met een spatie tussen elk woord."
+      },
+      {
+        "titel": "Wanneer een hoofdletter?",
+        "duurMinuten": 1,
+        "leerkracht": "\"Wanneer schrijf je een hoofdletter?\" (aan het begin van een zin, en bij een naam). Schrijf op het bord: Fien, Jef, Tokkelstad. Dagen en maanden krijgen in het Nederlands geen hoofdletter (maandag, mei).",
+        "kinderen": "Antwoorden."
+      },
+      {
+        "titel": "Oefenbord: Shift",
+        "duurMinuten": 4,
+        "leerkracht": "\"Zoek Shift links en Shift rechts. Die kennen jullie van de Toetsenjacht.\" Drie trappen. Een: pink naar Shift, vasthouden, loslaten, terug naar de Q of de M. Twee: \"Vasthouden, tikken, loslaten\": de linkerpink houdt Shift vast, de rechterwijsvinger tikt de J; daarna gespiegeld met de F. Drie: F en J met de ogen dicht. \"De hand die niet typt, houdt Shift vast.\" Wandel rond en kijk naar de pinken.",
+        "kinderen": "Doen mee op het oefenbord."
+      },
+      {
+        "titel": "Je eigen naam",
+        "duurMinuten": 2,
+        "leerkracht": "\"Typ de eerste letter van je naam als hoofdletter. Welke hand typt ze? Welke Shift heb je dan nodig?\" Daarna de hele naam.",
+        "kinderen": "Typen hun naam op het oefenbord."
+      },
+      {
+        "titel": "Wat gaan we doen?",
+        "duurMinuten": 1,
+        "leerkracht": "\"De borden van de wegwijzer zijn nog leeg. Jij typt de namen erop. Een naam begint met een hoofdletter.\"",
+        "kinderen": "Starten met het online deel."
+      }
+    ]
+  },
+  "online": [
+    {
+      "type": "intro",
+      "titel": "Hoofdletters",
+      "duurMinuten": 1,
+      "tekst": "Vandaag leer je hoofdletters. Je houdt Shift vast met je pink en tikt de letter met je andere hand. De hand die niet typt, houdt Shift vast. Daarna laat je alles los."
+    },
+    {
+      "type": "zoek-toets",
+      "titel": "Zoek de hoofdletter",
+      "duurMinuten": 3,
+      "toetsen": [
+        "J",
+        "F",
+        "K",
+        "D",
+        "L",
+        "S",
+        "M",
+        "A",
+        "I",
+        "E",
+        "T",
+        "N",
+        "U",
+        "R",
+        "O",
+        "Z"
+      ],
+      "begin": [
+        "J",
+        "j",
+        "J",
+        "j",
+        "F",
+        "f",
+        "F",
+        "f",
+        "K",
+        "k",
+        "D",
+        "d"
+      ],
+      "aantal": 24,
+      "strengeShift": true,
+      "tekst": "Druk op de letter die je ziet. Voor een hoofdletter hou je Shift vast."
+    },
+    {
+      "type": "reeks",
+      "titel": "Oefenregels 1",
+      "duurMinuten": 3,
+      "tekst": "Vasthouden, tikken, loslaten. Typ wat je ziet.",
+      "regels": [
+        "Fj Jf Fj Jf",
+        "Dk Kd Sl Ls",
+        "Fien Jef Fien Jef",
+        "Loes Witse Flor Amir",
+        "Gent Leuven Hasselt"
+      ],
+      "tip": "De hand die niet typt, houdt Shift vast."
+    },
+    {
+      "type": "spel",
+      "titel": "Namen op de borden",
+      "spel": "borden",
+      "doel": "De borden zijn leeg. Met elke naam die je typt, krijgt een bord zijn naam.",
+      "slot": "Nu weet iedereen de weg. Naar Tokkelstad!",
+      "tekst": "Typ wat je ziet.",
+      "duurMinuten": 3,
+      "tekens": [],
+      "regels": [
+        "Kerkstraat",
+        "Molenweg",
+        "Lindelaan",
+        "Beekstraat",
+        "Vijverpad",
+        "Tokkeldorp",
+        "Tokkelstad"
+      ],
+      "beschrijving": "De wegwijzer met zeven lege borden. Met elke naam die het kind typt, zet de app die naam op een bord. Het laatste bord is de grote pijl: Tokkelstad."
+    },
+    {
+      "type": "reeks",
+      "titel": "Oefenregels 2",
+      "duurMinuten": 3,
+      "tekst": "Echte namen. Elke naam begint met een hoofdletter.",
+      "regels": [
+        "Fien en Jef",
+        "Jef uit Tokkeldorp",
+        "Naar Tokkelstad",
+        "Emma Noor Finn Lars",
+        "Brugge Mechelen Oostende"
+      ],
+      "tip": "Na de hoofdletter laat je Shift los. Je pink gaat terug naar zijn plek."
+    },
+    {
+      "type": "eindoefening",
+      "titel": "Eindoefening",
+      "duurMinuten": 3,
+      "doelNauwkeurigheid": 0.9,
+      "tekst": "De eindoefening, met namen. Rustig en juist.",
+      "regels": [
+        "Fien en Jef uit Tokkeldorp",
+        "Van Tokkeldorp naar Tokkelstad",
+        "De Schelde en de Maas",
+        "Pasen in Tokkeldorp"
+      ],
+      "regelsKort": [
+        "Fien en Jef",
+        "Naar Tokkelstad"
+      ],
+      "tip": "Vasthouden, tikken, loslaten."
+    },
+    {
+      "type": "afsluiter",
+      "titel": "Goed gedaan",
+      "duurMinuten": 1,
+      "tekst": "Je kan nu hoofdletters typen. Daarmee typ je elke naam."
+    }
+  ],
+  "groepjes": [
+    "Fj",
+    "Jf",
+    "Dk",
+    "Kd",
+    "Sl",
+    "Ls"
+  ],
+  "woorden": [
+    "Fien",
+    "Jef",
+    "Tokkeldorp",
+    "Tokkelstad",
+    "Kerkstraat",
+    "Molenweg",
+    "Lindelaan",
+    "Beekstraat",
+    "Vijverpad",
+    "Gent",
+    "Brugge",
+    "Leuven",
+    "Hasselt",
+    "Mechelen",
+    "Oostende",
+    "Schelde",
+    "Maas",
+    "Pasen",
+    "Loes",
+    "Witse",
+    "Flor",
+    "Amir",
+    "Amira",
+    "Yusuf",
+    "Omar",
+    "Sami",
+    "Aya",
+    "Nora",
+    "Emma",
+    "Noor",
+    "Lotte",
+    "Mila",
+    "Sara",
+    "Lina",
+    "Nina",
+    "Finn",
+    "Lars",
+    "Adam",
+    "Lucas",
+    "Noah",
+    "Milan",
+    "Tom",
+    "Sem"
+  ],
+  "zinnen": [
+    "Fien en Jef",
+    "Jef uit Tokkeldorp",
+    "Naar Tokkelstad",
+    "Fien en Jef uit Tokkeldorp",
+    "Van Tokkeldorp naar Tokkelstad",
+    "De Schelde en de Maas",
+    "Pasen in Tokkeldorp"
+  ],
+  "tipLeerkracht": "De pink bereikt Shift niet zonder dat de hele hand meeschuift. Dat mag even; de wijsvinger zoekt daarna het bultje terug. Typische fout: Shift en de letter met dezelfde hand. De app ziet welke Shift het kind vasthoudt, niet welke vinger: kijk naar de pinken. Dagen en maanden krijgen geen hoofdletter."
+}

@@ -5107,3 +5107,137 @@ html.als-dia #app {
 .podium .blok-rustpunt-slot .grote-tekst {
   text-wrap: balance;
 }
+
+/* ---------- Shift, komma en punt (docs/beslissingen.md, 48; projectdocument 67, S3 tot S8) ---------- */
+
+/* Vanaf les 14 hebben de twee Shift-toetsen hun naam en de kleur van de pink. */
+.met-shift .tb-rij-kelder .toets-met-naam {
+  --vol: var(--paars);
+  --licht: var(--paars-licht);
+  background: var(--vlak);
+  border-color: var(--rand-knop);
+  border-bottom-color: var(--vol);
+  color: var(--tekst);
+}
+
+.met-shift .tb-rij-kelder .toets-naam {
+  display: block;
+}
+
+.met-shift .tb-rij-kelder .toets-met-naam.volgende {
+  background: var(--licht);
+  border-color: var(--vol);
+}
+
+/* Het kind houdt de juiste Shift vast: de toets kleurt vol (S4). Meer verandert er niet. */
+.toetsenbord .toets.vast,
+.toetsenbord .toets.volgende.vast {
+  background: var(--vol);
+  border-color: var(--vol);
+  color: var(--tekst);
+}
+
+/* De komma- en de punttoets: twee tekens, zoals op de echte toets (S8). Boven
+   wat je met Shift typt, onder wat je zonder typt; wat nog niet geleerd is, vaag. */
+.toets-twee {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.06em;
+  font-size: 0.82em;
+  line-height: 0.9;
+}
+
+.toets-twee .is-vaag {
+  color: #b5ad9f;
+  font-weight: 400;
+}
+
+/* De hulpzin in twee genummerde stappen: "1 Hou Shift vast ... 2 Tik de j ..." (S3). */
+.hulpregel.met-stappen .hulp-stip,
+.hulpregel.zonder-stip .hulp-stip {
+  display: none;
+}
+
+.hulpregel.met-stappen > span:last-child {
+  display: flex;
+  align-items: center;
+  gap: clamp(14px, calc(2 * var(--vw)), 30px);
+}
+
+.hulp-stap {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.hulp-nummer {
+  width: 1.5em;
+  height: 1.5em;
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  border: 2px solid var(--vol);
+  background: var(--licht);
+  font-family: var(--kop);
+  font-size: 0.82em;
+  font-weight: 800;
+  line-height: 1;
+}
+
+/* Stap 1 krijgt een vinkje zodra het kind de juiste Shift vasthoudt (S4). Het heeft zijn plaats al. */
+.hulp-stap .vinkje {
+  visibility: hidden;
+}
+
+.hulp-stap.gedaan .vinkje {
+  visibility: visible;
+}
+
+/* "Zoek de komma en de punt": de naam van het teken, klein onderaan in de kaart. */
+.grote-toets {
+  position: relative;
+}
+
+.grote-toets-naam {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0.3em;
+  font-family: var(--kop);
+  font-size: 0.16em;
+  font-weight: 800;
+  line-height: 1;
+  color: var(--zacht);
+}
+
+.grote-toets-naam:empty {
+  display: none;
+}
+
+/* Een spel met lange regels (les 15: een zin per regel): kleinere letters, zodat de regel naast de tekstballon past. */
+.podium .spel-lange-regel .spel-regel {
+  font-size: clamp(18px, 8.4cqh, 34px);
+}
+
+.scherm-leerkracht .shift-lk h3 {
+  margin: 1rem 0 0.2rem;
+  font-family: var(--kop);
+}
+
+.scherm-leerkracht .shift-lk ul {
+  margin: 0.3rem 0;
+  padding-left: 1.3rem;
+}
+
+.scherm-leerkracht .shift-besluit {
+  font-weight: 700;
+}
+
+/* Oefenregels met een lange zin (vanaf les 14): kleinere letters, zodat de zin op een regel past. */
+.podium .typkaart.lange-regels .typregel {
+  font-size: clamp(18px, 10.4cqh, 36px);
+}

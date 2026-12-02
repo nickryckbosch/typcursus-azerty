@@ -12,6 +12,9 @@ import { fienOfJef, vinkje } from "../weergave/figuren";
 import type { BlokContext, BlokInstantie } from "./context";
 import { maakVoortgang } from "./oefenscherm";
 
+/** Vanaf zoveel tekens is een regel lang: de oefening krijgt dan kleinere letters. */
+export const LANGE_REGEL = 28;
+
 export function typRegels(
   ctx: BlokContext,
   regels: string[],
@@ -45,7 +48,9 @@ export function typRegels(
         : null,
       el(
         "section",
-        { class: "kaart typkaart" },
+        // Een lange regel (vanaf les 14: een zin van meer dan 28 tekens) krijgt kleinere letters, zodat ze op een
+        // regel past. Dat geldt dan voor alle regels van de oefening: zo verspringt er niets tussen twee regels.
+        { class: regels.some((regel) => regel.length > LANGE_REGEL) ? "kaart typkaart lange-regels" : "kaart typkaart" },
         el("div", { class: "typkaart-kop" }, el("p", { class: "opdracht" }, opdracht)),
         vorige,
         huidige,
@@ -111,6 +116,7 @@ export function typRegels(
       // (of van de vorige oefening), maakt geen fout. In de eindoefening kostte
       // dat anders een ster (test van 28 november 2026).
       if (e.key === " " && oef.aanslagen.length === 0 && volgendTeken(oef) !== " ") return;
+      const verwacht = volgendTeken(oef);
       const { juist, klaar: regelKlaar } = typ(oef, e.key, performance.now());
       if (!juist) {
         clearTimeout(hulpTimer);
@@ -124,6 +130,7 @@ export function typRegels(
         const teken = volgendTeken(oef);
         if (nu && teken !== null) nu.className = `teken ${teken === " " ? "is-spatie" : ""} ${cursorKlasse(teken)}`;
         toonOfWacht();
+        if (verwacht !== null) ctx.naJuist?.(verwacht);
         return;
       }
       // Een beurt met een tijd (de oefenpagina): is de tijd om, dan was dit de laatste regel.
@@ -131,7 +138,9 @@ export function typRegels(
         r++;
         tekenRegel();
         toonOfWacht();
+        if (verwacht !== null) ctx.naJuist?.(verwacht);
       } else {
+        if (verwacht !== null) ctx.naJuist?.(verwacht);
         // Meteen verder: er is geen wachttijd waarin een toets verloren kan gaan.
         klaar = true;
         clearTimeout(hulpTimer);

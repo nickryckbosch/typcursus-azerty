@@ -15,13 +15,15 @@ import { volgendStuk, type OefenPlan } from "../logica/oefenen";
 import { markeerLesdag, verderBij, zetBezigBij } from "../logica/voortgang";
 import { ActieveTijd, bewaarTijd, dagVan, Tijdmeter, type LesTijd } from "../logica/tijden";
 import type { BlokContext, BlokInstantie } from "../blokken/context";
-import { kleurVanVinger, toetsVoorTeken } from "../logica/indeling";
+import { kleurVanVinger, shiftVoor, toetsVoorTeken } from "../logica/indeling";
+import { isVerkeerdeShift, opShift, shiftBijTeken, shiftNu } from "../logica/shift";
 import { nauwkeurigheidVan, vatSamen, voegPogingToe, type PogingMeting } from "../logica/metingen";
 import type { TypOefening } from "../logica/typen";
 import { vraagIndelingOp } from "../logica/toetsenbordcheck";
 import { el } from "../weergave/dom";
 import { maakHanden } from "../weergave/handen";
-import { hulpzin, hulpzinNaFout } from "../weergave/hulpzin";
+import { andereShiftZin, gerichteTip, hulpzin, shiftStappen, volgendeKeerZin } from "../weergave/hulpzin";
+import { vinkje } from "../weergave/figuren";
 import { kop, kopMetTerug, voorleesKnop } from "../weergave/kop";
 import { spreek } from "../weergave/spraak";
 import { zonderOpmaak } from "../weergave/tekst";
@@ -332,6 +334,31 @@ export function lesScherm(app: App, les: Les, wortel: HTMLElement, opties: LesOp
     werkToetsenbordMeldingBij();
   });
 
+  // ---------- Shift (projectdocument 67, S3 tot S6; docs/beslissingen.md, 48) ----------
+  /** de Shift die nu in de hulp getoond wordt; null: het teken vraagt geen Shift */
+  let hulpShift: { code: "ShiftLeft" | "ShiftRight"; kant: "links" | "rechts" } | null = null;
+  let hulpStap1: HTMLElement | null = null;
+  /** Houdt het kind de juiste Shift vast, dan kleurt die toets vol en krijgt stap 1 een vinkje (S4). */
+  function werkShiftBij(): void {
+    if (!hulpShift) return;
+    const nu = shiftNu();
+    const vast = nu === hulpShift.kant || nu === "beide" || nu === "onbekend";
+    toetsenbord.zetVast(vast ? hulpShift.code : null);
+    hulpStap1?.classList.toggle("gedaan", vast);
+  }
+  const stopShift = opShift(werkShiftBij);
+  /** Een zin over Shift op de plek van de hulpzin, zonder stip; ze blijft tot de volgende toets. */
+  function zetShiftZin(tekst: string): void {
+    hulpregel.classList.remove("leeg", "met-stappen");
+    hulpregel.classList.add("zonder-stip");
+    hulpTekst.textContent = tekst;
+  }
+  /** Tel voor de leerkracht (S10): een teken met Shift, en of het de Shift van dezelfde hand was. */
+  function telShift(zelfdeHand: boolean): void {
+    app.voortgang.shift.metShift++;
+    if (zelfdeHand) app.voortgang.shift.zelfdeHand++;
+  }
+
   const ctx: BlokContext = {
     app,
     les,
@@ -344,26 +371,66 @@ export function lesScherm(app: App, les: Les, wortel: HTMLElement, opties: LesOp
       if (!gevonden || teken === null) {
         toetsenbord.markeer([]);
         handen.toon([]);
+        hulpShift = null;
+        toetsenbord.zetVast(null);
         hulpTekst.textContent = "";
         hulpregel.classList.add("leeg");
+        hulpregel.classList.remove("met-stappen");
         return;
       }
-      toetsenbord.markeer([gevonden.toets.code]);
-      handen.toon([gevonden.toets.vinger]);
+      // Een teken met Shift (S3): twee toetsen lichten op, de handen tonen twee
+      // vingers, en de hulpzin heeft twee genummerde stappen.
+      const shift = shiftVoor(teken);
+      const stappen = shiftStappen(teken);
+      toetsenbord.markeer(shift ? [shift.code, gevonden.toets.code] : [gevonden.toets.code]);
+      handen.toon(shift ? [shift.vinger, gevonden.toets.vinger] : [gevonden.toets.vinger]);
       hulpStip.className = `hulp-stip kleur-${kleurVanVinger(gevonden.toets.vinger)}`;
-      hulpregel.classList.remove("leeg");
-      hulpTekst.textContent = hulpzin(teken);
+      hulpregel.classList.remove("leeg", "zonder-stip");
+      hulpregel.classList.toggle("met-stappen", stappen !== undefined);
+      if (shift && stappen) {
+        const stap = (nummer: number, tekst: string, kleur: string) =>
+          el("span", { class: "hulp-stap" }, el("span", { class: `hulp-nummer kleur-${kleur}` }, String(nummer)), tekst, nummer === 1 ? vinkje(18) : null);
+        hulpStap1 = stap(1, stappen[0], "paars");
+        hulpTekst.replaceChildren(hulpStap1, stap(2, stappen[1], kleurVanVinger(gevonden.toets.vinger)));
+        hulpShift = shift;
+        werkShiftBij();
+      } else {
+        hulpShift = null;
+        toetsenbord.zetVast(null);
+        hulpTekst.textContent = hulpzin(teken);
+      }
     },
     toonHulpzin(tekst, vinger) {
+      hulpregel.classList.remove("met-stappen");
       hulpTekst.textContent = tekst ?? "";
       hulpregel.classList.toggle("leeg", !tekst);
       if (tekst && vinger) hulpStip.className = `hulp-stip kleur-${kleurVanVinger(vinger)}`;
     },
     toonFout(teken, getypt) {
       ctx.toonHulp(teken);
-      if (teken !== null && getypt !== undefined && toetsVoorTeken(teken)) hulpTekst.textContent = hulpzinNaFout(teken, getypt);
+      // Een eigen zin voor deze misser (S7: Shift vergeten, de puntkomma; of de l en de i).
+      // De toetsen en de vingers blijven oplichten; alleen de zin verandert.
+      const tip = teken !== null && getypt !== undefined && toetsVoorTeken(teken) ? gerichteTip(teken, getypt) : null;
+      if (tip) zetShiftZin(tip);
       toetsenbord.benadruk();
       handen.benadruk();
+    },
+    andereShift(teken) {
+      const shift = shiftVoor(teken);
+      if (!shift || !isVerkeerdeShift(shift.kant)) return false;
+      telShift(true);
+      zetShiftZin(andereShiftZin(teken));
+      toetsenbord.benadruk();
+      handen.benadruk();
+      return true;
+    },
+    naJuist(teken) {
+      const shift = shiftVoor(teken);
+      if (!shift) return;
+      // Mild (S6): de hoofdletter telt, maar de zin zegt welke pink de volgende keer.
+      const verkeerd = isVerkeerdeShift(shift.kant);
+      if (shiftBijTeken() !== "onbekend") telShift(verkeerd);
+      if (verkeerd) zetShiftZin(volgendeKeerZin(teken));
     },
     // Ook op de oefenpagina en in een rustpunt telt niets mee voor de voortgang.
     extra: extra || oefenen !== undefined || rustpunt !== undefined,
@@ -567,6 +634,7 @@ export function lesScherm(app: App, les: Les, wortel: HTMLElement, opties: LesOp
         app.bewaar();
       }
       timers.forEach((id) => clearTimeout(id));
+      stopShift();
       scherm.removeEventListener("pointerdown", opActiviteit);
       document.removeEventListener("visibilitychange", opZichtbaarheid);
     },
