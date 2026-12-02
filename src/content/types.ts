@@ -286,6 +286,69 @@ export interface ThuisBlok extends BlokBasis {
   slot: string;
 }
 
+/** Een item van het dictee in een rustpunt: wat het kind hoort en typt. */
+export interface DicteeItem {
+  soort: "letter" | "woord" | "zin";
+  /** wat het kind typt */
+  tekst: string;
+  /** bij een letter het steunwoord ("de m van melk"), bij een woord het zinnetje ("Ik drink uit een fles.") */
+  steun?: string;
+}
+
+/**
+ * Een rustpunt (rustpunten.json): geen les en geen toets, maar een meting na
+ * een reeks lessen. Het blokkeert niet, en het kind krijgt geen punten en geen sterren.
+ */
+export interface Rustpunt {
+  nummer: number;
+  /** na deze les komt het rustpunt */
+  naLes: number;
+  /** hoe lang het ongeveer duurt, als woord ("vijf") */
+  minuten: string;
+  /** wat Fien en Jef zeggen op het eerste scherm */
+  fien: string;
+  jef: string;
+  /** de lettercheck: elke geleerde letter een keer, in een vaste volgorde (elke klas krijgt hetzelfde) */
+  letters: string[];
+  dictee: DicteeItem[];
+  /** de zinnen om over te typen, zonder schermtoetsenbord */
+  overtypen: string[];
+}
+
+/** Het eerste scherm van een rustpunt: wat er komt, en de knop Start. */
+export interface RustpuntStartBlok extends BlokBasis {
+  type: "rustpunt-start";
+  fien: string;
+  jef: string;
+  minuten: string;
+}
+
+/** Rustpunt, deel 1: een letter op een kaart, zonder schermtoetsenbord. */
+export interface LettercheckBlok extends BlokBasis {
+  type: "lettercheck";
+  letters: string[];
+}
+
+/** Rustpunt, deel 2: luisteren en typen. De stem van de app of de juf of meester zegt het item. */
+export interface DicteeBlok extends BlokBasis {
+  type: "dictee";
+  items: DicteeItem[];
+}
+
+/** Rustpunt, deel 3: zinnen overtypen, zonder schermtoetsenbord. */
+export interface OvertypenBlok extends BlokBasis {
+  type: "overtypen";
+  zinnen: string[];
+}
+
+/** Het slot van een rustpunt: wat de vingers kennen en wat nog oefening vraagt. Geen sterren. */
+export interface RustpuntSlotBlok extends BlokBasis {
+  type: "rustpunt-slot";
+  nummer: number;
+  /** alle letters van de lettercheck */
+  letters: string[];
+}
+
 export type Blok =
   | IntroBlok
   | StripBlok
@@ -301,7 +364,12 @@ export type Blok =
   | BultjesBlok
   | EigenToetsenbordBlok
   | HuisBlok
-  | ThuisBlok;
+  | ThuisBlok
+  | RustpuntStartBlok
+  | LettercheckBlok
+  | DicteeBlok
+  | OvertypenBlok
+  | RustpuntSlotBlok;
 
 export interface Les {
   id: number;
@@ -324,11 +392,11 @@ export interface Les {
   nieuweToetsen: string[];
   geleerdeToetsen: string[];
   /**
-   * Na deze les komt een tussenstop (projectdocument 53: na les 6, 9 en 13).
-   * De tussenstop zelf is nog niet gebouwd: de app toont er niets voor. Het veld
-   * houdt de plek vrij (logica/tussenstop.ts).
+   * Na deze les komt een rustpunt (projectdocumenten 62, 65 en 67: na les 6, 9
+   * en 13, later ook na les 16). Wat het rustpunt vraagt, staat in
+   * rustpunten.json; de regels in logica/rustpunt.ts.
    */
-  tussenstop?: boolean;
+  rustpunt?: boolean;
   doelen: string[];
   klassikaal: { duurMinuten: number; materiaal: string; stappen: KlassikaleStap[] };
   online: Blok[];

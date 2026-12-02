@@ -1493,3 +1493,44 @@ Beslist door Nick (2 december 2026, 12.05 tot 12.25 uur; projectdocument 59). Ge
 ## 46. De kop van het slotscherm hangt af van het resultaat (2 december 2026)
 
 Beslist door Nick op 2 december 2026 (projectdocumenten 62 en 63). Is het doel van de eindoefening niet gehaald, dan staat in de kop "{les} · Nog eens proberen" (`eind.titelNietGehaald` in teksten.json), zoals de ballon en de knop "Opnieuw". Bij een gehaald doel blijft de kop "{les} · Goed gedaan". Een les zonder meting, extra oefenen en de oefenpagina veranderen niet. De kop wordt een keer gezet bij het tonen van het slotscherm (`kopTitel` in src/schermen/les.ts). Het resultaat staat dan al vast, dus de kop verspringt niet; na "Opnieuw" wordt hij opnieuw gezet. Test: tests/kop-slotscherm.test.ts.
+
+## 47. De rustpunten: rustpunt 1 tot 3 (2 december 2026)
+
+Beslist door Nick op 2 december 2026 (projectdocumenten 62, 65, 67 en 68). Gebouwd door Fable. Dit is pull request 1 van projectdocument 68; rustpunt 4 (na les 16, met de reispas) komt in pull request 3.
+
+**Wat een rustpunt is.** Na les 6, 9 en 13 komt een rustpunt: geen les en geen toets, maar een meting van wat de vingers al kennen. Het woord "toets" staat nergens: in deze cursus is een toets een knop op het toetsenbord. In de code en de lesdata heette het "tussenstop"; dat is overal "rustpunt" geworden (`src/logica/rustpunt.ts`, het veld `rustpunt` in de lesdata).
+
+**De regels (Nick):**
+
+| Nr | Regel | Waarom |
+|---|---|---|
+| RP1 | Een rustpunt blokkeert niet. De volgende les gaat open zoals anders (met het woord of bij 90%). | De klas blijft samen. Het rustpunt is een vangnet en een meting, geen examen. |
+| RP2 | De naam is "Rustpunt", voor het kind en voor de leerkracht. | Iedereen begrijpt het meteen. |
+| RP3 | Drie delen, samen hooguit tien minuten: letters, luisteren en typen, overtypen. | De letters vangen weggezakte letters op; het dictee meet de weg van klank naar vinger; het overtypen de weg van oog naar toets. |
+| | De lettercheck vraagt elke geleerde letter een keer (niet twee keer), in een vaste volgorde. | Beslist op de mock-up van projectdocument 65. Een vaste volgorde: elke klas krijgt hetzelfde. |
+| | De hulpzin komt toch: na twee missers op dezelfde letter, na drie missers bij het overtypen. | De thuisregel: "zonder hulp" mag een kind nooit laten vastlopen. De leerkracht ziet het aan de extra pogingen. |
+| | Drie zinnen overtypen. | Nick, 2 december (15.08 uur). |
+| | Geen sterren, geen cijfer, geen percent, geen "geslaagd". Het slot toont alleen letters: wat de vingers kennen, en hoogstens drie letters om nog even te oefenen. | Een rustpunt mag niet als een examen voelen. |
+| RP4 | Het dictee in twee standen, met een schakelaar op het leerkrachtscherm. "De app spreekt" is de standaard. | Zo werkt het thuis; in de klas zijn dan oortjes nodig. Daarom kan ook de juf of meester dicteren. |
+| | De app spreekt: na elk item "Juist!" of "Zo schrijf je het: ...", zonder rood. | Beslist op de mock-up van projectdocument 65. |
+| | De juf of meester dicteert: na Enter is het vak leeg en verschijnt er niets over juist of fout. Pas na het laatste item komt een overzicht. | Nick: "Op het einde zodat niemand voorloopt." |
+
+**Keuzes bij het bouwen (eigen keuze, Nick ziet ze in de klikbare versie):**
+
+- **Een rustpunt loopt in het lesscherm** (`lesScherm`, optie `rustpunt`), zoals een hoofdstuk van het verhaal en een beurt van de oefenpagina: vijf stappen als blokken (`rustpunt-start`, `lettercheck`, `dictee`, `overtypen`, `rustpunt-slot`), met de balkjes in de bovenbalk. Er is geen schermtoetsenbord; de hulpzin heeft een vaste plek in de kaart (`src/blokken/rustpuntkaart.ts`).
+- **De inhoud staat in `src/content/nl-BE/rustpunten.json`**: de volgorde van de letters, de dictee-items en de drie zinnen komen uit projectdocument 67 (hoofdstuk 6). De zinnetjes bij de woorden van het dictee ("Ik drink uit een fles.") zijn erbij geschreven: de stem of de juf zegt ze, het kind typt ze niet.
+- **Open** zodra de les ervoor tot het einde gedaan is, ook zonder 90%. **Aan de beurt** (in de kaart "Verder waar je was", en het tabblad van die les staat open) zolang het kind nog niet aan de volgende les begon. Daarna staat het rustpunt alleen nog als rij in de lijst, tussen de twee lessen. Zo vindt het kind het rustpunt meteen, en blokkeert het toch niets.
+- **Opnieuw doen mag.** De leerkracht ziet de laatste keer, en hoe vaak het rustpunt gedaan is.
+- **Een lege Enter in het dictee doet niets**, behalve de zin "Typ eerst wat je hoort.": zo slaat een dubbele Enter geen item over. Het kind kan altijd iets typen, dus het loopt niet vast.
+- **Een toestel zonder stem**: het dictee werkt dan zoals in de stand "de juf of meester dicteert".
+- **"Dit oefenen we nog even"**: een misser in de lettercheck weegt 2 (en 1 erbij als de hulpzin nodig was), een losse letter die fout was in het dictee weegt 2, een fout bij het overtypen weegt 1 (hoogstens 2 per letter). De drie zwaarste letters staan er. "Dit kennen je vingers" toont alleen letters zonder een enkele misser. De knop "Oefen de q en de m" start een korte beurt van de oefenpagina, gericht op die letters.
+- **De reactietijd per letter** wordt stil gemeten en bewaard (RP3), en nergens getoond.
+- **De metingen per toets** van de lettercheck en het overtypen tellen mee (blok "rustpunt"), dus ook voor "Mijn moeilijke letters". Voor de lessen telt er niets: geen sterren, geen pogingen, geen tijd per stap.
+- **Bewaard per toestel**: `rustpunten` in de voortgang en de instelling `dictee`. Het versienummer blijft 2; oude gegevens krijgen de standaard.
+- **Het leerkrachtscherm**: per rustpunt drie vakken (letters, luisteren en typen, overtypen) met een voorstel in een zin; de schakelaar; en de lijst om voor te lezen per rustpunt, in de volgorde van de app.
+
+**Nog niet gebouwd:** rustpunt 4 en de reispas (pull request 3); een klasoverzicht (wacht op de login, projectdocument 36); de lijst om voor te lezen op de fiche in de handleiding (projectdocument 28, voor de projectchat); een machine van het verhaal na een rustpunt.
+
+**Nagekeken** in een browser, in een echte doorloop van rustpunt 1, 2 en 3, in de twee standen van het dictee, op 1366 x 768, 1366 x 620 en 1366 x 560. **Niet nagekeken:** de stem zelf (uitspraak van losse letters en tempo) op een Chromebook, en een klas met de juf die dicteert.
+
+**Tests:** tests/rustpunt.test.ts (de inhoud, de regels, een echte doorloop van elk deel, het startscherm en het leerkrachtscherm).

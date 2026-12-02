@@ -2,7 +2,7 @@
 // voortgang per les, probleemtoetsen, lesfiches en voortgang wissen.
 
 import type { App, Scherm } from "../app";
-import { lesNaam, t, type TekstSleutel } from "../content";
+import { RUSTPUNTEN, lesNaam, t, type TekstSleutel } from "../content";
 import { soortFout } from "../logica/foutsoort";
 import { OEFENEN } from "../logica/instellingen";
 import { foutAandeel, meestVerkeerd, overzichtPerToets } from "../logica/metingen";
@@ -10,6 +10,9 @@ import { wisVoortgang } from "../logica/opslag";
 import { bolletjesDezeWeek, weekTelling } from "../logica/beurten";
 import { nieuweVoortgang, verderZonder90, type LessenOpenen } from "../logica/voortgang";
 import { minSec, tijdenVan } from "../logica/tijden";
+import type { DicteeDoor } from "../logica/rustpunt";
+import { dicteeZin } from "../blokken/dictee";
+import { lettersInZin } from "../blokken/rustpunt-slot";
 import { titelVan } from "../blokken";
 import { el } from "../weergave/dom";
 import { kop } from "../weergave/kop";
@@ -186,6 +189,93 @@ export function leerkrachtScherm(app: App, wortel: HTMLElement): Scherm {
     ),
   );
 
+  // De rustpunten (projectdocumenten 65, 67 en 68): per rustpunt drie vakken in de
+  // volgorde van het rustpunt, elk met een groot getal en de uitzonderingen
+  // eronder, en een voorstel in een zin. Geen "geslaagd", geen drempel. Per
+  // toestel, zoals alles op dit scherm; er wordt niets doorgestuurd.
+  const rustpuntVak = (titel: string, getal: string, ...regels: (string | null)[]) =>
+    el("div", { class: "rustpunt-lk-vak" }, el("h4", {}, titel), el("p", { class: "rustpunt-lk-getal" }, getal), ...regels.filter((r): r is string => r !== null).map((r) => el("p", { class: "klein" }, r)));
+  const rustpuntBlokken = RUSTPUNTEN.map((rp) => {
+    const r = v.rustpunten[String(rp.nummer)];
+    const kop = el("h3", {}, t("leerkracht.rustpuntKop", { nummer: rp.nummer, les: rp.naLes }));
+    if (!r) return el("div", { class: "rustpunt-lk", "data-rustpunt": rp.nummer }, kop, el("p", {}, t("leerkracht.rustpuntNogNiet")));
+    const extra = r.letters.filter((m) => m.missers > 0).map((m) => m.teken);
+    const dicteeFout = r.dictee.filter((a) => !a.juist);
+    const nogEens = r.dictee.reduce((som, a) => som + a.nogEens, 0);
+    const o = r.overtypen;
+    const foutToetsen = o ? Object.entries(o.fouten).sort(([, a], [, b]) => b - a).map(([teken, n]) => `${tekenTonen(teken)} (${n})`) : [];
+    return el(
+      "div",
+      { class: "rustpunt-lk", "data-rustpunt": rp.nummer },
+      kop,
+      el("p", { class: "klein" }, t("leerkracht.rustpuntKeer", { datum: r.datum.replace("T", " ").slice(0, 16), keer: r.keer })),
+      el(
+        "div",
+        { class: "rustpunt-lk-vakken" },
+        r.letters.length === 0
+          ? rustpuntVak(t("leerkracht.rustpuntLetters"), "-", t("leerkracht.rustpuntGeenDeel"))
+          : rustpuntVak(
+              t("leerkracht.rustpuntLetters"),
+              t("leerkracht.rustpuntLettersGetal", { juist: r.letters.length - extra.length, totaal: r.letters.length }),
+              extra.length > 0 ? t("leerkracht.rustpuntExtra", { letters: extra.join(", ") }) : t("leerkracht.rustpuntExtraGeen"),
+            ),
+        r.dictee.length === 0
+          ? rustpuntVak(t("leerkracht.rustpuntDictee"), "-", t("leerkracht.rustpuntGeenDeel"))
+          : rustpuntVak(
+              t("leerkracht.rustpuntDictee"),
+              t("leerkracht.rustpuntDicteeGetal", { juist: r.dictee.length - dicteeFout.length, totaal: r.dictee.length }),
+              ...(dicteeFout.length > 0 ? dicteeFout.map((a) => t("leerkracht.rustpuntDicteeFout", { gevraagd: a.gevraagd, getypt: a.getypt })) : [t("leerkracht.rustpuntDicteeGoed")]),
+              r.dicteeDoor === "juf" ? t("leerkracht.rustpuntDoorJuf") : t("leerkracht.rustpuntNogEens", { aantal: nogEens }),
+            ),
+        o === null
+          ? rustpuntVak(t("leerkracht.rustpuntOvertypen"), "-", t("leerkracht.rustpuntGeenDeel"))
+          : rustpuntVak(
+              t("leerkracht.rustpuntOvertypen"),
+              t("leerkracht.rustpuntOvertypGetal", { procent: procent(o.nauwkeurigheid) }),
+              t("leerkracht.rustpuntOvertypTempo", { wpm: kommagetal(o.wpm) }),
+              foutToetsen.length > 0 ? t("leerkracht.rustpuntOvertypFout", { toetsen: foutToetsen.join(", ") }) : t("leerkracht.rustpuntOvertypGoed"),
+            ),
+      ),
+      el("p", { class: "rustpunt-lk-voorstel" }, r.oefenen.length > 0 ? t("leerkracht.rustpuntVoorstel", { letters: lettersInZin(r.oefenen) }) : t("leerkracht.rustpuntVoorstelGeen")),
+    );
+  });
+
+  // Wie zegt het dictee van een rustpunt: de app (standaard) of de juf of meester.
+  // Met de lijst om voor te lezen, per rustpunt, in de volgorde van de app.
+  const dicteeKeuze = (stand: DicteeDoor, tekst: TekstSleutel) =>
+    el(
+      "button",
+      {
+        class: `knop ${v.instellingen.dictee === stand ? "knop-hoofd" : ""}`,
+        type: "button",
+        "aria-pressed": String(v.instellingen.dictee === stand),
+        onclick: () => {
+          v.instellingen.dictee = stand;
+          app.bewaar();
+          app.naarLeerkracht();
+        },
+      },
+      t(tekst),
+    );
+  const dicteeLijsten = RUSTPUNTEN.map((rp) =>
+    el(
+      "details",
+      { class: "dictee-lijst", "data-rustpunt": rp.nummer },
+      el("summary", {}, t("leerkracht.dicteeLijstKop", { nummer: rp.nummer, les: rp.naLes })),
+      el("ol", {}, ...rp.dictee.map((item) => el("li", {}, dicteeZin(item)))),
+    ),
+  );
+  const dicteeSectie = el(
+    "section",
+    { class: "dictee-keuze" },
+    el("h2", {}, t("leerkracht.dicteeTitel")),
+    el("p", {}, t("leerkracht.dicteeUitleg")),
+    el("div", { class: "knoppen" }, dicteeKeuze("app", "leerkracht.dicteeApp"), dicteeKeuze("juf", "leerkracht.dicteeJuf")),
+    el("h3", {}, t("leerkracht.dicteeLijst")),
+    el("p", { class: "klein" }, t("leerkracht.dicteeLijstUitleg")),
+    ...dicteeLijsten,
+  );
+
   // Hoe de lessen opengaan (projectdocument 34): met het woord van de leerkracht of bij 90%.
   const openenKeuze = (stand: LessenOpenen, tekst: TekstSleutel) =>
     el(
@@ -294,6 +384,8 @@ export function leerkrachtScherm(app: App, wortel: HTMLElement): Scherm {
           lesRijen,
         ), el("p", { class: "klein" }, t("leerkracht.snelheidUitleg")), el("p", { class: "klein" }, t("leerkracht.geen90Uitleg"))),
         openenSectie,
+        el("section", { class: "rustpunten-lk" }, el("h2", {}, t("leerkracht.rustpuntTitel")), el("p", {}, t("leerkracht.rustpuntUitleg")), ...rustpuntBlokken),
+        dicteeSectie,
         el(
           "section",
           {},

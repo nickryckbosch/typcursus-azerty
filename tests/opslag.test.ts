@@ -52,7 +52,7 @@ describe("opslag", () => {
     expect(leesVoortgang(o).instellingen.hulpPasNaFout).toBe(true);
     // Oudere gegevens zonder dit veld: de hulp blijft altijd zichtbaar.
     o.setItem(SLEUTEL, JSON.stringify({ versie: VERSIE, instellingen: { voorlezen: true } }));
-    expect(leesVoortgang(o).instellingen).toEqual({ voorlezen: true, hulpPasNaFout: false, verhaalProef: false, lessenOpenen: "woord" });
+    expect(leesVoortgang(o).instellingen).toEqual({ voorlezen: true, hulpPasNaFout: false, verhaalProef: false, lessenOpenen: "woord", dictee: "app" });
   });
 
   it("oudere gegevens zonder eindeBereikt: een gelukte les telt als tot het einde gedaan", () => {
@@ -130,7 +130,7 @@ describe("opslag", () => {
     expect(v.versie).toBe(2);
     expect(v.lessen["0"].afgewerkt).toBe(true);
     expect(v.lessen["1"]).toEqual({ afgewerkt: true, pogingen: 3, mislukt: 0, besteNauwkeurigheid: 0.96, sterren: 2, snelheden: [6.5, 7], bezigBij: 4, eindeBereikt: true, eersteDag: null, geopend: false });
-    expect(v.instellingen).toEqual({ voorlezen: true, hulpPasNaFout: false, verhaalProef: false, lessenOpenen: "woord" });
+    expect(v.instellingen).toEqual({ voorlezen: true, hulpPasNaFout: false, verhaalProef: false, lessenOpenen: "woord", dictee: "app" });
     expect(v.toetsenbord).toBe("ok");
     expect(v.allesOpen).toBe(true);
     // 44 posities (de juiste aanslagen), 6 fouten; de tijd en de verkeerde toetsen beginnen opnieuw.
@@ -198,7 +198,7 @@ describe("opslag", () => {
       expect(v.metingenOuder).toEqual(OUD.metingenOuder);
       expect(v.tijden).toEqual(OUD.tijden);
       // Lessen openen (beslissingen, punt 32): oude gegevens krijgen de standaard, het woord.
-      expect(v.instellingen).toEqual({ ...OUD.instellingen, lessenOpenen: "woord" });
+      expect(v.instellingen).toEqual({ ...OUD.instellingen, lessenOpenen: "woord", dictee: "app" });
       expect(v.verhaal).toEqual(OUD.verhaal);
       expect(v.toetsenbord).toBe("ok");
       // De nieuwe velden.

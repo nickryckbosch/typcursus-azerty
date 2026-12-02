@@ -18,6 +18,11 @@ import { reeks } from "./reeks";
 import { strip } from "./strip";
 import { toetsenbordcheck } from "./toetsenbordcheck";
 import { zoekToets } from "./zoektoets";
+import { rustpuntStart } from "./rustpunt-start";
+import { lettercheck } from "./lettercheck";
+import { dictee } from "./dictee";
+import { overtypen } from "./overtypen";
+import { rustpuntSlot } from "./rustpunt-slot";
 
 const BLOKKEN: Partial<Record<Blok["type"], BlokFunctie<never>>> = {
   intro,
@@ -34,6 +39,12 @@ const BLOKKEN: Partial<Record<Blok["type"], BlokFunctie<never>>> = {
   reeks,
   eindoefening,
   afsluiter,
+  // de vijf stappen van een rustpunt (logica/rustpunt.ts)
+  "rustpunt-start": rustpuntStart,
+  lettercheck,
+  dictee,
+  overtypen,
+  "rustpunt-slot": rustpuntSlot,
 };
 
 export function blokFunctie(blok: Blok): BlokFunctie | undefined {

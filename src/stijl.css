@@ -4592,3 +4592,518 @@ html.als-dia #app {
     zoom: 0.82;
   }
 }
+
+/* ---------- Rustpunt (docs/beslissingen.md, 47; projectdocumenten 65 en 68) ----------
+   Geen schermtoetsenbord en geen handen: de kaart vult het scherm. Vaste zones
+   in elke stap: de opdracht boven, Fien links en Jef rechts, het werk in het
+   midden met eronder de hulpzin en de knop, de voortgang langs de onderrand.
+   Wat later verschijnt, heeft zijn plaats al: er verspringt niets (K20). */
+
+/* startscherm: de rij van een rustpunt, tussen twee lessen */
+.les-rij.rustpunt-rij {
+  grid-template-columns: 26px auto minmax(0, 1fr) auto;
+  border-top: 1px dashed var(--rand-knop);
+  border-bottom: 1px dashed var(--rand-knop);
+  border-radius: 0;
+}
+
+.rustpunt-rij .rij-nummer {
+  color: var(--tekst);
+}
+
+.rustpunt-rij .rij-titel {
+  font-size: 15px;
+  color: var(--zacht);
+}
+
+.rustpunt-rij .rij-acties {
+  min-width: 0;
+}
+
+.podium .blok.rustpuntkaart {
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 2.8fr) minmax(0, 1.15fr);
+  grid-template-rows: 17cqh minmax(0, 1fr) clamp(16px, 5cqh, 28px);
+  gap: 0;
+  padding: 0;
+  align-items: stretch;
+  justify-content: stretch;
+  overflow: hidden;
+}
+
+.rustpunt-opdracht {
+  grid-column: 1 / -1;
+  grid-row: 1;
+  min-height: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0 clamp(16px, 4cqw, 56px);
+}
+
+.podium .rustpuntkaart .opdracht-tekst {
+  font-size: clamp(17px, 5.4cqh, 30px);
+}
+
+.rustpunt-wie {
+  grid-row: 2;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-end;
+  gap: clamp(8px, 2.4cqh, 16px);
+  padding: 0 clamp(8px, 1.6cqw, 20px) clamp(8px, 4cqh, 28px);
+}
+
+.rustpunt-fien {
+  grid-column: 1;
+}
+
+.rustpunt-jef {
+  grid-column: 3;
+}
+
+.podium .rustpunt-wie .ballon {
+  max-width: 100%;
+  margin: 0;
+  font-size: clamp(14px, 3.4cqh, 19px);
+  text-align: center;
+  text-wrap: balance;
+}
+
+.podium .rustpunt-wie .figuur {
+  width: auto;
+  height: min(var(--h), 24cqh);
+}
+
+.rustpunt-midden {
+  grid-column: 2;
+  grid-row: 2;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(6px, 2.6cqh, 18px);
+}
+
+.rustpunt-veld {
+  width: 100%;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+/* De hulpzin: een vaste regel onder het werk. Leeg houdt ze haar hoogte. */
+.rustpunt-hulp {
+  flex: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  margin: 0;
+  height: 1.5em;
+  font-family: var(--lees);
+  font-size: clamp(15px, 3.6cqh, 20px);
+  font-weight: 700;
+  line-height: 1.5;
+  white-space: nowrap;
+}
+
+.rustpunt-hulp.leeg .hulp-stip,
+.rustpunt-hulp .hulp-stip[hidden] {
+  display: none;
+}
+
+.rustpunt-knop {
+  flex: none;
+}
+
+.podium .rustpuntkaart .knop-verder {
+  font-size: clamp(15px, 3.6cqh, 19px);
+  min-height: clamp(36px, 8cqh, 52px);
+  padding: 0 1.4em;
+}
+
+.rustpuntkaart > .voortgang {
+  grid-column: 1 / -1;
+  grid-row: 3;
+  align-self: center;
+}
+
+/* ----- stap 1: wat komt er? ----- */
+.podium .blok.blok-rustpunt-start {
+  grid-template-rows: minmax(0, 1fr);
+  grid-template-columns: minmax(0, 1fr) minmax(0, 2.6fr) minmax(0, 1fr);
+  padding: clamp(8px, 3cqh, 24px) clamp(10px, 2cqw, 28px);
+}
+
+.blok-rustpunt-start .rustpunt-wie,
+.blok-rustpunt-start .rustpunt-midden {
+  grid-row: 1;
+}
+
+.blok-rustpunt-start .rustpunt-wie {
+  justify-content: center;
+  padding-bottom: 0;
+}
+
+.podium .blok-rustpunt-start .rustpunt-wie .figuur {
+  height: min(var(--h), 40cqh);
+}
+
+.rustpunt-titel {
+  margin: 0;
+  font-size: clamp(22px, 6.4cqh, 38px);
+}
+
+.rustpunt-uitleg,
+.rustpunt-duur {
+  margin: 0;
+  font-family: var(--lees);
+  font-size: clamp(15px, 4cqh, 22px);
+}
+
+.rustpunt-duur {
+  color: var(--zacht);
+}
+
+/* twee zinnen, elk op een eigen regel */
+.rustpunt-duur span {
+  display: block;
+}
+
+.rustpunt-delen {
+  list-style: none;
+  width: 100%;
+  margin: clamp(2px, 1.4cqh, 10px) 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(8px, 1.4cqw, 18px);
+}
+
+.rustpunt-deel {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: clamp(2px, 1cqh, 8px);
+  padding: clamp(8px, 2.6cqh, 18px) clamp(8px, 1cqw, 14px);
+  border: 1px solid var(--rand-knop);
+  border-radius: 16px;
+  background: #fbf8f3;
+  font-family: var(--lees);
+  font-size: clamp(13px, 3.2cqh, 18px);
+  font-weight: 400;
+  line-height: 1.3;
+  text-wrap: balance;
+}
+
+.rustpunt-deel strong {
+  font-family: var(--kop);
+  font-size: clamp(15px, 3.8cqh, 21px);
+}
+
+.rustpunt-deel-nummer {
+  width: 1.8em;
+  height: 1.8em;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  background: var(--accent-licht);
+  color: var(--accent-donker);
+  font-family: var(--kop);
+  font-weight: 800;
+}
+
+/* ----- stap 2: de letters ----- */
+.podium .blok-lettercheck .grote-toets {
+  font-size: clamp(40px, 24cqh, 150px);
+}
+
+/* Een verkeerde toets: een stippelrand rond de kaart. Er wordt niets rood en er schudt niets (K16). */
+.blok-lettercheck .grote-toets.fout {
+  outline: 3px dashed var(--tekst);
+  outline-offset: 6px;
+}
+
+.blok-lettercheck .grote-toets.is-klaar {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-color: var(--goed);
+}
+
+.blok-lettercheck .grote-toets.is-klaar span {
+  display: flex;
+}
+
+/* ----- stap 3: luisteren en typen ----- */
+.dictee-werk {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: clamp(6px, 2.4cqh, 16px);
+}
+
+.dictee-teller {
+  margin: 0;
+  font-size: clamp(14px, 3.4cqh, 19px);
+  font-weight: 800;
+  color: var(--zacht);
+}
+
+/* Het vak staat in het midden van de kaart; de knop "Nog eens horen" staat er rechts naast. */
+.dictee-rij {
+  width: 100%;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, clamp(260px, 42cqw, 560px)) minmax(0, 1fr);
+  align-items: center;
+  gap: clamp(8px, 1.2cqw, 16px);
+}
+
+.dictee-vak {
+  grid-column: 2;
+  min-width: 0;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  gap: 4px;
+  height: clamp(48px, 13cqh, 84px);
+  padding: 0 18px clamp(4px, 2cqh, 12px);
+  border: 2px solid var(--rand-knop);
+  border-bottom: 5px solid var(--accent);
+  border-radius: 16px;
+  background: var(--vlak);
+  font-family: var(--lees);
+  font-size: clamp(22px, 7cqh, 42px);
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: 0.06em;
+  white-space: pre;
+  overflow: hidden;
+}
+
+/* het streepje waar de volgende letter komt */
+.dictee-streep {
+  flex: none;
+  width: 0.5em;
+  height: 3px;
+  margin-bottom: 0.08em;
+  border-radius: 2px;
+  background: var(--tekst);
+}
+
+/* voor de start en na Enter typt het kind niet: geen streepje, een rustige rand */
+.dictee-vak.is-wachtend,
+.dictee-vak.is-af {
+  border-bottom-color: var(--rand-knop);
+}
+
+.dictee-vak.is-wachtend .dictee-streep,
+.dictee-vak.is-af .dictee-streep {
+  visibility: hidden;
+}
+
+.podium .dictee-horen {
+  grid-column: 3;
+  justify-self: start;
+  white-space: nowrap;
+  font-size: clamp(14px, 3.2cqh, 17px);
+  min-height: clamp(36px, 8cqh, 48px);
+}
+
+.dictee-na {
+  margin: 0;
+  min-height: 1.4em;
+  font-family: var(--lees);
+  font-size: clamp(17px, 4.6cqh, 26px);
+  font-weight: 700;
+}
+
+.dictee-overzicht {
+  border-collapse: collapse;
+  font-family: var(--lees);
+  font-size: clamp(14px, 3.4cqh, 20px);
+  text-align: left;
+}
+
+.dictee-overzicht th {
+  padding: 0 clamp(14px, 2.4cqw, 32px) clamp(2px, 1cqh, 8px) 0;
+  font-family: var(--kop);
+  font-size: 0.82em;
+  color: var(--zacht);
+}
+
+.dictee-overzicht td {
+  padding: clamp(1px, 0.5cqh, 4px) clamp(14px, 2.4cqw, 32px) clamp(1px, 0.5cqh, 4px) 0;
+  border-top: 1px solid var(--rand);
+  font-weight: 700;
+  letter-spacing: 0.04em;
+}
+
+.dictee-overzicht .dictee-vink {
+  width: 30px;
+  padding-right: 0;
+}
+
+/* ----- stap 4: overtypen ----- */
+.overtyp-regels {
+  width: 100%;
+  max-width: 900px;
+  display: flex;
+  flex-direction: column;
+  gap: clamp(4px, 2.4cqh, 16px);
+  text-align: left;
+}
+
+.podium .blok-overtypen .typregel {
+  font-size: clamp(22px, 7.4cqh, 46px);
+}
+
+.podium .blok-overtypen .regel-klaar,
+.podium .blok-overtypen .volgende-regels {
+  font-size: clamp(15px, 4cqh, 24px);
+}
+
+/* ----- stap 5: het slot ----- */
+.rustpunt-vak {
+  flex: 0 1 320px;
+  min-width: 0;
+  align-self: stretch;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(4px, 2cqh, 14px);
+  padding: clamp(8px, 2.6cqh, 18px) clamp(10px, 1.4cqw, 18px);
+  border: 1px solid var(--rand-knop);
+  border-radius: 18px;
+  background: #fbf8f3;
+}
+
+.rustpunt-vak h3 {
+  margin: 0;
+  font-size: clamp(15px, 3.6cqh, 20px);
+}
+
+.rustpunt-vak p {
+  margin: 0;
+  font-family: var(--lees);
+  font-weight: 400;
+  font-size: clamp(13px, 3cqh, 17px);
+  color: var(--zacht);
+  text-wrap: balance;
+}
+
+.rustpunt-letters {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 6px;
+}
+
+.blok-rustpunt-slot .slot-rij {
+  width: 100%;
+  align-items: stretch;
+}
+
+.blok-rustpunt-slot .slot-naast {
+  flex: 0 1 320px;
+  align-items: stretch;
+}
+
+.blok-rustpunt-slot .slot-naast .rustpunt-vak {
+  flex: 1 1 auto;
+}
+
+/* Veel letters (rustpunt 3: zesentwintig): kleinere toetsjes, zodat ze in het vak passen. */
+.rustpunt-letters.is-veel {
+  gap: 4px;
+}
+
+.blok-rustpunt-slot .slot-rij .zone-figuren {
+  align-self: flex-end;
+}
+
+/* ----- leerkrachtscherm: de rustpunten ----- */
+.rustpunt-lk {
+  background: var(--vlak);
+  border: 1px solid var(--rand);
+  border-radius: 12px;
+  padding: 0.6rem 1rem;
+  margin: 0.6rem 0;
+}
+
+.rustpunt-lk h3 {
+  margin: 0 0 0.2rem;
+  font-family: var(--kop);
+}
+
+.rustpunt-lk-vakken {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+  margin: 0.6rem 0;
+}
+
+.rustpunt-lk-vak {
+  border: 1px solid var(--rand-knop);
+  border-radius: 10px;
+  padding: 0.5rem 0.8rem;
+}
+
+.rustpunt-lk-vak h4 {
+  margin: 0;
+  font-family: var(--kop);
+  font-size: 0.95em;
+  color: var(--zacht);
+}
+
+.scherm-leerkracht .rustpunt-lk-getal {
+  margin: 0.1rem 0 0.3rem;
+  font-family: var(--kop);
+  font-size: 1.25em;
+  font-weight: 800;
+}
+
+.scherm-leerkracht .rustpunt-lk-voorstel {
+  font-weight: 700;
+}
+
+.scherm-leerkracht .dictee-keuze .knoppen {
+  justify-content: flex-start;
+}
+
+.scherm-leerkracht .dictee-keuze h3 {
+  margin: 1rem 0 0.2rem;
+  font-family: var(--kop);
+}
+
+.dictee-lijst {
+  background: var(--vlak);
+  border: 1px solid var(--rand);
+  border-radius: 12px;
+  padding: 0.4rem 1rem;
+  margin: 0.5rem 0;
+}
+
+.dictee-lijst summary {
+  cursor: pointer;
+  font-weight: 700;
+}
+
+@media (max-width: 760px) {
+  .rustpunt-lk-vakken {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+.podium .blok-rustpunt-slot .grote-tekst {
+  text-wrap: balance;
+}

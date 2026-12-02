@@ -2,13 +2,14 @@
 // toetsaanslagen. Er is altijd precies een scherm actief.
 
 import { LESSEN, VERHAAL, t } from "./content";
-import type { Hoofdstuk, Les } from "./content/types";
+import type { Hoofdstuk, Les, Rustpunt } from "./content/types";
 import { bewaarVoortgang, leesVoortgang } from "./logica/opslag";
 import { verraadtVerkeerdeIndeling } from "./logica/toetsenbordcheck";
 import { teltAlsTeken } from "./logica/typen";
 import { blokkenVan, lesVan, markeerGelezen, staatVan } from "./logica/verhaal";
 import { geldigeKeuze, geleerdeLetters, maakPlan, moeilijkeLetters, oefenLessen, type OefenKeuze } from "./logica/oefenen";
 import { OEFENEN } from "./logica/instellingen";
+import { rustpuntBlokken } from "./logica/rustpunt";
 import type { Voortgang } from "./logica/voortgang";
 import { el } from "./weergave/dom";
 import { stopVoorlezen, zetVoorlezen } from "./weergave/spraak";
@@ -27,10 +28,11 @@ export interface Scherm {
 
 // "hoofdstuk": een hoofdstuk van het verhaal, in het lesscherm (de strip en de machine).
 // "oefenen": de oefenpagina (kiezen); "oefenbeurt": een beurt van de oefenpagina, in het lesscherm.
-type SchermNaam = "start" | "les" | "lescode" | "oefenbord" | "leerkracht" | "verhaal" | "hoofdstuk" | "oefenen" | "oefenbeurt";
+// "rustpunt": een rustpunt, in het lesscherm (logica/rustpunt.ts).
+type SchermNaam = "start" | "les" | "lescode" | "oefenbord" | "leerkracht" | "verhaal" | "hoofdstuk" | "oefenen" | "oefenbeurt" | "rustpunt";
 
 /** Op deze schermen typt het kind: een spatie of Enter is daar een getypt teken. */
-const TYPSCHERMEN: SchermNaam[] = ["les", "lescode", "oefenbord", "hoofdstuk", "oefenbeurt"];
+const TYPSCHERMEN: SchermNaam[] = ["les", "lescode", "oefenbord", "hoofdstuk", "oefenbeurt", "rustpunt"];
 
 export class App {
   voortgang: Voortgang = leesVoortgang();
@@ -87,9 +89,10 @@ export class App {
    * gekozen tijd om is. Het lesscherm tekent ze, met de tijdbalk bovenaan.
    * Er telt niets mee voor de lessen.
    */
-  naarOefenbeurt(gevraagd: OefenKeuze): void {
+  naarOefenbeurt(gevraagd: OefenKeuze, gericht?: string[]): void {
     const open = oefenLessen(this.voortgang, this.lessen);
-    const moeilijk = moeilijkeLetters(this.voortgang, geleerdeLetters(open), open[open.length - 1]?.nieuweToetsen ?? []);
+    // Met `gericht` (na een rustpunt): de letters van "Dit oefenen we nog even", in plaats van wat de metingen zeggen.
+    const moeilijk = gericht ?? moeilijkeLetters(this.voortgang, geleerdeLetters(open), open[open.length - 1]?.nieuweToetsen ?? []);
     const keuze = geldigeKeuze(gevraagd, open, this.lessen, moeilijk);
     const plan = maakPlan(keuze, open, this.lessen, moeilijk);
     if (!plan) return this.naarStart();
@@ -100,10 +103,41 @@ export class App {
           moeilijk,
           titel: keuzeTitel(keuze),
           terug: () => this.naarOefenen(),
-          nogEens: () => this.naarOefenbeurt({ ...keuze, minuten: OEFENEN.nogMinuten }),
+          nogEens: () => this.naarOefenbeurt({ ...keuze, minuten: OEFENEN.nogMinuten }, gericht),
         },
       }),
     );
+  }
+
+  /**
+   * Na een rustpunt: een korte beurt van de oefenpagina, gericht op de letters
+   * van "Dit oefenen we nog even" (projectdocument 65). Is de oefenpagina nog
+   * nergens open, dan gaat het kind naar de lessen (naarOefenbeurt).
+   */
+  naarOefenLetters(letters: string[]): void {
+    this.naarOefenbeurt({ bron: "moeilijk", les: null, soort: "woorden", minuten: OEFENEN.nogMinuten }, letters);
+  }
+
+  /**
+   * Een rustpunt (docs/beslissingen.md, 47): de vijf stappen, in het lesscherm,
+   * met de letters van de les waarna het komt. Er telt niets mee voor de lessen.
+   */
+  naarRustpunt(rustpunt: Rustpunt, blok = 0): void {
+    const les = this.lessen.find((l) => l.id === rustpunt.naLes);
+    if (!les) return this.naarStart();
+    const blokken = rustpuntBlokken(rustpunt, {
+      start: t("rustpunt.stap.start"),
+      letters: t("rustpunt.stap.letters"),
+      dictee: t("rustpunt.stap.dictee"),
+      overtypen: t("rustpunt.stap.overtypen"),
+      slot: t("rustpunt.stap.slot"),
+    });
+    // De opdracht van elk deel komt uit teksten.json, niet uit rustpunten.json: ze is voor elk rustpunt dezelfde.
+    for (const b of blokken) {
+      if (b.type === "lettercheck") b.tekst = t("lettercheck.opdracht");
+      if (b.type === "overtypen") b.tekst = t("overtypen.uitleg");
+    }
+    this.toon("rustpunt", (w) => lesScherm(this, les, w, { startBlok: blok, rustpunt: { nummer: rustpunt.nummer, blokken } }));
   }
 
   /** Het scherm om het woord van de leerkracht te typen (stand "woord", projectdocument 34). */

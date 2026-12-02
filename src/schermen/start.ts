@@ -5,14 +5,14 @@
 // toevoegen is daar een stukje tekst, geen code.
 
 import type { App, Scherm } from "../app";
-import { DELEN, VERHAAL, lesNaam, t, type TekstSleutel } from "../content";
-import type { Deel, Les } from "../content/types";
+import { DELEN, RUSTPUNTEN, VERHAAL, lesNaam, t, type TekstSleutel } from "../content";
+import type { Deel, Les, Rustpunt } from "../content/types";
 import { isBeschikbaar } from "../blokken";
 import { heeftExtraOefenen } from "../logica/extraoefenen";
 import { oefenLessen } from "../logica/oefenen";
 import { kleurVanVinger, toetsVoorTeken } from "../logica/indeling";
 import { staatVan } from "../logica/verhaal";
-import { toontTussenstop } from "../logica/tussenstop";
+import { isRustpuntGedaan, isRustpuntOpen, rustpuntAanDeBeurt, rustpuntVan } from "../logica/rustpunt";
 import { isExtraOpen, isLesOpen, legeLesVoortgang, lesAanDeBeurt, lesVoorLescode } from "../logica/voortgang";
 import { el, svg } from "../weergave/dom";
 import { samen, slotje, sterIcoon, vinkje } from "../weergave/figuren";
@@ -50,12 +50,31 @@ export function startScherm(app: App, wortel: HTMLElement): Scherm {
   const beurtId = lesAanDeBeurt(app.voortgang, volgorde);
   const beurt = app.lessen.find((l) => l.id === beurtId);
 
+  // Het rustpunt dat nu aan de beurt is (logica/rustpunt.ts): de les ervoor is
+  // gedaan, het rustpunt nog niet, en het kind begon nog niet aan de volgende
+  // les. Dan staat het in de kaart "Verder waar je was". Het blokkeert niets
+  // (RP1): de volgende les staat gewoon in de lijst.
+  const rustpuntNu = rustpuntAanDeBeurt(app.voortgang, RUSTPUNTEN, volgorde);
+
   // ---------- kaart "Verder waar je was" ----------
 
   function verderKaart(): HTMLElement {
     const knoppen: HTMLElement[] = [];
     let inhoud: (Node | null)[];
-    if (!beurt) {
+    if (rustpuntNu) {
+      inhoud = [
+        el("h2", { class: "verder-titel" }, t("rustpunt.naam", { nummer: rustpuntNu.nummer })),
+        el("p", { class: "verder-uitleg" }, t("rustpunt.kaartUitleg")),
+      ];
+      knoppen.push(
+        el(
+          "button",
+          { class: "knop knop-hoofd knop-start", type: "button", onclick: () => app.naarRustpunt(rustpuntNu) },
+          t("rustpunt.start"),
+          svg("svg", { class: "icoon", viewBox: "0 0 24 24", width: 20, height: 20, "aria-hidden": "true" }, svg("path", { d: "M9 6l6 6-6 6" })),
+        ),
+      );
+    } else if (!beurt) {
       inhoud = [el("h2", { class: "verder-titel" }, t("start.allesKlaar")), el("p", { class: "verder-uitleg" }, t("start.allesKlaarUitleg"))];
     } else {
       const staat = toestand(beurt);
@@ -177,13 +196,36 @@ export function startScherm(app: App, wortel: HTMLElement): Scherm {
   }
 
   /**
-   * De plek voor de tussenstop na een les (projectdocument 53: na les 6, 9 en
-   * 13). De tussenstop is nog niet gebouwd: er komt geen rij, dus het kind ziet
-   * niets. Later tekent deze functie de rij tussen de twee lessen.
+   * De rij van het rustpunt na een les (na les 6, 9 en 13), tussen de twee
+   * lessen. Open zodra de les ervoor tot het einde gedaan is. Geen toetsen en
+   * geen sterren: een rustpunt geeft geen punten. De rij zet geen slot op de
+   * volgende les (RP1).
    */
-  function tussenstopRij(les: Les): HTMLElement | null {
-    if (!toontTussenstop(les)) return null;
-    return el("li", { class: "les-rij tussenstop", "data-na-les": les.id });
+  function rustpuntRij(les: Les): HTMLElement | null {
+    const rustpunt: Rustpunt | undefined = rustpuntVan(les, RUSTPUNTEN);
+    if (!rustpunt) return null;
+    const gedaan = isRustpuntGedaan(app.voortgang, rustpunt);
+    const open = isRustpuntOpen(app.voortgang, rustpunt);
+    const nu = rustpunt === rustpuntNu;
+    const staat = gedaan ? "klaar" : open ? (nu ? "nu" : "eerder") : "slot";
+    const icoon = gedaan
+      ? el("span", { class: "rij-status", role: "img", "aria-label": t("status.klaar") }, vinkje(22))
+      : open
+        ? el("span", { class: "rij-status", role: "img", "aria-label": t("status.nu") }, el("span", { class: nu ? "stip-nu" : "stip-nu stip-open" }))
+        : el("span", { class: "rij-status", role: "img", "aria-label": t("status.slot") }, slotje(18));
+    const actie = gedaan
+      ? el("button", { class: "knop knop-rij", type: "button", onclick: () => app.naarRustpunt(rustpunt) }, t("knop.lesOpnieuw"))
+      : open
+        ? el("button", { class: `knop knop-rij ${nu ? "knop-hoofd" : ""}`, type: "button", onclick: () => app.naarRustpunt(rustpunt) }, t("rustpunt.rijStart"))
+        : el("span", { class: "rij-tekst" }, t("les.na", { les: lesNaam(les.id, true) }));
+    return el(
+      "li",
+      { class: `les-rij rustpunt-rij les-rij-${staat}`, "data-na-les": les.id },
+      icoon,
+      el("span", { class: "rij-nummer" }, t("rustpunt.naam", { nummer: rustpunt.nummer })),
+      el("span", { class: "rij-titel" }, t("rustpunt.rijTitel")),
+      el("span", { class: "rij-acties" }, actie),
+    );
   }
 
   // ---------- tabbladen per deel ----------
@@ -191,13 +233,17 @@ export function startScherm(app: App, wortel: HTMLElement): Scherm {
   const lessenVan = (deel: Deel): Les[] => deel.lessen.map((id) => app.lessen.find((l) => l.id === id)).filter((l): l is Les => l !== undefined);
   // Een deel is op slot zolang geen enkele les ervan open of klaar is.
   const deelOpSlot = (deel: Deel) => lessenVan(deel).every((l) => toestand(l) === "slot" || toestand(l) === "binnenkort") && !lessenVan(deel).some((l) => l.id === beurtId);
-  const startDeel = DELEN.find((d) => beurtId !== null && d.lessen.includes(beurtId)) ?? DELEN[DELEN.length - 1];
+  // Is er een rustpunt aan de beurt, dan opent het tabblad van de les waarna het komt: daar staat zijn rij.
+  const startDeel =
+    (rustpuntNu ? DELEN.find((d) => d.lessen.includes(rustpuntNu.naLes)) : undefined) ??
+    DELEN.find((d) => beurtId !== null && d.lessen.includes(beurtId)) ??
+    DELEN[DELEN.length - 1];
 
   const lijst = el("ul", { class: "les-rijen" });
   const tabs = el("div", { class: "tabs", role: "tablist", "aria-label": t("start.delen") });
   function kiesDeel(deel: Deel): void {
-    // Na een les met een tussenstop is er een plek voor een rij; ze toont nog niets (logica/tussenstop.ts).
-    lijst.replaceChildren(...lessenVan(deel).flatMap((les) => [lesRij(les), tussenstopRij(les)].filter((rij): rij is HTMLElement => rij !== null)));
+    // Na een les met een rustpunt komt de rij van dat rustpunt (logica/rustpunt.ts).
+    lijst.replaceChildren(...lessenVan(deel).flatMap((les) => [lesRij(les), rustpuntRij(les)].filter((rij): rij is HTMLElement => rij !== null)));
     for (const knop of tabs.children) {
       const gekozen = knop.getAttribute("data-deel") === String(deel.nummer);
       knop.setAttribute("aria-selected", String(gekozen));
@@ -218,7 +264,9 @@ export function startScherm(app: App, wortel: HTMLElement): Scherm {
 
   // ---------- Fien en Jef met een tekstballon ----------
 
-  const begroeting = !beurt
+  const begroeting = rustpuntNu
+    ? t("rustpunt.begroeting")
+    : !beurt
     ? t("begroeting.allesKlaar")
     : toestand(beurt) === "binnenkort"
       ? t("begroeting.binnenkort")

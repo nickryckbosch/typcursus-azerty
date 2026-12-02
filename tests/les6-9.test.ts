@@ -8,7 +8,7 @@
 // - de vier spellen: tot het einde, zonder dat er een toets verloren gaat;
 // - de stroken: drie lagen, geen tekst in het vlak, alles in de veilige zone;
 // - les 4 ("kei") en les 5 (de hond in plaats van de egel);
-// - de plek voor de tussenstop, die niets toont;
+// - waar de rustpunten komen (de rustpunten zelf: tests/rustpunt.test.ts);
 // - extra oefenen en de oefenpagina met de nieuwe lessen.
 
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
@@ -20,7 +20,7 @@ import { maakExtraBeurt } from "../src/logica/extraoefenen";
 import { terugNaar, toetsVoorTeken } from "../src/logica/indeling";
 import { oefenLessen, soortKnoppen } from "../src/logica/oefenen";
 import { controleerRegel } from "../src/logica/regelcheck";
-import { TUSSENSTOP_GEBOUWD, toontTussenstop, tussenstops } from "../src/logica/tussenstop";
+import { rustpuntLessen } from "../src/logica/rustpunt";
 import type { TypOefening } from "../src/logica/typen";
 import { lesVoortgang, nieuweVoortgang } from "../src/logica/voortgang";
 import { startScherm } from "../src/schermen/start";
@@ -717,29 +717,30 @@ describe("de spellen van les 6 tot 9: tot het einde, zonder een toets te verliez
   });
 });
 
-// ---------------------------------------------------------------- de tussenstop
+// ---------------------------------------------------------------- de rustpunten en de tabbladen
 
-describe("de plek voor de tussenstop", () => {
-  it("na les 6, na les 9 en na les 13", () => {
-    expect(tussenstops(LESSEN)).toEqual([6, 9, 13]);
+describe("de rustpunten en de tabbladen", () => {
+  it("een rustpunt na les 6, na les 9 en na les 13", () => {
+    expect(rustpuntLessen(LESSEN)).toEqual([6, 9, 13]);
   });
 
-  it("de tussenstop is nog niet gebouwd: de app toont er niets voor", () => {
-    expect(TUSSENSTOP_GEBOUWD).toBe(false);
-    for (const l of LESSEN) expect(toontTussenstop(l)).toBe(false);
+  it("in de lijst staan de lessen, met na les 6, 9 en 13 de rij van een rustpunt", () => {
     const v = { ...nieuweVoortgang(), allesOpen: true };
     for (const l of LESSEN) lesVoortgang(v, l.id).eindeBereikt = true;
     const wortel = document.createElement("div");
-    const app = { voortgang: v, lessen: LESSEN, bewaar() {}, zetVoorlezen() {}, naarStart() {}, naarLes() {}, naarLescode() {}, naarExtra() {}, naarOefenen() {}, naarOefenbord() {}, naarLeerkracht() {}, naarVerhaal() {} };
+    const app = { voortgang: v, lessen: LESSEN, bewaar() {}, zetVoorlezen() {}, naarStart() {}, naarLes() {}, naarLescode() {}, naarExtra() {}, naarOefenen() {}, naarOefenbord() {}, naarLeerkracht() {}, naarVerhaal() {}, naarRustpunt() {} };
     startScherm(app as never, wortel);
-    // in elk tabblad toont de lijst alleen lessen: samen veertien rijen, van Start tot les 13
-    let rijen = 0;
+    let lessen = 0;
+    let rustpunten = 0;
     for (const tab of wortel.querySelectorAll<HTMLButtonElement>(".tabs .tab")) {
       tab.click();
-      expect(wortel.querySelector(".tussenstop")).toBeNull();
-      rijen += wortel.querySelectorAll(".les-rijen > li").length;
+      rustpunten += wortel.querySelectorAll(".les-rijen > li.rustpunt-rij").length;
+      lessen += wortel.querySelectorAll(".les-rijen > li:not(.rustpunt-rij)").length;
+      // meer dan zeven rijen passen niet op een Chromebook
+      expect(wortel.querySelectorAll(".les-rijen > li").length).toBeLessThanOrEqual(7);
     }
-    expect(rijen).toBe(LESSEN.length);
+    expect(lessen).toBe(LESSEN.length);
+    expect(rustpunten).toBe(3);
     expect(wortel.textContent).not.toMatch(/tussenstop/i);
   });
 
