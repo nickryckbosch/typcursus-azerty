@@ -85,7 +85,10 @@ export function lescodeScherm(app: App, les: Les, wortel: HTMLElement): Scherm {
       }
       if (e.key === "Enter") {
         if (getypt === "") return;
-        const woord = getypt.trim().toLowerCase();
+        // Vanaf de les na Shift kan het woord een hoofdletter hebben ("Fien", les 15):
+        // dan telt de hoofdletter mee. Een woord in kleine letters blijft zoals het was.
+        const metHoofdletter = les.lescode !== undefined && les.lescode !== les.lescode.toLowerCase();
+        const woord = metHoofdletter ? getypt.trim() : getypt.trim().toLowerCase();
         if (woord === les.lescode) {
           open = true;
           openMetLescode(app.voortgang, les.id);
@@ -100,7 +103,9 @@ export function lescodeScherm(app: App, les: Les, wortel: HTMLElement): Scherm {
         }
         // Het woord van een latere les opent niets: de volgorde blijft.
         const later = app.lessen.some((l) => l.id > les.id && l.lescode === woord);
-        zeg(t(later ? "lescode.later" : "lescode.fout"));
+        // Het juiste woord, maar zonder de hoofdletter: "Met een hoofdletter."
+        const zonderHoofdletter = metHoofdletter && woord.toLowerCase() === les.lescode!.toLowerCase();
+        zeg(t(zonderHoofdletter ? "lescode.hoofdletter" : later ? "lescode.later" : "lescode.fout"));
         nieuwWoord = true;
         return;
       }

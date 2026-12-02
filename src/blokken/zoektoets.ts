@@ -40,7 +40,9 @@ export const zoekToets: BlokFunctie<ZoekToetsBlok> = (blok, ctx) => {
   const letter = el("span", {});
   // De spatie is geen letter: in de kaart staat dan een getekende spatiebalk (zelfde kaartmaat).
   const spatiebalk = el("span", { class: "spatiebalk-tekening", role: "img", "aria-label": t("teken.spatie"), hidden: true });
-  const kaart = el("div", { class: "grote-toets" }, letter, spatiebalk);
+  // De komma en de punt zijn klein: hun naam staat eronder in de kaart (les 15).
+  const tekenNaam = el("small", { class: "grote-toets-naam" });
+  const kaart = el("div", { class: "grote-toets" }, letter, spatiebalk, tekenNaam);
   const lamp = lampMetWachtzin(t("lamp.wacht"), () => scherm.element, metLamp ? scherm.enter : undefined);
   scherm.veld.append(metLamp ? lamp.element : kaart);
   // In de opdracht staat naast het woord "lamp" een klein beeldje van dezelfde lamp.
@@ -58,6 +60,7 @@ export const zoekToets: BlokFunctie<ZoekToetsBlok> = (blok, ctx) => {
     }
     const isSpatie = teken === " ";
     letter.textContent = isSpatie ? "" : tekenTonen(teken);
+    tekenNaam.textContent = teken === "," ? t("teken.komma") : teken === "." ? t("teken.punt") : "";
     letter.hidden = isSpatie;
     spatiebalk.hidden = !isSpatie;
     if (metLamp) lamp.zetAan(lampAan);
@@ -109,6 +112,9 @@ export const zoekToets: BlokFunctie<ZoekToetsBlok> = (blok, ctx) => {
         lamp.teVroeg();
         return;
       }
+      // Streng (S6): in "Zoek de hoofdletter" telt alleen de Shift van de andere hand.
+      const verwacht = volgendTeken(oef);
+      if (blok.strengeShift && verwacht !== null && e.key === verwacht && ctx.andereShift?.(verwacht)) return;
       const { juist, klaar } = typ(oef, e.key, performance.now());
       if (!juist) {
         // Niets schudt: alleen de juiste toets en vinger lichten sterker op.
@@ -128,6 +134,7 @@ export const zoekToets: BlokFunctie<ZoekToetsBlok> = (blok, ctx) => {
         ctx.later(zetLampAan, 700 + Math.random() * 800);
       } else {
         toonHuidig();
+        if (verwacht !== null && !blok.strengeShift) ctx.naJuist?.(verwacht);
         // Een nieuwe kaart: de letter verschijnt kort opnieuw. Zo zie je ook bij twee
         // keer dezelfde letter dat de vorige toets telde. Alleen visueel, er beweegt niets.
         letter.classList.remove("verschijnt");

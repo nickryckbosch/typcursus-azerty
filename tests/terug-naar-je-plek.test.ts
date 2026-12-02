@@ -83,7 +83,11 @@ describe("de hulpzin", () => {
 
   it("past in elke les op een regel: hoogstens twee korte zinnen", () => {
     for (const les of LESSEN) {
-      for (const letter of les.geleerdeToetsen) expect(hulpzin(letter).length, `les ${les.id}: ${letter}`).toBeLessThanOrEqual(70);
+      // een teken met Shift (een hoofdletter, de punt) heeft twee stappen naast elkaar: samen iets langer, nog altijd op een regel
+      for (const letter of les.geleerdeToetsen) expect(hulpzin(letter).length, `les ${les.id}: ${letter}`).toBeLessThanOrEqual(letter === "." ? 80 : 70);
+      for (const letter of les.geleerdeToetsen.filter((x) => x.length === 1 && x !== " ")) {
+        if (les.geleerdeToetsen.includes("Shift")) expect(hulpzin(letter.toUpperCase()).length, `les ${les.id}: ${letter.toUpperCase()}`).toBeLessThanOrEqual(80);
+      }
     }
   });
 
@@ -132,7 +136,8 @@ describe("de vaste eerste kaarten", () => {
         if (blok.type !== "zoek-toets" || !blok.begin) continue;
         expect(blok.begin.length, `les ${les.id}`).toBeLessThan(blok.aantal);
         blok.begin.forEach((letter, i) => {
-          expect(blok.toetsen, `les ${les.id}: ${letter}`).toContain(letter);
+          // les 14 wisselt de hoofdletter af met haar kleine letter (J j J j): die hoort bij dezelfde toets
+          expect(blok.toetsen.includes(letter) || blok.toetsen.includes(letter.toUpperCase()), `les ${les.id}: ${letter}`).toBe(true);
           if (i > 0) expect(letter).not.toBe(blok.begin![i - 1]);
         });
       }

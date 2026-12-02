@@ -90,6 +90,7 @@ export function typSpel(blok: SpelBlok, ctx: BlokContext, regels: string[], opti
         return;
       }
       if (!teltAlsTeken(e)) return;
+      const verwacht = volgendTeken(oef);
       const { juist, klaar: rijKlaar } = typ(oef, e.key, performance.now());
       if (!juist) {
         clearTimeout(hulpTimer);
@@ -100,6 +101,7 @@ export function typSpel(blok: SpelBlok, ctx: BlokContext, regels: string[], opti
       if (!rijKlaar) {
         teken();
         toonOfWacht();
+        if (verwacht !== null) ctx.naJuist?.(verwacht);
         return;
       }
 
@@ -111,6 +113,7 @@ export function typSpel(blok: SpelBlok, ctx: BlokContext, regels: string[], opti
       if (rij < regels.length) {
         // Meteen een nieuwe rij: de volgende toets telt al voor de volgende stap.
         nieuweRij();
+        if (verwacht !== null) ctx.naJuist?.(verwacht);
       } else {
         // Het einde: de strook toont het resultaat, de slotzin staat boven Fien en Jef.
         klaar = true;

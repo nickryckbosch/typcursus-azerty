@@ -107,6 +107,12 @@ export interface Voortgang extends MetingenOpslag, TijdenOpslag, BeurtenOpslag, 
   allesOpen: boolean;
   /** De laatste keuze op de oefenpagina (de pagina onthoudt ze). null: nog niets gekozen. */
   oefenkeuze: OefenKeuze | null;
+  /**
+   * Shift, voor de leerkracht (S10, projectdocument 67): hoeveel tekens met
+   * Shift het kind juist typte terwijl de app zag welke Shift, en hoeveel
+   * daarvan met de Shift van dezelfde hand. Het kind ziet dit nooit.
+   */
+  shift: { metShift: number; zelfdeHand: number };
 }
 
 export function nieuweVoortgang(): Voortgang {
@@ -123,6 +129,7 @@ export function nieuweVoortgang(): Voortgang {
     beurten: [],
     oefenkeuze: null,
     rustpunten: {},
+    shift: { metShift: 0, zelfdeHand: 0 },
   };
 }
 

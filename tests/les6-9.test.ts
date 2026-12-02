@@ -33,7 +33,7 @@ import { MARKT_PLEKKEN, marktStrook, plaatsOpKraam } from "../src/spellen/markt-
 import { DECOR, VEILIG, ZIJKANT, stukkenVoor, type Plek } from "../src/spellen/strook-basis";
 import type { SpelStrook } from "../src/spellen/typspel";
 import { WOORDSPEL } from "../src/spellen/woordspel";
-import { BUITEN_DE_BANK, LICHAAM, NIET_OVER_PERSOON, NOOIT_ALS_DEEL, NOOIT_ALS_WOORD, TWIJFEL, WACHT_OP_HOOFDLETTER, WOORDENBANK, bankTot } from "./woordenbank";
+import { BUITEN_DE_BANK, LICHAAM, NAMEN, NIET_OVER_PERSOON, NOOIT_ALS_DEEL, NOOIT_ALS_WOORD, TWIJFEL, WACHT_OP_HOOFDLETTER, WOORDENBANK, bankTot } from "./woordenbank";
 
 const NIEUW = [6, 7, 8, 9];
 const les = (id: number) => LESSEN.find((l) => l.id === id)!;
@@ -44,7 +44,7 @@ const zinnen = (tekst: string) => tekst.split(/(?<=[.!?])\s+/).filter((z) => z.t
 function getypt(l: Les) {
   const regels: string[] = [];
   for (const blok of l.online) {
-    if ("regels" in blok) regels.push(...blok.regels);
+    if ("regels" in blok) regels.push(...(blok.regels ?? []));
     if ("regelsKort" in blok && blok.regelsKort) regels.push(...blok.regelsKort);
   }
   return { regels, spelWoorden: spelVan(l)?.woorden ?? [], woorden: l.woorden, zinnen: l.zinnen, groepjes: l.groepjes };
@@ -84,7 +84,8 @@ describe("les 6 tot 9: de lesdata", () => {
   it("een woord om een les te openen is een woord uit de woordenbank, geen twijfelgeval en geen woord over het lichaam", () => {
     for (const l of LESSEN.filter((x) => x.id >= 4)) {
       const code = l.lescode!;
-      expect(bankTot(l.id - 1).has(code), `les ${l.id}: "${code}" staat niet in de woordenbank tot les ${l.id - 1}`).toBe(true);
+      // vanaf les 15 kan het woord een naam zijn, met een hoofdletter ("Fien")
+      expect(bankTot(l.id - 1).has(code) || (l.id >= 15 && NAMEN.includes(code)), `les ${l.id}: "${code}" staat niet in de woordenbank tot les ${l.id - 1}`).toBe(true);
       expect(TWIJFEL, `les ${l.id}`).not.toContain(code);
       expect(NOOIT_ALS_WOORD, `les ${l.id}`).not.toContain(code);
       expect(LICHAAM, `les ${l.id}`).not.toContain(code);
@@ -322,7 +323,7 @@ describe("les 6 tot 9: de woorden en de zinnen", () => {
       for (const deel of NOOIT_ALS_DEEL) expect(woord, woord).not.toContain(deel);
     }
     for (const woord of [...LICHAAM, ...NIET_OVER_PERSOON]) if (woord !== "dikke") expect(alles, woord).toContain(woord);
-    expect(alles.length).toBe(788);
+    expect(alles.length).toBe(806);
   });
 
   it("de regels van de oefenregels gelden voor alles wat het kind typt", () => {
@@ -745,7 +746,7 @@ describe("de rustpunten en de tabbladen", () => {
   });
 
   it("les 6 tot 9 staan in een tweede tabblad en les 10 tot 13 in een derde: meer dan zeven rijen passen niet op een Chromebook", () => {
-    expect(DELEN.map((d) => d.lessen)).toEqual([[0, 1, 2, 3, 4, 5], [6, 7, 8, 9], [10, 11, 12, 13]]);
+    expect(DELEN.map((d) => d.lessen)).toEqual([[0, 1, 2, 3, 4, 5], [6, 7, 8, 9], [10, 11, 12, 13], [14, 15]]);
     for (const deel of DELEN) expect(deel.lessen.length).toBeLessThanOrEqual(7);
   });
 });

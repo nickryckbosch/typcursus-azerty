@@ -10,7 +10,7 @@ import type { Deel, Les, Rustpunt } from "../content/types";
 import { isBeschikbaar } from "../blokken";
 import { heeftExtraOefenen } from "../logica/extraoefenen";
 import { oefenLessen } from "../logica/oefenen";
-import { kleurVanVinger, toetsVoorTeken } from "../logica/indeling";
+import { SHIFT, kleurVanVinger, toetsVoorTeken } from "../logica/indeling";
 import { staatVan } from "../logica/verhaal";
 import { isRustpuntGedaan, isRustpuntOpen, rustpuntAanDeBeurt, rustpuntVan } from "../logica/rustpunt";
 import { isExtraOpen, isLesOpen, legeLesVoortgang, lesAanDeBeurt, lesVoorLescode } from "../logica/voortgang";
@@ -23,6 +23,9 @@ type Toestand = "klaar" | "nu" | "slot" | "binnenkort";
 
 /** "Nieuwe letters voor je middelvingers": afgeleid uit de vingers van de nieuwe toetsen. */
 function nieuwVoor(les: Les): string {
+  // Shift en de leestekens zijn geen letters: ze krijgen hun eigen zin (les 14 en 15).
+  if (les.nieuweToetsen.includes(SHIFT)) return t("start.nieuw.shift");
+  if (les.nieuweToetsen.includes(",") || les.nieuweToetsen.includes(".")) return t("start.nieuw.leestekens");
   const kleuren = new Set(les.nieuweToetsen.map((x) => toetsVoorTeken(x)?.toets.vinger).map((v) => (v ? kleurVanVinger(v) : "")));
   const sleutel = kleuren.size === 1 ? `start.nieuw.${[...kleuren][0]}` : "start.nieuw.gemengd";
   return t(sleutel as TekstSleutel);

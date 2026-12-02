@@ -31,6 +31,19 @@ export interface BlokContext {
    */
   toonFout(teken: string | null, getypt?: string): void;
   /**
+   * Streng (S6, in "Zoek de hoofdletter"): typte het kind dit teken met de
+   * Shift van dezelfde hand? Dan telt de toets niet: de zin "Dat is de Shift
+   * van dezelfde hand ..." staat er, en het blok wacht op de andere Shift.
+   * Geeft false als de Shift juist was, of als de app het niet kan zien.
+   */
+  andereShift?(teken: string): boolean;
+  /**
+   * Na een juist getypt teken, en na toonHulp voor het volgende teken. Mild
+   * (S6, bij het typen): was het een teken met de Shift van dezelfde hand, dan
+   * telt het, en zegt de hulpzin welke pink de volgende keer. Telt mee voor de leerkracht.
+   */
+  naJuist?(teken: string): void;
+  /**
    * Is de hulp altijd zichtbaar (K17, standaard), of pas na een fout of na
    * HULP_NA_MS wachten (instelling op het leerkrachtscherm)?
    */

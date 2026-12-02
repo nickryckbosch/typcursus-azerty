@@ -178,6 +178,27 @@ Zie `docs/beslissingen.md`, punt 37 en 38. De letters: **les 10: t en y, les 11:
 - [ ] **Extra en de oefenpagina:** staat "Extra" bij les 10 tot 13 zodra de les tot het einde gedaan is? Heeft de oefenpagina bij "Een les" een knop voor elke les, en past die rij op het scherm?
 - [ ] **Duur:** hoe lang duurt elke les? Halen de kinderen 90%?
 
+## Shift, les 14 en 15 (nieuw, 2 december 2026)
+
+Zie docs/beslissingen.md, punt 48. Les 14 leert Shift en hoofdletters, les 15 de komma en de punt.
+
+- [ ] **Eerst, op een Chromebook:** open het leerkrachtscherm (Ctrl + Shift + L), "Shift en hoofdletters". Druk een keer op de linker-Shift en een keer op de rechter-Shift. Staat er "Ja. De app ziet welke Shift het is."? (Staat er "Nee", dan telt elke Shift, ook in "Zoek de hoofdletter".)
+- [ ] **Les 14, het schermtoetsenbord:** staan de twee Shift-toetsen er met hun naam en de kleur van de pink? Blijven de letters klein?
+- [ ] **Les 14, Zoek de hoofdletter:** lichten bij de J twee toetsen op (de linker-Shift en de j), en twee vingers? Staat de hulpzin in twee stappen ("1 Hou Shift vast met je linkerpink. 2 Tik de j met je rechterwijsvinger.") op een regel? Kleurt de Shift-toets vol en krijgt stap 1 een vinkje zolang je de juiste Shift vasthoudt?
+- [ ] **Les 14, de verkeerde Shift:** typ de J met de rechter-Shift. Blijft de kaart staan, met "Dat is de Shift van dezelfde hand. Neem de andere Shift, met je linkerpink."? Typ de j zonder Shift: staat er "Dat is de kleine j. Hou eerst Shift vast met je linkerpink."?
+- [ ] **Les 14, oefenregels:** telt een hoofdletter met de verkeerde Shift toch, met "Juist. Probeer Shift de volgende keer met je rechterpink."? Telt dat niet als fout voor de 90%?
+- [ ] **Les 14, namen op de borden:** komt elke naam op een bord zodra ze af is? Is het laatste bord de grote pijl met "Tokkelstad"? Staat er op het einde "Nu weet iedereen de weg. Naar Tokkelstad!"?
+- [ ] **Les 15, het woord:** opent "Fien" de les, en zegt de app bij "fien": "Met een hoofdletter."?
+- [ ] **Les 15, het schermtoetsenbord:** tonen de komma- en de punttoets twee tekens, met het vraagteken en de puntkomma vaag?
+- [ ] **Les 15, Zoek de komma en de punt:** staat onder het teken zijn naam (komma, punt)? Typ de punt zonder Shift: staat er "Dat is de puntkomma. Hou Shift vast voor de punt."?
+- [ ] **Les 15, het kaartje:** komt elke zin op het kaartje zodra ze af is? Past de regel "Wij hebben iets gevonden" naast de tekstballon?
+- [ ] **Lange zinnen:** past "Een appel, een peer en een banaan." (eindoefening van les 15) op een regel, ook op 1366 x 768?
+- [ ] **De voornamen:** staan in les 14 de rijen "Loes Witse Flor Amir" en "Emma Noor Finn Lars"? Komen de andere voornamen alleen in een rij namen, nooit in een zin?
+- [ ] **Het verhaal (proef aan):** gaat hoofdstuk 6 ("Het kaartje") open na les 15, en niet na les 14?
+- [ ] **Extra en de oefenpagina:** staat "Extra" bij les 14 en 15? Staat er na een zin met een punt geen los woord meer op dezelfde regel?
+- [ ] **Met een kind:** vindt de pink Shift? Schuift de hand daarna terug naar de bultjes? Is Shift niet te zwaar als eerste les na de herhalingsweek?
+- [ ] **Duur:** hoe lang duren les 14 en 15 (gepland: ongeveer 17 minuten online)?
+
 ## De rustpunten (nieuw, 2 december 2026)
 
 Zie docs/beslissingen.md, punt 47. Rustpunt 1 komt na les 6, rustpunt 2 na les 9, rustpunt 3 na les 13.

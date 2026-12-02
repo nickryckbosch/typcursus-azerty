@@ -15,7 +15,7 @@
 // randtoetsen van het schermtoetsenbord, zolang de intro in beeld is.
 
 import type { IntroBlok, Les } from "../content/types";
-import { toetsVoorTeken } from "../logica/indeling";
+import { SHIFT, shiftVoor, toetsVoorTeken } from "../logica/indeling";
 import { el } from "../weergave/dom";
 import { toetsChip } from "../weergave/chip";
 import { samen } from "../weergave/figuren";
@@ -49,8 +49,12 @@ export function maakTitelprent(les: Les): HTMLElement {
 
 export const intro: BlokFunctie<IntroBlok> = (blok, ctx) => {
   const toetsen = ctx.les.nieuweToetsen.map((teken) => toetsVoorTeken(teken)?.toets).filter((x) => x !== undefined);
-  ctx.toetsenbord.markeer(toetsen.map((x) => x.code));
-  ctx.handen.toon(toetsen.map((x) => x.vinger));
+  // Les 14: de nieuwe toetsen zijn de twee Shift-toetsen, voor de twee pinken.
+  const metShift = ctx.les.nieuweToetsen.includes(SHIFT);
+  // Een nieuw teken met Shift (de punt): ook de Shift van de andere hand licht op.
+  const shiften = ctx.les.nieuweToetsen.map((teken) => shiftVoor(teken)).filter((x) => x !== undefined);
+  ctx.toetsenbord.markeer([...toetsen.map((x) => x.code), ...shiften.map((x) => x.code), ...(metShift ? ["ShiftLeft", "ShiftRight"] : [])]);
+  ctx.handen.toon([...toetsen.map((x) => x.vinger), ...shiften.map((x) => x.vinger), ...(metShift ? (["linkerpink", "rechterpink"] as const) : [])]);
 
   // Het eerste scherm van een les: op de knop staat "Tokkelen maar!", het
   // antwoord op "Klaar?" uit de startzin (projectdocument 25, N5). Overal

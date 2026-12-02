@@ -9,6 +9,8 @@ import { overgooien } from "./overgooien";
 import { slee } from "./slee";
 import { appels, boerderij, dijk, hond, laken, lichtjes, markt, molen, vijver, wegwijzer } from "./woordspel";
 
+import { borden, kaartje } from "./tekststrook";
+
 export const SPELLEN: Record<string, BlokFunctie<SpelBlok>> = {
   beek,
   // Les 2 en 4 werken anders dan de andere spellen (docs/beslissingen.md, 41): de
@@ -29,4 +31,7 @@ export const SPELLEN: Record<string, BlokFunctie<SpelBlok>> = {
   vijver,
   boerderij,
   wegwijzer,
+  // Les 14 en 15: vaste regels in volgorde; de app zet elke regel als tekst op de strook (tekststrook.ts).
+  borden,
+  kaartje,
 };

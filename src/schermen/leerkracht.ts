@@ -11,6 +11,8 @@ import { bolletjesDezeWeek, weekTelling } from "../logica/beurten";
 import { nieuweVoortgang, verderZonder90, type LessenOpenen } from "../logica/voortgang";
 import { minSec, tijdenVan } from "../logica/tijden";
 import type { DicteeDoor } from "../logica/rustpunt";
+import { toetsVoorTeken } from "../logica/indeling";
+import { opShift, shiftGezien } from "../logica/shift";
 import { dicteeZin } from "../blokken/dictee";
 import { lettersInZin } from "../blokken/rustpunt-slot";
 import { titelVan } from "../blokken";
@@ -276,6 +278,46 @@ export function leerkrachtScherm(app: App, wortel: HTMLElement): Scherm {
     ...dicteeLijsten,
   );
 
+  // Shift (projectdocument 67, S10; docs/beslissingen.md, 48): drie tellingen
+  // voor de leerkracht, en een testregel: ziet dit toestel welke Shift het is?
+  const overzicht = overzichtPerToets(v);
+  let shiftVergeten = 0;
+  for (const [teken, m] of Object.entries(overzicht)) {
+    const toets = toetsVoorTeken(teken);
+    if (toets?.shift) shiftVergeten += m.verkeerd[toets.toets.basis] ?? 0;
+  }
+  const puntkomma = overzicht["."]?.verkeerd[";"] ?? 0;
+  const shiftLinks = el("li", {});
+  const shiftRechts = el("li", {});
+  const shiftBesluit = el("p", { class: "shift-besluit" });
+  function werkShiftTestBij(): void {
+    const gezien = shiftGezien();
+    const stand = (ja: boolean) => t(ja ? "leerkracht.shiftTestGezien" : "leerkracht.shiftTestNogNiet");
+    shiftLinks.textContent = t("leerkracht.shiftTestLinks", { stand: stand(gezien.links) });
+    shiftRechts.textContent = t("leerkracht.shiftTestRechts", { stand: stand(gezien.rechts) });
+    shiftBesluit.textContent = t(gezien.links && gezien.rechts ? "leerkracht.shiftTestJa" : gezien.zonderKant ? "leerkracht.shiftTestNee" : "leerkracht.shiftTestWacht");
+  }
+  werkShiftTestBij();
+  const stopShift = opShift(werkShiftTestBij);
+  const shiftSectie = el(
+    "section",
+    { class: "shift-lk" },
+    el("h2", {}, t("leerkracht.shiftTitel")),
+    el("p", {}, t("leerkracht.shiftUitleg")),
+    el(
+      "ul",
+      { class: "shift-tellingen" },
+      el("li", {}, t("leerkracht.shiftMet", { aantal: v.shift.metShift })),
+      el("li", {}, t("leerkracht.shiftZelfde", { aantal: v.shift.zelfdeHand })),
+      el("li", {}, t("leerkracht.shiftVergeten", { aantal: shiftVergeten })),
+      el("li", {}, t("leerkracht.shiftPuntkomma", { aantal: puntkomma })),
+    ),
+    el("h3", {}, t("leerkracht.shiftTestTitel")),
+    el("p", { class: "klein" }, t("leerkracht.shiftTestUitleg")),
+    el("ul", { class: "shift-test" }, shiftLinks, shiftRechts),
+    shiftBesluit,
+  );
+
   // Hoe de lessen opengaan (projectdocument 34): met het woord van de leerkracht of bij 90%.
   const openenKeuze = (stand: LessenOpenen, tekst: TekstSleutel) =>
     el(
@@ -386,6 +428,7 @@ export function leerkrachtScherm(app: App, wortel: HTMLElement): Scherm {
         openenSectie,
         el("section", { class: "rustpunten-lk" }, el("h2", {}, t("leerkracht.rustpuntTitel")), el("p", {}, t("leerkracht.rustpuntUitleg")), ...rustpuntBlokken),
         dicteeSectie,
+        shiftSectie,
         el(
           "section",
           {},
@@ -457,5 +500,5 @@ export function leerkrachtScherm(app: App, wortel: HTMLElement): Scherm {
       ),
     ),
   );
-  return {};
+  return { opruimen: stopShift };
 }

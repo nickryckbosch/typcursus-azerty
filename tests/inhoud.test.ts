@@ -2,13 +2,14 @@ import { describe, expect, it } from "vitest";
 import { DELEN, LESSEN } from "../src/content";
 import type { Blok } from "../src/content/types";
 import tekstenNl from "../src/content/nl-BE/teksten.json";
+import { SHIFT, isGeleerd } from "../src/logica/indeling";
 import { controleerRegel } from "../src/logica/regelcheck";
 
 // Dezelfde controle als in docs/11-lessen-data.md: elk item bevat alleen
 // geleerde toetsen plus de spatie.
 describe("lesinhoud", () => {
-  it("bevat les 0 tot 13 in volgorde", () => {
-    expect(LESSEN.map((l) => l.id)).toEqual([0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13]);
+  it("bevat les 0 tot 15 in volgorde", () => {
+    expect(LESSEN.map((l) => l.id)).toEqual([0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15]);
   });
 
   it("gebruikt alleen geleerde toetsen", () => {
@@ -17,7 +18,7 @@ describe("lesinhoud", () => {
       const geleerd = new Set(les.geleerdeToetsen);
       const items = [...les.groepjes, ...les.woorden, ...les.zinnen];
       for (const blok of les.online) {
-        if ("regels" in blok) items.push(...blok.regels);
+        if ("regels" in blok) items.push(...(blok.regels ?? []));
         if ("regelsKort" in blok && blok.regelsKort) items.push(...blok.regelsKort);
         if ("toetsen" in blok) items.push(...blok.toetsen);
         if ("tekens" in blok) items.push(...blok.tekens);
@@ -25,17 +26,18 @@ describe("lesinhoud", () => {
       }
       for (const item of items) {
         aantal++;
-        for (const teken of item) expect(geleerd.has(teken), `les ${les.id}: "${item}"`).toBe(true);
+        // een hoofdletter of de punt mag zodra "Shift" geleerd is (les 14)
+        for (const teken of item === SHIFT ? [] : item) expect(isGeleerd(teken, geleerd), `les ${les.id}: "${item}"`).toBe(true);
       }
     }
-    expect(aantal).toBe(1395);
+    expect(aantal).toBe(1543);
   });
 
   it("voldoet aan de regelcontrole: hoogstens 4 keer dezelfde vinger en 7 letters dezelfde hand na elkaar", () => {
     for (const les of LESSEN) {
       const regels = [...les.groepjes, ...les.woorden, ...les.zinnen];
       for (const blok of les.online) {
-        if ("regels" in blok) regels.push(...blok.regels);
+        if ("regels" in blok) regels.push(...(blok.regels ?? []));
         if ("regelsKort" in blok && blok.regelsKort) regels.push(...blok.regelsKort);
         if ("woorden" in blok && blok.woorden) regels.push(...blok.woorden);
       }

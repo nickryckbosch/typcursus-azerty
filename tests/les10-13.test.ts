@@ -42,7 +42,7 @@ const zonderHand = (vinger: string) => vinger.replace(/^(linker|rechter)/, "");
 function getypt(l: Les) {
   const regels: string[] = [];
   for (const blok of l.online) {
-    if ("regels" in blok) regels.push(...blok.regels);
+    if ("regels" in blok) regels.push(...(blok.regels ?? []));
     if ("regelsKort" in blok && blok.regelsKort) regels.push(...blok.regelsKort);
   }
   return { regels, spelWoorden: spelVan(l)?.woorden ?? [], woorden: l.woorden, zinnen: l.zinnen, groepjes: l.groepjes };
@@ -194,8 +194,8 @@ describe("les 10 tot 13: de woorden en de zinnen", () => {
       for (const woord of g.woorden) expect(les(id).nieuweToetsen.some((x) => woord.includes(x)), `les ${id}: "${woord}"`).toBe(true);
       expect(g.woorden.length, `les ${id}`).toBeGreaterThanOrEqual(50);
     }
-    // alle 788 woorden van de bank zijn nu typbaar (versie 3, projectdocument 59)
-    expect(bankTot(13).size).toBe(788);
+    // alle 806 woorden van de bank zijn nu typbaar (versie 3, projectdocument 59)
+    expect(bankTot(13).size).toBe(806);
   });
 
   it("elke les oefent haar eigen woorden, en elke nieuwe letter komt overal voor", () => {
@@ -551,7 +551,7 @@ describe("les 10 tot 13: het derde tabblad, extra oefenen en de oefenpagina", ()
   }
 
   it("les 10 tot 13 staan in een derde tabblad", () => {
-    expect(DELEN.at(-1)).toEqual({ nummer: 3, titel: "Alle letters", lessen: NIEUW });
+    expect(DELEN[2]).toEqual({ nummer: 3, titel: "Alle letters", lessen: NIEUW });
     expect(DELEN.flatMap((d) => d.lessen)).toEqual(LESSEN.map((l) => l.id));
   });
 

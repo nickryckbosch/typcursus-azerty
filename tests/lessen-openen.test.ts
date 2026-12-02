@@ -6,6 +6,7 @@
 // zodra het kind 90% haalt in de vorige les, zonder lescode. Start en les 1
 // gaan in beide standen vanzelf open.
 
+import { isGeleerd } from "../src/logica/indeling";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { LESSEN, t } from "../src/content";
 import type { ZoekToetsBlok } from "../src/content/types";
@@ -225,19 +226,20 @@ describe("de kaart \"Verder waar je was\" (de les aan de beurt)", () => {
 
 describe("de lescodes in de lesdata", () => {
   // Les 4: "kei" in plaats van "dik" (projectdocument 53); les 6 tot 9: docs/beslissingen.md, 36 en 37.
-  it("Start en les 1 hebben geen lescode; les 2 tot 13 wel, allemaal verschillend", () => {
+  it("Start en les 1 hebben geen lescode; les 2 tot 15 wel, allemaal verschillend", () => {
     expect(les(0).lescode).toBeUndefined();
     expect(les(1).lescode).toBeUndefined();
     const codes = LESSEN.filter((l) => l.id >= 2).map((l) => l.lescode);
-    expect(codes).toEqual(["fjjf", "kjdf", "kei", "slee", "egel", "melk", "blij", "lamp", "huis", "typen", "zon", "schaap"]);
+    expect(codes).toEqual(["fjjf", "kjdf", "kei", "slee", "egel", "melk", "blij", "lamp", "huis", "typen", "zon", "schaap", "wolk", "Fien"]);
     expect(new Set(codes).size).toBe(codes.length);
   });
 
-  it("elke lescode bevat alleen letters van de lessen ervoor, in kleine letters", () => {
+  it("elke lescode bevat alleen letters van de lessen ervoor; een hoofdletter kan pas na de les over Shift", () => {
     for (const l of LESSEN.filter((x) => x.id >= 2)) {
-      const gekend = les(l.id - 1).geleerdeToetsen.filter((x) => x !== " ");
-      for (const letter of l.lescode!) expect(gekend, `les ${l.id}: "${l.lescode}", letter ${letter}`).toContain(letter);
-      expect(l.lescode).toBe(l.lescode!.toLowerCase());
+      const gekend = new Set(les(l.id - 1).geleerdeToetsen.filter((x) => x !== " "));
+      for (const letter of l.lescode!) expect(isGeleerd(letter, gekend), `les ${l.id}: "${l.lescode}", letter ${letter}`).toBe(true);
+      // tot en met les 14 in kleine letters; "Fien" (les 15) is het eerste woord met een hoofdletter
+      if (l.id <= 14) expect(l.lescode).toBe(l.lescode!.toLowerCase());
       expect(l.lescode!.length).toBeGreaterThanOrEqual(3);
       expect(l.lescode!.length).toBeLessThanOrEqual(12);
     }
@@ -618,7 +620,7 @@ describe("het leerkrachtscherm", () => {
   it("de woorden van de lessen staan erbij (Nick, 1 december: ze mogen op het leerkrachtscherm staan)", () => {
     const w = wortel();
     leerkrachtScherm(maakApp(nieuweVoortgang()) as never, w);
-    expect(w.querySelector(".lessen-openen")!.textContent).toContain("De woorden: les 2: fjjf, les 3: kjdf, les 4: kei, les 5: slee, les 6: egel, les 7: melk, les 8: blij, les 9: lamp, les 10: huis, les 11: typen, les 12: zon, les 13: schaap.");
+    expect(w.querySelector(".lessen-openen")!.textContent).toContain("De woorden: les 2: fjjf, les 3: kjdf, les 4: kei, les 5: slee, les 6: egel, les 7: melk, les 8: blij, les 9: lamp, les 10: huis, les 11: typen, les 12: zon, les 13: schaap, les 14: wolk, les 15: Fien.");
   });
 
   it("\"nog geen 90%\" bij de les waar het kind zonder 90% verder ging, en alleen daar", () => {

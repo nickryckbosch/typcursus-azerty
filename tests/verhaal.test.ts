@@ -194,10 +194,14 @@ describe("welke hoofdstukken open zijn", () => {
     for (const h of VERHAAL.hoofdstukken) expect(staatVan(h, v), `hoofdstuk ${h.id}`).toBe("nieuw");
   });
 
-  it("zonder \"Alle lessen openzetten\": hoofdstuk 5 gaat open na les 13; hoofdstuk 6 en 7 blijven dicht tot hun les er is", () => {
+  it("zonder \"Alle lessen openzetten\": hoofdstuk 5 gaat open na les 13 en hoofdstuk 6 na les 15; hoofdstuk 7 blijft dicht tot les 16 er is", () => {
     const v = nieuweVoortgang();
     for (const l of LESSEN) lesVoortgang(v, l.id).eindeBereikt = true;
-    expect(VERHAAL.hoofdstukken.map((h) => staatVan(h, v))).toEqual(["nieuw", "nieuw", "nieuw", "nieuw", "nieuw", "dicht", "dicht"]);
+    expect(VERHAAL.hoofdstukken.map((h) => staatVan(h, v))).toEqual(["nieuw", "nieuw", "nieuw", "nieuw", "nieuw", "nieuw", "dicht"]);
+    // hoofdstuk 6 ("Het kaartje") hoort bij les 15: daar typt het kind het kaartje (projectdocument 68)
+    expect(VERHAAL.hoofdstukken[5].naLes).toBe(15);
+    lesVoortgang(v, 15).eindeBereikt = false;
+    expect(staatVan(VERHAAL.hoofdstukken[5], v)).toBe("dicht");
     // les 10 tot 12 openen geen hoofdstuk: zonder les 13 blijft hoofdstuk 5 dicht
     lesVoortgang(v, 13).eindeBereikt = false;
     expect(staatVan(VERHAAL.hoofdstukken[4], v)).toBe("dicht");

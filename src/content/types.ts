@@ -125,6 +125,12 @@ export interface ZoekToetsBlok extends BlokBasis {
    */
   begin?: string[];
   /**
+   * Streng met Shift (S6, projectdocument 67): een hoofdletter telt alleen met
+   * de Shift van de andere hand. Voor de stap waar de beweging geleerd wordt
+   * ("Zoek de hoofdletter", les 14). Ziet de app niet welke Shift, dan telt elke Shift.
+   */
+  strengeShift?: boolean;
+  /**
    * Wacht op Start (K28): voor de eerste kaarten van een beurt met een tijd
    * (de oefenpagina). De app zet dit zelf; de lesdata gebruikt het niet.
    */
@@ -154,6 +160,12 @@ export interface SpelBlok extends BlokBasis {
   slot?: string;
   tekens: string[];
   woorden?: string[];
+  /**
+   * Vaste regels in volgorde, in plaats van woorden door elkaar (les 14: een
+   * naam per bord; les 15: een zin per regel op het kaartje). De app zet elke
+   * regel die af is als tekst op de strook (spellen/tekststrook.ts).
+   */
+  regels?: string[];
   beschrijving?: string;
 }
 

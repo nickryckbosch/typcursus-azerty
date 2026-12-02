@@ -1534,3 +1534,43 @@ Beslist door Nick op 2 december 2026 (projectdocumenten 62, 65, 67 en 68). Gebou
 **Nagekeken** in een browser, in een echte doorloop van rustpunt 1, 2 en 3, in de twee standen van het dictee, op 1366 x 768, 1366 x 620 en 1366 x 560. **Niet nagekeken:** de stem zelf (uitspraak van losse letters en tempo) op een Chromebook, en een klas met de juf die dicteert.
 
 **Tests:** tests/rustpunt.test.ts (de inhoud, de regels, een echte doorloop van elk deel, het startscherm en het leerkrachtscherm).
+
+## 48. Shift, de komma en de punt, met les 14 en 15 (2 december 2026)
+
+Beslist door Nick op 2 december 2026 (projectdocumenten 67, 68 en 69). Gebouwd door Fable. Dit is pull request 2 van projectdocument 68; les 16, rustpunt 4 en de reispas komen in pull request 3.
+
+**De volgorde (Nick: "Ja").** Les 14 is Shift en hoofdletters, les 15 is de komma en de punt (omgewisseld tegenover het eerste plan). De punt vraagt op een Belgisch toetsenbord Shift, dus wie de punt leert, leert Shift; en zo zijn de zinnen van les 15 meteen juist, met een hoofdletter en een punt. Les 14 werkt met namen en borden, zonder punt. Hoofdstuk 6 van het verhaal ("Het kaartje") opent daarom na les 15 (`verhaal.json`).
+
+**De regels voor Shift (S1 tot S11 van projectdocument 67):**
+
+| Nr | Regel | In de code |
+|---|---|---|
+| S1 | De andere hand houdt Shift vast: een teken van de rechterhand vraagt de linker-Shift, een teken van de linkerhand de rechter-Shift. | `shiftVoor` in `src/logica/indeling.ts` |
+| S3 | Twee toetsen lichten op (de Shift met haar naam, in de kleur van de pink, en de letter), de handen tonen twee vingers, en de hulpzin heeft twee genummerde stappen. | `toonHulp` in `src/schermen/les.ts`, `shiftStappen` in `src/weergave/hulpzin.ts` |
+| S4 | Houdt het kind de juiste Shift vast, dan kleurt die toets vol en krijgt stap 1 een vinkje. Meer verandert er niet. | `werkShiftBij` |
+| S5 | De letters op het schermtoetsenbord blijven klein. | |
+| S6 | Streng in "Zoek de hoofdletter": alleen de Shift van de andere hand telt. Mild bij het typen (oefenregels, spel, eindoefening): de hoofdletter telt, de hulpzin zegt "Juist. Probeer Shift de volgende keer met je rechterpink.", en het telt niet als fout. | `strengeShift` in de lesdata, `andereShift` en `naJuist` |
+| S7 | Elke misser met Shift krijgt zijn eigen zin: Shift vergeten, Shift te lang vast, de puntkomma, het vraagteken. | `shiftMisser` |
+| S8 | De komma- en de punttoets tonen twee tekens, zoals op de echte toets; het teken dat nog niet geleerd is, staat er vaag bij. | `label` in `src/weergave/toetsenbord.ts` |
+| S9 | Na een komma en na een punt komt een spatie, ervoor niet. | een test op de zinnen van les 15 |
+| S10 | Drie tellingen voor de leerkracht: een hoofdletter met de Shift van dezelfde hand, Shift vergeten, de puntkomma in plaats van de punt. | `voortgang.shift` en de metingen per toets; het leerkrachtscherm |
+| S11 | De waarschuwing "De hoofdletters staan aan" blijft gelden. | |
+
+**De app ziet zelf of ze de twee Shift-toetsen apart krijgt** (`src/logica/shift.ts`). Nick had geen Chromebook bij de hand, en vroeg of het achteraf nog aan te passen is. Het antwoord zit in de bouw: geeft een toestel niet door welke Shift het is, dan is de kant "onbekend" en telt elke Shift, ook in "Zoek de hoofdletter"; alleen de hulpzin zegt dan welke pink. Er moet niets ingesteld worden. Op het leerkrachtscherm staat een testregel die toont wat het toestel doorgeeft. De app ziet welke Shift, nooit welke vinger: daarvoor kijkt de leerkracht.
+
+**Lesdata met hoofdletters en leestekens.**
+- "Shift" staat als toets in `nieuweToetsen` (les 14) en `geleerdeToetsen`. Een hoofdletter mag zodra "Shift" en haar kleine letter geleerd zijn; de punt staat zelf in de lijst (`isGeleerd`).
+- De regelcheck telt een teken met Shift als twee aanslagen: eerst de pink van de andere hand, dan de toets.
+- De metingen per toets tellen per teken: "J" is iets anders dan "j", "." iets anders dan ";".
+- Een oefening met een regel van meer dan 28 tekens krijgt kleinere letters, voor alle regels van die oefening: zo past "Een appel, een peer en een banaan." (34 tekens) op een regel en verspringt er niets.
+- Extra oefenen: na een zin met een punt komen er geen losse woorden meer op dezelfde regel.
+
+**De twee spellen** (`src/spellen/tekststrook.ts`) typen vaste regels in volgorde. Met elke regel die af is, zet de app die regel als tekst op de strook: een naam op een bord (les 14), een zin op het kaartje (les 15). De strook is de vaste placeholderstrook tot de prent er is (`docs/prentenlijst.md`, P14 en P15).
+
+**Woorden en namen** (`tests/woordenbank.ts`, versie 4, 806 woorden): de achttien woorden van projectdocument 67 staan bij hun les (zoals typt, kijkt, klaar, koffer, quiz). "kaartje" staat niet in de bank van les 10: het hoort bij het verhaal van les 15 en wordt niet eerder verklapt. Nieuw zijn de lijsten `NAMEN` (met "Pasen") en `VOORNAMEN` (27 namen, projectdocument 69). De regels voor voornamen: geen voornaam opent een les, behalve Fien (les 15, met hoofdletter; bij "fien" zegt de app "Met een hoofdletter."); en de andere voornamen dan Fien en Jef staan alleen in een rij namen, nooit in een zin. In les 14 staan twee zulke rijen: "Loes Witse Flor Amir" en "Emma Noor Finn Lars".
+
+**Eigen keuzes bij het bouwen** (Nick ziet ze in de klikbare versie): het vierde tabblad heet "Zinnen"; de titels zijn "Hoofdletters met Shift" en "De komma en de punt"; de oefenregels van les 14 hebben vijf regels in plaats van vier (de rij voornamen erbij); in de hulpzin heet de toets zoals ze op het schermtoetsenbord staat ("Tik de j").
+
+**Nagekeken** in een browser, in een echte doorloop van les 14 en 15 met toetsen die een linker- en een rechter-Shift nabootsen, op 1366 x 768 en 1366 x 620. **Niet nagekeken:** een echte Chromebook (komen de twee Shift-toetsen er apart binnen?), en een kind van 9 of 10.
+
+**Tests:** tests/shift-les14-15.test.ts.
