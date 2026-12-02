@@ -1,0 +1,288 @@
+{
+  "id": 12,
+  "lescode": "zon",
+  "titel": "Links naar de kelder",
+  "begroeting": "Hoi! Vandaag gaat je linkerhand naar de kelder: naar de v en de c.",
+  "nieuweToetsen": [
+    "v",
+    "c"
+  ],
+  "geleerdeToetsen": [
+    "f",
+    "j",
+    "d",
+    "k",
+    "e",
+    "i",
+    "s",
+    "l",
+    "g",
+    "h",
+    "q",
+    "m",
+    "n",
+    "b",
+    "a",
+    "p",
+    "r",
+    "u",
+    "t",
+    "y",
+    "o",
+    "z",
+    "v",
+    "c",
+    " "
+  ],
+  "doelen": [
+    "Ik typ v: mijn linkerwijsvinger gaat naar de kelder en komt terug op het bultje.",
+    "Ik typ c: mijn linkermiddelvinger gaat naar de kelder en komt terug op de d.",
+    "Ik typ zinnen, zoals: de vis is in de vijver."
+  ],
+  "klassikaal": {
+    "duurMinuten": 12,
+    "materiaal": "Nodig: de Chromebooks en het gewone bord (krijt of whiteboard). Handig als je het hebt, maar niet nodig: een digibord, de klasplaat, losse toetsenborden, een doek of handdoek per kind. Schrijf op het bord: de vis is in de vijver.",
+    "stappen": [
+      {
+        "titel": "Startzin en zinnendictee",
+        "duurMinuten": 2,
+        "leerkracht": "Startzin. Zeg daarna langzaam de zin \"de zomer is mooi\". De kinderen typen hem op het oefenbord.",
+        "kinderen": "Nemen de houding aan en typen de zin, met een spatie tussen elk woord."
+      },
+      {
+        "titel": "Links naar de kelder",
+        "duurMinuten": 3,
+        "leerkracht": "\"Vandaag werkt alleen je linkerhand. Twee vingers gaan naar de kelder, de rij onder de bultjes. Je wijsvinger gaat naar de V en komt terug op het bultje. Je middelvinger gaat naar de C en komt terug op de D.\" Doe het voor met je hand in de lucht. Laat traag typen: \"f - v - f\", \"d - c - d\". \"De V en de B zijn buren, allebei voor je linkerwijsvinger. Je rechterhand blijft rustig liggen.\"",
+        "kinderen": "Typen f, v, f en d, c, d op de maat. De rechterhand blijft liggen, met de wijsvinger op het bultje."
+      },
+      {
+        "titel": "Welke hand? (stil spel)",
+        "duurMinuten": 2,
+        "leerkracht": "Het stille handenspel met alle vierentwintig letters. Zeg een letter; de kinderen steken de juiste hand op en wiebelen met de juiste vinger. Kies vooral v en c, en de b: de v en de b zijn buren en allebei van de linkerwijsvinger.",
+        "kinderen": "Antwoorden zonder te spreken met hand en vinger."
+      },
+      {
+        "titel": "Woordenjagers met de V en de C",
+        "duurMinuten": 4,
+        "leerkracht": "\"Welke woorden kan je nu maken met de V of de C erin?\" Schrijf voorstellen op het bord (bijvoorbeeld vis, vos, vogel, vijver, school, licht, lucht). \"De c staat bijna altijd voor de h: de ch van licht typ je als twee letters.\" Laat er een paar typen, en daarna de zin op het bord: de vis is in de vijver.",
+        "kinderen": "Bedenken woorden, controleren of alle letters al geleerd zijn, typen woorden en de zin."
+      },
+      {
+        "titel": "Wat gaan we doen?",
+        "duurMinuten": 1,
+        "leerkracht": "\"Vandaag ben je bij de boerderij. Elke goede letter zet een schaap in de wei.\"",
+        "kinderen": "Starten met het online deel."
+      }
+    ]
+  },
+  "online": [
+    {
+      "type": "intro",
+      "titel": "De V en de C",
+      "duurMinuten": 1,
+      "tekst": "Vandaag gaat je linkerhand naar de kelder, de rij onder de bultjes. Je wijsvinger typt de V, je middelvinger typt de C. Daarna gaan ze terug naar hun plek. Vandaag typ je woorden zoals vis, vogel en school!"
+    },
+    {
+      "type": "zoek-toets",
+      "titel": "Zoek de V en de C",
+      "duurMinuten": 2,
+      "toetsen": [
+        "v",
+        "c",
+        "f",
+        "d",
+        "b",
+        "g"
+      ],
+      "nadruk": [
+        "v",
+        "c"
+      ],
+      "begin": [
+        "f",
+        "v",
+        "f",
+        "v",
+        "f",
+        "v",
+        "f",
+        "d",
+        "c",
+        "d",
+        "c",
+        "d",
+        "c",
+        "d"
+      ],
+      "aantal": 24,
+      "tekst": "Druk op de letter die je ziet."
+    },
+    {
+      "type": "reeks",
+      "titel": "Oefenregels 1",
+      "duurMinuten": 3,
+      "tekst": "Naar de kelder en terug. Typ wat je ziet.",
+      "regels": [
+        "fvf dcd fvf dcd",
+        "fv dc vf cd fv dc",
+        "vc cv vcv cvc vc cv",
+        "van vis acht dicht"
+      ],
+      "tip": "Je vinger gaat naar de kelder en komt terug naar zijn plek."
+    },
+    {
+      "type": "spel",
+      "titel": "Een schaap in de wei",
+      "spel": "boerderij",
+      "doel": "De wei bij de boerderij is nog leeg. Elke goede letter zet een schaap in de wei. Breng jij ze allemaal naar buiten?",
+      "slot": "Alle schapen staan in de wei. Dank je wel!",
+      "tekst": "Typ wat je ziet.",
+      "duurMinuten": 3,
+      "tekens": [],
+      "woorden": [
+        "vis",
+        "vos",
+        "vogel",
+        "dicht",
+        "licht",
+        "lucht",
+        "veld",
+        "vier",
+        "vijf",
+        "vol",
+        "veel",
+        "acht",
+        "nacht",
+        "schat",
+        "schip",
+        "verf"
+      ],
+      "beschrijving": "Het spel gebruikt het spelsjabloon. Tot de prent er is, toont de strook de vaste placeholder: een egaal vlak met een rij plekken, Fien, Jef en de hond links. Het kind typt vijf regels van twee woorden. Een juiste toets: er is een plek bij gevuld, en de volgende plek krijgt een donkere rand. Een foute toets: de letter krijgt een stippelrand, en de juiste toets en de juiste vinger lichten op. Na de laatste toets zijn alle plekken gevuld en staan Fien, Jef en de hond rechts. Met de prent: de strook toont de boerderij met de wei; elke juiste toets zet een schaap in de wei. Geen tijd, geen punten."
+    },
+    {
+      "type": "reeks",
+      "titel": "Oefenregels 2",
+      "duurMinuten": 3,
+      "tekst": "Echte woorden met de V en de C, en een zin.",
+      "regels": [
+        "van voor veel vol over",
+        "vis vos vogel veld",
+        "acht licht lucht school",
+        "de vis is in de vijver"
+      ],
+      "tip": "Na de v terug naar het bultje. Na de c terug naar de d."
+    },
+    {
+      "type": "eindoefening",
+      "titel": "Eindoefening",
+      "duurMinuten": 3,
+      "doelNauwkeurigheid": 0.9,
+      "tekst": "De eindoefening, met zinnen. Rustig en juist.",
+      "regels": [
+        "vis vogel licht school",
+        "de vis is in de vijver",
+        "de vos is in het veld",
+        "de school is dicht"
+      ],
+      "regelsKort": [
+        "vos licht school",
+        "de vis is in de vijver"
+      ],
+      "tip": "Lees de zin eerst. Typ hem dan rustig."
+    },
+    {
+      "type": "afsluiter",
+      "titel": "Goed gedaan",
+      "duurMinuten": 1,
+      "tekst": "Je kent al vierentwintig letters! Volgende keer leer je de laatste twee."
+    }
+  ],
+  "groepjes": [],
+  "woorden": [
+    "acht",
+    "avond",
+    "boven",
+    "brievenbus",
+    "cadeau",
+    "cavia",
+    "citroen",
+    "computer",
+    "dicht",
+    "douche",
+    "geven",
+    "heuvel",
+    "kampvuur",
+    "kever",
+    "lachen",
+    "licht",
+    "lucht",
+    "luchtschip",
+    "machine",
+    "nacht",
+    "ochtend",
+    "over",
+    "picknick",
+    "rivier",
+    "schaap",
+    "schaar",
+    "schat",
+    "schelp",
+    "scherm",
+    "schip",
+    "schommel",
+    "school",
+    "schrift",
+    "schrijven",
+    "schuur",
+    "tractor",
+    "vader",
+    "vakantie",
+    "van",
+    "varen",
+    "varken",
+    "veel",
+    "veld",
+    "verf",
+    "verjaardag",
+    "vers",
+    "veulen",
+    "vier",
+    "vijf",
+    "vijver",
+    "vinden",
+    "vinger",
+    "vingers",
+    "vis",
+    "vliegen",
+    "vlieger",
+    "vliegtuig",
+    "vlinder",
+    "vloer",
+    "voet",
+    "vogel",
+    "vol",
+    "voor",
+    "vos",
+    "vragen",
+    "vriend",
+    "vriendin",
+    "vrolijk",
+    "zacht",
+    "zeven"
+  ],
+  "zinnen": [
+    "de vis is in de vijver",
+    "de vos is in het veld",
+    "de school is dicht",
+    "de vogel is in de lucht",
+    "het is vier voor acht",
+    "de vlinder is licht",
+    "mijn vriend is vrolijk",
+    "het is nacht en donker",
+    "de cavia is zacht",
+    "het varken is roze",
+    "de vlieger is hoog",
+    "vader en moeder lachen"
+  ],
+  "tipLeerkracht": "Typische fout: de hele linkerhand schuift mee naar de kelder, en daarna liggen alle vingers een rij te laag. Laat \"f - v - f\" en \"d - c - d\" traag herhalen, met de pink op de q. De v en de b zijn buren en allebei van de linkerwijsvinger: kinderen typen vaak de ene voor de andere (\"bis\" in plaats van \"vis\"). De v ligt het dichtst bij het bultje, de b verder. Andere fout: de c met de wijsvinger. De c is van de middelvinger, recht onder de d en de e. Deze les is niet gespiegeld: alleen de linkerhand leert iets nieuws, want onder de rechterhand liggen daar leestekens. De c komt bijna altijd in ch of sch voor; laat die groepjes rustig typen."
+}

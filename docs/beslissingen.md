@@ -1259,3 +1259,60 @@ Opdracht en redenering: projectdocument 56 (beslist door Nick op 2 december 2026
 **Steunt op:** eigen keuze (Nick en Claude) en andere cursussen; zie projectdocument 56. Geen onderzoek dat lettervolgordes bij kinderen vergelijkt.
 
 **Tests:** tests/les6-9.test.ts (de letters per les, een letter per hand met dezelfde vinger, de vaste reeksen, de woorden uit de nieuwe woordenbank, de zinnen, de woorden om te openen), tests/lessen-openen.test.ts (de woorden), tests/verhaal.test.ts (de speurhond en de lantaarn vragen alleen woorden met geleerde letters; ongewijzigd), tests/inhoud.test.ts (628 items in plaats van 711).
+
+## 38. Les 10 tot 13 met de gespiegelde volgorde, en de vaste placeholderstrook (2 december 2026)
+
+Opdracht en redenering: projectdocument 56 (de lettervolgorde, beslist door Nick op 2 december 2026) en projectdocument 53 (de opbouw, de plekken en de spellen). Gebouwd door Fable. Dit is de tweede stap na punt 37.
+
+**Wat.**
+
+| Les | Nieuw | Beweging | Plek | Spel | Woord om te openen |
+|---|---|---|---|---|---|
+| 10 | t, y | beide wijsvingers schuin naar de zolder | de molen | Een zak meel op de kar | huis |
+| 11 | o, z | beide ringvingers naar de zolder | de vijver | Een eend of een kikker op een blad | typen |
+| 12 | v, c | alleen links: wijsvinger en middelvinger naar de kelder | de boerderij met de wei | Een schaap in de wei | zon |
+| 13 | w, x | alleen links: pink en ringvinger naar de kelder | de wegwijzer | De wegwijzer draait terug | schaap |
+
+- **Dezelfde opbouw en dezelfde bouwstenen als les 2 tot 9.** Er is geen uitzondering per les gebouwd.
+- **Na les 13 kent het kind alle zesentwintig letters**, en zijn alle 581 woorden van de woordenbank typbaar (`tests/woordenbank.ts`, uit projectdocument 56).
+- **Les 12 en 13 zijn niet gespiegeld:** de spiegels van v, c, w en x zijn leestekens. De teksten zeggen "alleen je linkerhand" en noemen de kelder opnieuw met haar plaats.
+- **Zoek de toets** begint in elke les met twee reeksen van zeven: f t f ... en j y j ...; l o l ... en s z s ...; f v f ... en d c d ...; q w q ... en s x s ....
+- **Een derde tabblad op het startscherm:** "3 · Alle letters" met les 10 tot 13. Acht rijen in het tweede tabblad passen niet op een Chromebook zonder scrollen (12b).
+- **De tussenstop na les 13:** een plek die niets toont, zoals na les 6 en 9. Het slot van les 13 belooft geen volgende les.
+- **Het verhaal:** hoofdstuk 5 stond al op "na les 13" en gaat nu dus echt open (alleen met de proef aan). Aan `verhaal.json` is niets veranderd.
+
+**De vaste placeholderstrook** (projectdocument 07, bijsturing van 1 december 2026, avond: "eerst de oefening, het spel pas met de prent").
+
+- De vier spellen tonen dezelfde strook (`src/spellen/plek-strook.ts`): een egaal vlak, een rij plekken in twee rijen om en om, en Fien, Jef en de hond. Elke juiste toets vult een plek; de volgende plek is wit met een donkere rand.
+- Er zijn geen eigen voorlopige vormen per spel (geen kar, geen bladeren, geen schapen) en geen plaatsen op een voorlopig decor. Dat werk gaat toch weg zodra de prent er is, en de plaatsen worden dan opnieuw gemeten.
+- De naam, de doelzin en de slotzin verschillen wel per les en staan in de lesdata. Het veld `beschrijving` zegt per spel wat de strook met de prent moet tonen.
+- De strook heeft dezelfde band en dezelfde veilige zone als de stroken van les 6 tot 9 (stijlgids, deel 7 en 11), en het typen is dezelfde code (`typspel.ts`).
+- **De prenten zijn intussen getekend** (`docs/beelden/prenten-2-december/`, pull request 51). Ze komen in de app met projectdocument 57; dan krijgt elk spel zijn eigen strookmodule en verdwijnt de placeholder voor die les.
+- **De wegwijzer van les 13** werkt anders dan de andere spellen: er komt niets bij, er draait iets. Dat is een nieuw mechanisme en hoort volgens projectdocument 07 bij Fable, met een klikbare versie. Tot dan zegt de doelzin "draait hem een stukje terug" terwijl de strook plekken toont.
+
+**Kleine keuzes bij het bouwen.**
+
+- **Geen woorden buiten de bank.** De voorbeeldzinnen van projectdocument 56 voor les 11 en 12 ("de speurhond zoekt het spoor", "de vogel vliegt in de lucht") hebben een woord dat niet in de bank staat (zoekt, spoor, vliegt). Die zijn niet aan Nick voorgelegd, dus staan er zinnen met alleen bankwoorden: "de zomer is mooi" en "de vis is in de vijver". `BUITEN_DE_BANK` blijft leeg.
+- **Geen zin met de speurhond, de machine, de ridder of de wegwijzer.** Het zijn woorden uit de bank en ze staan in de woordenlijst van hun les, maar een zin zou het verhaal kunnen verklappen of tegenspreken.
+- **Geen zin waarin "is" op een woord met een p volgt** ("het schip is ...", "de wesp is ..."), om dezelfde reden als in punt 37.
+- **"22 letters" in cijfers** in les 11: het telwoord heeft een trema, en de lesteksten hebben geen accenten.
+- **De y ligt verder dan de t**, en ze ligt in het midden: de tip voor de leerkracht zegt dat kinderen ze soms met de linkerhand typen.
+- **De andere kaarten van "Zoek de toets"** zijn de buren die een kind verwart: in les 10 de r en de u, in les 11 de p en de a, in les 12 de b en de g, in les 13 de c en de v.
+
+**Tegen.**
+
+- Vier lessen na elkaar tonen dezelfde strook. Dat oogt minder af dan les 6 tot 9, en de doelzin past niet bij wat het kind ziet.
+- De titel van het spel van les 11 is lang ("Een eend of een kikker op een blad").
+- Het spel van les 13 eindigt met "De wegwijzer wijst weer naar de stad", en hoofdstuk 5 van het verhaal opent daarna met "De wegwijzer wijst de verkeerde kant op. Wie heeft hem gedraaid?". Dat spreekt elkaar tegen; het is een vraag voor de chat van het verhaal.
+- De x zit in vier korte woorden (taxi, extra, luxe, mixen). De ringvinger oefent ze vooral in groepjes.
+
+**Steunt op:** eigen keuze (Nick), op voorstellen van de projectchat (projectdocumenten 07, 53 en 56). Geen onderzoek naar deze volgorde.
+
+**Wat ons van mening zou doen veranderen.**
+
+- Vinden kinderen de vier gelijke stroken saai, of begrijpen ze de doelzin niet bij de plekken: dan krijgen de stroken voorrang op de andere prenten van projectdocument 57.
+- Halen veel kinderen geen 90% in les 12 en 13: dan zijn twee nieuwe toetsen met een hand te veel, en komt er een herhaling bij of wordt de les gesplitst.
+
+**Niet in deze stap.** De stroken met prent (projectdocument 57), de tussenstops zelf, les 14 tot 16, de fiches en de openingszinnen van het verhaal.
+
+**Tests:** tests/les10-13.test.ts (de letters en de beweging per les, de vaste reeksen, de woorden uit de woordenbank, de zinnen, de woorden om te openen, de placeholderstrook, de vier spellen tot het einde zonder een toets te verliezen, het derde tabblad, extra oefenen en de oefenpagina), tests/verhaal.test.ts (hoofdstuk 5 na les 13), tests/lessen-openen.test.ts (de woorden), tests/inhoud.test.ts (1159 items).

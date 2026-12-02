@@ -5,7 +5,7 @@
 import type { BlokFunctie } from "../blokken/context";
 import type { SpelBlok } from "../content/types";
 import { beek, voorlopigSpel } from "./beek";
-import { appels, laken, lichtjes, markt } from "./woordspel";
+import { appels, boerderij, laken, lichtjes, markt, molen, vijver, wegwijzer } from "./woordspel";
 
 export const SPELLEN: Record<string, BlokFunctie<SpelBlok>> = {
   beek,
@@ -21,6 +21,11 @@ export const SPELLEN: Record<string, BlokFunctie<SpelBlok>> = {
   appels,
   markt,
   lichtjes,
+  // Les 10 tot 13: de vaste placeholderstrook tot de prent er is (plek-strook.ts).
+  molen,
+  vijver,
+  boerderij,
+  wegwijzer,
 };
 
 /** Is dit spel nog voorlopig (met de strook van de beek)? */
