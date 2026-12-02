@@ -8,8 +8,8 @@ import { controleerRegel } from "../src/logica/regelcheck";
 // Dezelfde controle als in docs/11-lessen-data.md: elk item bevat alleen
 // geleerde toetsen plus de spatie.
 describe("lesinhoud", () => {
-  it("bevat les 0 tot 15 in volgorde", () => {
-    expect(LESSEN.map((l) => l.id)).toEqual([0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15]);
+  it("bevat les 0 tot 16 in volgorde", () => {
+    expect(LESSEN.map((l) => l.id)).toEqual([0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16]);
   });
 
   it("gebruikt alleen geleerde toetsen", () => {
@@ -30,7 +30,7 @@ describe("lesinhoud", () => {
         for (const teken of item === SHIFT ? [] : item) expect(isGeleerd(teken, geleerd), `les ${les.id}: "${item}"`).toBe(true);
       }
     }
-    expect(aantal).toBe(1543);
+    expect(aantal).toBe(1593);
   });
 
   it("voldoet aan de regelcontrole: hoogstens 4 keer dezelfde vinger en 7 letters dezelfde hand na elkaar", () => {

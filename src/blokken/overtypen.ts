@@ -37,6 +37,9 @@ export const overtypen: BlokFunctie<OvertypenBlok> = (blok, ctx) => {
   const voorlezer = el("p", { class: "verborgen" });
   // Voor de start staan de regels er al (hun plaats ligt vast), maar onzichtbaar.
   const regels = el("div", { class: "overtyp-regels onzichtbaar" }, vorige, huidige, volgendeRegels, voorlezer);
+  // De langste zin bepaalt de lettergrootte van de hele stap (stijl.css): zo staat elke zin op een regel
+  // en verspringt er niets (rustpunt 2: 31 tekens; rustpunt 4: 39 tekens, met een komma en een punt).
+  regels.style.setProperty("--tekens", String(Math.max(...zinnen.map((z) => z.length))));
   kaart.veld.append(regels);
   kaart.zetOpdracht(blok.tekst ?? "");
   kaart.voortgang.zetBalk(0, zinnen.length);

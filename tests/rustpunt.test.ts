@@ -57,9 +57,12 @@ function gedaanTot(n: number, stand: "woord" | "90" = "woord"): Voortgang {
 
 // ---------------------------------------------------------------- de inhoud
 
+// Rustpunt 4 (met hoofdletters, de komma, de punt en de reispas) heeft zijn eigen tests: tests/les16-reispas.test.ts.
+const EERSTE_DRIE = RUSTPUNTEN.filter((r) => r.nummer <= 3);
+
 describe("de inhoud van rustpunt 1 tot 3", () => {
-  it("drie rustpunten: na les 6, 9 en 13, zoals in de lesdata", () => {
-    expect(RUSTPUNTEN.map((r) => [r.nummer, r.naLes])).toEqual([[1, 6], [2, 9], [3, 13]]);
+  it("vier rustpunten: na les 6, 9, 13 en 16, zoals in de lesdata", () => {
+    expect(RUSTPUNTEN.map((r) => [r.nummer, r.naLes])).toEqual([[1, 6], [2, 9], [3, 13], [4, 16]]);
     for (const l of LESSEN) expect(rustpuntVan(l, RUSTPUNTEN)?.naLes, `les ${l.id}`).toBe(l.rustpunt ? l.id : undefined);
   });
 
@@ -67,18 +70,18 @@ describe("de inhoud van rustpunt 1 tot 3", () => {
     expect(rp(1).letters.join(" ")).toBe("k f m e j s q h d l i g");
     expect(rp(2).letters.join(" ")).toBe("g m q u j f i r n a p h e s l b k d");
     expect(rp(3).letters.join(" ")).toBe("t e s g b w n q y z c u l i k r a m h j p x v d f o");
-    for (const r of RUSTPUNTEN) {
+    for (const r of EERSTE_DRIE) {
       const geleerd = les(r.naLes).geleerdeToetsen.filter((x) => x !== " ");
       expect([...r.letters].sort(), `rustpunt ${r.nummer}`).toEqual([...geleerd].sort());
       expect(new Set(r.letters).size).toBe(r.letters.length);
     }
-    expect(RUSTPUNTEN.map((r) => r.letters.length)).toEqual([12, 18, 26]);
+    expect(RUSTPUNTEN.map((r) => r.letters.length)).toEqual([12, 18, 26, 32]);
   });
 
   it("het dictee: acht items, van letters naar woorden naar een zin; alleen gekende letters en woorden uit de bank", () => {
     const telling = (r: Rustpunt) => ["letter", "woord", "zin"].map((s) => r.dictee.filter((i) => i.soort === s).length);
-    expect(RUSTPUNTEN.map(telling)).toEqual([[4, 4, 0], [3, 5, 0], [2, 5, 1]]);
-    for (const r of RUSTPUNTEN) {
+    expect(RUSTPUNTEN.map(telling)).toEqual([[4, 4, 0], [3, 5, 0], [2, 5, 1], [0, 5, 3]]);
+    for (const r of EERSTE_DRIE) {
       const geleerd = les(r.naLes).geleerdeToetsen;
       const bank = bankTot(r.naLes);
       for (const item of r.dictee) {
@@ -103,7 +106,7 @@ describe("de inhoud van rustpunt 1 tot 3", () => {
   });
 
   it("het overtypen: drie zinnen, klein en zonder punt, met woorden uit de bank en volgens de regels van een oefenregel", () => {
-    for (const r of RUSTPUNTEN) {
+    for (const r of EERSTE_DRIE) {
       const geleerd = les(r.naLes).geleerdeToetsen;
       const bank = bankTot(r.naLes);
       expect(r.overtypen, `rustpunt ${r.nummer}`).toHaveLength(3);
@@ -116,7 +119,7 @@ describe("de inhoud van rustpunt 1 tot 3", () => {
   });
 
   it("geen verboden woord, geen twijfelgeval, geen woord over het lichaam of over een persoon", () => {
-    for (const r of RUSTPUNTEN) {
+    for (const r of EERSTE_DRIE) {
       const teksten = [...r.dictee.map((i) => i.tekst), ...r.dictee.map((i) => i.steun ?? ""), ...r.overtypen, r.fien, r.jef];
       for (const tekst of teksten) {
         const klein = tekst.toLowerCase();
@@ -178,9 +181,12 @@ describe("de regels van een rustpunt", () => {
     bewaarRustpunt(w, 1, rp(1).letters, {}, "2026-12-02T10:00:00");
     expect(isRustpuntGedaan(w, rp(1))).toBe(true);
     expect(rustpuntAanDeBeurt(w, RUSTPUNTEN, VOLGORDE)).toBeNull();
-    // na de laatste les: rustpunt 3, ook als het kind rustpunt 1 en 2 oversloeg (die blijven open in de lijst)
+    // na les 13: rustpunt 3, ook als het kind rustpunt 1 en 2 oversloeg (die blijven open in de lijst)
     expect(rustpuntAanDeBeurt(gedaanTot(13), RUSTPUNTEN, VOLGORDE)?.nummer).toBe(3);
-    expect(RUSTPUNTEN.every((r) => isRustpuntOpen(gedaanTot(13), r))).toBe(true);
+    expect(EERSTE_DRIE.every((r) => isRustpuntOpen(gedaanTot(13), r))).toBe(true);
+    expect(isRustpuntOpen(gedaanTot(13), rp(4))).toBe(false);
+    // na de laatste les: rustpunt 4 blijft in de kaart staan tot het gedaan is (er komt geen les meer)
+    expect(rustpuntAanDeBeurt(gedaanTot(16), RUSTPUNTEN, VOLGORDE)?.nummer).toBe(4);
     // alles open om te testen: de kaart toont geen rustpunt, de rijen zijn wel open
     expect(rustpuntAanDeBeurt({ ...nieuweVoortgang(), allesOpen: true }, RUSTPUNTEN, VOLGORDE)).toBeNull();
   });
@@ -674,7 +680,7 @@ describe("het rustpunt op het leerkrachtscherm", () => {
     expect(app.bewaar).toHaveBeenCalled();
     // de lijst per rustpunt, in de volgorde van de app
     const lijsten = [...wortel.querySelectorAll(".dictee-lijst")];
-    expect(lijsten).toHaveLength(3);
+    expect(lijsten).toHaveLength(4);
     expect([...lijsten[0].querySelectorAll("li")].map((li) => li.textContent)).toEqual(rp(1).dictee.map(dicteeZin));
     expect(lijsten[2].textContent).toContain("Typ de zin. de taxi is zwart. de taxi is zwart.");
   });

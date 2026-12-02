@@ -1574,3 +1574,43 @@ Beslist door Nick op 2 december 2026 (projectdocumenten 67, 68 en 69). Gebouwd d
 **Nagekeken** in een browser, in een echte doorloop van les 14 en 15 met toetsen die een linker- en een rechter-Shift nabootsen, op 1366 x 768 en 1366 x 620. **Niet nagekeken:** een echte Chromebook (komen de twee Shift-toetsen er apart binnen?), en een kind van 9 of 10.
 
 **Tests:** tests/shift-les14-15.test.ts.
+
+## 49. Les 16, rustpunt 4 en de reispas (2 december 2026)
+
+Beslist door Nick op 2 december 2026 (projectdocumenten 67 en 68). Gebouwd door Fable. Dit is pull request 3 van projectdocument 68, de laatste. Nick gaf zijn ja vooraf, ook om samen te voegen (2 december, 20.38 uur): er was voor deze pull request geen klikbare versie vooraf.
+
+**Les 16 is de herhalingsles** ("Alles door elkaar", woord om te openen: "Tokkelstad"). Ze leert niets nieuws: `nieuweToetsen` is leeg, en het startscherm zegt "Herhaling: letters, hoofdletters, de komma en de punt". Alle regels zijn echte zinnen, met een hoofdletter en een punt; samen bevatten ze alle zesentwintig letters. "Zoek de toets" is hier mild, zoals het typen: streng is alleen "Zoek de hoofdletter" van les 14 (punt 48, S6). Hoofdstuk 7 van het verhaal ("De brug") opent na les 16, niet na rustpunt 4: een rustpunt blokkeert niet.
+
+**Een zin is aangepast tegenover projectdocument 67.** Daar stond "De quiz was extra leuk." Over de spatie heen staat in "was extra" een deel dat nooit mag (`NOOIT_ALS_DEEL` in `tests/woordenbank.ts`; de test kijkt ook over de spaties heen, zoals bij les 6 tot 13). De zin is nu "De quiz was leuk, extra leuk.": dezelfde woorden, alle letters, en een komma erbij.
+
+**Het spel "Naar de brug"** (`brugStrook` in `src/spellen/tekststrook.ts`): vijf zinnen, vijf paaltjes langs de zandweg. Met elke zin loopt de hond een paaltje verder; Fien en Jef blijven bij hun tekstballon tot het einde, dan staan ze met de hond voor de brug. De strook is de vaste placeholderstrook (`docs/prentenlijst.md`, P16). Een zin van 25 tekens of meer past niet in het midden naast de tekstballon: de regel staat dan rechts van de ballon (`spel-zin-regel`). Op het einde staat de knop Verder weer in het midden, zoals in elk spel.
+
+**Rustpunt 4 is de eindtoets, maar heet niet zo.** Zelfde schermen en regels als rustpunt 1 tot 3 (punt 47). Wat anders is:
+
+| Wat | Hoe | Waarom |
+|---|---|---|
+| De lettercheck heeft 32 kaarten | 26 letters, 4 hoofdletters (A, F, J, M), de komma en de punt, in de vaste volgorde van projectdocument 67. Onder de komma en de punt staat hun naam. | Zo klein zijn ze anders niet te lezen op een kaart (zoals in les 15). |
+| Het dictee heeft geen losse letters | Vijf woorden (twee namen: Fien, Tokkelstad) en drie zinnen. Het kind typt zelf de hoofdletter en de punt; zonder is het niet juist. | Dat is wat les 14 en 15 leerden. |
+| Een vaste herinnering | Bij een zin: "Een zin begint met een hoofdletter en eindigt met een punt." Bij een naam: "Een naam begint met een hoofdletter." De stem zegt "Typ de naam Fien." | Het dictee meet typen, geen spelling (projectdocument 65). De herinnering bij een naam is een eigen keuze, in dezelfde lijn. |
+| De leerkracht ziet het doel | Naast de nauwkeurigheid en het tempo van het overtypen staat: "Het doel van de cursus: minstens 90% juist, ongeveer 10 woorden per minuut." | Zonder "geslaagd" of "niet geslaagd": de leerkracht vergelijkt zelf. |
+| Na het slot komt de reispas | Het slot zegt "Het laatste rustpunt is klaar! Je krijgt een reispas voor Tokkelstad.", met een knop "Naar je reispas". Er is hier geen knop om te oefenen: dat kan daarna, op de oefenpagina. | De reispas is het slot van de cursus (geen feest, R16). |
+
+**De reispas** (`src/logica/reispas.ts`, `src/blokken/reispas.ts`, `src/weergave/reispas.ts`; mock-up van projectdocument 67, scherm 5):
+
+- **Elk kind dat rustpunt 4 afwerkt, krijgt ze.** Een rustpunt blokkeert niet (RP1), en in het vijfde leerjaar gaat iedereen naar Tokkelstad. Op de reispas staat daarom geen cijfer, geen tempo en geen ster.
+- **Het kind typt zelf zijn naam, met een hoofdletter**: het eerste echte gebruik van Shift. Met een kleine letter zegt de app rustig "Je naam begint met een hoofdletter."; er wordt niets rood.
+- **De naam staat in een echt invoerveld**, niet in een eigen typvak zoals het dictee: zo werken ook een trema en een accent (Zoë, André). Hoogstens 24 tekens.
+- **Vier stempels met het tandwiel, een per rustpunt.** Wie een rustpunt oversloeg, krijgt de stempel toch: geen straf.
+- **De naam blijft op het toestel**, bij de rest van de voortgang (`voortgang.reispas`). De datum is die van de eerste keer; "Naam verbeteren" houdt ze.
+- **Opnieuw bekijken:** op het startscherm, met "Bekijk je reispas" (als alle lessen klaar zijn) en met de knop "Reispas" in de rij van rustpunt 4.
+- **Afdrukken doet de juf of meester**, op het leerkrachtscherm: een blad per reispas, liggend A5, met alleen de reispas erop (`drukReispasAf`, en de stijl bij "afdrukken" in `src/stijl.css`).
+
+**Overtypen: elke zin op een regel.** De langste zin van de stap bepaalt de lettergrootte van de hele stap (`--tekens` in `src/blokken/overtypen.ts`). Rustpunt 4 heeft een zin van 39 tekens ("Ze zien de torens, de klok en de poort."). Dit herstelt ook rustpunt 2: daar stond "fien en jef rennen naar de brug" (31 tekens) sinds pull request 62 over twee regels.
+
+**In een zin heet een teken bij zijn naam**: "de hoofdletter A", "de komma", "de punt" (het voorstel voor de leerkracht, de extra pogingen, de fouten bij het overtypen).
+
+**Rechtgezet in les 14 en 15:** in "Nodig" stond bij beide lessen de bordzin van les 13 ("wij zwaaien naar de zwaan"). Dat is nu wat de leerkracht in die les op het bord schrijft: "Fien, Jef, Tokkelstad." en "Ja, ja, ja."
+
+**Nagekeken** in een browser, in een echte doorloop van les 16, rustpunt 4 en de reispas, op 1366 x 768 en 1366 x 620, en het afgedrukte blad als pdf (een blad, liggend A5). **Niet nagekeken:** een echte Chromebook met een printer, een naam met een trema op een Chromebook, de stem bij de zinnen, en een kind.
+
+**Tests:** tests/les16-reispas.test.ts.

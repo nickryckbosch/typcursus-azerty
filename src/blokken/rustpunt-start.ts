@@ -13,6 +13,8 @@ import type { BlokFunctie } from "./context";
 const DELEN = ["letters", "dictee", "overtypen"] as const;
 
 export const rustpuntStart: BlokFunctie<RustpuntStartBlok> = (blok, ctx) => {
+  // Zonder losse letters in het dictee (rustpunt 4): "Je hoort een woord of een zin."
+  const deelTekst = (deel: (typeof DELEN)[number]) => t(deel === "dictee" && blok.zonderLetters ? "rustpunt.deel.dicteeZin" : (`rustpunt.deel.${deel}` as TekstSleutel));
   const duur = t("rustpunt.duur", { minuten: blok.minuten });
   const knop = el(
     "button",
@@ -39,7 +41,7 @@ export const rustpuntStart: BlokFunctie<RustpuntStartBlok> = (blok, ctx) => {
               { class: "rustpunt-deel" },
               el("span", { class: "rustpunt-deel-nummer", "aria-hidden": "true" }, String(i + 1)),
               el("strong", {}, t(`rustpunt.stap.${deel}` as TekstSleutel)),
-              el("span", {}, t(`rustpunt.deel.${deel}` as TekstSleutel)),
+              el("span", {}, deelTekst(deel)),
             ),
           ),
         ),
@@ -50,7 +52,7 @@ export const rustpuntStart: BlokFunctie<RustpuntStartBlok> = (blok, ctx) => {
     ),
   );
   ctx.zeg(
-    [blok.fien, blok.jef, t("rustpunt.tijdVoor"), t("rustpunt.samen"), ...DELEN.map((deel) => t(`rustpunt.deel.${deel}` as TekstSleutel)), duur, t("rustpunt.geenPunten")].join(" "),
+    [blok.fien, blok.jef, t("rustpunt.tijdVoor"), t("rustpunt.samen"), ...DELEN.map(deelTekst), duur, t("rustpunt.geenPunten")].join(" "),
   );
 
   return {

@@ -721,11 +721,11 @@ describe("de spellen van les 6 tot 9: tot het einde, zonder een toets te verliez
 // ---------------------------------------------------------------- de rustpunten en de tabbladen
 
 describe("de rustpunten en de tabbladen", () => {
-  it("een rustpunt na les 6, na les 9 en na les 13", () => {
-    expect(rustpuntLessen(LESSEN)).toEqual([6, 9, 13]);
+  it("een rustpunt na les 6, na les 9, na les 13 en na les 16", () => {
+    expect(rustpuntLessen(LESSEN)).toEqual([6, 9, 13, 16]);
   });
 
-  it("in de lijst staan de lessen, met na les 6, 9 en 13 de rij van een rustpunt", () => {
+  it("in de lijst staan de lessen, met na les 6, 9, 13 en 16 de rij van een rustpunt", () => {
     const v = { ...nieuweVoortgang(), allesOpen: true };
     for (const l of LESSEN) lesVoortgang(v, l.id).eindeBereikt = true;
     const wortel = document.createElement("div");
@@ -741,12 +741,12 @@ describe("de rustpunten en de tabbladen", () => {
       expect(wortel.querySelectorAll(".les-rijen > li").length).toBeLessThanOrEqual(7);
     }
     expect(lessen).toBe(LESSEN.length);
-    expect(rustpunten).toBe(3);
+    expect(rustpunten).toBe(4);
     expect(wortel.textContent).not.toMatch(/tussenstop/i);
   });
 
   it("les 6 tot 9 staan in een tweede tabblad en les 10 tot 13 in een derde: meer dan zeven rijen passen niet op een Chromebook", () => {
-    expect(DELEN.map((d) => d.lessen)).toEqual([[0, 1, 2, 3, 4, 5], [6, 7, 8, 9], [10, 11, 12, 13], [14, 15]]);
+    expect(DELEN.map((d) => d.lessen)).toEqual([[0, 1, 2, 3, 4, 5], [6, 7, 8, 9], [10, 11, 12, 13], [14, 15, 16]]);
     for (const deel of DELEN) expect(deel.lessen.length).toBeLessThanOrEqual(7);
   });
 });

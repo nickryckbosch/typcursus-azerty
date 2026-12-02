@@ -29,11 +29,14 @@ import type { BlokFunctie } from "./context";
 import { toon } from "./oefenscherm";
 import { rustpuntKaart } from "./rustpuntkaart";
 
+/** Een woord met een hoofdletter is een naam (rustpunt 4: Fien, Tokkelstad). */
+const isNaam = (item: DicteeItem) => item.soort === "woord" && item.tekst !== item.tekst.toLowerCase();
+
 /** Wat de stem zegt bij een item. De juf of meester leest hetzelfde voor (leerkrachtscherm). */
 export function dicteeZin(item: DicteeItem): string {
   if (item.soort === "letter") return t("dictee.zeg.letter", { letter: item.tekst, steun: item.steun ?? "" });
-  if (item.soort === "zin") return t("dictee.zeg.zin", { zin: item.tekst });
-  return t("dictee.zeg.woord", { woord: item.tekst, steun: item.steun ?? "" });
+  if (item.soort === "zin") return t("dictee.zeg.zin", { zin: item.tekst.replace(/\.$/, "") });
+  return t(isNaam(item) ? "dictee.zeg.naam" : "dictee.zeg.woord", { woord: item.tekst, steun: item.steun ?? "" });
 }
 
 export const dictee: BlokFunctie<DicteeBlok> = (blok, ctx) => {
@@ -70,7 +73,9 @@ export const dictee: BlokFunctie<DicteeBlok> = (blok, ctx) => {
   const werk = el("div", { class: "dictee-werk" }, teller, el("div", { class: "dictee-rij" }, vak, metStem ? horen : null), na);
   kaart.veld.append(werk);
 
-  kaart.zetOpdracht(t(metStem ? "dictee.uitleg" : "dictee.uitlegJuf"));
+  // Zonder losse letters (rustpunt 4): "een woord of een zin" in plaats van "een letter of een woord".
+  const metLetters = items.some((i) => i.soort === "letter");
+  kaart.zetOpdracht(t(metStem ? (metLetters ? "dictee.uitleg" : "dictee.uitlegZin") : metLetters ? "dictee.uitlegJuf" : "dictee.uitlegZinJuf"));
   kaart.zetBallon("fien", metStem ? t("dictee.fien") : null);
   kaart.zetBallon("jef", t(metStem ? "dictee.jef" : "dictee.jefJuf"));
   kaart.voortgang.zetBalk(0, items.length);
@@ -99,7 +104,8 @@ export const dictee: BlokFunctie<DicteeBlok> = (blok, ctx) => {
     kaart.voortgang.zetBalk(nummer, items.length);
     kaart.zetOpdracht(t(metStem ? "dictee.opdracht" : "dictee.opdrachtJuf"), false);
     // Een zin begint met een hoofdletter en eindigt met een punt: een vaste herinnering (rustpunt 4).
-    kaart.zetMelding(item.soort === "zin" && /[A-Z.]/.test(item.tekst) ? t("dictee.zinRegel") : null);
+    // Net zo bij een naam: het dictee meet typen, geen spelling.
+    kaart.zetMelding(item.soort === "zin" && /[A-Z.]/.test(item.tekst) ? t("dictee.zinRegel") : isNaam(item) ? t("dictee.naamRegel") : null);
     if (metStem) {
       toon(horen);
       zegHardop(dicteeZin(item));

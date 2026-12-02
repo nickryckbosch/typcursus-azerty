@@ -19,6 +19,9 @@ import { titelVan } from "../blokken";
 import { el } from "../weergave/dom";
 import { kop } from "../weergave/kop";
 import { tekenTonen } from "../weergave/tekens";
+import { tekenInZin } from "../weergave/hulpzin";
+import { drukReispasAf, reispasKaart } from "../weergave/reispas";
+import { reispasDatum } from "../logica/reispas";
 
 /** 0.5 wordt "0,5" (een komma, zoals in het Nederlands). */
 function kommagetal(x: number): string {
@@ -201,11 +204,11 @@ export function leerkrachtScherm(app: App, wortel: HTMLElement): Scherm {
     const r = v.rustpunten[String(rp.nummer)];
     const kop = el("h3", {}, t("leerkracht.rustpuntKop", { nummer: rp.nummer, les: rp.naLes }));
     if (!r) return el("div", { class: "rustpunt-lk", "data-rustpunt": rp.nummer }, kop, el("p", {}, t("leerkracht.rustpuntNogNiet")));
-    const extra = r.letters.filter((m) => m.missers > 0).map((m) => m.teken);
+    const extra = r.letters.filter((m) => m.missers > 0).map((m) => tekenInZin(m.teken));
     const dicteeFout = r.dictee.filter((a) => !a.juist);
     const nogEens = r.dictee.reduce((som, a) => som + a.nogEens, 0);
     const o = r.overtypen;
-    const foutToetsen = o ? Object.entries(o.fouten).sort(([, a], [, b]) => b - a).map(([teken, n]) => `${tekenTonen(teken)} (${n})`) : [];
+    const foutToetsen = o ? Object.entries(o.fouten).sort(([, a], [, b]) => b - a).map(([teken, n]) => `${tekenInZin(tekenTonen(teken))} (${n})`) : [];
     return el(
       "div",
       { class: "rustpunt-lk", "data-rustpunt": rp.nummer },
@@ -236,11 +239,30 @@ export function leerkrachtScherm(app: App, wortel: HTMLElement): Scherm {
               t("leerkracht.rustpuntOvertypGetal", { procent: procent(o.nauwkeurigheid) }),
               t("leerkracht.rustpuntOvertypTempo", { wpm: kommagetal(o.wpm) }),
               foutToetsen.length > 0 ? t("leerkracht.rustpuntOvertypFout", { toetsen: foutToetsen.join(", ") }) : t("leerkracht.rustpuntOvertypGoed"),
+              // Het laatste rustpunt: het doel van de cursus ernaast, zonder "geslaagd" (docs/beslissingen.md, 49).
+              rp.reispas ? t("leerkracht.rustpuntDoel") : null,
             ),
       ),
-      el("p", { class: "rustpunt-lk-voorstel" }, r.oefenen.length > 0 ? t("leerkracht.rustpuntVoorstel", { letters: lettersInZin(r.oefenen) }) : t("leerkracht.rustpuntVoorstelGeen")),
+      rp.reispas ? el("p", { class: "klein" }, t("leerkracht.rustpuntReispas")) : null,
+      el("p", { class: "rustpunt-lk-voorstel" }, r.oefenen.length > 0 ? t(rp.reispas ? "leerkracht.rustpuntVoorstelLaatste" : "leerkracht.rustpuntVoorstel", { letters: lettersInZin(r.oefenen) }) : t("leerkracht.rustpuntVoorstelGeen")),
     );
   });
+
+  // De reispas (docs/beslissingen.md, 49): de naam die het kind typte na rustpunt 4, en de knop om af te drukken.
+  const pas = v.reispas;
+  const reispasSectie = el(
+    "section",
+    { class: "reispas-lk" },
+    el("h2", {}, t("leerkracht.reispasTitel")),
+    el("p", {}, t("leerkracht.reispasUitleg")),
+    ...(pas
+      ? [
+          el("p", {}, t("leerkracht.reispasVan", { naam: pas.naam, datum: reispasDatum(pas.datum) })),
+          reispasKaart(pas),
+          el("div", { class: "knoppen" }, el("button", { class: "knop knop-hoofd", type: "button", onclick: () => drukReispasAf(pas) }, t("leerkracht.reispasKnop"))),
+        ]
+      : [el("p", { class: "klein" }, t("leerkracht.reispasNogNiet"))]),
+  );
 
   // Wie zegt het dictee van een rustpunt: de app (standaard) of de juf of meester.
   // Met de lijst om voor te lezen, per rustpunt, in de volgorde van de app.
@@ -427,6 +449,7 @@ export function leerkrachtScherm(app: App, wortel: HTMLElement): Scherm {
         ), el("p", { class: "klein" }, t("leerkracht.snelheidUitleg")), el("p", { class: "klein" }, t("leerkracht.geen90Uitleg"))),
         openenSectie,
         el("section", { class: "rustpunten-lk" }, el("h2", {}, t("leerkracht.rustpuntTitel")), el("p", {}, t("leerkracht.rustpuntUitleg")), ...rustpuntBlokken),
+        reispasSectie,
         dicteeSectie,
         shiftSectie,
         el(

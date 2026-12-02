@@ -24,9 +24,13 @@ export const lettercheck: BlokFunctie<LettercheckBlok> = (blok, ctx) => {
   const kaart = rustpuntKaart(ctx, "blok-lettercheck");
   const oef = nieuweOefening(blok.letters.join(""));
   const letter = el("span", {});
-  const toets = el("div", { class: "grote-toets" }, letter);
+  // De komma en de punt zijn klein: hun naam staat eronder in de kaart (rustpunt 4), zoals in les 15.
+  const tekenNaam = el("small", { class: "grote-toets-naam" });
+  const toets = el("div", { class: "grote-toets" }, letter, tekenNaam);
+  /** Zitten er hoofdletters of leestekens bij (rustpunt 4)? Dan zegt de opdracht dat. */
+  const metTekens = blok.letters.some((l) => !/^[a-z]$/.test(l));
   kaart.veld.append(toets);
-  kaart.zetOpdracht(blok.tekst ?? "");
+  kaart.zetOpdracht(metTekens ? t("lettercheck.opdrachtTekens") : (blok.tekst ?? ""));
 
   const metingen: LetterMeting[] = [];
   let missers = 0;
@@ -38,7 +42,9 @@ export const lettercheck: BlokFunctie<LettercheckBlok> = (blok, ctx) => {
     kaart.voortgang.zetBalk(oef.positie, blok.letters.length);
     toets.classList.remove("fout");
     kaart.zetHulp(null);
-    letter.textContent = volgendTeken(oef) ?? "";
+    const teken = volgendTeken(oef) ?? "";
+    letter.textContent = teken;
+    tekenNaam.textContent = teken === "," ? t("teken.komma") : teken === "." ? t("teken.punt") : "";
     // De letter verschijnt kort opnieuw (alleen doorzichtigheid): zo zie je dat de vorige toets telde.
     letter.classList.remove("verschijnt");
     void letter.offsetWidth;
@@ -79,7 +85,8 @@ export const lettercheck: BlokFunctie<LettercheckBlok> = (blok, ctx) => {
       toets.classList.add("is-klaar");
       kaart.zetHulp(null);
       letter.replaceChildren(vinkje(64));
-      kaart.zetOpdracht(t("lettercheck.klaar"));
+      tekenNaam.textContent = "";
+      kaart.zetOpdracht(t(metTekens ? "lettercheck.klaarTekens" : "lettercheck.klaar"));
       kaart.toonKnop("verder", () => ctx.volgende());
     },
   };

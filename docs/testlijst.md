@@ -199,6 +199,28 @@ Zie docs/beslissingen.md, punt 48. Les 14 leert Shift en hoofdletters, les 15 de
 - [ ] **Met een kind:** vindt de pink Shift? Schuift de hand daarna terug naar de bultjes? Is Shift niet te zwaar als eerste les na de herhalingsweek?
 - [ ] **Duur:** hoe lang duren les 14 en 15 (gepland: ongeveer 17 minuten online)?
 
+## Les 16, rustpunt 4 en de reispas (nieuw, 2 december 2026)
+
+Zie docs/beslissingen.md, punt 49.
+
+- [ ] **Les 16, het startscherm:** staat les 16 in het tabblad "4 · Zinnen", zonder toetsen ernaast, met in de kaart "Herhaling: letters, hoofdletters, de komma en de punt"? Opent "Tokkelstad" (met hoofdletter) de les?
+- [ ] **Les 16, Zoek de toets:** komen de pinkletters, de kelder, hoofdletters, de komma en de punt door elkaar?
+- [ ] **Les 16, Naar de brug:** staat de zin rechts van de tekstballon, op een regel (de langste: "De weg naar Tokkelstad is lang.")? Loopt de hond met elke zin een paaltje verder? Staat de knop Verder op het einde in het midden, naast "Daar is de brug!"?
+- [ ] **Les 16, het verhaal (proef aan):** gaat hoofdstuk 7 ("De brug") open na les 16, ook als rustpunt 4 nog niet gedaan is?
+- [ ] **Rustpunt 4, het startscherm:** staat het na les 16 in de kaart "Verder waar je was", en blijft het daar tot het gedaan is?
+- [ ] **Rustpunt 4, letters:** 32 kaarten. Staat onder de komma en de punt hun naam? Vraagt de A Shift? Komt na twee missers de hulpzin in twee stappen?
+- [ ] **Rustpunt 4, luisteren:** zegt de stem "Typ de naam Fien"? Staat bij een naam "Een naam begint met een hoofdletter." en bij een zin "Een zin begint met een hoofdletter en eindigt met een punt."? Is "fien" of een zin zonder punt niet juist, met "Zo schrijf je het: ..."?
+- [ ] **Rustpunt 4, de stem:** zegt de stem de zinnen duidelijk ("Ja, wij komen.")? Hoort een kind de komma niet, en is dat een probleem?
+- [ ] **Rustpunt 4, overtypen:** drie zinnen met hoofdletters, een komma en punten, zonder schermtoetsenbord. Staat elke zin op een regel? Zijn de letters groot genoeg (ze zijn kleiner dan in rustpunt 1 tot 3, voor de zin van 39 tekens)?
+- [ ] **Rustpunt 2, overtypen:** staat "fien en jef rennen naar de brug" nu op een regel?
+- [ ] **Rustpunt 4, het slot:** staat er "Het laatste rustpunt is klaar! Je krijgt een reispas voor Tokkelstad.", met een knop "Naar je reispas"? Passen de 32 toetsjes in het vak, ook op 1366 x 620?
+- [ ] **De reispas, de naam:** typ een naam met een kleine letter: staat er "Je naam begint met een hoofdletter."? Werkt een naam met een trema of een accent (Zoë, André) op een Chromebook?
+- [ ] **De reispas:** staan de naam, de drie regels, de vier stempels, de datum en de lijn voor de juf of meester erop? Geen cijfer, geen tempo, geen sterren? Werkt "Naam verbeteren", en blijft de datum dan dezelfde?
+- [ ] **De reispas opnieuw bekijken:** staat op het startscherm "Bekijk je reispas" (als alle lessen klaar zijn) en de knop "Reispas" in de rij van rustpunt 4?
+- [ ] **Leerkrachtscherm, rustpunt 4:** staat het doel van de cursus (90%, ongeveer 10 woorden per minuut) naast het overtypen, zonder "geslaagd"?
+- [ ] **Leerkrachtscherm, afdrukken:** druk de reispas af op een Chromebook met een printer. Is het een blad, liggend A5, met alleen de reispas? Staat de app daarna weer gewoon op het scherm?
+- [ ] **Met een kind:** is rustpunt 4 niet te lang (schatting: 9 minuten)? Is het kind blij met de reispas?
+
 ## De rustpunten (nieuw, 2 december 2026)
 
 Zie docs/beslissingen.md, punt 47. Rustpunt 1 komt na les 6, rustpunt 2 na les 9, rustpunt 3 na les 13.
