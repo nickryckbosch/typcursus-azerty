@@ -106,7 +106,7 @@ Start is herdacht na de klastest van 30 november (beslissingen, punt 31): eerst 
 
 Les 2 tot 5 staan open met al hun oefeningen. Alleen het spel is voorlopig: telkens de stapstenen van "Over de beek", met de letters of woorden van de les. Elk spel krijgt later een eigen strook. Zeg dat vooraf tegen wie test.
 
-Sinds 1 december 2026 gaat een les vanaf les 2 open met het woord van de leerkracht (beslissingen, punt 32). De woorden: **les 2: fjjf, les 3: kjdf, les 4: kei, les 5: slee, les 6: egel, les 7: melk, les 8: maan, les 9: trein**.
+Sinds 1 december 2026 gaat een les vanaf les 2 open met het woord van de leerkracht (beslissingen, punt 32). De woorden: **les 2: fjjf, les 3: kjdf, les 4: kei, les 5: slee, les 6: egel, les 7: melk, les 8: blij, les 9: lamp**.
 
 Wil je een les bekijken zonder de vorige te doen: leerkrachtscherm (Ctrl + Shift + L), knop "Alle lessen openzetten". Zet het daarna terug met "Lessen weer normaal". Doe de volgorde zeker een keer gewoon, zonder die knop.
 
@@ -128,14 +128,16 @@ Wil je een les bekijken zonder de vorige te doen: leerkrachtscherm (Ctrl + Shift
 
 ## Les 6 tot 9 (nieuw, 1 december 2026)
 
-Zie `docs/beslissingen.md`, punt 36. De woorden: **les 6: egel, les 7: melk, les 8: maan, les 9: trein**. De prenten zijn er nog niet: elke strook is een egaal vlak met eenvoudige vormen, en de hond is een eenvoudige vorm. Zeg dat vooraf tegen wie test.
+Zie `docs/beslissingen.md`, punt 36, en punt 37 voor de gespiegelde lettervolgorde van 2 december (les 7: n en b, les 8: a en p, les 9: r en u). De woorden: **les 6: egel, les 7: melk, les 8: blij, les 9: lamp**. De prenten zijn er nog niet: elke strook is een egaal vlak met eenvoudige vormen, en de hond is een eenvoudige vorm. Zeg dat vooraf tegen wie test.
 
 - [ ] **Startscherm:** staan les 6 tot 9 in het tabblad "2 · Meer letters"? Opent het startscherm in dat tabblad zodra les 6 aan de beurt is? Past elke lijst zonder scrollen?
 - [ ] **Les 5, de hond:** zegt de klassikale start "Vandaag vinden Fien en Jef een verdwaalde hond in de tuin"? (Het spel van les 5 toont voorlopig nog "Over de beek".)
-- [ ] **Per les dezelfde stappen** als les 2 tot 5, met 7 balkjes? Lichten in de intro de twee nieuwe toetsen en de juiste vingers op (les 6: q en m, de pinken; les 7: a en n; les 8: r en t; les 9: o en u)? Staat de titel onder de titelprent volledig, zonder puntjes?
-- [ ] **Zoek de toets:** les 6 heeft 16 kaarten door elkaar. Les 7: eerst q a q a q a q en j n j n j n j. Les 8: eerst f r f r f r f t f t f t f (dertien kaarten, nooit twee keer f na elkaar). Les 9: eerst l o l o l o l en j u j u j u j. Staat bij de a "Dan terug naar de q.", bij de n, de r, de t en de u "Dan terug naar het bultje.", bij de o "Dan terug naar de l."?
-- [ ] **Les 7, de kelder:** is de n de eerste letter in de kelder? Begrijpt een kind "de kelder, de rij onder de bultjes" zonder uitleg?
-- [ ] **Oefenregels en eindoefening:** alleen letters die al geleerd zijn? Les 6 zonder zinnen, les 7 tot 9 met zinnen in kleine letters, zonder punt ("de haas is snel", "de kat is in de tent", "de uil is in de toren")?
+- [ ] **Per les dezelfde stappen** als les 2 tot 5, met 7 balkjes? Lichten in de intro de twee nieuwe toetsen en de juiste vingers op (les 6: q en m, de pinken; les 7: n en b, de wijsvingers; les 8: a en p, de pinken; les 9: r en u, de wijsvingers)? Staat de titel onder de titelprent volledig, zonder puntjes?
+- [ ] **Zoek de toets:** les 6 heeft 16 kaarten door elkaar. Les 7: eerst j n j n j n j en f b f b f b f. Les 8: eerst q a q a q a q en m p m p m p m. Les 9: eerst f r f r f r f en j u j u j u j. Staat bij de n, de b, de r en de u "Dan terug naar het bultje.", bij de a "Dan terug naar de q.", bij de p "Dan terug naar de m."?
+- [ ] **Les 7, de kelder:** zijn de n en de b de eerste letters in de kelder? Begrijpt een kind "de kelder, de rij onder de bultjes" zonder uitleg? Vindt de linkerwijsvinger de b (die ligt verder dan de n), zonder dat de hele hand meeschuift?
+- [ ] **Les 7 tot 9, een beweging met beide handen:** doen de twee vingers zichtbaar hetzelfde (les 7 schuin naar de kelder, les 8 en 9 naar de zolder)? Typt een kind vaak de andere nieuwe letter (een b waar een n staat, een p waar een a staat, een u waar een r staat)? Kijk op het leerkrachtscherm naar de spiegelfouten.
+- [ ] **Les 7 tot 9, de zinnen:** voelen de zinnen arm aan zonder t en o (geen "het", "niet", "op", "ook")?
+- [ ] **Oefenregels en eindoefening:** alleen letters die al geleerd zijn? Les 6 zonder zinnen, les 7 tot 9 met zinnen in kleine letters, zonder punt ("fien is blij", "de banaan is geel", "de uil is bruin")?
 - [ ] **Les 6, het laken:** ligt het laken bij de start over de koffer, zodat je de koffer niet ziet? Verspringt het laken bij elke goede toets een stapje, schuin naar rechts en naar beneden, zonder te schuiven? Komt de koffer stuk voor stuk tevoorschijn? Gebeurt er niets met het laken bij een foute toets? Ligt het laken op het einde als een hoopje op de vloer, staat de koffer er helemaal (dicht), en staan Fien en Jef rechts met "Het laken is weg. Een oude koffer! Wat zou erin zitten?"?
 - [ ] **Les 6, met een kind:** begrijpt het kind zonder uitleg dat zijn toetsen het laken wegtrekken? Kijkt het naar de letters of naar het laken? Wacht het na een toets om het laken te zien verspringen? Wat zegt het op het einde: wil het weten wat er in de koffer zit, of is het teleurgesteld dat hij dicht blijft?
 - [ ] **Les 6, het woord zolder:** haalt een kind de zolder van het huis (het spel) en de zolder van het toetsenbord door elkaar?

@@ -1,5 +1,6 @@
 // De woordenbank per les (projectdocument 46), met de verboden woorden en de
-// twijfelgevallen. De tests op de lesinhoud (les6-9.test.ts) gebruiken ze: een
+// twijfelgevallen. Sinds de gespiegelde lettervolgorde (2 december 2026) komen
+// de woorden van les 7 tot 9 uit projectdocument 56: 7 n b, 8 a p, 9 r u. De tests op de lesinhoud (les6-9.test.ts) gebruiken ze: een
 // woord in les 6 tot 9 komt uit de woordenbank van die les of van een vorige les.
 //
 // Een woord toevoegen? Zet het hier bij zijn les, na overleg met Nick.
@@ -10,9 +11,9 @@ export const WOORDENBANK: Record<number, string> = {
   4: "deel deksel elf elk elke fel fles ijs ijsje is keel kies kleed klei leek lees les lid lied liedje lief lijf slee sleef slik",
   5: "egel geel geld gelijk gids heel hees heg heide hek held hiel hield hij hik kegel leeg",
   6: "film helm hemd hemel kiem lijm mee meel mei meid meisje melk mes mijl mild slim smid",
-  7: "aan al alle als dag dak dal dan dans dansen das deken denken een eend en familie fien fijn gaan gang gans haag haan haas hal ham hand handen in ja jam kaas kalf kennen kijken kind klas klein klimmen laag lam lang liggen maan maken makkelijk mama mens mensen middag mijn na nee negen nemen sla slak slang snel",
-  8: "daar dat dit draak drie drinken eerlijk eieren eten feest fiets fietsen friet garage geit giraf gras grijs haar hamster hard heet herfst hert het hier iets jaar kaart kamer kast kasteel kat kelder kers kikker kinderen krijt lat lente leren letter letters maar markt meer meester merel met mier mist naar nat niet niets raam ree regen reiger rekenen ridder rijden rijst staan stad stam steen ster stil straat strand taal taart tafel tak tante tas tekenen tekst tellen tent thee tien tijger tikken traag tram trein trekker",
-  9: "auto deur doen dokter dolfijn donker droog druif duidelijk duif duiken duim duin eekhoorn fluit fluiten fruit goed golf gom groen groente groot hoe hond honderd honing hoog hooi horen huis hun jong jongen juf jullie keuken kleur klok koe koek koken komen konijn kort koud kunnen kussen leuk luid modder moeder moeilijk moeten mogen mol molen mooi muis mus muur neus nog nonkel noot noten nu of olifant om oma onder ons oog ook oor oranje otter oud rood roos rots rustig sleutel stoel stoom storm stro suiker toe toets toetsen tokkelen tomaat toren torens tuin turnen tussen ui uil uit",
+  7: "bed beek bel bij blij bliksem deken denken een eend en fien fijn hebben in kennen kijken kind klein klimmen liggen mens mensen mijn nee negen nemen snel",
+  8: "aan aap al alle als appel bad bakken bal banaan bank blad dag dak dal dan dans dansen das familie gaan gang gans glijbaan haag haan haas hal ham hand handen helpen ja jam kaas kalf kamp kip klas knap laag lam lamp lang maan maken makkelijk mama map middag na pad pap papa pen sap sla slak slang slapen spel spelen spin",
+  9: "bakker beer beiaard berg brug bruin buren bus buur daar deur draak drie drinken druif duidelijk duif duiken duim duin eerlijk eieren garage giraf gras grijs haar hard hier huis hun jaar juf jullie kamer kelder kers keuken kikker kinderen kleur krab kunnen kussen leren leuk luid maar meer merel mier muis mus muur naar neus nu paard paars peer peper pinguin prei prinses raam ree regen reiger rekenen ridder rijden springen suiker ui uil",
 };
 
 /** Alle woorden uit de woordenbank tot en met deze les. */

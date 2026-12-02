@@ -1,6 +1,8 @@
 // @vitest-environment jsdom
 //
-// Les 6 tot 9 (projectdocument 53; docs/beslissingen.md, 36):
+// Les 6 tot 9 (projectdocument 53; docs/beslissingen.md, 36). Sinds 2 december
+// 2026 met de gespiegelde lettervolgorde: les 7 n b, les 8 a p, les 9 r u
+// (projectdocument 56; docs/beslissingen.md, 37):
 // - de lesdata: de letters, de opbouw, de woorden uit de woordenbank, de zinnen
 //   vanaf les 7, het woord dat de les opent;
 // - de vier spellen: tot het einde, zonder dat er een toets verloren gaat;
@@ -52,16 +54,31 @@ function getypt(l: Les) {
 
 describe("les 6 tot 9: de lesdata", () => {
   it("de nieuwe letters per les, en alles wat al geleerd is", () => {
-    expect(NIEUW.map((id) => les(id).nieuweToetsen.join(""))).toEqual(["qm", "an", "rt", "ou"]);
+    expect(NIEUW.map((id) => les(id).nieuweToetsen.join(""))).toEqual(["qm", "nb", "ap", "ru"]);
     for (const id of NIEUW) {
       const vorige = les(id - 1).geleerdeToetsen.filter((x) => x !== " ");
       expect(les(id).geleerdeToetsen, `les ${id}`).toEqual([...vorige, ...les(id).nieuweToetsen, " "]);
     }
   });
 
-  it("het woord dat de les opent: egel, melk, maan, trein; en kei voor les 4", () => {
+  // De gespiegelde volgorde (projectdocument 56; docs/beslissingen.md, 37).
+  it("les 7 tot 9: een beweging met beide handen, dezelfde vinger links en rechts, in dezelfde rij", () => {
+    const toets = (teken: string) => toetsVoorTeken(teken)!.toets;
+    const rijen: Record<number, string> = { 7: "kelder", 8: "zolder", 9: "zolder" };
+    for (const id of [7, 8, 9]) {
+      const [een, twee] = les(id).nieuweToetsen.map(toets);
+      expect(les(id).nieuweToetsen, `les ${id}`).toHaveLength(2);
+      expect([een.rij, twee.rij], `les ${id}`).toEqual([rijen[id], rijen[id]]);
+      expect(een.vinger.replace(/^(linker|rechter)/, ""), `les ${id}`).toBe(twee.vinger.replace(/^(linker|rechter)/, ""));
+      expect(new Set([een.vinger.startsWith("linker"), twee.vinger.startsWith("linker")]).size, `les ${id}: een letter per hand`).toBe(2);
+    }
+    // de t, de o en de v komen later (les 10, 11 en 12)
+    for (const letter of "tov") expect(les(9).geleerdeToetsen).not.toContain(letter);
+  });
+
+  it("het woord dat de les opent: egel, melk, blij, lamp; en kei voor les 4", () => {
     expect(les(4).lescode).toBe("kei");
-    expect(NIEUW.map((id) => les(id).lescode)).toEqual(["egel", "melk", "maan", "trein"]);
+    expect(NIEUW.map((id) => les(id).lescode)).toEqual(["egel", "melk", "blij", "lamp"]);
   });
 
   it("een woord om een les te openen is een woord uit de woordenbank, geen twijfelgeval en geen woord over het lichaam", () => {
@@ -110,10 +127,10 @@ describe("les 6 tot 9: de lesdata", () => {
     // les 6: de q en de m zijn de plek van de pinken (zoals de s en de l in les 4)
     expect(zoek(6).begin).toBeUndefined();
     for (const letter of les(6).nieuweToetsen) expect(terugNaar(toets(letter))).toBeUndefined();
-    expect(zoek(7).begin?.join("")).toBe("qaqaqaqjnjnjnj");
-    // les 8: een vinger voor twee letters, dus een reeks: de f komt nooit twee keer na elkaar
-    expect(zoek(8).begin?.join("")).toBe("frfrfrftftftf");
-    expect(zoek(9).begin?.join("")).toBe("lolololjujujuj");
+    // elke les een beweging met beide handen: twee reeksen van zeven, een per hand
+    expect(zoek(7).begin?.join("")).toBe("jnjnjnjfbfbfbf");
+    expect(zoek(8).begin?.join("")).toBe("qaqaqaqmpmpmpm");
+    expect(zoek(9).begin?.join("")).toBe("frfrfrfjujujuj");
     for (const id of [7, 8, 9]) {
       const blok = zoek(id);
       const begin = blok.begin!;
@@ -199,12 +216,12 @@ describe("les 6 tot 9: de woorden en de zinnen", () => {
   });
 
   it("in een oefenregel staat een woord uit de woordenbank, een zin van de les, of een groepje om een beweging in te oefenen", () => {
-    // De groepjes: alleen de nieuwe letters, de plek van hun vinger, en in les 9 de klanken met o en u.
+    // De groepjes: alleen de nieuwe letters, de plek van hun vinger, en in les 9 de klanken met de u.
     const groepjes: Record<number, string[]> = {
       6: ["qq", "mm", "qm", "mq", "qs", "ml", "qf", "mj", "qsq", "mlm"],
-      7: ["qaq", "jnj", "qa", "jn", "aq", "nj", "an", "na", "ana", "nan"],
-      8: ["frf", "ftf", "fr", "ft", "rf", "tf", "rt", "tr", "rtr", "trt"],
-      9: ["lol", "juj", "lo", "ju", "ol", "uj", "ou", "uo", "oe", "ui", "eu", "oo"],
+      7: ["jnj", "fbf", "jn", "fb", "nj", "bf", "nb", "bn", "nbn", "bnb"],
+      8: ["qaq", "mpm", "qa", "mp", "aq", "pm", "ap", "pa", "apa"],
+      9: ["frf", "juj", "fr", "ju", "rf", "uj", "ru", "ur", "eu", "uu"],
     };
     for (const id of NIEUW) {
       const bank = bankTot(id);
@@ -245,14 +262,14 @@ describe("les 6 tot 9: de woorden en de zinnen", () => {
     }
   });
 
-  it("de voorbeeldzinnen van projectdocument 53 staan in de eindoefening", () => {
+  it("de voorbeeldzinnen van projectdocument 56 staan in de eindoefening", () => {
     const eind = (id: number) => {
       const b = les(id).online.find((x) => x.type === "eindoefening")!;
       return b.type === "eindoefening" ? b.regels : [];
     };
-    expect(eind(7)).toContain("de haas is snel");
-    expect(eind(8)).toContain("de kat is in de tent");
-    expect(eind(9)).toContain("de uil is in de toren");
+    expect(eind(7)).toContain("fien is blij");
+    expect(eind(8)).toContain("de banaan is geel");
+    expect(eind(9)).toContain("de uil is bruin");
   });
 
   it("geen verboden woorden, geen twijfelgevallen", () => {
@@ -327,7 +344,7 @@ describe("les 5: de hond met de koperen stofbril in plaats van de egel", () => {
     expect(l.zinnen).toContain("kijk die egel");
     const g = getypt(l);
     for (const item of [...g.regels, ...g.spelWoorden, ...g.woorden, ...g.zinnen]) expect(item.split(" ")).not.toContain("hond");
-    // de o en de n komen pas in les 7 en 9
+    // de n komt pas in les 7, de o in les 11
     expect(l.geleerdeToetsen).not.toContain("o");
   });
 

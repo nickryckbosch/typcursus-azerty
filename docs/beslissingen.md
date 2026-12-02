@@ -1221,3 +1221,41 @@ Opdracht en redenering: projectdocument 53 (de tabel per les is beslist door Nic
 **Niet in deze stap.** De tussenstops zelf, les 10 tot 16, de fiches van les 6 tot 9, de prenten (decors, knipsels, de hond, de titelprenten), en de openingszinnen van het verhaal.
 
 **Tests:** tests/les6-9.test.ts (de lesdata, de woorden uit de woordenbank, de zinnen, geen verboden woorden of twijfelgevallen, het woord per les, de hond in les 5, de drie lagen en de veilige zone van elke strook, het laken stap voor stap, de vier spellen tot het einde zonder een toets te verliezen, de tussenstop die niets toont, extra oefenen en de oefenpagina), tests/verhaal.test.ts (na welke les een hoofdstuk opengaat), tests/lessen-openen.test.ts (de woorden). Het lagere venster is nagekeken met schermafbeeldingen op 1366 x 768 en 1366 x 650, niet met een test. Niet getest op een echte Chromebook.
+
+## 37. De gespiegelde lettervolgorde: les 7 n b, les 8 a p, les 9 r u (2 december 2026)
+
+Opdracht en redenering: projectdocument 56 (beslist door Nick op 2 december 2026, 8.38 uur: "Ik ga akkoord"). Gebouwd door Fable. Dit is de eerste van twee stappen; les 10 tot 13 volgen met t y, o z, v c en w x. Dit punt vervangt in punt 36 de letters, de woorden, de zinnen, de vaste reeksen, de titels en de woorden om te openen van les 7 tot 9. Al het andere uit punt 36 blijft.
+
+**Wat.**
+
+| Les | Was | Wordt | Beweging | Woord om te openen |
+|---|---|---|---|---|
+| 7 | a, n | n, b | beide wijsvingers schuin naar de kelder | melk (blijft) |
+| 8 | r, t | a, p | beide pinken naar de zolder | blij (was maan) |
+| 9 | o, u | r, u | beide wijsvingers naar de zolder | lamp (was trein) |
+
+- **Waarom:** in les 1 tot 6 doen beide handen telkens dezelfde beweging met dezelfde vinger. In de oude les 7 tot 9 was dat weg: twee verschillende bewegingen (a en n), of twee toetsen voor een vinger (r en t). Nick: "Mij lijkt het voor een kind gemakkelijker om te spiegelen dan ineens twee verschillende bewegingen te leren." De argumenten voor en tegen, wat bekeken en niet gekozen is, en wat ons van mening zou doen veranderen, staan alleen in projectdocument 56.
+- **De spiegel van de n is de b, niet de v:** op Belgisch AZERTY ligt de komma onder de j.
+- **Wat blijft:** de plekken, de spellen, de stroken, de slotzinnen, de opbouw van elke les, na welke les een hoofdstuk van het verhaal opengaat, en de tussenstop na les 9. Aan de code van de app is niets veranderd: alleen de lesdata (`les-7.json`, `les-8.json`, `les-9.json`).
+- **De woorden** komen uit projectdocument 56: 28 voor les 7, 63 voor les 8, 75 voor les 9 (`tests/woordenbank.ts`). Dat is minder dan voordien (60, 89 en 102).
+
+**Kleine keuzes bij het bouwen.**
+
+- **De uitleg is een beweging met beide handen.** Les 7 zegt "schuin naar het midden" en noemt de kelder de eerste keer met haar plaats ("de kelder, de rij onder de bultjes"). Les 8 en 9 zeggen "naar de zolder", zonder "schuin": de a, de p, de r en de u liggen bijna recht boven de plek van hun vinger.
+- **De b ligt verder dan de n** (anderhalve toets tegenover een halve). De klassikale start en de tip voor de leerkracht zeggen dat, want de bewegingen zijn elkaars spiegel in richting, niet in afstand.
+- **Zoek de toets** begint in elke les met twee reeksen van zeven, een per hand: j n j n j n j en f b f b f b f; q a q ... en m p m ...; f r f ... en j u j .... De rechterhand eerst in les 7: de n ligt het dichtst.
+- **De andere kaarten van "Zoek de toets"** zijn de letters van dezelfde vingers: in les 7 de g en de h, in les 9 de n en de b. Zo oefent het kind het verschil tussen de toetsen van een wijsvinger.
+- **De hulpzin** ("Typ de b met je linkerwijsvinger. Dan terug naar het bultje.") zegt niet of een vinger schuin of recht gaat. Voor de b, de n en de p hoefde er dus niets te veranderen; de p gaat terug naar de m.
+- **De tip voor de leerkracht noemt de spiegelfout** (een b waar een n staat) en het woord "andere hand", zoals het leerkrachtscherm.
+- **De titels:** "Samen naar de kelder", "De pinken naar de zolder", "De wijsvingers naar de zolder".
+- **Geen zin waarin "is" op een woord met een p volgt** ("de lamp is aan", "de kip is ..."): de test op verboden woorden kijkt ook over de spaties heen, en hield die twee zinnen tegen.
+- **De ridder staat in geen enkele zin van les 9.** "ridder" en "brug" zijn woorden van les 9, maar samen in een zin verklappen ze hoofdstuk 7.
+
+**Tegen** (bovenop projectdocument 56).
+
+- De zinnen van les 7 tot 9 zijn armer: geen "het", "niet", "met", "op" of "ook", en geen werkwoord in de derde persoon ("de kat eet", "de uil vliegt"), want de t komt pas in les 10. Bijna elke zin is "... is ...", of heeft een werkwoord in het meervoud ("fien en jef spelen").
+- Les 7 heeft maar 28 eigen woorden. Het spel en de oefenregels halen daar al 21 van aan; in "Extra" komen dezelfde woorden vaker terug.
+
+**Steunt op:** eigen keuze (Nick en Claude) en andere cursussen; zie projectdocument 56. Geen onderzoek dat lettervolgordes bij kinderen vergelijkt.
+
+**Tests:** tests/les6-9.test.ts (de letters per les, een letter per hand met dezelfde vinger, de vaste reeksen, de woorden uit de nieuwe woordenbank, de zinnen, de woorden om te openen), tests/lessen-openen.test.ts (de woorden), tests/verhaal.test.ts (de speurhond en de lantaarn vragen alleen woorden met geleerde letters; ongewijzigd), tests/inhoud.test.ts (628 items in plaats van 711).
