@@ -2,8 +2,7 @@
 // toevoegen: schrijf de functie en zet ze hier (of in spellen/index.ts) in de lijst.
 
 import type { Blok, Les } from "../content/types";
-import { t } from "../content";
-import { SPELLEN, isVoorlopig } from "../spellen";
+import { SPELLEN } from "../spellen";
 import type { BlokFunctie } from "./context";
 import { afsluiter } from "./afsluiter";
 import { bultjes } from "./bultjes";
@@ -52,5 +51,5 @@ export function isBeschikbaar(les: Les): boolean {
  * beek: dan heet het ook "Over de beek", niet de titel van het latere spel.
  */
 export function titelVan(blok: Blok): string {
-  return blok.type === "spel" && isVoorlopig(blok.spel) ? t("spel.voorlopig.titel") : blok.titel;
+  return blok.titel;
 }

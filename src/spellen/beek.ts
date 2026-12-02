@@ -6,11 +6,6 @@
 // van 36 stenen, van de oever naar het huis. Liggen ze er allemaal, dan staan
 // Fien en Jef bij hun huis.
 //
-// Voorlopig (28 november 2026) gebruiken ook de spellen van les 2 tot 5 deze
-// strook, met hun eigen letters of woorden (voorlopigSpel hieronder). Zo kan
-// een kind dat snel gaat al verder, en testen we of de lessen in elkaar
-// passen. Elk spel krijgt later zijn eigen strook (K22).
-//
 // Er beweegt niets tijdens het typen (docs/stijlgids.md, deel 1). Bij een fout
 // krijgt de letter een stippelrand en lichten de juiste toets en vinger op.
 // Geen tijd, geen punten.
@@ -18,7 +13,7 @@
 import { t } from "../content";
 import type { BlokFunctie } from "../blokken/context";
 import type { SpelBlok } from "../content/types";
-import { beekStenen, woordRegels } from "../logica/reeksen";
+import { beekStenen } from "../logica/reeksen";
 import { BEEK_FIGUREN, beekStrook } from "./beek-strook";
 import { typSpel } from "./typspel";
 
@@ -48,24 +43,4 @@ export const beek: BlokFunctie<SpelBlok> = (blok, ctx) => {
   const letters = blok.tekens.filter((x) => x !== " ");
   const regels = Array.from({ length: RIJEN }, () => beekStenen(letters, STENEN).join(""));
   return stenenSpel(blok, ctx, regels, blok.doel);
-};
-
-/**
- * Voorlopig spel voor les 2 tot 5: de stapstenen van "Over de beek", met de
- * letters of de woorden van de les. Met letters: de eerste regel gebruikt
- * alleen de nieuwe letters, daarna alle letters van het spel. Met woorden:
- * drie regels van drie woorden. De titel en de doelzin zijn die van de beek
- * (blokken/index.ts, titelVan), want de prent is de beek.
- */
-export const voorlopigSpel: BlokFunctie<SpelBlok> = (blok, ctx) => {
-  const woorden = blok.woorden ?? [];
-  let regels: string[];
-  if (woorden.length > 0) {
-    regels = woordRegels(woorden, RIJEN, 3);
-  } else {
-    const letters = blok.tekens.filter((x) => x !== " ");
-    const nieuw = letters.filter((x) => ctx.les.nieuweToetsen.includes(x));
-    regels = Array.from({ length: RIJEN }, (_, i) => beekStenen(i === 0 && nieuw.length > 1 ? nieuw : letters, STENEN).join(""));
-  }
-  return stenenSpel(blok, ctx, regels, t("spel.voorlopig.doel"));
 };

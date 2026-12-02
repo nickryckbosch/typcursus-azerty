@@ -20,7 +20,7 @@ import { controleerRegel } from "../src/logica/regelcheck";
 import { toontTussenstop } from "../src/logica/tussenstop";
 import type { TypOefening } from "../src/logica/typen";
 import { lesVoortgang, nieuweVoortgang } from "../src/logica/voortgang";
-import { SPELLEN, isVoorlopig } from "../src/spellen";
+import { SPELLEN } from "../src/spellen";
 import { BREEDTE, HOOGTE } from "../src/spellen/beek-strook";
 import { plaatsVanPlek, plekStrook } from "../src/spellen/plek-strook";
 import { BOERDERIJ_PLEKKEN, boerderijStrook, plaatsVanSchaap } from "../src/spellen/boerderij-strook";
@@ -288,7 +288,6 @@ describe("de stroken van les 10 tot 13: les 10 tot 12 met prent, les 13 met de v
     for (const id of NIEUW) {
       const spel = spelVan(les(id));
       expect(SPELLEN[spel.spel], spel.spel).toBeDefined();
-      expect(isVoorlopig(spel.spel), spel.spel).toBe(false);
       expect(titelVan(spel)).toBe(spel.titel);
     }
     for (const veld of ["titel", "doel", "slot"] as const) expect(new Set(NIEUW.map((id) => spelVan(les(id))[veld])).size, veld).toBe(4);

@@ -102,9 +102,15 @@ Start is herdacht na de klastest van 30 november (beslissingen, punt 31): eerst 
 - [ ] **Nog een keer met veel fouten:** daarna komt een aanmoediging van Fien en Jef, en is de eindoefening korter (1 regel).
 - [ ] **Eindoefening zonder fouten:** 3 sterren. Op het startscherm heeft les 1 een vinkje en sterren, en de knop "Opnieuw".
 
-## Les 2 tot 5 (voorlopig)
+## Les 2 tot 5
 
-Les 2 tot 5 staan open met al hun oefeningen. Alleen het spel is voorlopig: telkens de stapstenen van "Over de beek", met de letters of woorden van de les. Elk spel krijgt later een eigen strook. Zeg dat vooraf tegen wie test.
+Les 2 tot 5 staan open met al hun oefeningen, en sinds 2 december 2026 heeft elk spel zijn eigen strook met prent (beslissingen, punt 40 en 41).
+
+- [ ] **Les 2, Overgooien:** staat Fien links en Jef rechts, ver uit elkaar? Ligt de bal bij Fien als de letter een d of een f is, en bij Jef bij een k of een j? Ligt de bal na elke goede toets aan de andere kant, zonder te vliegen? Blijft de bal liggen bij een foute toets? Komt er per worp een kleine bal bij in de teller (drie rijen van tien)? Staat Fien op het einde bij Jef, met "Dertig keer gevangen!"?
+- [ ] **Les 2, met een kind:** begrijpt het kind zonder uitleg dat de bal zegt welke hand typt? Kijkt het naar de letter of naar de bal? Is een regel van tien letters zonder spatie ("dkdkdkdkdk") goed te volgen?
+- [ ] **Les 4, de slee:** zit Jef op de slee bovenaan, en wacht Fien beneden? Staat er telkens een woord in het midden? Blijft de slee staan tijdens het woord, en gaat ze een vlaggetje verder na de spatie? Krijgt dat vlaggetje dan zijn kleur? Blijft de slee staan bij een foute letter? Is Jef na tien woorden beneden bij Fien, met "Jef is beneden. Goed gestuurd!"?
+- [ ] **Les 4, met een kind:** typt het kind de spatie na elk woord vanzelf ("een woord, een duim")? Zie je de grijze vlaggetjes goed op de sneeuw?
+- [ ] **Beide spellen op een lager scherm:** blijft de kaart even breed, en staan Fien, Jef, de bal, de slee en de vlaggetjes volledig in beeld?
 
 Sinds 1 december 2026 gaat een les vanaf les 2 open met het woord van de leerkracht (beslissingen, punt 32). De woorden: **les 2: fjjf, les 3: kjdf, les 4: kei, les 5: slee, les 6: egel, les 7: melk, les 8: blij, les 9: lamp**.
 

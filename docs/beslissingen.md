@@ -1386,3 +1386,40 @@ Opdracht: projectdocument 57, pull request B. De prenten staan in `docs/beelden/
 **Tests:** tests/spelstroken.test.ts (les 3 en 5: de strook, de plekken, de hond, het spel tot het einde), tests/les6-9.test.ts en tests/les10-13.test.ts (het decor en de hond zijn prenten, de plekken in de veilige zone, een stuk om de aantal/plekken tekens), tests/beek-strook.test.ts (het nieuwe pad, de veilige zone). Nagekeken met schermafbeeldingen op 1366 x 768 en 1366 x 620.
 
 **Steunt op:** projectdocument 57 en de keuzes over de spelstroken (projectdocumenten 52 en 55); het stuk om de paar tekens is een eigen keuze van Opus, te bekijken door Nick.
+
+## 41. De twee spellen die anders werken: Overgooien (les 2) en de slee (les 4) (2 december 2026)
+
+Opdracht van Nick (2 december 2026), na punt 40: de twee spellen die niet met het bestaande mechanisme werken. Het ontwerp staat in projectdocument 19 (K22 in projectdocument 14) en projectdocument 10; de prenten in `docs/beelden/prenten-2-december/`. Gebouwd door Fable, na een klikbare versie. Hiermee toont geen enkel spel nog de strook van de beek van een ander spel: `voorlopigSpel`, `isVoorlopig` en de teksten `spel.voorlopig.*` zijn weg.
+
+**Overgooien (les 2, `src/spellen/overgooien.ts`).**
+
+- **De bal ligt bij wie aan de beurt is.** Fien staat links en Jef rechts, ver uit elkaar. Bij een letter van de linkerhand (d of f) ligt de bal bij Fien, bij een letter van de rechterhand (k of j) bij Jef. Na een juiste toets ligt de bal aan de andere kant, zonder vlucht (K16). De wissel van kant is de inhoud van het spel: ze zegt welke hand (spiegelfouten, K14).
+- **Drie regels van tien letters, om en om links en rechts**, zonder spaties: dertig worpen. De eerste regel is altijd "dkdkdkdkdk" (alleen de nieuwe letters), daarna alle vier, nooit drie keer dezelfde letter na elkaar aan een kant.
+- **De teller:** drie rijen van tien kleine ballen op het gras tussen Fien en Jef, een per worp. De teller heeft geen plek met een donkere rand: wie aan de beurt is, toont de bal al. Een signaal tegelijk (K20).
+- **Het einde:** Fien staat bij Jef, rechts, met de bal, en de slotzin is "Dertig keer gevangen!" (projectdocument 19: de bal kan niet vallen). Bleven ze elk aan hun kant, dan hing de slotzin in het midden, over de knop Verder.
+- **De doelzin** zegt nu waar de bal ligt: "De bal ligt bij wie aan de beurt is: links of rechts."
+- **Jef staat voor het huis** van het decor. Verder naar links haalt de slotzin de rechterrand niet meer (de regel van 80% in `sjabloon.ts`).
+
+**Met de slee naar beneden (les 4, `src/spellen/slee.ts`).**
+
+- **De stap is een woord, geen letter.** Het kind typt tien woorden, een per regel: het woord staat alleen in het midden (projectdocument 19), en de opdracht "Typ het woord dat je ziet." klopt. De slee blijft staan tijdens het woord en staat bij het volgende vlaggetje zodra het woord af is, met zijn spatie ("een woord, een duim"). Er schuift niets (K16): de slee verspringt.
+- **Jef zit op de slee** (het knipsel `jef-op-slee`) en staat dus niet naast Fien: de laag van de figuren kan Jef nu weglaten (`zonderJef` in `strook-basis.ts`). Fien wacht beneden.
+- **Tien vlaggetjes langs de baan**, eerst grijs (dezelfde knipsels, grijs gemaakt met de stijl), in kleur zodra de slee er is. Het vlaggetje waar de slee naartoe gaat, heeft een witte ovaal met een donkere rand aan zijn voet.
+- **De baan** is het spoor in de sneeuw van het decor, gemeten op de prent. Bovenaan de helling zijn de slee en de vlaggetjes kleiner dan beneden: daar is de helling verder weg, en zo past de slee bovenaan in de veilige zone en beneden bij de maat van Fien.
+- **De ijsjes** van projectdocument 10 ("Fien wacht met twee ijsjes") zijn er niet: er is geen knipsel van. De slotzin is "Jef is beneden. Goed gestuurd!".
+
+**Tegen.**
+
+- Een regel van tien letters zonder spatie is dichter dan de regels met een spatie om de drie tekens van voordien. Het is wel de zuiverste vorm van links, rechts, links, rechts.
+- In het spel van de slee wisselt de regel na elk woord. In de andere spellen staan er twee woorden per regel.
+- De grijze vlaggetjes zijn klein op de sneeuw, vooral bovenaan de helling.
+- Vier van de vijf spellen van les 1 tot 5 werken nu elk anders (stenen per letter, de bal, keien om de paar letters, de slee per woord). Dat is meer afwisseling, en ook meer om te begrijpen.
+
+**Steunt op:** eigen keuze (Nick), met het ontwerp van projectdocument 19. De afwisseling van handen tegen spiegelfouten: Grudin (1983), via projectdocument 10 (K14). Te toetsen in de klastest: begrijpt een kind zonder uitleg dat de bal zegt welke hand typt?
+
+**Wat ons van mening zou doen veranderen.**
+
+- Kijken kinderen naar de bal in plaats van naar de letter, of raken ze de draad kwijt in een regel van tien letters: dan krijgt de regel een spatie om de twee letters (een worp heen en een terug).
+- Vergeten kinderen de spatie na een woord en begrijpen ze niet waarom de slee blijft staan: dan gaat de slee al verder bij de laatste letter.
+
+**Tests:** tests/overgooien-en-slee.test.ts (de regels van Overgooien, de bal aan de juiste kant bij elke toets, de teller, de slee per woord, de baan en de veilige zone, beide spellen tot het einde zonder een toets te verliezen), tests/spelstroken.test.ts (elk spel van les 1 tot 12 heeft zijn eigen strook). Nagekeken met schermafbeeldingen op 1366 x 768 en 1366 x 620.

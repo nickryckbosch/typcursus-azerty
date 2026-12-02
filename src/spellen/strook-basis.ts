@@ -56,6 +56,8 @@ export interface Staan {
   jef: number;
   /** zonder: de hond staat niet in de strook */
   hond?: number;
+  /** true: Jef staat niet in de strook (hij zit op de slee, les 4) */
+  zonderJef?: boolean;
   /** hoe de hond staat; zonder: staand */
   hondHouding?: HondHouding;
   voeten: number;
@@ -123,10 +125,10 @@ export function strookBasis(klasse: string, decor: string): StrookBasis {
       figuren.replaceChildren(
         // een schaduw onder de voeten, zoals op de prenten
         svg("ellipse", { cx: p.fien, cy: p.voeten - 2, rx: bFien * 0.55, ry: p.hoogte * 0.035, class: "strook-schaduw" }),
-        svg("ellipse", { cx: p.jef, cy: p.voeten - 2, rx: bJef * 0.55, ry: p.hoogte * 0.035, class: "strook-schaduw" }),
+        ...(p.zonderJef ? [] : [svg("ellipse", { cx: p.jef, cy: p.voeten - 2, rx: bJef * 0.55, ry: p.hoogte * 0.035, class: "strook-schaduw" })]),
         ...(p.hond === undefined ? [] : [svg("ellipse", { cx: p.hond - hondHoogte * 0.1, cy: p.voeten - 2, rx: hondHoogte * 0.55, ry: p.hoogte * 0.03, class: "strook-schaduw" })]),
         svg("image", { href: fienZwaai, x: p.fien - bFien / 2, y, height: p.hoogte, width: bFien, class: "strook-fien" }),
-        svg("image", { href: jefZwaai, x: p.jef - bJef / 2, y, height: p.hoogte, width: bJef, class: "strook-jef" }),
+        ...(p.zonderJef ? [] : [svg("image", { href: jefZwaai, x: p.jef - bJef / 2, y, height: p.hoogte, width: bJef, class: "strook-jef" })]),
         ...(p.hond === undefined ? [] : [hondPrent(p.hondHouding ?? "staand", p.hond, p.voeten, hondHoogte)]),
       );
     },

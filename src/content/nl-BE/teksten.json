@@ -132,8 +132,6 @@
 
 
   "beek.klaar": "Het is je gelukt! We zijn thuis.",
-  "spel.voorlopig.titel": "Over de beek",
-  "spel.voorlopig.doel": "Ons huis staat aan de overkant van de beek. Elke goede letter legt een stapsteen. Liggen alle stenen er, dan zijn we thuis!",
   "beek.strook": "De beek. Er liggen {gelegd} van de {totaal} stapstenen. Het huis van Fien en Jef staat aan de overkant.",
   "beek.thuis": "Alle stapstenen liggen in de beek. Fien en Jef staan bij hun huis en zwaaien.",
   "spel.klaar": "Het is je gelukt!",
@@ -143,6 +141,11 @@
   "appels.einde": "De mand is vol appels. Fien, Jef en de hond staan ernaast.",
   "markt.strook": "Het dorpsplein. Op de kraam liggen {gedaan} van de {totaal} stukken fruit en groenten.",
   "markt.einde": "De kraam ligt vol fruit en groenten. Fien, Jef en de hond staan ernaast.",
+  "overgooien.strookFien": "De wei. De bal ligt bij Fien, links: een letter voor je linkerhand. {gedaan} van de {totaal} keer gevangen.",
+  "overgooien.strookJef": "De wei. De bal ligt bij Jef, rechts: een letter voor je rechterhand. {gedaan} van de {totaal} keer gevangen.",
+  "overgooien.einde": "{totaal} keer gevangen. Fien en Jef staan samen rechts, met de bal.",
+  "slee.strook": "De helling in de sneeuw. Jef zit op de slee, Fien wacht beneden. De slee is {gedaan} van de {totaal} vlaggetjes voorbij.",
+  "slee.einde": "Jef is beneden met de slee, bij Fien. Alle vlaggetjes hebben hun kleur.",
   "dijk.strook": "De beek staat hoog. Op de dijk liggen {gedaan} van de {totaal} keien.",
   "dijk.einde": "Alle keien liggen op de dijk. Fien en Jef staan rechts.",
   "tuin.strook": "De tuin. Op het pad naar het huis liggen {gedaan} van de {totaal} tegels. De hond snuffelt links.",

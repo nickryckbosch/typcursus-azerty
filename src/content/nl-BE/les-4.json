@@ -104,6 +104,7 @@
       "titel": "Met de slee naar beneden",
       "spel": "slee",
       "doel": "Jef gaat met de slee naar beneden, langs tien vlaggetjes. Elk goed woord brengt hem een vlaggetje verder.",
+      "slot": "Jef is beneden. Goed gestuurd!",
       "tekst": "Typ het woord dat je ziet.",
       "duurMinuten": 3,
       "tekens": [],
@@ -123,7 +124,7 @@
         "lees",
         "is"
       ],
-      "beschrijving": "Bovenaan staat een vaste prent: Jef op zijn slee bovenaan een besneeuwde helling, Fien beneden. De prent verandert niet tijdens het spel. Onder de prent staat een rij van 10 vlaggetjes. Op het vlaggetje dat aan de beurt is, staat een woord; dat vlaggetje is groter en heeft een blauwe rand. Het kind typt het woord, letter per letter; de getypte letters worden grijs. Is het woord af, dan wordt het vlaggetje grijs met een vinkje en is het volgende aan de beurt. Een foute letter: er beweegt niets, alleen de juiste toets en de juiste vinger lichten op. Woorden willekeurig uit de lijst, elk woord hoogstens twee keer. Fien en Jef staan stil; pas na 10 vlaggetjes steken ze hun duim op. Geen tijd, geen punten."
+      "beschrijving": "Het spel gebruikt het spelsjabloon, met de strook met prent (projectdocumenten 10 en 19; beslissingen 41): een helling in de sneeuw. Jef zit op de slee bovenaan, Fien wacht beneden, en langs de baan staan tien grijze vlaggetjes. Het kind typt tien woorden, een per regel, elk met een spatie erna. Is een woord af, dan staat de slee bij het volgende vlaggetje en krijgt dat vlaggetje zijn kleur; er schuift niets. Een foute letter: de letter krijgt een stippelrand, de juiste toets en de juiste vinger lichten op, en de slee blijft staan. Na tien woorden is Jef beneden, bij Fien. Elk woord hoogstens een keer. Geen tijd, geen punten."
     },
     {
       "type": "reeks",

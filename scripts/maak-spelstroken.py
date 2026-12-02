@@ -24,10 +24,15 @@ DOEL = Path("src/beelden/spel")
 KNIPSEL_BREEDTE = 240
 HOND_HOOGTE = 320
 MIN_ALFA = 8
+# Knipsels die de app niet gebruikt (docs/beslissingen.md, 40): de mand staat al in
+# het decor, en het lampje is een hele lantaarnpaal die niet op de paaltjes past.
+NIET_GEBRUIKT = {"mand", "lampje-groot", "lampje-klein"}
 
 DECORS = {
     "beek": "les-01-beek",
+    "wei": "les-02-wei",
     "dijk": "les-03-dijk",
+    "sneeuw": "les-04-sneeuw",
     "tuin": "les-05-tuin",
     "zolder": "les-06-zolder",
     "boomgaard": "les-07-boomgaard",
@@ -51,6 +56,8 @@ def main():
         Image.open(BRON / "decors" / f"{decor}.webp").convert("RGB").save(map_ / "decor.webp", quality=84, method=6)
         knipsels = BRON / "knipsels" / plek
         for bestand in sorted(knipsels.glob("*.webp")) if knipsels.exists() else []:
+            if bestand.stem in NIET_GEBRUIKT:
+                continue
             prent = strak(Image.open(bestand).convert("RGBA"))
             if prent.width > KNIPSEL_BREEDTE:
                 prent = prent.resize((KNIPSEL_BREEDTE, round(prent.height * KNIPSEL_BREEDTE / prent.width)), Image.LANCZOS)
