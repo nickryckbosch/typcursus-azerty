@@ -486,9 +486,21 @@ export function lesScherm(app: App, les: Les, wortel: HTMLElement, opties: LesOp
       ? blok.type === "machine"
         ? titelVan(blok)
         : t("verhaal.kop", { nummer: verhaal.hoofdstuk.id, titel: verhaal.hoofdstuk.titel })
-      : t("les.kop", { les: lesNaam(les.id), titel: titelVan(blok) });
+      : t("les.kop", { les: lesNaam(les.id), titel: kopTitel(blok) });
     const functie = blokFunctie(blok);
     instantie = functie ? functie(blok, ctx) : null;
+  }
+
+  /**
+   * De titel in de kop. Op het slotscherm van de les zelf hangt hij af van het resultaat van de
+   * eindoefening: niet gehaald is "Nog eens proberen", zoals de ballon en de knop "Opnieuw".
+   * Gehaald, of een les zonder meting: de titel van het blok ("Goed gedaan"). Het resultaat staat
+   * al vast als het slotscherm verschijnt, dus de kop wordt een keer gezet en verspringt niet
+   * (beslissingen 46).
+   */
+  function kopTitel(blok: Blok): string {
+    if (teltVoorLes && blok.type === "afsluiter" && sessie.resultaat?.gehaald === false) return t("eind.titelNietGehaald");
+    return titelVan(blok);
   }
 
   // Was het kind al bezig met deze les? Dan eerst vragen: verdergaan of opnieuw beginnen.
