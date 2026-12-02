@@ -41,7 +41,8 @@ export function jef(uitdrukking: Uitdrukking = "zwaai", hoogte = standaardHoogte
  * ogen rustiger dan twee losse figuren naast elkaar. Op de prenten staat Fien
  * links en Jef rechts, zoals de F en de J op het toetsenbord, en ze kijken
  * naar de kijker (docs/beslissingen.md, 24). "zwaaien": welkom
- * (startscherm); "wijzen": Fien wijst schuin omhoog naar buiten (intro); "trots":
+ * (startscherm); "wijzen": een van de twee wijst naar buiten (intro; sinds de prenten
+ * van 2 december wijst Jef); "trots":
  * een duim omhoog (slotscherm). Met lijf = true
  * het bovenlijf, zoals de gezichtjes op een slotscherm.
  */

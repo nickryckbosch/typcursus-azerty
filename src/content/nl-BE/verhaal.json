@@ -548,7 +548,12 @@
       "uitleg": "Elk juist woord windt de veer van de lantaarn een stuk op.",
       "stukje": "Het stukje van de lantaarn",
       "slot": "Ze doet het weer!",
-      "verloren": "Je papier is op. De lantaarn slaapt nog even verder."
+      "verloren": "Je papier is op. De lantaarn slaapt nog even verder.",
+      "sleutel": {
+        "x": 55,
+        "y": 46,
+        "maat": 18
+      }
     },
     {
       "id": "verkenner",
@@ -561,7 +566,12 @@
       "uitleg": "Elk juist woord windt de veer van de verkenner een stuk op.",
       "stukje": "Het stukje van de verkenner",
       "slot": "Hij doet het weer!",
-      "verloren": "Je papier is op. De verkenner slaapt nog even verder."
+      "verloren": "Je papier is op. De verkenner slaapt nog even verder.",
+      "sleutel": {
+        "x": 62,
+        "y": 63,
+        "maat": 18
+      }
     },
     {
       "id": "ridder",
@@ -574,7 +584,12 @@
       "uitleg": "Elk juist woord windt de veer van de ridder een stuk op.",
       "stukje": "Het stukje van de ridder",
       "slot": "Hij doet het weer!",
-      "verloren": "Je papier is op. De ridder slaapt nog even verder."
+      "verloren": "Je papier is op. De ridder slaapt nog even verder.",
+      "sleutel": {
+        "x": 60,
+        "y": 34,
+        "maat": 14
+      }
     }
   ]
 }

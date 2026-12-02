@@ -100,15 +100,19 @@ beforeEach(() => {
 afterEach(() => vi.useRealTimers());
 
 describe("les 0, stap 2: Goed zitten", () => {
-  it("toont de opdracht, de tekstballon en drie kaartjes, zonder leeg vak voor een prent; alleen Enter gaat verder", () => {
+  it("toont de opdracht, de tekstballon en drie kaartjes, elk met zijn prent boven de titel; alleen Enter gaat verder", () => {
     const { ctx, tekst, aantalVolgende } = maakContext();
     const inst = houding(blokVan("houding"), ctx);
     expect(tekst(".opdracht-tekst")).toBe("Ga goed zitten. Zit je klaar? Druk dan op Verder.");
     expect(tekst(".doel-ballon")).toBe("Voeten plat, rug recht, schouders los!");
     expect([...ctx.podium.querySelectorAll(".zit-kaartje b")].map((e) => e.textContent)).toEqual(["Voeten plat", "Rug recht", "Schouders los"]);
     expect(ctx.podium.querySelector(".lamp-tekening")).toBeNull();
-    // De prenten van de kaartjes bestaan nog niet (K5): een kaartje toont dan alleen zijn titel en zijn zin.
-    for (const kaartje of ctx.podium.querySelectorAll(".zit-kaartje")) expect(kaartje.children).toHaveLength(2);
+    // Elk kaartje heeft zijn prent boven de titel (H1 tot H3, projectdocument 44, K5), even hoog door de stijl van .zit-prent.
+    const kaartjes = [...ctx.podium.querySelectorAll(".zit-kaartje")];
+    for (const kaartje of kaartjes) {
+      expect(kaartje.children).toHaveLength(3);
+      expect(kaartje.children[0].matches("img.zit-prent")).toBe(true);
+    }
     // Fien en Jef met alleen hun bovenlijf staan op een dunne lijn (beslissingen 30).
     expect(ctx.podium.querySelector(".op-lijn .figuur-gezicht")).not.toBeNull();
     druk(inst, "Space");

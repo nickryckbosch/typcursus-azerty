@@ -38,8 +38,8 @@ const BAND_BOVEN = (DECOR.hoogte - BAND_HOOGTE) / 2;
 export const LIJN = "#1f1f1f";
 
 // Breedte gedeeld door hoogte van de zwaaiprenten (scripts/maak-figuren.py).
-const FIEN_BREEDTE = 279 / 720;
-const JEF_BREEDTE = 255 / 720;
+const FIEN_BREEDTE = 297 / 720;
+const JEF_BREEDTE = 277 / 720;
 /** De hond is ongeveer zo hoog als de heup van Jef. */
 const HOND_HOOGTE = 0.4;
 
