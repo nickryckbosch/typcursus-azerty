@@ -8,7 +8,13 @@ import kikker from "../beelden/spel/vijver/kikker.webp";
 import { prentStrook } from "./prentstrook";
 import type { Plek, Staan } from "./strook-basis";
 
-const GROND = 500;
+// Het voorste blad ligt laag in het decor (tot y 542). Op een laag venster
+// (1366 x 620) toont de strook maar 313 van de hoogte; in het midden viel het
+// voorste blad dan half weg. Daarom ligt de band hier 30 lager, en staan Fien,
+// Jef en de hond 12 lager in het gras, zodat hun hoofd niet wegvalt
+// (docs/beslissingen.md, 44).
+const ZAKKEN = 30;
+const GROND = 512;
 /** Het midden van de zeven bladeren, van links naar rechts, gemeten op de prent. Een dier zit met zijn onderkant op het blad. */
 const BLADEREN = [
   [653, 478],
@@ -41,6 +47,7 @@ const spel = prentStrook({
   ],
   start: START,
   einde: EINDE,
+  zakken: ZAKKEN,
 });
 export const vijverStrook = spel.strook;
 export const VIJVER_FIGUREN = spel.figuren;

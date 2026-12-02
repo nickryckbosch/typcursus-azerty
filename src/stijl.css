@@ -1553,9 +1553,22 @@ button {
   stroke: rgba(255, 255, 255, 0.9);
 }
 
-/* de krans rond een lichtje dat brandt: ze staat stil */
+/* een lichtje dat brandt: een warme krans in twee lagen, het glas van dieper
+   geel naar oranje. Alles staat stil (beslissingen 44). */
 .lichtjes-krans {
-  fill: rgba(255, 238, 153, 0.35);
+  fill: rgba(255, 170, 60, 0.3);
+}
+
+.lichtjes-krans-binnen {
+  fill: rgba(255, 196, 70, 0.5);
+}
+
+.lichtjes-glas {
+  fill: #ff9f1c;
+}
+
+.lichtjes-kern {
+  fill: #ffcc33;
 }
 
 /* ---------- oefenbord ---------- */
@@ -4530,10 +4543,16 @@ html.als-dia #app {
 }
 
 /* ---------- spel: met de slee naar beneden (src/spellen/slee.ts) ----------
-   Een vlaggetje is grijs tot de slee er is; dan krijgt het zijn kleur. */
-.slee-vlag.is-grijs {
-  filter: grayscale(1);
-  opacity: 0.7;
+   Een vlaggetje is bleek tot de slee er is: zijn eigen kleur, maar flauw en
+   licht, zodat het kind al ziet welke kleur komt. Is de slee er, dan is het fel.
+   Grijs was op een dof scherm bijna niet te zien (beslissingen 44). */
+.slee-vlag.is-bleek {
+  filter: saturate(0.6) brightness(1.06);
+  opacity: 0.9;
+}
+
+.slee-vlag.is-gekleurd {
+  filter: saturate(1.25);
 }
 
 /* ---------- De oefenpagina op een laag venster (beslissingen 42) ----------
