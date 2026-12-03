@@ -21,7 +21,7 @@ export interface PrentStrookOpties {
   plaats: (nummer: number, plekken: number) => Plek;
   /** de knipsels, om en om; of een eigen vorm per stuk */
   knipsels?: Knipsel[];
-  vorm?: (plek: Plek, nummer: number, soort: "stuk" | "plek") => SVGElement;
+  vorm?: (plek: Plek, nummer: number) => SVGElement;
   start: Staan;
   einde: Staan;
   /** zoveel ligt de band lager in het decor (strookBasis); zonder: in het midden */
@@ -42,8 +42,8 @@ export function prentStrook(o: PrentStrookOpties): PrentStrookSpel {
       const laag = svg("g", {});
       basis.stukken.append(laag);
       const leg = stappenLaag(laag, aantal, o.plekken, o.plaats, vorm);
-      const zet = (gedaan: number, metVolgende = true) => {
-        leg(gedaan, metVolgende);
+      const zet = (gedaan: number) => {
+        leg(gedaan);
         basis.element.dataset.stap = String(Math.min(gedaan, aantal));
         basis.zetLabel(t(`${o.naam}.strook` as TekstSleutel, { gedaan: stukkenVoor(gedaan, aantal, o.plekken), totaal: o.plekken }));
       };
@@ -53,7 +53,7 @@ export function prentStrook(o: PrentStrookOpties): PrentStrookSpel {
         element: basis.element,
         zet: (gedaan) => zet(gedaan),
         toonEinde() {
-          zet(aantal, false);
+          zet(aantal);
           basis.zetFiguren(o.einde);
           basis.element.dataset.einde = "ja";
           basis.zetLabel(t(`${o.naam}.einde` as TekstSleutel));

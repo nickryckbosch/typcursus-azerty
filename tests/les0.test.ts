@@ -634,8 +634,8 @@ describe("les 0, stap 7: De bultjes", () => {
     druk(inst, "KeyJ"); // "Gevonden!" staat er 30 ms
     expect(tekst(".bult-zin")).toBe("Gevonden!");
     druk(inst, "KeyF"); // tijdens "Gevonden!": nu 60 ms
-    expect(tekst(".wachtzin")).toBe("Eerst je handen in je schoot.");
-    expect(zichtbaar(".wachtzin")).toBe(true);
+    // er verschijnt geen extra zin: het aftellen zegt het al (projectdocument 71, N1)
+    expect(zichtbaar(".wachtzin")).toBe(false);
     expect(tekst(".bult-zin")).toBe("Gevonden!");
     expect(tekst(".voortgang-teller")).toBe("2 van 4");
     vi.advanceTimersByTime(STAP_MS - 60); // een seconde na "Gevonden!": het cijfer 3 verschijnt
@@ -643,7 +643,7 @@ describe("les 0, stap 7: De bultjes", () => {
     vi.advanceTimersByTime(500);
     druk(inst, "KeyJ"); // een bultje tijdens het aftellen
     druk(inst, "KeyS"); // een andere toets tijdens het aftellen
-    expect(tekst(".wachtzin")).toBe("Eerst je handen in je schoot.");
+    expect(zichtbaar(".wachtzin")).toBe(false);
     expect(tekst(".bult-cijfer")).toBe("3"); // 560 ms: nog altijd de 3
     expect(blauw()).toBe(0);
     expect(brandt()).toBe(0);
@@ -752,8 +752,27 @@ describe("les 0, stap 7: De bultjes", () => {
     const { inst, tekst, zichtbaar } = start();
     for (const code of ["KeyF", "KeyJ", "KeyJ", "KeyF", "KeyF", "KeyJ"]) druk(inst, code);
     expect(tekst(".voortgang-teller")).toBe("2 van 4");
-    expect(tekst(".wachtzin")).toBe("Eerst je handen in je schoot.");
+    expect(zichtbaar(".wachtzin")).toBe(false);
     expect(zichtbaar(".enter-rij")).toBe(false);
+  });
+
+  it("tijdens \"Gevonden!\" en het aftellen is de opdracht weg, haar plaats blijft; daarna komt ze terug", () => {
+    const { inst, ctx, tekst, zichtbaar } = start();
+    const opdracht = () => ctx.podium.querySelector(".opdracht-tekst")!;
+    expect(zichtbaar(".opdracht-tekst")).toBe(true);
+    druk(inst, "KeyF");
+    druk(inst, "KeyJ");
+    // "Gevonden!": de opdracht is onzichtbaar, maar staat er nog (geen verspringen)
+    expect(zichtbaar(".opdracht-tekst")).toBe(false);
+    expect(opdracht().classList.contains("onzichtbaar")).toBe(true);
+    vi.advanceTimersByTime(STAP_MS);
+    expect(tekst(".bult-zin")).toBe("Handen in je schoot.");
+    expect(zichtbaar(".opdracht-tekst")).toBe(false);
+    vi.advanceTimersByTime(3 * STAP_MS);
+    expect(tekst(".bult-zin")).toBe("Ogen dicht. Zoek de bultjes.");
+    // na het aftellen: de opdracht van de beurten met de ogen dicht staat er weer
+    expect(zichtbaar(".opdracht-tekst")).toBe(true);
+    expect(opdracht().textContent).toBe("Sluit je ogen. Voel met je wijsvingers de twee bultjes. Druk ze allebei in.");
   });
 
   it("een ingehouden toets telt een keer, en geeft tijdens het aftellen geen melding", () => {

@@ -223,7 +223,8 @@ describe("lesinhoud", () => {
       expect(b.handenWeg).toBe("Handen in je schoot.");
       expect(b.aftellen).toEqual(["3", "2", "1"]);
       expect(b.opnieuw).toBe("Ogen dicht. Zoek de bultjes.");
-      expect(b.teVroeg).toBe("Eerst je handen in je schoot.");
+      // geen zin meer bij een toets tijdens het aftellen: het aftellen blijft staan (projectdocument 71, N1)
+      expect("teVroeg" in b).toBe(false);
       // geen eigen slot: na de laatste "Gevonden!" komt "Vingers thuis" (Nick, 1 december: "Ja, vanzelf")
       expect(b.slot).toBeUndefined();
       expect(les0.online[les0.online.indexOf(b) + 1].type).toBe("thuis");

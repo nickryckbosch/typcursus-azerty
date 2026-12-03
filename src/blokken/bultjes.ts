@@ -16,8 +16,12 @@
 //   "Gevonden!", dan "Handen in je schoot." met eronder 3, 2, 1 (elk een
 //   seconde), dan "Ogen dicht. Zoek de bultjes.". Die laatste zin blijft staan
 //   tot het kind de twee bultjes gevonden heeft.
-// - Een toets tijdens "Gevonden!" of het aftellen telt niet: er komt "Eerst je
-//   handen in je schoot.", het aftellen loopt verder en begint niet opnieuw.
+// - Tijdens "Gevonden!" en het aftellen is de opdracht bovenaan weg (haar
+//   plaats blijft even groot); na het aftellen komt ze terug. Een scherm zegt
+//   een ding tegelijk (projectdocument 71, N1; docs/beslissingen.md, 51).
+// - Een toets tijdens "Gevonden!" of het aftellen telt niet en er verschijnt
+//   niets: het aftellen blijft staan en loopt verder. (Vroeger stond er "Eerst je
+//   handen in je schoot." onder "Handen in je schoot.": dezelfde zin twee keer.)
 //   Dat is een bewuste uitzondering op "een aanslag gaat nooit verloren"
 //   (12d): de handen moeten hier net even van het toetsenbord.
 // - Na de laatste beurt, zonder slotzin in de lesdata (zo is het in Start):
@@ -118,6 +122,7 @@ export const bultjes: BlokFunctie<BultjesBlok> = (blok, ctx) => {
 
   function nieuweBeurt(): void {
     fase = "zoek";
+    scherm.toonOpdracht();
     toon(cijfer, false);
     melding.verberg();
     ctx.toetsenbord.markeer([]);
@@ -132,11 +137,8 @@ export const bultjes: BlokFunctie<BultjesBlok> = (blok, ctx) => {
         return;
       }
       if (!isAanslag(e)) return;
-      if (fase === "rust") {
-        // De toets telt niet, en het aftellen loopt gewoon verder.
-        melding.toon(blok.teVroeg);
-        return;
-      }
+      // Tijdens "Gevonden!" en het aftellen telt een toets niet: het aftellen loopt gewoon verder.
+      if (fase === "rust") return;
       if (!BULTJES.includes(e.code)) {
         ctx.toetsenbord.markeer(BULTJES.filter((c) => !gevonden.has(c)));
         if (open) ctx.toetsenbord.benadruk();
@@ -156,6 +158,7 @@ export const bultjes: BlokFunctie<BultjesBlok> = (blok, ctx) => {
       scherm.voortgang.zetBalk(beurt, totaal);
       if (beurt < totaal) {
         fase = "rust";
+        scherm.verbergOpdracht();
         zetZin(blok.gevonden);
         ctx.zeg(blok.gevonden);
         timer = window.setTimeout(() => telAf(0), STAP_MS);
@@ -169,6 +172,7 @@ export const bultjes: BlokFunctie<BultjesBlok> = (blok, ctx) => {
         // Zonder slotzin: "Gevonden!", en dan vanzelf naar "Vingers thuis". De
         // wijsvingers blijven zo op de bultjes liggen.
         fase = "rust";
+        scherm.verbergOpdracht();
         zetZin(blok.gevonden);
         ctx.zeg(blok.gevonden);
         ctx.later(() => ctx.volgende(), STAP_MS);

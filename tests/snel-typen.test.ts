@@ -166,19 +166,18 @@ describe("snel typen: geen enkele aanslag gaat verloren", () => {
     expect(ctx.podium.querySelector(".spel-regel .fout")).toBeNull();
   });
 
-  it("over de beek: de plek van de volgende steen schuift mee, tot het einde", () => {
+  it("over de beek: een steen per toets, tot het einde, ook over de grens van een regel", () => {
     const les = LESSEN[1];
     const blok = vind<SpelBlok>(les, (b) => b.type === "spel" && b.spel === "beek");
     const { ctx } = maakContext(les);
     const inst = beek(blok, ctx);
     for (let i = 0; i < 36; i++) {
-      // ook over de grens tussen twee regels: altijd precies een volgende plek
-      expect(ctx.podium.querySelectorAll(".beek-plek-nu")).toHaveLength(1);
-      expect(ctx.podium.querySelectorAll(".beek-plek-later")).toHaveLength(35 - i);
+      // ook over de grens tussen twee regels: een steen per toets (les 1 telt per toets, projectdocument 71, N4)
+      expect(ctx.podium.querySelectorAll(".beek-steen")).toHaveLength(i);
+      expect(ctx.podium.querySelectorAll(".beek-plek-later")).toHaveLength(36 - i);
       const teken = ctx.podium.querySelector(".spel-regel .cursor")!.textContent!;
       druk(inst, teken === "\u00A0" ? " " : teken);
     }
-    expect(ctx.podium.querySelectorAll(".beek-plek-nu")).toHaveLength(0);
     expect(ctx.podium.querySelectorAll(".beek-plek-later")).toHaveLength(0);
   });
 

@@ -22,7 +22,7 @@ import vlagBlauw from "../beelden/spel/sneeuw/vlag-blauw.webp";
 import vlagGeel from "../beelden/spel/sneeuw/vlag-geel.webp";
 import vlagGroen from "../beelden/spel/sneeuw/vlag-groen.webp";
 import vlagRood from "../beelden/spel/sneeuw/vlag-rood.webp";
-import { DECOR, PLEK_NU, strookBasis, type Staan } from "./strook-basis";
+import { DECOR, strookBasis, type Staan } from "./strook-basis";
 import { typSpel, type SpelStrook } from "./typspel";
 
 export const SLEE = { woorden: 10 };
@@ -106,7 +106,7 @@ export function sleeStrook(einden: number[]): SpelStrook {
   const sleeLaag = svg("g", {});
   basis.stukken.append(vlaggen, sleeLaag);
 
-  function zet(gedaan: number, metVolgende = true): void {
+  function zet(gedaan: number): void {
     const woorden = einden.filter((e) => e <= gedaan).length;
     const delen: SVGElement[] = [];
     for (let i = 0; i < aantal; i++) {
@@ -114,8 +114,6 @@ export function sleeStrook(einden: number[]): SpelStrook {
       const v = VLAGGEN[i % VLAGGEN.length];
       const h = vlagHoogte(x);
       const b = h / v.verhouding;
-      // het vlaggetje waar de slee naartoe gaat: een witte ovaal met een donkere rand aan zijn voet, nooit blauw
-      if (i === woorden && metVolgende) delen.push(svg("ellipse", { cx: x, cy: voet + 2, rx: 20, ry: 8, ...PLEK_NU, "stroke-width": 3, class: "strook-plek-nu" }));
       // de stok staat links in het knipsel: de voet van de stok op x
       delen.push(svg("image", { href: v.href, x: x - b * 0.06, y: voet - h, width: b, height: h, class: i < woorden ? "slee-vlag is-gekleurd" : "slee-vlag is-bleek" }));
     }
@@ -139,7 +137,7 @@ export function sleeStrook(einden: number[]): SpelStrook {
     element: basis.element,
     zet: (gedaan) => zet(gedaan),
     toonEinde() {
-      zet(totaal, false);
+      zet(totaal);
       basis.element.dataset.einde = "ja";
       basis.zetLabel(t("slee.einde"));
     },

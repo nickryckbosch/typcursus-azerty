@@ -8,9 +8,10 @@ import k2 from "../beelden/spel/dijk/kei-2.webp";
 import k3 from "../beelden/spel/dijk/kei-3.webp";
 import k4 from "../beelden/spel/dijk/kei-4.webp";
 import { plekkenInRijen, prentStrook } from "./prentstrook";
-import type { Plek, Staan } from "./strook-basis";
+import { VOORAAN, type Plek, type Staan } from "./strook-basis";
 
-const GROND = 500;
+/** Fien, Jef en de hond staan vooraan op de grond, vlak boven de onderrand (projectdocument 71, N6). */
+const GROND = VOORAAN;
 /** De keien liggen op de rand van de dijk, net onder het water, gemeten op de prent. */
 const PLEKKEN = plekkenInRijen([{ aantal: 10, van: 680, tot: 1520, onder: 486, r: 40 }]);
 export const DIJK_PLEKKEN = PLEKKEN.length;

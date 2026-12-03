@@ -27,7 +27,7 @@ import steen1 from "../beelden/spel/beek/stapsteen-1.webp";
 import steen2 from "../beelden/spel/beek/stapsteen-2.webp";
 import steen3 from "../beelden/spel/beek/stapsteen-3.webp";
 import steen4 from "../beelden/spel/beek/stapsteen-4.webp";
-import { BAND_BOVEN, BAND_HOOGTE, BREEDTE, DECOR, FIEN_BREEDTE, HOOGTE, JEF_BREEDTE, PLEK_NU } from "./strook-basis";
+import { BAND_BOVEN, BAND_HOOGTE, BREEDTE, DECOR, FIEN_BREEDTE, HOOGTE, JEF_BREEDTE, VOORAAN } from "./strook-basis";
 
 export { BREEDTE, HOOGTE };
 
@@ -71,8 +71,9 @@ interface Figuren {
   hoogte: number;
 }
 // Op beide oevers even groot: de prent heeft geen diepte meer zoals die van 1 december.
-const START: Figuren = { fien: 390, jef: 515, voeten: 500, hoogte: 270 };
-const THUIS: Figuren = { fien: 1700, jef: 1825, voeten: 500, hoogte: 270 };
+// vooraan op het gras, vlak boven de onderrand (projectdocument 71, N6)
+const START: Figuren = { fien: 390, jef: 515, voeten: VOORAAN, hoogte: 270 };
+const THUIS: Figuren = { fien: 1700, jef: 1825, voeten: VOORAAN, hoogte: 270 };
 
 /**
  * Het midden tussen Fien en Jef, als deel van de breedte van de strook: daar
@@ -117,7 +118,7 @@ export function beekStrook(aantal: number): BeekStrook {
   // eerst de stenen die verder liggen, dan die dichterbij: zo overlappen ze juist
   const volgorde = Array.from({ length: aantal }, (_, i) => i).sort((a, b) => plaatsVanSteen(a, aantal).y - plaatsVanSteen(b, aantal).y);
 
-  function zetStenen(gelegd: number, metVolgende = true): void {
+  function zetStenen(gelegd: number): void {
     const delen: SVGElement[] = [];
     for (const i of volgorde) {
       const { x, y, breedte } = plaatsVanSteen(i, aantal);
@@ -126,11 +127,8 @@ export function beekStrook(aantal: number): BeekStrook {
       const vak = { x: x - breedte / 2, y: y - h / 2, width: breedte, height: h };
       if (i < gelegd) {
         delen.push(svg("image", { href: vorm.steen, ...vak, class: "beek-steen" }));
-      } else if (i === gelegd && metVolgende) {
-        // de plek van de volgende steen: een witte ovaal met een donkere rand, nooit blauw
-        delen.push(svg("ellipse", { cx: x, cy: y, rx: breedte / 2, ry: h / 2, ...PLEK_NU, "stroke-width": 3, class: "beek-plek-nu" }));
       } else {
-        // waar nog een steen komt: een kleine, lichte kring op het water
+        // waar nog een steen komt, ook de volgende: een kleine, lichte kring op het water (projectdocument 71, N3)
         delen.push(svg("ellipse", { cx: x, cy: y, rx: breedte * 0.2, ry: breedte * 0.075, class: "beek-plek-later" }));
       }
     }
@@ -145,7 +143,7 @@ export function beekStrook(aantal: number): BeekStrook {
     element,
     zetStenen: (gelegd) => zetStenen(gelegd),
     toonThuis() {
-      zetStenen(aantal, false);
+      zetStenen(aantal);
       zetFiguren(THUIS);
       element.dataset.thuis = "ja";
       element.setAttribute("aria-label", t("beek.thuis"));

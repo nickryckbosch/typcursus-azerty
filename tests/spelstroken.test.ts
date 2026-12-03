@@ -15,7 +15,7 @@ import { nieuweVoortgang } from "../src/logica/voortgang";
 import { SPELLEN } from "../src/spellen";
 import { DIJK_PLEKKEN, dijkStrook, plaatsVanKei } from "../src/spellen/dijk-strook";
 import { TUIN_PLEKKEN, plaatsVanTegel, tuinStrook } from "../src/spellen/tuin-strook";
-import { DECOR, VEILIG, ZIJKANT, stukkenVoor } from "../src/spellen/strook-basis";
+import { DECOR, VEILIG, VOORAAN, ZIJKANT, stukkenVoor } from "../src/spellen/strook-basis";
 import { WOORDSPEL } from "../src/spellen/woordspel";
 
 const les = (id: number) => LESSEN.find((l) => l.id === id)!;
@@ -68,8 +68,8 @@ describe("de stroken van les 3 en 5", () => {
       for (let i = 0; i < s.n; i++) {
         const p = s.plaats(i);
         expect(p.y - p.r).toBeGreaterThanOrEqual(VEILIG.boven);
-        // de tegels liggen op het gras, net onder de voeten (500)
-        expect(p.y + p.r, `${s.naam} ${i}`).toBeLessThanOrEqual(VEILIG.onder + 2);
+        // de keien liggen in de veilige zone; de tegels liggen plat op het gras, op de hoogte van de voeten (projectdocument 71, N6)
+        expect(p.y + p.r, `${s.naam} ${i}`).toBeLessThanOrEqual(s.naam === "tuin" ? VOORAAN : VEILIG.onder);
         expect(p.x - p.r).toBeGreaterThanOrEqual(ZIJKANT);
         expect(p.x + p.r).toBeLessThanOrEqual(DECOR.breedte - ZIJKANT);
         if (i > 0) expect(p.x).toBeGreaterThan(s.plaats(i - 1).x);
@@ -158,13 +158,20 @@ describe("de spellen van les 3 en 5: tot het einde, zonder een toets te verlieze
       const inst = blokFunctie(blok as Blok)!(blok as Blok, ctx);
       expect(podium.querySelector(".strook")!.classList.contains(`${naam}-strook`)).toBe(true);
       expect(podium.querySelector(".spel-doel")!.textContent).toBe(blok.doel);
+      // de opdracht zegt "de woorden": er staan er twee op een regel (projectdocument 71, N5)
+      expect(podium.querySelector(".opdracht-tekst")!.textContent).toBe("Typ de woorden die je ziet.");
       let getypt = 0;
+      let woorden = 0;
       while (bezig(podium)) {
-        druk(inst, cursor(podium));
+        const teken = cursor(podium);
+        druk(inst, teken);
+        if (teken === " ") woorden++;
         getypt++;
-        expect(Number((podium.querySelector(".strook") as SVGSVGElement).dataset.stap)).toBe(getypt);
+        // de strook telt woorden: een stap pas na de spatie na een woord (projectdocument 71, N4)
+        expect(Number((podium.querySelector(".strook") as SVGSVGElement).dataset.stap)).toBe(woorden);
         expect(getypt).toBeLessThan(200);
       }
+      expect(woorden).toBe(10);
       expect(regels()).toHaveLength(WOORDSPEL.regels);
       expect(aanslagen()).toHaveLength(getypt);
       expect(aanslagen().every((a) => a.juist)).toBe(true);

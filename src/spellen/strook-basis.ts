@@ -36,6 +36,16 @@ export const DECOR = { breedte: 2172, hoogte: 724 };
 export const VEILIG = { boven: 212, onder: 512 };
 /** Zoveel blijft links en rechts vrij van alles wat telt. */
 export const ZIJKANT = 110;
+/**
+ * Waar Fien, Jef en de hond met hun voeten staan in een strook met grond tot
+ * onderaan: vooraan op de grond, vlak boven de onderrand van de band (559),
+ * zodat de schaduw onder de voeten nog te zien is (projectdocument 71, N6;
+ * docs/beslissingen.md, 51). Met de voeten op 500 stond er een lege strook
+ * gras onder hen en leken ze te zweven. Dit ligt onder de veilige zone (512):
+ * dat mag, want de strook toont altijd de hele band (de app schaalt als
+ * geheel, beslissing 12p).
+ */
+export const VOORAAN = 548;
 
 /** De band die de strook toont op 1366 x 768: de volle breedte, in het midden van het decor. */
 export const BAND_HOOGTE = (DECOR.breedte * HOOGTE) / BREEDTE;
@@ -149,37 +159,33 @@ export interface Plek {
 }
 
 /**
- * Stukken die erbij komen, een per juiste toets (appels, fruit, lichtjes):
+ * Stukken die erbij komen (appels, fruit, lichtjes):
  * - wat er al ligt: het stuk zelf;
- * - de plek die aan de beurt is: de vorm van het stuk, wit met een donkere
- *   rand, nooit blauw (stijlgids, deel 11, regel 5);
- * - de plekken die later komen: een kleine, dunne kring.
+ * - elke plek die nog komt: een kleine, lichte kring, voor alle plekken
+ *   dezelfde. De plek die aan de beurt is, krijgt geen eigen vorm: een witte
+ *   vlek trok de blik weg van de letters (projectdocument 71, N3).
  * Er beweegt niets: een stuk ligt er of ligt er niet.
  *
- * @param vorm tekent het stuk op zijn plek; `soort` "plek" is de lege vorm die aan de beurt is
+ * @param vorm tekent het stuk op zijn plek
  */
 export function stukkenLaag(
   laag: SVGGElement,
   aantal: number,
   plaats: (nummer: number, aantal: number) => Plek,
-  vorm: (plek: Plek, nummer: number, soort: "stuk" | "plek") => SVGElement,
+  vorm: (plek: Plek, nummer: number) => SVGElement,
   /** true: wat verder ligt (hoger in het decor) wordt eerst getekend, zodat wat vooraan ligt het bedekt */
   opDiepte = false,
-): (gelegd: number, metVolgende?: boolean) => void {
+): (gelegd: number) => void {
   const volgorde = Array.from({ length: aantal }, (_, i) => i);
   if (opDiepte) volgorde.sort((a, b) => plaats(a, aantal).y + plaats(a, aantal).r - (plaats(b, aantal).y + plaats(b, aantal).r));
-  return (gelegd, metVolgende = true) => {
+  return (gelegd) => {
     const delen: SVGElement[] = [];
     for (const i of volgorde) {
       const plek = plaats(i, aantal);
       if (i < gelegd) {
-        const stuk = vorm(plek, i, "stuk");
+        const stuk = vorm(plek, i);
         stuk.classList.add("strook-stuk");
         delen.push(stuk);
-      } else if (i === gelegd && metVolgende) {
-        const nu = vorm(plek, i, "plek");
-        nu.classList.add("strook-plek-nu");
-        delen.push(nu);
       } else {
         delen.push(svg("circle", { cx: plek.x, cy: plek.y, r: plek.r * 0.32, class: "strook-plek-later" }));
       }
@@ -188,30 +194,28 @@ export function stukkenLaag(
   };
 }
 
-/** De vulling en de rand van een plek die aan de beurt is: wit met de donkere rand van de tekst. */
-export const PLEK_NU = { fill: "#ffffff", stroke: "#1b2a4a", "stroke-width": 4 };
-
 /**
  * Stukken op vaste plekken in het decor (projectdocument 57): de prent heeft er
  * zoveel als er passen (tien lampjes, zeven bladeren, een kar vol zakken). Er
- * komt een stuk bij telkens als het kind een even groot deel van de tekens
- * juist typte: bij `aantal` tekens en `plekken` plekken is dat om de
- * aantal/plekken tekens. Op het einde liggen ze er allemaal. De tekst toont
- * elke toets; de strook toont hoe ver het kind is.
+ * komt een stuk bij telkens als het kind een even groot deel van het spel af
+ * heeft: bij `aantal` stappen en `plekken` plekken liggen er na `gedaan`
+ * stappen floor(gedaan x plekken / aantal). In de woordspelletjes is een stap
+ * een woord met zijn spatie (typspel.ts, perWoord; projectdocument 71, N4).
+ * Op het einde liggen ze er allemaal.
  */
 export function stappenLaag(
   laag: SVGGElement,
   aantal: number,
   plekken: number,
   plaats: (nummer: number, plekken: number) => Plek,
-  vorm: (plek: Plek, nummer: number, soort: "stuk" | "plek") => SVGElement,
+  vorm: (plek: Plek, nummer: number) => SVGElement,
   opDiepte = true,
-): (gedaan: number, metVolgende?: boolean) => void {
+): (gedaan: number) => void {
   const leg = stukkenLaag(laag, plekken, plaats, vorm, opDiepte);
-  return (gedaan, metVolgende = true) => leg(stukkenVoor(gedaan, aantal, plekken), metVolgende);
+  return (gedaan) => leg(stukkenVoor(gedaan, aantal, plekken));
 }
 
-/** Zoveel stukken liggen er na `gedaan` van `aantal` tekens, bij `plekken` plekken. */
+/** Zoveel stukken liggen er na `gedaan` van `aantal` stappen (tekens of woorden), bij `plekken` plekken. */
 export function stukkenVoor(gedaan: number, aantal: number, plekken: number): number {
   if (aantal <= 0) return plekken;
   return Math.min(plekken, Math.floor((Math.min(gedaan, aantal) * plekken) / aantal));
@@ -225,12 +229,10 @@ export interface Knipsel {
 
 /**
  * Tekent een knipsel als stuk: zo breed als de plek (2r), met het midden van de
- * onderkant op (x, y + r): een plek is het midden en de halve breedte. De plek
- * die aan de beurt is: een witte ovaal met een donkere rand, nooit blauw.
+ * onderkant op (x, y + r): een plek is het midden en de halve breedte.
  */
-export function knipselVorm(knipsels: Knipsel[]): (plek: Plek, nummer: number, soort: "stuk" | "plek") => SVGElement {
-  return (plek, nummer, soort) => {
-    if (soort === "plek") return svg("ellipse", { cx: plek.x, cy: plek.y, rx: plek.r * 0.7, ry: plek.r * 0.55, ...PLEK_NU });
+export function knipselVorm(knipsels: Knipsel[]): (plek: Plek, nummer: number) => SVGElement {
+  return (plek, nummer) => {
     const k = knipsels[nummer % knipsels.length];
     const b = plek.r * 2;
     const h = b * k.verhouding;

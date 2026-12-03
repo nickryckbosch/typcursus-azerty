@@ -134,12 +134,13 @@ describe("les 16: alles door elkaar", () => {
     const strook = brugStrook(spel.regels!, einden);
     const palen = (staat: string) => strook.element.querySelectorAll(`.brug-paal.is-${staat}`).length;
     const hond = () => Number(strook.element.querySelector(".strook-hond")!.getAttribute("x"));
-    expect([palen("gedaan"), palen("nu"), palen("later")]).toEqual([0, 1, 4]);
+    // geen paaltje met een witte vorm: het volgende ziet eruit als de andere (projectdocument 71, N3)
+    expect([palen("gedaan"), palen("nu"), palen("later")]).toEqual([0, 0, 5]);
     const begin = hond();
     strook.zet(einden[0] - 1);
     expect(hond()).toBe(begin);
     strook.zet(einden[0]);
-    expect([palen("gedaan"), palen("nu"), palen("later")]).toEqual([1, 1, 3]);
+    expect([palen("gedaan"), palen("nu"), palen("later")]).toEqual([1, 0, 4]);
     expect(hond()).toBeGreaterThan(begin);
     strook.zet(einden[3]);
     const vierde = hond();

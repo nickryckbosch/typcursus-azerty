@@ -235,8 +235,6 @@ export interface BultjesBlok extends BlokBasis {
   aftellen: string[];
   /** na het aftellen: de volgende beurt. Blijft staan tot beide bultjes gevonden zijn. */
   opnieuw: string;
-  /** een toets tijdens het aftellen: ze telt niet, het aftellen loopt verder */
-  teVroeg: string;
   /** na een andere toets */
   fout: string;
   /**

@@ -14,7 +14,7 @@
 import { t } from "../content";
 import { svg } from "../weergave/dom";
 import type { SpelStrook } from "./typspel";
-import { LIJN, PLEK_NU, middenVan, strookBasis, stukkenLaag, type Plek, type Staan } from "./strook-basis";
+import { LIJN, middenVan, strookBasis, stukkenLaag, type Plek, type Staan } from "./strook-basis";
 
 const GROND = 500;
 /** De rij plekken: van links tot rechts, in twee rijen om en om. */
@@ -36,8 +36,7 @@ export function plaatsVanPlek(nummer: number, aantal: number): Plek {
   };
 }
 
-function plek(p: Plek, _nummer: number, soort: "stuk" | "plek"): SVGElement {
-  if (soort === "plek") return svg("circle", { cx: p.x, cy: p.y, r: p.r, ...PLEK_NU });
+function plek(p: Plek): SVGElement {
   // een gevulde plek: een egale schijf in een zachte kleur, geen vingerkleur
   return svg("circle", { cx: p.x, cy: p.y, r: p.r, fill: "#f3d9a4", stroke: LIJN, "stroke-width": 2.5 });
 }
@@ -49,8 +48,8 @@ export function plekStrook(aantal: number): SpelStrook {
   basis.stukken.append(plekken);
   const vul = stukkenLaag(plekken, aantal, plaatsVanPlek, plek);
 
-  function zet(gevuld: number, metVolgende = true): void {
-    vul(gevuld, metVolgende);
+  function zet(gevuld: number): void {
+    vul(gevuld);
     basis.element.dataset.stap = String(Math.min(gevuld, aantal));
     basis.zetLabel(t("plek.strook", { gedaan: Math.min(gevuld, aantal), totaal: aantal }));
   }
@@ -62,7 +61,7 @@ export function plekStrook(aantal: number): SpelStrook {
     element: basis.element,
     zet: (gevuld) => zet(gevuld),
     toonEinde() {
-      zet(aantal, false);
+      zet(aantal);
       basis.zetFiguren(EINDE);
       basis.element.dataset.einde = "ja";
       basis.zetLabel(t("plek.einde"));
