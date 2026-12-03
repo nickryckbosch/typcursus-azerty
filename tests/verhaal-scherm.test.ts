@@ -19,6 +19,7 @@ import { lesScherm } from "../src/schermen/les";
 import { startScherm } from "../src/schermen/start";
 import { verhaalScherm } from "../src/schermen/verhaal";
 import { maakSpoor, SPOOR } from "../src/weergave/spoor";
+import { klik } from "./klik";
 
 function maakApp(voortgang: Voortgang) {
   return {
@@ -224,7 +225,7 @@ describe("een hoofdstuk met een machine", () => {
       maakFout(scherm);
       if (i < NIVEAUS[3].vellen - 1) scherm.opToets!(toets(wortel.querySelector(".machine-wek .cursor")!.textContent!));
     }
-    [...wortel.querySelectorAll<HTMLButtonElement>(".machine-einde .knop")].at(-1)!.click();
+    klik([...wortel.querySelectorAll<HTMLButtonElement>(".machine-einde .knop")].at(-1)!);
     expect(wortel.querySelector(".blok-strip .strip-vertel")?.textContent).toBe("Fien typt tot zijn veer vol is. Hij beweegt weer!");
     expect(v.verhaal.machines).toEqual({});
     scherm.opToets!(toets("Enter"));

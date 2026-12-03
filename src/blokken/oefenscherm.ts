@@ -294,8 +294,28 @@ function samenPrent(opbouw: string, uitdrukking: Uitdrukking): { soort: Samen; l
 export interface SlotKnop {
   tekst: string;
   actie: () => void;
-  /** teken de Enter-toets in de knop (de knop Verder) */
+  /**
+   * De knop Verder van Start, met de Enter-toets erin getekend: het blok zelf
+   * handelt Enter af, zoals de knop Start van een oefening. Alle andere knoppen
+   * van een slotscherm kies je met de muis of een tik (zieMuisklik).
+   */
   enter?: boolean;
+}
+
+/**
+ * Op een slotscherm kies je met de muis of een tik op het scherm, nooit met een
+ * toets (docs/beslissingen.md, 50; projectdocument 70). Een klik die van het
+ * toetsenbord komt (Enter of spatie op een knop met focus), heeft detail 0: die
+ * telt niet. Een muisklik en een tik op het aanraakscherm hebben detail 1 of meer.
+ * (Ook een klik vanuit code, element.click(), heeft detail 0: tests klikken met
+ * een MouseEvent met detail 1.)
+ */
+export function alleenMuis(actie: () => void): (e: Event) => void {
+  return (e) => {
+    // Een klik van het toetsenbord heeft detail 0 (UIEvent); een muisklik of een tik 1 of meer.
+    if (!(e instanceof UIEvent) || e.detail === 0) return;
+    actie();
+  };
 }
 
 export interface SlotschermOpties {
@@ -305,7 +325,7 @@ export interface SlotschermOpties {
   wie?: "beide" | "fien" | "jef";
   /** wat ze zeggen, in de tekstballon erboven (opmaak: [toets], **vet**) */
   zin: string;
-  /** de eerste knop is de hoofdknop (vol blauw): die kiest Enter. Geen knoppen mag ook. */
+  /** de eerste knop is de hoofdknop (vol blauw). Geen knoppen mag ook. */
   knoppen?: SlotKnop[];
   /** iets boven de tekstballon, bv. de sterren */
   boven?: Node[];
@@ -313,11 +333,6 @@ export interface SlotschermOpties {
   naast?: Node;
   /** blijft het schermtoetsenbord staan? Standaard niet: de kaart vult het scherm. */
   toetsenbord?: boolean;
-  /**
-   * Zet de focus op de eerste knop, zodat Enter hem kiest (standaard). Zet dit
-   * uit als het blok Enter zelf afhandelt (bv. om een ingehouden Enter te negeren).
-   */
-  focus?: boolean;
   klasse?: string;
 }
 
@@ -350,19 +365,18 @@ export function slotscherm(ctx: BlokContext, opties: SlotschermOpties): Oefensch
     rij.append(figuren, el("div", { class: "slot-naast" }, opties.naast));
   }
   ctx.zeg(opties.zin);
+  // Kiezen is klikken: een knop zonder Enter-toets erin reageert alleen op de muis of een tik.
   const knoppen = (opties.knoppen ?? []).map((k, i) =>
     el(
       "button",
-      { class: `knop ${i === 0 ? "knop-hoofd" : "knop-tweede"} ${k.enter ? "knop-verder" : ""}`, type: "button", onclick: k.actie },
+      { class: `knop ${i === 0 ? "knop-hoofd" : "knop-tweede"} ${k.enter ? "knop-verder" : ""}`, type: "button", onclick: k.enter ? k.actie : alleenMuis(k.actie) },
       el("span", {}, k.tekst),
       k.enter ? el("span", { class: "toets-in-tekst", "aria-hidden": "true" }, t("toets.enter")) : null,
     ),
   );
   if (opties.knoppen?.some((k) => k.enter)) ctx.toetsenbord.toonEnter(true);
   scherm.voet.replaceChildren(el("div", { class: "knoppen even-breed" }, ...knoppen));
-  // Met Enter kies je de eerste knop; met Tab ga je naar de andere.
-  // De focus komt pas na een korte tijd: een Enter of spatie die nog bij de
-  // vorige oefening hoorde, kiest zo geen knop voor het kind het scherm zag.
-  if (opties.focus !== false) ctx.later(() => knoppen[0]?.focus(), 700);
+  // Geen knop krijgt vanzelf de focus: een Enter na het laatste woord kiest zo
+  // nooit "Extra oefenen" of "Opnieuw" voor het kind het scherm zag (projectdocument 70).
   return scherm;
 }

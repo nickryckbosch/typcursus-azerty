@@ -25,7 +25,7 @@ export const toetsenbordcheck: BlokFunctie<ToetsenbordcheckBlok> = (_blok, ctx) 
   /** Toon een toestand: altijd dezelfde opbouw, op dezelfde plek. */
   function toon(opties: Pick<SlotschermOpties, "figuren" | "zin" | "naast" | "knoppen">): void {
     ctx.podium.replaceChildren();
-    slotscherm(ctx, { ...opties, wie: "fien", toetsenbord: true, focus: false, klasse: "blok-check" });
+    slotscherm(ctx, { ...opties, wie: "fien", toetsenbord: true, klasse: "blok-check" });
   }
   const verder = [{ tekst: t("knop.verder"), actie: () => ctx.volgende(), enter: true }];
 

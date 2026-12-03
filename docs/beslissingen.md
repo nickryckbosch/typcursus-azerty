@@ -1614,3 +1614,36 @@ Beslist door Nick op 2 december 2026 (projectdocumenten 67 en 68). Gebouwd door 
 **Nagekeken** in een browser, in een echte doorloop van les 16, rustpunt 4 en de reispas, op 1366 x 768 en 1366 x 620, en het afgedrukte blad als pdf (een blad, liggend A5). **Niet nagekeken:** een echte Chromebook met een printer, een naam met een trema op een Chromebook, de stem bij de zinnen, en een kind.
 
 **Tests:** tests/les16-reispas.test.ts.
+
+## 50. Het slotscherm: kiezen met de muis, en minder knoppen (3 december 2026)
+
+Beslist door Nick op 2 december 2026 (projectdocumenten 63, 70, 71 en 72; bundel 1, pull request 1). Gebouwd door Opus.
+
+**Kiezen is klikken (document 70).** Op een slotscherm reageren de knoppen alleen op een muisklik of een tik op het scherm; Enter en spatie kiezen niets, en geen knop krijgt nog vanzelf de focus (de focus na 700 ms is weg). Een regel voor elk scherm dat `slotscherm()` gebruikt (`alleenMuis` in `src/blokken/oefenscherm.ts`): het einde van een les, van extra oefenen en van een rustpunt, de vraag "Wil je verdergaan?" en het einde van de machine in het verhaal. Dezelfde regel geldt voor het slot van de oefenpagina en voor de knoppen op de reispas. Hoe: een klik die van het toetsenbord komt, heeft `detail` 0; die telt niet. Een muisklik en een tik op een aanraakscherm hebben `detail` 1.
+
+- **Waarom:** na het laatste woord drukken kinderen nog een toets in, uit gewoonte. Dan sprongen ze meteen naar "Extra oefenen" of naar de eindoefening, zonder hun sterren te zien. Thuis is er niemand die het rechtzet. Typen is typen, kiezen is klikken; Enter wordt later zelf leerstof (de ridder, document 50).
+- **Blijft zoals het was:** de knop Start van een oefening, en de knoppen met de Enter-toets erin getekend ("Verder" na een spel, in Start en in een rustpunt). Die vragen uitdrukkelijk om Enter en sluiten geen les af. Het slot van rustpunt 4 had zo'n knop ("Naar je reispas"): die heeft nu geen Enter-toets meer, want het is een slotscherm.
+
+**De kop (document 63)** stond al goed sinds beslissing 46: niet gehaald geeft "{les} · Nog eens proberen". Niets veranderd, wel opnieuw getest.
+
+**De knoppen (document 71, N2).** "Naar de lessen" verdwijnt van elk slotscherm: "Lessen" in de kopbalk doet hetzelfde, op elk scherm. Hoogstens drie knoppen; de eerste is de hoofdknop en zegt wat Fien en Jef zeggen.
+
+| Situatie | Knoppen |
+|---|---|
+| Doel gehaald, minder dan drie sterren | Nog eens, voor meer sterren · Extra oefenen · Naar les X |
+| Doel gehaald, drie sterren | Extra oefenen · Naar les X |
+| Doel niet gehaald | Probeer de eindoefening opnieuw · Extra oefenen |
+| Stand "woord" | zoals hierboven, zonder "Naar les X"; de noot blijft |
+| Start (geen meting) | Naar les 1 |
+| Slotscherm van extra oefenen | Nog een keer extra oefenen |
+| Slotscherm van een rustpunt | Oefen de ... · Naar les X (stand "woord": de noot in plaats van "Naar les X") |
+
+- **Waarom:** de ballon zei "Probeer de eindoefening nog eens", terwijl de grote knop naar "Extra oefenen" wees (idee van Nick). Bij drie sterren blijft "Extra oefenen" vooraan (keuze van 28 november: wie sneller klaar is, oefent extra). Twee knoppen die hetzelfde doen, laten een kind denken dat ze iets anders doen.
+- **Het slot van de oefenpagina** had geen "Naar de lessen" ("Nog 5 minuten" en "Terug naar oefenen"): de knoppen blijven, alleen kies je ze nu met de muis.
+- **De reispas** houdt "Naar de lessen": daar komt geen volgende les meer, en het is geen slotscherm van een les.
+
+**Tegen:** de kopknop "Lessen" is kleiner dan een knop onder Fien en Jef. Te bekijken bij de klastest (document 71, N2).
+
+**Nagekeken** in een browser op 1366 x 768: les 1 gehaald met twee en met drie sterren, niet gehaald, en het slot van extra oefenen, telkens ook met een Enter erna. **Niet nagekeken:** een tik op het aanraakscherm van een echte Chromebook.
+
+**Tests:** tests/slotscherm-muis.test.ts; tests/klik.ts klikt in de tests zoals een muis.

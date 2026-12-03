@@ -13,6 +13,7 @@ import { el } from "../weergave/dom";
 import { samen } from "../weergave/figuren";
 import { opsomming } from "../weergave/tekst";
 import type { BlokContext } from "./context";
+import { alleenMuis } from "./oefenscherm";
 
 export interface OefenSlotOpties {
   /** hoe lang het kind actief oefende, in hele minuten */
@@ -32,12 +33,13 @@ export function oefenSlot(ctx: BlokContext, opties: OefenSlotOpties): void {
   const zin = t("oefenen.slotTijd", { minuten: opties.minuten });
   const beter =
     opties.beter.length === 0 ? null : t(opties.beter.length === 1 ? "oefenen.beter1" : "oefenen.beter2", { letters: opsomming(opties.beter) });
-  const nog = el("button", { class: "knop knop-hoofd", type: "button", onclick: () => opties.opNog() }, t("oefenen.nog5", { minuten: opties.nogMinuten }));
-  const terug = el("button", { class: "knop knop-tweede", type: "button", onclick: () => opties.opTerug() }, t("oefenen.terug"));
+  // Kiezen is klikken, zoals op elk slotscherm (projectdocument 70).
+  const nog = el("button", { class: "knop knop-hoofd", type: "button", onclick: alleenMuis(() => opties.opNog()) }, t("oefenen.nog5", { minuten: opties.nogMinuten }));
+  const terug = el("button", { class: "knop knop-tweede", type: "button", onclick: alleenMuis(() => opties.opTerug()) }, t("oefenen.terug"));
   ctx.podium.append(
     el(
       "section",
-      // "blok-slot": een spatie of een ingehouden Enter van de laatste regel kiest hier geen knop (app.ts).
+      // "blok-slot": een toets kiest hier geen knop (app.ts; oefenscherm.ts, alleenMuis).
       { class: "blok blok-slot oefenslot" },
       el("div", { class: "oefenslot-prent" }, samen("trots", 400)),
       el(
@@ -61,7 +63,4 @@ export function oefenSlot(ctx: BlokContext, opties: OefenSlotOpties): void {
     ),
   );
   ctx.zeg([t("oefenen.slotTitel"), zin, beter].filter(Boolean).join(" "));
-  // De focus komt pas na een korte tijd, zoals op elk slotscherm: een Enter die
-  // nog bij de laatste regel hoorde, kiest zo geen knop voor het kind het scherm zag.
-  ctx.later(() => nog.focus(), 700);
 }

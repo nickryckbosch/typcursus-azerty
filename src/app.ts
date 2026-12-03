@@ -245,11 +245,10 @@ export class App {
     const actief = document.activeElement;
     if (actief instanceof HTMLInputElement || actief instanceof HTMLTextAreaElement || actief instanceof HTMLSelectElement) return;
     if (actief instanceof HTMLButtonElement && (e.key === "Enter" || e.key === " ")) {
-      // Op een slotscherm (einde van een les, "Je was al bezig") kiest alleen
-      // een bewuste Enter de hoofdknop. Een spatie die het kind nog typte na de
-      // laatste letter, of een ingehouden Enter, mag het scherm niet overslaan
-      // (test van 28 november 2026: de sterren waren weg voor je ze zag).
-      if (actief.closest(".blok-slot") && (e.key === " " || e.repeat)) {
+      // Op een slotscherm (einde van een les, "Je was al bezig") kies je met de
+      // muis: een toets op een knop doet niets (projectdocument 70). Alleen de
+      // knop Verder met de Enter-toets erin (Start) laat Enter door naar het blok.
+      if (actief.closest(".blok-slot") && (e.key === " " || e.repeat || !actief.classList.contains("knop-verder"))) {
         e.preventDefault();
         return;
       }

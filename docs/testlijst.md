@@ -199,6 +199,17 @@ Zie docs/beslissingen.md, punt 48. Les 14 leert Shift en hoofdletters, les 15 de
 - [ ] **Met een kind:** vindt de pink Shift? Schuift de hand daarna terug naar de bultjes? Is Shift niet te zwaar als eerste les na de herhalingsweek?
 - [ ] **Duur:** hoe lang duren les 14 en 15 (gepland: ongeveer 17 minuten online)?
 
+## Het slotscherm: kiezen met de muis (nieuw, 3 december 2026)
+
+Zie docs/beslissingen.md, punt 50.
+
+- [ ] **Enter na het laatste woord:** typ de eindoefening van een les en druk daarna nog een paar keer op Enter en op de spatie. Blijft het slotscherm staan, met de sterren?
+- [ ] **Een tik op het scherm:** tik op een Chromebook met aanraakscherm op een knop van het slotscherm. Werkt dat?
+- [ ] **De knoppen:** gehaald met twee sterren: "Nog eens, voor meer sterren", "Extra oefenen", "Naar les X". Drie sterren: "Extra oefenen", "Naar les X". Niet gehaald: "Probeer de eindoefening opnieuw", "Extra oefenen". Nergens "Naar de lessen".
+- [ ] **Extra oefenen:** op het einde alleen "Nog een keer extra oefenen". Vindt een kind "Lessen" links bovenaan om te stoppen?
+- [ ] **Rustpunt:** op het einde "Oefen de ..." en "Naar les X" (in de stand "woord" een noot in plaats van "Naar les X").
+- [ ] **Met een kind:** klikt een kind dat wil stoppen per ongeluk op "Extra oefenen", omdat het "Lessen" niet ziet?
+
 ## Les 16, rustpunt 4 en de reispas (nieuw, 2 december 2026)
 
 Zie docs/beslissingen.md, punt 49.

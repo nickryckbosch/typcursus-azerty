@@ -1,6 +1,15 @@
 // Afsluiter: "Goed gedaan!" met sterren. Is het doel niet gehaald, dan kan
 // het kind de eindoefening meteen opnieuw doen. Het is een slotscherm: Fien en
 // Jef groot in het midden, hun zin in een tekstballon, de knoppen eronder.
+//
+// De knoppen (projectdocument 71, N2; docs/beslissingen.md, 50): hoogstens drie,
+// de eerste is de hoofdknop en zegt wat Fien en Jef zeggen. "Naar de lessen"
+// staat er niet: dat doet "Lessen" in de kopbalk, op elk scherm.
+//   gehaald, minder dan drie sterren: Nog eens, voor meer sterren · Extra oefenen · Naar les X
+//   gehaald, drie sterren:            Extra oefenen · Naar les X
+//   niet gehaald:                     Probeer de eindoefening opnieuw · Extra oefenen
+//   stand "woord":                    zonder "Naar les X", met een noot eronder
+// Kiezen is klikken: Enter of spatie kiest geen knop (slotscherm(), projectdocument 70).
 
 import { t, lesNaam } from "../content";
 import type { AfsluiterBlok } from "../content/types";
@@ -15,16 +24,13 @@ import type { BlokFunctie } from "./context";
 export const afsluiter: BlokFunctie<AfsluiterBlok> = (blok, ctx) => {
   const { app, les } = ctx;
   // Extra oefenen (K15): een korte afsluiter. Er telt niets mee voor de voortgang.
-  // "Naar de lessen" is de hoofdknop: dat is de knop die Enter kiest.
+  // Een knop: nog een keer. Stoppen doet het kind met "Lessen" in de kopbalk.
   if (ctx.extra) {
     slotscherm(ctx, {
       figuren: "duim",
       zin: blok.tekst ?? "",
       klasse: "blok-extra-einde",
-      knoppen: [
-        { tekst: t("knop.naarLessen"), actie: () => app.naarStart() },
-        { tekst: t("extra.nogEens"), actie: () => app.naarExtra(les) },
-      ],
+      knoppen: [{ tekst: t("extra.nogEens"), actie: () => app.naarExtra(les) }],
     });
     return {};
   }
@@ -50,12 +56,18 @@ export const afsluiter: BlokFunctie<AfsluiterBlok> = (blok, ctx) => {
   const volgendeOpen =
     volgendeLes !== undefined && isBeschikbaar(volgendeLes) && isLesOpen(app.voortgang, volgendeLes.id, volgorde);
 
-  // De knoppen: eerst verzameld, dan geordend. De eerste is de hoofdknop (vol
-  // blauw, die kiest Enter), de andere zijn lichte tweede knoppen (K27).
-  // Is de les gelukt, dan is "Extra oefenen" de hoofdknop: wie sneller klaar
-  // is, oefent extra tot het kwartier om is (Nick, 28 november 2026).
-  const keuzes: { tekst: string; actie: () => void; extra?: boolean }[] = [];
-  const knop = (tekst: string, actie: () => void, extra = false) => keuzes.push({ tekst, actie, extra });
+  // De knoppen, in volgorde: de eerste is de hoofdknop (vol blauw), de andere
+  // zijn lichte tweede knoppen (K27).
+  const keuzes: { tekst: string; actie: () => void }[] = [];
+  const knop = (tekst: string, actie: () => void) => keuzes.push({ tekst, actie });
+  const naarEind = () => ctx.gaNaar(ctx.indexVan("eindoefening"));
+  const extraKnop = () => {
+    if (heeftExtraOefenen(les)) knop(t("knop.extra"), () => app.naarExtra(les));
+  };
+  /** "Naar les X" staat altijd achteraan: wie sneller klaar is, oefent eerst extra (Nick, 28 november 2026). */
+  const volgendeKnop = () => {
+    if (volgendeOpen) knop(t("knop.volgendeLes", { nummer: volgendeLes.id }), () => app.naarLes(volgendeLes));
+  };
 
   // De houding op het einde: duim omhoog, of aanmoedigen als het doel niet gehaald is.
   const nietGehaald = resultaat !== null && resultaat !== undefined && !resultaat.gehaald;
@@ -75,26 +87,27 @@ export const afsluiter: BlokFunctie<AfsluiterBlok> = (blok, ctx) => {
       el("p", { class: "sterren-tekst" }, t("les.sterren", { aantal: resultaat.sterren })),
     );
     if (resultaat.gehaald) {
-      // Minder dan drie sterren: de app voegt zelf de uitnodiging toe, voor elke les.
-      if (resultaat.sterren < 3) zin = `${zin} ${t("eind.nietAlleSterren")}`.trim();
-      if (volgendeOpen) knop(t("knop.volgendeLes", { nummer: volgendeLes.id }), () => app.naarLes(volgendeLes));
+      // Minder dan drie sterren: Fien en Jef nodigen uit om het nog eens te proberen,
+      // en de hoofdknop zegt hetzelfde (idee van Nick, 2 december 2026).
+      if (resultaat.sterren < 3) {
+        zin = `${zin} ${t("eind.nietAlleSterren")}`.trim();
+        knop(t("knop.meerSterren"), naarEind);
+      }
+      extraKnop();
+      volgendeKnop();
       // Stand "woord": de volgende les gaat open met het woord van de leerkracht.
       // Geen knop naar die les, wel een zin die zegt hoe het verdergaat.
-      else if (volgendeLes !== undefined && isBeschikbaar(volgendeLes) && vraagtLescode(app.voortgang, volgendeLes.id))
+      if (!volgendeOpen && volgendeLes !== undefined && isBeschikbaar(volgendeLes) && vraagtLescode(app.voortgang, volgendeLes.id))
         woordNodig = t("eind.woordNodig", { les: lesNaam(volgendeLes.id, true) });
-      if (resultaat.sterren < 3) knop(t("knop.meerSterren"), () => ctx.gaNaar(ctx.indexVan("eindoefening")));
     } else {
       zin = t("eind.nietGehaald");
-      knop(t("knop.opnieuw"), () => ctx.gaNaar(ctx.indexVan("eindoefening")));
+      knop(t("knop.opnieuw"), naarEind);
+      extraKnop();
     }
-  } else if (volgendeOpen) {
-    knop(t("knop.volgendeLes", { nummer: volgendeLes.id }), () => app.naarLes(volgendeLes));
+  } else {
+    extraKnop();
+    volgendeKnop();
   }
-  if (heeftExtraOefenen(les)) knop(t("knop.extra"), () => app.naarExtra(les), true);
-  knop(t("knop.naarBegin"), () => app.naarStart());
-
-  // Niet gehaald: "Opnieuw" blijft vooraan. Anders gaat "Extra oefenen" vooraan.
-  if (!nietGehaald) keuzes.sort((a, b) => Number(b.extra === true) - Number(a.extra === true));
 
   // Fien en Jef groot in het midden, hun zin erboven, de knoppen even breed eronder.
   const voet = slotscherm(ctx, {

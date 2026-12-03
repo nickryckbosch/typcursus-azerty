@@ -37,6 +37,7 @@ import { leerkrachtScherm } from "../src/schermen/leerkracht";
 import { lesScherm } from "../src/schermen/les";
 import { startScherm } from "../src/schermen/start";
 import { BUITEN_DE_BANK, LICHAAM, NIET_OVER_PERSOON, NOOIT_ALS_DEEL, NOOIT_ALS_WOORD, TWIJFEL, bankTot } from "./woordenbank";
+import { klik } from "./klik";
 
 const VOLGORDE = LESSEN.map((l) => l.id);
 const les = (id: number) => LESSEN.find((l) => l.id === id)!;
@@ -514,11 +515,16 @@ describe("een rustpunt doorlopen", () => {
     expect(slot.textContent).toContain("Dat is heel gewoon. Met een beetje oefenen gaat het vanzelf.");
     // geen sterren, geen cijfer, geen percent, geen "geslaagd"
     expect(slot.querySelector(".sterren, .ster")).toBeNull();
-    expect(slot.textContent).not.toMatch(/\d|%|geslaagd|punten/i);
-    // de knoppen: eerst oefenen met die letters, dan naar de lessen
+    expect(slot.querySelector(".slot-rij")!.textContent).not.toMatch(/\d|%|geslaagd|punten/i);
+    expect(slot.querySelector(".ballon")!.textContent).not.toMatch(/\d|%|geslaagd|punten/i);
+    // de knoppen: oefenen met die letters; "Naar de lessen" staat er niet meer (projectdocument 71, N2).
+    // Stand "woord": les 7 opent met het woord van de juf of meester, dus een noot in plaats van "Naar les 7".
     const knoppen = [...slot.querySelectorAll<HTMLButtonElement>(".knoppen .knop")];
-    expect(knoppen.map((k) => k.textContent)).toEqual(["Oefen de q en de m", "Naar de lessen"]);
+    expect(knoppen.map((k) => k.textContent)).toEqual(["Oefen de q en de m"]);
+    expect(slot.querySelector(".slot-noot")!.textContent).toBe("Voor les 7 krijg je een woord van je juf of meester.");
     knoppen[0].click();
+    expect(d.oefen).not.toHaveBeenCalled();
+    klik(knoppen[0]);
     expect(d.oefen).toHaveBeenCalledWith(["q", "m"]);
 
     // bewaard, met de reactietijd per letter (alleen voor later; nergens getoond)
@@ -551,7 +557,9 @@ describe("een rustpunt doorlopen", () => {
     expect(slot.querySelector(".grote-tekst")!.textContent).toBe("Het rustpunt is klaar! Alle letters zitten goed in je vingers.");
     expect(slot.querySelectorAll(".vak-kent .chip")).toHaveLength(18);
     expect(slot.querySelector(".vak-oefenen")!.textContent).toContain("Nu even niets. Knap!");
-    expect([...slot.querySelectorAll(".knoppen .knop")].map((k) => k.textContent)).toEqual(["Naar de lessen"]);
+    // stand "woord": les 10 opent met het woord van de juf of meester. Geen knop, wel een noot (zoals op het slot van een les).
+    expect([...slot.querySelectorAll(".knoppen .knop")].map((k) => k.textContent)).toEqual([]);
+    expect(slot.querySelector(".slot-noot")!.textContent).toBe("Voor les 10 krijg je een woord van je juf of meester.");
     expect(d.v.rustpunten["2"].dicteeDoor).toBe("juf");
   });
 });

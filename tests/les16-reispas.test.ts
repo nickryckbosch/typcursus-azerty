@@ -25,6 +25,7 @@ import { lesScherm } from "../src/schermen/les";
 import { startScherm } from "../src/schermen/start";
 import { ZIN_REGEL, brugStrook, plaatsVanPaal, regelEinden } from "../src/spellen/tekststrook";
 import { drukReispasAf, reispasKaart } from "../src/weergave/reispas";
+import { klik } from "./klik";
 import { LICHAAM, NAMEN, NIET_OVER_PERSOON, NOOIT_ALS_DEEL, NOOIT_ALS_WOORD, TWIJFEL, VOORNAMEN, bankTot } from "./woordenbank";
 
 const les = (id: number) => LESSEN.find((l) => l.id === id)!;
@@ -372,14 +373,17 @@ describe("rustpunt 4 doorlopen", () => {
     expect([...d.wortel.querySelectorAll(".vak-oefenen .chip")].map((c) => c.textContent)).toEqual(["."]);
     expect(d.wortel.querySelectorAll(".vak-kent .chip")).toHaveLength(31);
     const knoppen = [...d.wortel.querySelectorAll<HTMLButtonElement>(".blok-slot .knoppen .knop")];
-    expect(knoppen.map((k) => k.querySelector("span")!.textContent)).toEqual(["Naar je reispas"]);
+    expect(knoppen.map((k) => k.textContent)).toEqual(["Naar je reispas"]);
     expect(d.wortel.querySelector(".blok-slot")!.textContent).not.toMatch(/%|sterren|geslaagd|per minuut/);
     // bewaard, met de punt als teken om nog te oefenen
     expect(v.rustpunten["4"]).toMatchObject({ nummer: 4, keer: 1, oefenen: ["."], dicteeDoor: "juf" });
     expect(v.rustpunten["4"].dictee.filter((a) => a.juist)).toHaveLength(6);
     expect(v.rustpunten["4"].overtypen!.nauwkeurigheid).toBe(1);
-    // de hoofdknop: naar de reispas
+    // de hoofdknop: naar de reispas, met de muis (Enter kiest niets: projectdocument 70)
+    d.druk("Enter");
     knoppen[0].click();
+    expect(d.kop()).toBe("Rustpunt 4 · Klaar");
+    klik(knoppen[0]);
     expect(d.kop()).toBe("Rustpunt 4 · Je reispas");
     expect(d.wortel.querySelector(".reispas-invoer")).not.toBeNull();
     expect(d.oefen).not.toHaveBeenCalled();
@@ -483,8 +487,10 @@ describe("de reispas: het scherm", () => {
     // dezelfde Enter komt daarna nog bij de app aan: ze sluit de reispas niet
     d.scherm.opToets?.(enter);
     expect(d.naarStart).not.toHaveBeenCalled();
-    // een nieuwe Enter: naar de lessen
+    // ook een nieuwe Enter niet: kiezen is klikken (projectdocument 70)
     d.druk("Enter");
+    expect(d.naarStart).not.toHaveBeenCalled();
+    klik(d.wortel.querySelector(".reispas-knoppen .knop-hoofd")!);
     expect(d.naarStart).toHaveBeenCalledTimes(1);
   });
 
@@ -509,13 +515,13 @@ describe("de reispas: het scherm", () => {
     const d = open(v, REISPAS_STAP);
     expect(d.wortel.querySelector(".reispas .reispas-naam")!.textContent).toBe("Nor");
     const knoppen = [...d.wortel.querySelectorAll<HTMLButtonElement>(".reispas-knoppen .knop")];
-    expect(knoppen.map((k) => k.querySelector("span")?.textContent ?? k.textContent)).toEqual(["Naar de lessen", "Naam verbeteren"]);
-    knoppen[1].click();
+    expect(knoppen.map((k) => k.textContent)).toEqual(["Naar de lessen", "Naam verbeteren"]);
+    klik(knoppen[1]);
     expect(invoer(d.wortel).value).toBe("Nor");
     invoer(d.wortel).value = "Noor";
     enterInVeld(d.wortel);
     expect(v.reispas).toEqual({ naam: "Noor", datum: "2026-12-02T20:50:00" });
-    [...d.wortel.querySelectorAll<HTMLButtonElement>(".reispas-knoppen .knop")][0].click();
+    klik([...d.wortel.querySelectorAll<HTMLButtonElement>(".reispas-knoppen .knop")][0]);
     expect(d.naarStart).toHaveBeenCalled();
   });
 });
