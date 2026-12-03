@@ -37,22 +37,27 @@ export const OEFENEN = {
   standaardMinuten: 10,
   /** "Nog 5 minuten" op het slotscherm */
   nogMinuten: 5,
-  // Moeilijke letters: de regel voor probleemtoetsen van projectdocument 12
-  // (hoofdstuk 5), met de startwaarden van daar. Bij te sturen na de klastest.
-  /** we kijken naar de laatste zoveel oefeningen waarin de toets voorkomt */
-  laatsteOefeningen: 5,
-  /** een toets kan pas een moeilijke letter zijn als ze daarin minstens zo vaak getypt is */
-  minAantal: 20,
-  /** fouten: minstens zoveel keer het eigen gemiddelde foutpercentage over alle geleerde toetsen ... */
-  foutFactor: 2,
-  /** ... met minstens zoveel fouten */
-  minFouten: 3,
-  /** of tijd: de tijdmediaan minstens zoveel keer de eigen mediaan over alle geleerde toetsen ... */
-  tijdFactor: 1.5,
-  /** ... met minstens zoveel tijdmetingen */
-  minTijdMetingen: 10,
+  // Moeilijke letters (projectdocumenten 74 tot 77; beslissingen 53). Het zijn
+  // startwaarden uit een simulatie met nagespeelde kinderen: ze worden
+  // bijgestuurd met echte metingen.
+  /** het venster: per letter de laatste zoveel keer dat ze gevraagd werd */
+  venster: 40,
+  /** genoeg gezien: een letter krijgt pas een oordeel als ze in haar venster minstens zo vaak gevraagd is */
+  genoegGezien: 30,
+  /** op de kaart komen: minstens zoveel fouten in het venster ... */
+  foutenErop: 7,
+  /** ... en een foutpercentage van minstens zoveel keer het eigen gemiddelde over alle geleerde letters */
+  factorErop: 2,
+  /** op de kaart blijven: minstens zoveel fouten in het venster ... */
+  foutenBlijven: 5,
+  /** ... en minstens zoveel keer het eigen gemiddelde. Milder dan erop komen: zo verandert de kaart niet elke dag. */
+  factorBlijven: 1.3,
+  /** de leerfase: een poging telt pas voor een letter als ze bij een les hoort die minstens zoveel lessen na de les van de letter komt */
+  leerfaseLessen: 2,
   /** hoogstens zoveel moeilijke letters tegelijk */
   maxMoeilijk: 2,
+  /** het logboek van de kaart: hoogstens de laatste zoveel regels */
+  maxLogboek: 100,
   /** "ging al beter dan vorige keer": alleen als de letter in beide beurten minstens zo vaak kwam */
   minVoorBeter: 5,
   /** zoveel bolletjes "deze week extra geoefend" */

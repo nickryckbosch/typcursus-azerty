@@ -9,6 +9,7 @@ import { leesTijden } from "./tijden";
 import { leesLessenOpenen } from "./instellingen";
 import { isDag, leesBeurten } from "./beurten";
 import { leesKeuze } from "./oefenen";
+import { leesKaart, leesLogboek } from "./moeilijk";
 import { leesDicteeDoor, leesRustpunten } from "./rustpunt";
 import { leesReispas } from "./reispas";
 
@@ -205,5 +206,8 @@ export function zetOm(ruw: unknown): Voortgang {
   v.reispas = leesReispas(ruw.reispas);
   // De naam van het kind op het leerkrachtscherm (3 december 2026). Oudere gegevens hebben ze niet.
   v.kindNaam = typeof ruw.kindNaam === "string" ? ruw.kindNaam.slice(0, 30) : "";
+  // De kaart "Mijn moeilijke letters" en haar logboek (3 december 2026). Oudere gegevens hebben ze niet: de kaart begint leeg.
+  v.moeilijkeKaart = leesKaart(ruw.moeilijkeKaart);
+  v.moeilijkLogboek = leesLogboek(ruw.moeilijkLogboek);
   return v;
 }

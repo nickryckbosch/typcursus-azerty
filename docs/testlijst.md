@@ -289,7 +289,8 @@ Zie docs/beslissingen.md, punt 47. Rustpunt 1 komt na les 6, rustpunt 2 na les 9
 - [ ] Verandert de ballon van Fien en Jef met je keuze? Is de zin altijd vriendelijk?
 - [ ] Kies 15 minuten: staat er "Start · 15 min"? Start er niets zolang je niet op Start drukt?
 - [ ] Ga naar Lessen en terug naar Oefenen: staat je laatste keuze er nog? Ook na het sluiten en opnieuw openen van het tabblad?
-- [ ] **Mijn moeilijke letters:** typ in een paar beurten expres vaak l waar s moet komen (minstens 20 keer de s, met minstens een fout op de tien). Komt de kaart er dan, met de s en de l? Zegt de ballon "De s en de l willen nog even met je spelen."? Noemt de kaart "Mijn oefening van vandaag" de letters?
+- [ ] **Mijn moeilijke letters:** doe dit op een toestel waar les 6 gedaan is (de s is nieuw in les 4 en telt pas mee vanaf les 6). Typ in een paar beurten expres vaak l waar s moet komen: minstens 30 keer de s, met minstens 7 fouten op de laatste 40 keer. Ga terug naar de oefenpagina. Komt de kaart er dan, met de s en de l? Zegt de ballon "De s en de l willen nog even met je spelen."? Noemt de kaart "Mijn oefening van vandaag" de letters?
+- [ ] **Mijn moeilijke letters, de nieuwe regel (3 december 2026):** staat er bij een kind dat gewoon typt geen kaart, ook niet met de letters van de laatste twee lessen? Blijft de kaart staan als de s daarna een keer goed gaat, en verdwijnt ze pas na een paar goede beurten (minder dan 5 fouten op de laatste 40 keer)? Verandert er niets op het scherm van het kind, behalve welke letters er staan?
 
 **Een beurt**
 
