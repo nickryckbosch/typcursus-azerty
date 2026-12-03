@@ -6,9 +6,10 @@ import decor from "../beelden/spel/molen/decor.webp";
 import z1 from "../beelden/spel/molen/zak-meel-1.webp";
 import z2 from "../beelden/spel/molen/zak-meel-2.webp";
 import { plekkenInRijen, prentStrook } from "./prentstrook";
-import type { Plek, Staan } from "./strook-basis";
+import { VOORAAN, type Plek, type Staan } from "./strook-basis";
 
-const GROND = 500;
+/** Fien, Jef en de hond staan vooraan op de grond, vlak boven de onderrand (projectdocument 71, N6). */
+const GROND = VOORAAN;
 /** De laadbak van de kar, gemeten op de prent: de zakken staan achter de zijplank. */
 const PLEKKEN = plekkenInRijen([
   { aantal: 7, van: 825, tot: 1250, onder: 408, r: 34 },

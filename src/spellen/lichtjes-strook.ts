@@ -10,7 +10,7 @@
 import decor from "../beelden/spel/zandweg/decor.webp";
 import { svg } from "../weergave/dom";
 import { prentStrook } from "./prentstrook";
-import { LIJN, PLEK_NU, type Plek, type Staan } from "./strook-basis";
+import { LIJN, type Plek, type Staan } from "./strook-basis";
 
 const WEG = 500;
 /** Het glas van de tien lampjes, van links naar rechts, gemeten op de prent: achteraan klein, vooraan groot. */
@@ -35,8 +35,7 @@ export function plaatsVanLichtje(nummer: number): Plek {
   return PLEKKEN[nummer];
 }
 
-function lichtje(plek: Plek, _nummer: number, soort: "stuk" | "plek"): SVGElement {
-  if (soort === "plek") return svg("ellipse", { cx: plek.x, cy: plek.y, rx: plek.r * 0.8, ry: plek.r, ...PLEK_NU });
+function lichtje(plek: Plek): SVGElement {
   // een lampje dat brandt: het glas warm, van dieper geel in het midden naar
   // oranje aan de rand, met een krans in twee lagen; alles staat stil (beslissingen 44)
   return svg(

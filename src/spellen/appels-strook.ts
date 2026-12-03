@@ -8,9 +8,10 @@ import decor from "../beelden/spel/boomgaard/decor.webp";
 import geel from "../beelden/spel/boomgaard/appel-geel.webp";
 import rood from "../beelden/spel/boomgaard/appel-rood.webp";
 import { plekkenInRijen, prentStrook } from "./prentstrook";
-import type { Plek, Staan } from "./strook-basis";
+import { VOORAAN, type Plek, type Staan } from "./strook-basis";
 
-const GROND = 500;
+/** Fien, Jef en de hond staan vooraan op de grond, vlak boven de onderrand (projectdocument 71, N6). */
+const GROND = VOORAAN;
 /** De bovenrand van de mand en haar midden, gemeten op de prent. */
 const MAND = { midden: 1085, rand: 456 };
 const R = 20;

@@ -16,7 +16,7 @@ import { t } from "../content";
 import type { BlokFunctie } from "../blokken/context";
 import type { SpelBlok } from "../content/types";
 import { svg } from "../weergave/dom";
-import { LIJN, PLEK_NU, middenVan, strookBasis, type Staan } from "./strook-basis";
+import { LIJN, middenVan, strookBasis, type Staan } from "./strook-basis";
 import { typSpel, type SpelStrook } from "./typspel";
 
 const GROND = 500;
@@ -57,7 +57,8 @@ export function plaatsVanBord(nummer: number, aantal: number): TekstVak {
   return { x: 746 + kolom * 340, y: 258 + rij * 88, breedte: 310, hoogte: 70, letter: 42 };
 }
 
-function bord(vak: TekstVak, tekst: string | null, nu: boolean, pijl: boolean): SVGElement {
+/** Een bord: met een naam erop als die af is, anders leeg met een stippelrand. Het bord dat aan de beurt is, ziet er hetzelfde uit (projectdocument 71, N3). */
+function bord(vak: TekstVak, tekst: string | null, pijl: boolean): SVGElement {
   const links = vak.x - vak.breedte / 2;
   const boven = vak.y - vak.hoogte / 2;
   const punt = pijl ? vak.hoogte * 0.55 : 0;
@@ -67,12 +68,10 @@ function bord(vak: TekstVak, tekst: string | null, nu: boolean, pijl: boolean): 
     : svg("rect", { x: links, y: boven, width: vak.breedte, height: vak.hoogte, rx: 10 });
   if (tekst !== null) {
     for (const [k, v] of Object.entries({ fill: "#f3d9a4", stroke: LIJN, "stroke-width": 3 })) vorm.setAttribute(k, String(v));
-  } else if (nu) {
-    for (const [k, v] of Object.entries(PLEK_NU)) vorm.setAttribute(k, String(v));
   } else {
     for (const [k, v] of Object.entries({ fill: "#eef1e6", stroke: "#9aa38b", "stroke-width": 2.5, "stroke-dasharray": "10 8" })) vorm.setAttribute(k, String(v));
   }
-  const g = svg("g", { class: tekst !== null ? "tekst-bord is-vol" : nu ? "tekst-bord is-nu" : "tekst-bord" }, vorm);
+  const g = svg("g", { class: tekst !== null ? "tekst-bord is-vol" : "tekst-bord" }, vorm);
   if (tekst !== null) {
     const letters = svg("text", { x: vak.x - punt / 2, y: vak.y, "text-anchor": "middle", "dominant-baseline": "central", "font-family": LETTER, "font-size": vak.letter, "font-weight": 700, fill: LIJN });
     letters.textContent = tekst;
@@ -88,9 +87,9 @@ export function bordenStrook(namen: string[], einden: number[]): SpelStrook {
   const laag = svg("g", {});
   basis.stukken.append(laag);
 
-  function zet(gedaan: number, metVolgende = true): void {
+  function zet(gedaan: number): void {
     const af = einden.filter((e) => e <= gedaan).length;
-    laag.replaceChildren(...namen.map((naam, i) => bord(plaatsVanBord(i, aantal), i < af ? naam : null, metVolgende && i === af, i === aantal - 1)));
+    laag.replaceChildren(...namen.map((naam, i) => bord(plaatsVanBord(i, aantal), i < af ? naam : null, i === aantal - 1)));
     basis.element.dataset.stap = String(af);
     basis.zetLabel(t("borden.strook", { gedaan: af, totaal: aantal }));
   }
@@ -100,7 +99,7 @@ export function bordenStrook(namen: string[], einden: number[]): SpelStrook {
     element: basis.element,
     zet: (gedaan) => zet(gedaan),
     toonEinde() {
-      zet(einden[aantal - 1] ?? 0, false);
+      zet(einden[aantal - 1] ?? 0);
       basis.zetFiguren(EINDE);
       basis.element.dataset.einde = "ja";
       basis.zetLabel(t("borden.einde"));
@@ -128,7 +127,7 @@ export function kaartjeStrook(regels: string[], einden: number[]): SpelStrook {
     laag,
   );
 
-  function zet(gedaan: number, metVolgende = true): void {
+  function zet(gedaan: number): void {
     const af = einden.filter((e) => e <= gedaan).length;
     const delen: SVGElement[] = [];
     for (let i = 0; i < aantal; i++) {
@@ -139,9 +138,8 @@ export function kaartjeStrook(regels: string[], einden: number[]): SpelStrook {
         letters.textContent = regels[i];
         delen.push(letters);
       } else {
-        // een lege schrijflijn; de lijn die nu aan de beurt is, is donker en dik
-        const nu = metVolgende && i === af;
-        delen.push(svg("line", { class: nu ? "kaartje-lijn is-nu" : "kaartje-lijn", x1: links, x2: links + vak.breedte, y1: vak.y + 20, y2: vak.y + 20, stroke: nu ? PLEK_NU.stroke : "#c9c2b4", "stroke-width": nu ? 5 : 2.5, "stroke-linecap": "round" }));
+        // een lege schrijflijn, voor elke regel die nog komt dezelfde (projectdocument 71, N3)
+        delen.push(svg("line", { class: "kaartje-lijn", x1: links, x2: links + vak.breedte, y1: vak.y + 20, y2: vak.y + 20, stroke: "#c9c2b4", "stroke-width": 2.5, "stroke-linecap": "round" }));
       }
     }
     laag.replaceChildren(...delen);
@@ -154,7 +152,7 @@ export function kaartjeStrook(regels: string[], einden: number[]): SpelStrook {
     element: basis.element,
     zet: (gedaan) => zet(gedaan),
     toonEinde() {
-      zet(einden[aantal - 1] ?? 0, false);
+      zet(einden[aantal - 1] ?? 0);
       basis.zetFiguren(EINDE);
       basis.element.dataset.einde = "ja";
       basis.zetLabel(t("kaartje.einde"));
@@ -176,16 +174,13 @@ export function plaatsVanPaal(nummer: number, aantal: number): number {
   return aantal <= 1 ? laatste : eerste + (nummer * (laatste - eerste)) / (aantal - 1);
 }
 
-function paal(x: number, staat: "gedaan" | "nu" | "later"): SVGElement {
+/** Een paaltje: gekleurd als de zin af is, anders licht met een stippelrand (ook het volgende: projectdocument 71, N3). */
+function paal(x: number, staat: "gedaan" | "later"): SVGElement {
   const breedte = 30;
   const hoogte = 96;
   const vorm = svg("rect", { x: x - breedte / 2, y: GROND - hoogte, width: breedte, height: hoogte, rx: 8 });
   const stijl =
-    staat === "gedaan"
-      ? { fill: "#c9a36b", stroke: LIJN, "stroke-width": 3 }
-      : staat === "nu"
-        ? PLEK_NU
-        : { fill: "#eef1e6", stroke: "#9aa38b", "stroke-width": 2.5, "stroke-dasharray": "10 8" };
+    staat === "gedaan" ? { fill: "#c9a36b", stroke: LIJN, "stroke-width": 3 } : { fill: "#eef1e6", stroke: "#9aa38b", "stroke-width": 2.5, "stroke-dasharray": "10 8" };
   for (const [k, v] of Object.entries(stijl)) vorm.setAttribute(k, String(v));
   return svg("g", { class: `brug-paal is-${staat}` }, vorm);
 }
@@ -217,7 +212,7 @@ export function brugStrook(regels: string[], einden: number[]): SpelStrook {
 
   function zet(gedaan: number, einde = false): void {
     const af = einden.filter((e) => e <= gedaan).length;
-    laag.replaceChildren(...regels.map((_, i) => paal(plaatsVanPaal(i, aantal), i < af ? "gedaan" : !einde && i === af ? "nu" : "later")));
+    laag.replaceChildren(...regels.map((_, i) => paal(plaatsVanPaal(i, aantal), i < af ? "gedaan" : "later")));
     basis.element.dataset.stap = String(af);
     if (einde) return;
     // De hond staat naast het laatste paaltje dat klaar is (iets ervoor, zodat het paaltje zichtbaar blijft).

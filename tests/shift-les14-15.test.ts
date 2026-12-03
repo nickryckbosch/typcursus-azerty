@@ -326,7 +326,8 @@ describe("de spellen van les 14 en 15", () => {
     const strook = bordenStrook(spel.regels!, einden);
     const namen = () => [...strook.element.querySelectorAll(".tekst-bord.is-vol text")].map((x) => x.textContent);
     expect(namen()).toEqual([]);
-    expect(strook.element.querySelectorAll(".tekst-bord.is-nu")).toHaveLength(1);
+    // geen bord met een witte vorm: het volgende bord is even leeg als de andere (projectdocument 71, N3)
+    expect(strook.element.querySelectorAll(".tekst-bord.is-nu")).toHaveLength(0);
     strook.zet(einden[0] - 1);
     expect(namen()).toEqual([]);
     strook.zet(einden[0]);
@@ -335,7 +336,6 @@ describe("de spellen van les 14 en 15", () => {
     expect(namen()).toHaveLength(5);
     strook.toonEinde();
     expect(namen()).toEqual(spel.regels);
-    expect(strook.element.querySelector(".tekst-bord.is-nu")).toBeNull();
     expect(strook.element.dataset.einde).toBe("ja");
   });
 
@@ -347,7 +347,7 @@ describe("de spellen van les 14 en 15", () => {
     expect(tekst()).toEqual([]);
     strook.zet(einden[1]);
     expect(tekst()).toEqual(regels.slice(0, 2));
-    expect(strook.element.querySelectorAll(".kaartje-lijn.is-nu")).toHaveLength(1);
+    expect(strook.element.querySelectorAll(".kaartje-lijn.is-nu")).toHaveLength(0);
     strook.toonEinde();
     expect(tekst()).toEqual(regels);
   });

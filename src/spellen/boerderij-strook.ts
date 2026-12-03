@@ -6,9 +6,10 @@
 import decor from "../beelden/spel/boerderij/decor.webp";
 import schaap from "../beelden/spel/boerderij/schaap.webp";
 import { plekkenInRijen, prentStrook } from "./prentstrook";
-import type { Plek, Staan } from "./strook-basis";
+import { VOORAAN, type Plek, type Staan } from "./strook-basis";
 
-const GROND = 500;
+/** Fien, Jef en de hond staan vooraan op de grond, vlak boven de onderrand (projectdocument 71, N6). */
+const GROND = VOORAAN;
 /** Het gras binnen de omheining, gemeten op de prent: de schapen staan boven de voorste omheining. */
 const PLEKKEN = plekkenInRijen([
   { aantal: 6, van: 800, tot: 1540, onder: 412, r: 32 },

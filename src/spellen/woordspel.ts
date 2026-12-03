@@ -1,5 +1,8 @@
-// De spellen van les 6 tot 9: het kind typt woorden van de les, twee per
-// regel, en elke juiste toets zet de strook een stap verder (typspel.ts).
+// De woordspelletjes van les 3, 5 en 6 tot 13: het kind typt woorden van de
+// les, twee per regel. Een stuk komt pas als een woord af is, met zijn spatie
+// (projectdocument 71, N4): na w van de 10 woorden liggen er floor(w x plekken
+// / 10) stukken, op het einde allemaal. Alleen het laken (les 6) schuift bij
+// elke toets een stukje verder (Nick, 2 december 2026: "is goed").
 // Elk spel heeft zijn eigen strook; de doelzin en de slotzin staan in de
 // lesdata (docs/beslissingen.md, 36).
 //
@@ -24,25 +27,26 @@ import { typSpel, type SpelStrook } from "./typspel";
 
 export const WOORDSPEL = { regels: 5, woordenPerRegel: 2 };
 
-function woordSpel(naam: string, strook: (totaal: number) => SpelStrook, figuren: { start: number; einde: number }): BlokFunctie<SpelBlok> {
+function woordSpel(naam: string, strook: (totaal: number) => SpelStrook, figuren: { start: number; einde: number }, perWoord = true): BlokFunctie<SpelBlok> {
   return (blok, ctx) =>
     typSpel(blok, ctx, woordRegels(blok.woorden ?? [], WOORDSPEL.regels, WOORDSPEL.woordenPerRegel), {
       doel: blok.doel,
       slot: blok.slot ?? t("spel.klaar"),
       strook,
+      perWoord,
       figuren,
       // "spel-veilig": de strook heeft een veilige zone en blijft op een lager scherm even breed (stijl.css)
       klasse: `spel-veilig spel-${naam}`,
     });
 }
 
-/** Les 6: het laken ligt bij elke juiste toets een stukje verder van de koffer. */
-export const laken = woordSpel("laken", lakenStrook, LAKEN_FIGUREN);
-/** Les 7: elke juiste toets legt een appel in de mand. */
+/** Les 6: het laken ligt bij elke juiste toets een stukje verder van de koffer (per toets, niet per woord). */
+export const laken = woordSpel("laken", lakenStrook, LAKEN_FIGUREN, false);
+/** Les 7: met elk woord komen er appels in de mand. */
 export const appels = woordSpel("appels", appelsStrook, APPELS_FIGUREN);
-/** Les 8: elke juiste toets legt fruit of groenten op de kraam. */
+/** Les 8: met elk woord komt er fruit of groenten op de kraam. */
 export const markt = woordSpel("markt", marktStrook, MARKT_FIGUREN);
-/** Les 9: elke juiste toets steekt een lichtje aan langs de zandweg. */
+/** Les 9: met elk woord gaat er een lichtje aan langs de zandweg. */
 export const lichtjes = woordSpel("lichtjes", lichtjesStrook, LICHTJES_FIGUREN);
 
 /** Les 3: met de goede letters komen er tien keien op de dijk (projectdocument 57). */

@@ -23,7 +23,7 @@ describe("de strook van Over de beek", () => {
     const lagen = [...element.children];
     expect(lagen).toHaveLength(3);
     expect(lagen[0].tagName).toBe("image");
-    expect(lagen[1].querySelector(".beek-plek-nu")).not.toBeNull();
+    expect(lagen[1].querySelector(".beek-plek-later")).not.toBeNull();
     expect(lagen[2].querySelector(".beek-fien")).not.toBeNull();
     expect(lagen[2].querySelector(".beek-jef")).not.toBeNull();
   });
@@ -34,30 +34,28 @@ describe("de strook van Over de beek", () => {
     expect(HOOGTE).toBe(230);
   });
 
-  it("bij de start: geen steen, een plek met de donkere rand, de andere 35 als lichte kring", () => {
+  it("bij de start: geen steen, en alle 36 plekken als dezelfde lichte kring (geen witte vorm, projectdocument 71, N3)", () => {
     const { element } = beekStrook(36);
     expect(tel(element, ".beek-steen")).toBe(0);
-    expect(tel(element, ".beek-plek-nu")).toBe(1);
-    expect(tel(element, ".beek-plek-later")).toBe(35);
+    expect(tel(element, ".beek-plek-later")).toBe(36);
+    expect(element.innerHTML).not.toContain("#ffffff");
   });
 
-  it("een steen per juiste toets; er is altijd precies een volgende plek", () => {
+  it("een steen per juiste toets; elke plek die nog komt, ook de volgende, is een lichte kring", () => {
     const strook = beekStrook(36);
     for (let gelegd = 0; gelegd < 36; gelegd++) {
       strook.zetStenen(gelegd);
       expect(tel(strook.element, ".beek-steen")).toBe(gelegd);
-      expect(tel(strook.element, ".beek-plek-nu")).toBe(1);
-      expect(tel(strook.element, ".beek-plek-later")).toBe(35 - gelegd);
+      expect(tel(strook.element, ".beek-plek-later")).toBe(36 - gelegd);
     }
   });
 
-  it("de volgende plek ligt op de plaats van de steen die erna komt", () => {
+  it("de volgende steen komt op de plaats van de eerste lichte kring", () => {
     const strook = beekStrook(36);
     strook.zetStenen(7);
-    const plek = strook.element.querySelector(".beek-plek-nu")!;
-    const { x, breedte } = plaatsVanSteen(7, 36);
-    expect(Number(plek.getAttribute("cx"))).toBeCloseTo(x, 5);
-    expect(Number(plek.getAttribute("rx")) * 2).toBeCloseTo(breedte, 5);
+    const kringen = [...strook.element.querySelectorAll(".beek-plek-later")].map((k) => Number(k.getAttribute("cx")));
+    const { x } = plaatsVanSteen(7, 36);
+    expect(kringen.some((cx) => Math.abs(cx - x) < 1e-6)).toBe(true);
   });
 
   it("het einde: alle stenen, geen plek meer, Fien en Jef staan rechts bij het huis", () => {
@@ -65,7 +63,6 @@ describe("de strook van Over de beek", () => {
     const fienStart = Number(strook.element.querySelector(".beek-fien")!.getAttribute("x"));
     strook.toonThuis();
     expect(tel(strook.element, ".beek-steen")).toBe(36);
-    expect(tel(strook.element, ".beek-plek-nu")).toBe(0);
     expect(tel(strook.element, ".beek-plek-later")).toBe(0);
     expect(Number(strook.element.querySelector(".beek-fien")!.getAttribute("x"))).toBeGreaterThan(fienStart + 800);
     expect(strook.element.getAttribute("aria-label")).toContain("bij hun huis");

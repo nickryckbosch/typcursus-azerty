@@ -152,6 +152,8 @@ export interface Oefenscherm {
   zetDoel(tekst: string, slot?: boolean): void;
   /** verberg de opdracht bovenaan (haar plaats blijft), bv. op het einde van een spel */
   verbergOpdracht(): void;
+  /** toon de opdracht bovenaan weer, na verbergOpdracht() */
+  toonOpdracht(): void;
   /**
    * Toon de knop Verder, met de Enter-toets erin getekend; Enter doet hetzelfde.
    * Met "start": de knop Start (K28: eerst lezen, dan starten).
@@ -258,6 +260,9 @@ export function oefenscherm(ctx: BlokContext, opties: OefenschermOpties = {}): O
     },
     verbergOpdracht() {
       toon(opdracht, false);
+    },
+    toonOpdracht() {
+      toon(opdracht);
     },
     toonEnter(actie, soort = "verder") {
       if (actie) enterActie = actie;

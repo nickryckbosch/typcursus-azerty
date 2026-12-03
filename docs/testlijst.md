@@ -199,6 +199,17 @@ Zie docs/beslissingen.md, punt 48. Les 14 leert Shift en hoofdletters, les 15 de
 - [ ] **Met een kind:** vindt de pink Shift? Schuift de hand daarna terug naar de bultjes? Is Shift niet te zwaar als eerste les na de herhalingsweek?
 - [ ] **Duur:** hoe lang duren les 14 en 15 (gepland: ongeveer 17 minuten online)?
 
+## Start en de spelletjes (nieuw, 3 december 2026)
+
+Zie docs/beslissingen.md, punt 51.
+
+- [ ] **Start, Voel de bultjes:** is de opdracht bovenaan weg tijdens "Gevonden!" en het aftellen, en komt ze daarna terug? Verspringt er niets? Staat er bij een toets tijdens het aftellen geen extra zin meer?
+- [ ] **Geen witte vorm:** zie je in geen enkel spel nog een witte vlek waar het volgende stuk komt? Weet een kind toch waar het staat?
+- [ ] **Een stuk na het woord (les 3, 5, 7 tot 13):** komt er nooit iets bij midden in een woord? Komt het stuk na de spatie? Liggen ze er op het einde allemaal?
+- [ ] **Les 1, 2, 4 en 6:** nog altijd een steen per toets, een worp per letter, de slee per woord, het laken per toets?
+- [ ] **De opdracht van les 3 en 5:** "Typ de woorden die je ziet."; les 4: "Typ het woord dat je ziet."
+- [ ] **Figuren vooraan:** staan Fien, Jef en de hond in elke strook vooraan op de grond, met hun schaduw nog zichtbaar? In de tuin: liggen de tegels als een pad op het gras?
+
 ## Het slotscherm: kiezen met de muis (nieuw, 3 december 2026)
 
 Zie docs/beslissingen.md, punt 50.

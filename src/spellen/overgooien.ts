@@ -107,7 +107,7 @@ export function overgooienStrook(tekst: string): SpelStrook {
   function zet(gedaan: number): void {
     const n = Math.min(gedaan, aantal);
     // De teller toont wat gevangen is; wie aan de beurt is, toont de bal: een signaal tegelijk (K20).
-    tel(n, false);
+    tel(n);
     if (n < aantal) {
       const links = isLinks(tekst[n]);
       legBal(links ? BAL.bijFien : BAL.bijJef, links ? "fien" : "jef");
@@ -123,7 +123,7 @@ export function overgooienStrook(tekst: string): SpelStrook {
     element: basis.element,
     zet,
     toonEinde() {
-      tel(aantal, false);
+      tel(aantal);
       basis.zetFiguren(EINDE);
       legBal(BAL.einde, "einde");
       basis.element.dataset.stap = String(aantal);

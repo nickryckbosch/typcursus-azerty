@@ -9,11 +9,12 @@ import t2 from "../beelden/spel/tuin/tegel-2.webp";
 import t3 from "../beelden/spel/tuin/tegel-3.webp";
 import t4 from "../beelden/spel/tuin/tegel-4.webp";
 import { plekkenInRijen, prentStrook } from "./prentstrook";
-import type { Plek, Staan } from "./strook-basis";
+import { VOORAAN, type Plek, type Staan } from "./strook-basis";
 
-const GROND = 500;
-/** De tegels liggen op het gras voor de haag, van links naar de deur, gemeten op de prent. */
-const PLEKKEN = plekkenInRijen([{ aantal: 12, van: 650, tot: 1540, onder: 514, r: 34 }]);
+/** Fien, Jef en de hond staan vooraan op het gras (projectdocument 71, N6). */
+const GROND = VOORAAN;
+/** De tegels liggen plat op het gras als een pad, van links naar de deur, op de hoogte van de voeten (projectdocument 71, N6). */
+const PLEKKEN = plekkenInRijen([{ aantal: 12, van: 650, tot: 1540, onder: VOORAAN, r: 34 }]);
 export const TUIN_PLEKKEN = PLEKKEN.length;
 
 const START: Staan = { fien: 330, jef: 450, hond: 575, hondHouding: "snuffelend", voeten: GROND, hoogte: 270 };

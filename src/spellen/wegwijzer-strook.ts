@@ -14,9 +14,10 @@ import bordRechts from "../beelden/spel/wegwijzer/bord-rechts.webp";
 import bordVoren from "../beelden/spel/wegwijzer/bord-voren.webp";
 import { svg } from "../weergave/dom";
 import { prentStrook } from "./prentstrook";
-import { PLEK_NU, type Knipsel, type Plek, type Staan } from "./strook-basis";
+import { VOORAAN, type Knipsel, type Plek, type Staan } from "./strook-basis";
 
-const GROND = 500;
+/** Fien, Jef en de hond staan vooraan op de grond, vlak boven de onderrand (projectdocument 71, N6). */
+const GROND = VOORAAN;
 /** De paal in het decor: het midden, gemeten op de prent (de top staat op 230, de voet op 525). */
 const PAAL = 1105;
 /** Zo ver hangt een bord over de paal: de kant aan de paal zit vast. */
@@ -72,11 +73,10 @@ export function soortVanBord(nummer: number): Soort {
   return BORDEN[nummer].soort;
 }
 
-/** Een bord: het knipsel van zijn soort, met de onderkant op zijn plaats. De plek die aan de beurt is: een witte ovaal met een donkere rand. */
-function bord(p: Plek, nummer: number, soort: "stuk" | "plek"): SVGElement {
+/** Een bord: het knipsel van zijn soort, met de onderkant op zijn plaats. */
+function bord(p: Plek, nummer: number): SVGElement {
   const b = BORDEN[nummer];
   const h = hoogteVan(nummer);
-  if (soort === "plek") return svg("ellipse", { cx: p.x, cy: p.y, rx: Math.min(p.r * 0.6, 40), ry: Math.min(h * 0.4, 22), ...PLEK_NU, "stroke-width": 3 });
   return svg("image", { href: KNIPSEL[b.soort].href, x: p.x - p.r, y: b.onder - h, width: b.breedte, height: h, class: `wegwijzer-bord bord-${b.soort}` });
 }
 

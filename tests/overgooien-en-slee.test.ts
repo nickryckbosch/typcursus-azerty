@@ -123,7 +123,6 @@ describe("Overgooien (les 2): de strook", () => {
       strook.zet(gedaan);
       expect(tel(strook.element, ".strook-stuk")).toBe(gedaan);
       expect(tel(strook.element, ".strook-plek-later")).toBe(30 - gedaan);
-      expect(tel(strook.element, ".strook-plek-nu")).toBe(0);
     }
     const plekken = Array.from({ length: 30 }, (_, i) => plaatsInTeller(i, 30));
     expect(new Set(plekken.map((p) => p.y)).size).toBe(3);
@@ -185,8 +184,8 @@ describe("Met de slee naar beneden (les 4): de strook", () => {
       expect(sleeX(strook.element)).toBeCloseTo(plaatsVanSlee(woorden, 10).x, 5);
       expect(tel(strook.element, ".slee-vlag.is-gekleurd")).toBe(woorden);
       expect(tel(strook.element, ".slee-vlag.is-bleek")).toBe(10 - woorden);
-      // het vlaggetje waar de slee naartoe gaat, is er altijd precies een, tot het laatste woord af is
-      expect(tel(strook.element, ".strook-plek-nu")).toBe(woorden < 10 ? 1 : 0);
+      // geen witte vorm aan het volgende vlaggetje (projectdocument 71, N3)
+      expect(strook.element.innerHTML).not.toContain("#ffffff");
     }
   });
 
@@ -221,7 +220,6 @@ describe("Met de slee naar beneden (les 4): de strook", () => {
     strook.toonEinde();
     expect(strook.element.dataset.einde).toBe("ja");
     expect(tel(strook.element, ".slee-vlag.is-gekleurd")).toBe(10);
-    expect(tel(strook.element, ".strook-plek-nu")).toBe(0);
     const fien = getal(strook.element.querySelector(".strook-fien"), "x");
     expect(sleeX(strook.element)).toBeLessThan(fien);
     expect(fien - sleeX(strook.element)).toBeLessThan(300);

@@ -30,7 +30,7 @@ import { BREEDTE, HOOGTE } from "../src/spellen/beek-strook";
 import { LAKEN_WEG, lakenStrook } from "../src/spellen/laken-strook";
 import { LICHTJES_PLEKKEN, lichtjesStrook, plaatsVanLichtje } from "../src/spellen/lichtjes-strook";
 import { MARKT_PLEKKEN, marktStrook, plaatsOpKraam } from "../src/spellen/markt-strook";
-import { DECOR, VEILIG, ZIJKANT, stukkenVoor, type Plek } from "../src/spellen/strook-basis";
+import { DECOR, VEILIG, ZIJKANT, stukkenVoor, type Plek, VOORAAN, BAND_BOVEN, BAND_HOOGTE } from "../src/spellen/strook-basis";
 import type { SpelStrook } from "../src/spellen/typspel";
 import { WOORDSPEL } from "../src/spellen/woordspel";
 import { BUITEN_DE_BANK, LICHAAM, NAMEN, NIET_OVER_PERSOON, NOOIT_ALS_DEEL, NOOIT_ALS_WOORD, TWIJFEL, WACHT_OP_HOOFDLETTER, WOORDENBANK, bankTot } from "./woordenbank";
@@ -456,7 +456,7 @@ describe("de stroken van les 6 tot 9", () => {
     expect(DECOR.breedte / DECOR.hoogte).toBe(3);
   });
 
-  it("Fien staat links van Jef, eerst links in de strook en op het einde rechts, altijd in de veilige zone", () => {
+  it("Fien staat links van Jef, eerst links in de strook en op het einde rechts, met de voeten vooraan op de grond", () => {
     for (const s of STROKEN) {
       const strook = s.maak(50);
       const meet = () => {
@@ -464,7 +464,9 @@ describe("de stroken van les 6 tot 9", () => {
         const jef = strook.element.querySelector(".strook-jef")!;
         for (const f of [fien, jef]) {
           expect(getal(f, "y"), s.spel).toBeGreaterThanOrEqual(VEILIG.boven);
-          expect(getal(f, "y") + getal(f, "height"), s.spel).toBeLessThanOrEqual(VEILIG.onder);
+          // de voeten vooraan op de grond, vlak boven de onderrand van de band; de schaduw blijft zichtbaar (projectdocument 71, N6)
+          expect(getal(f, "y") + getal(f, "height"), s.spel).toBeLessThanOrEqual(VOORAAN);
+          expect(VOORAAN + 10, s.spel).toBeLessThanOrEqual(BAND_BOVEN + BAND_HOOGTE);
           expect(getal(f, "x"), s.spel).toBeGreaterThanOrEqual(ZIJKANT);
           expect(getal(f, "x") + getal(f, "width"), s.spel).toBeLessThanOrEqual(DECOR.breedte - ZIJKANT);
         }
@@ -478,7 +480,7 @@ describe("de stroken van les 6 tot 9", () => {
     }
   });
 
-  it("de stukken liggen op vaste plekken in de prent, alles in de veilige zone; er komt er een bij om de aantal/plekken tekens", () => {
+  it("de stukken liggen op vaste plekken in de prent, alles in de veilige zone; er komt er een bij om de aantal/plekken stappen", () => {
     for (const s of STROKEN.filter((x) => x.plaats)) {
       const n = s.plekken!;
       const plekken = Array.from({ length: n }, (_, i) => s.plaats!(i));
@@ -502,18 +504,16 @@ describe("de stroken van les 6 tot 9", () => {
           expect(stukken - vorige, `${s.spel} ${aantal}`).toBeGreaterThanOrEqual(0);
           expect(stukken - vorige, `${s.spel} ${aantal}`).toBeLessThanOrEqual(1);
           vorige = stukken;
-          expect(tel(strook.element, ".strook-plek-nu"), s.spel).toBe(stukken < n ? 1 : 0);
+          // elke plek die nog komt, ook de volgende, is dezelfde lichte kring (projectdocument 71, N3)
+          expect(tel(strook.element, ".strook-plek-later"), s.spel).toBe(n - stukken);
           expect(strook.element.dataset.stap).toBe(String(gedaan));
         }
         strook.toonEinde();
         expect(tel(strook.element, ".strook-stuk")).toBe(n);
-        expect(tel(strook.element, ".strook-plek-nu, .strook-plek-later")).toBe(0);
+        expect(tel(strook.element, ".strook-plek-later")).toBe(0);
       }
-      // de plek die aan de beurt is: wit met een donkere rand, nooit blauw
-      const strook = s.maak(54);
-      const nu = strook.element.querySelector(".strook-plek-nu")!;
-      expect(nu.getAttribute("fill")).toBe("#ffffff");
-      expect(nu.getAttribute("stroke")).toBe("#1b2a4a");
+      // geen witte vorm voor de plek die aan de beurt is
+      expect(s.maak(54).element.innerHTML, s.spel).not.toContain("#ffffff");
     }
   });
 
@@ -553,7 +553,7 @@ describe("de stroken van les 6 tot 9", () => {
       for (const gedaan of [1, 10, 49]) {
         strook.zet(gedaan);
         expect(strook.element.querySelectorAll("*").length).toBe(aantal);
-        expect(tel(strook.element, ".strook-stuk, .strook-plek-nu, .strook-plek-later")).toBe(0);
+        expect(tel(strook.element, ".strook-stuk, .strook-plek-later")).toBe(0);
       }
     });
 
@@ -638,9 +638,11 @@ describe("de spellen van les 6 tot 9: tot het einde, zonder een toets te verliez
   beforeEach(() => vi.useFakeTimers());
   afterEach(() => vi.useRealTimers());
 
-  /** Hoe ver staat de strook? Het aantal tekens dat al juist getypt is (data-stap). */
+  /** Hoe ver staat de strook (data-stap)? Bij het laken het aantal juiste tekens; in de andere spellen het aantal woorden dat af is, met zijn spatie (projectdocument 71, N4). */
   const stand = (podium: HTMLElement, _spel: string) =>
     Number((podium.querySelector(".strook") as SVGSVGElement).dataset.stap);
+  /** wat de strook moet tonen na deze getypte tekens */
+  const verwacht = (spel: string, getypt: string[]) => (spel === "laken" ? getypt.length : getypt.filter((c) => c === " ").length);
 
   for (const s of STROKEN) {
     it(`les ${s.id} (${s.spel}): elke toets 30 ms na de vorige telt, ook over de grens van een regel`, () => {
@@ -655,7 +657,7 @@ describe("de spellen van les 6 tot 9: tot het einde, zonder een toets te verliez
       let getypt = 0;
       const tekst: string[] = [];
       while (bezig(podium)) {
-        expect(stand(podium, s.spel), `${s.spel}: voor toets ${getypt + 1}`).toBe(getypt);
+        expect(stand(podium, s.spel), `${s.spel}: voor toets ${getypt + 1}`).toBe(verwacht(s.spel, tekst));
         const teken = cursor(podium);
         tekst.push(teken);
         druk(inst, teken);
@@ -695,7 +697,8 @@ describe("de spellen van les 6 tot 9: tot het einde, zonder een toets te verliez
       const blok = spelVan(l);
       const { ctx, podium, aantalFouten } = maakContext(l);
       const inst = blokFunctie(blok as Blok)!(blok as Blok, ctx);
-      druk(inst, cursor(podium));
+      const eerste = cursor(podium);
+      druk(inst, eerste);
       const voor = podium.querySelector(".strook")!.innerHTML;
       const juist = cursor(podium);
       druk(inst, juist === "x" ? "w" : "x");
@@ -703,7 +706,7 @@ describe("de spellen van les 6 tot 9: tot het einde, zonder een toets te verliez
       expect(podium.querySelector(".strook")!.innerHTML).toBe(voor);
       expect(podium.querySelector(".spel-regel .cursor")!.classList.contains("fout")).toBe(true);
       druk(inst, juist);
-      expect(stand(podium, s.spel)).toBe(2);
+      expect(stand(podium, s.spel)).toBe(verwacht(s.spel, [eerste, juist]));
       expect(podium.querySelector(".spel-regel .fout")).toBeNull();
     });
   }

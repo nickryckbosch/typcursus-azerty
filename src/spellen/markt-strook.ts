@@ -9,9 +9,10 @@ import citroen from "../beelden/spel/markt/citroen.webp";
 import komkommer from "../beelden/spel/markt/komkommer.webp";
 import tomaat from "../beelden/spel/markt/tomaat.webp";
 import { plekkenInRijen, prentStrook } from "./prentstrook";
-import type { Plek, Staan } from "./strook-basis";
+import { VOORAAN, type Plek, type Staan } from "./strook-basis";
 
-const GROND = 500;
+/** Fien, Jef en de hond staan vooraan op de grond, vlak boven de onderrand (projectdocument 71, N6). */
+const GROND = VOORAAN;
 /** De bovenkant van de drie planken (van onder naar boven) en hun randen, gemeten op de prent. */
 const PLEKKEN = plekkenInRijen([
   { aantal: 8, van: 940, tot: 1280, onder: 443, r: 19 },
