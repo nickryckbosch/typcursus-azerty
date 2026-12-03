@@ -203,5 +203,7 @@ export function zetOm(ruw: unknown): Voortgang {
   if (isObject(ruw.shift)) v.shift = { metShift: Math.max(0, getal(ruw.shift.metShift, 0)), zelfdeHand: Math.max(0, getal(ruw.shift.zelfdeHand, 0)) };
   // De reispas (2 december 2026): de naam die het kind typte na rustpunt 4. Oudere gegevens hebben ze niet.
   v.reispas = leesReispas(ruw.reispas);
+  // De naam van het kind op het leerkrachtscherm (3 december 2026). Oudere gegevens hebben ze niet.
+  v.kindNaam = typeof ruw.kindNaam === "string" ? ruw.kindNaam.slice(0, 30) : "";
   return v;
 }

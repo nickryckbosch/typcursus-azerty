@@ -114,6 +114,8 @@ export interface Voortgang extends MetingenOpslag, TijdenOpslag, BeurtenOpslag, 
    * daarvan met de Shift van dezelfde hand. Het kind ziet dit nooit.
    */
   shift: { metShift: number; zelfdeHand: number };
+  /** De naam van het kind, getypt door de leerkracht op het leerkrachtscherm (tabblad Dit toestel): voor de foto. Blijft op het toestel. */
+  kindNaam: string;
   /** De reispas na rustpunt 4 (logica/reispas.ts): de naam die het kind typte. null: nog geen reispas. */
   reispas: Reispas | null;
 }
@@ -134,6 +136,7 @@ export function nieuweVoortgang(): Voortgang {
     rustpunten: {},
     shift: { metShift: 0, zelfdeHand: 0 },
     reispas: null,
+    kindNaam: "",
   };
 }
 

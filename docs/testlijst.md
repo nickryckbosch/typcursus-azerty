@@ -6,7 +6,7 @@ Duur: les 0 en les 1 samen ongeveer 30 minuten, met de punten over vormgeving, h
 
 ## Voor je begint
 
-- [ ] Open de link. Druk op **Ctrl + Shift + L**, scrol naar onder en wis de voortgang (typ "wissen"), zodat je met een lege cursus start. Druk op **Esc**.
+- [ ] Open de link. Druk op **Ctrl + Shift + L**, kies het tabblad **Instellingen** en wis de voortgang (onder "Opgelet"; typ "wissen"), zodat je met een lege cursus start. Druk op **Esc**.
 
 ## Vormgeving (nieuw)
 
@@ -114,13 +114,13 @@ Les 2 tot 5 staan open met al hun oefeningen, en sinds 2 december 2026 heeft elk
 
 Sinds 1 december 2026 gaat een les vanaf les 2 open met het woord van de leerkracht (beslissingen, punt 32). De woorden: **les 2: fjjf, les 3: kjdf, les 4: kei, les 5: slee, les 6: egel, les 7: melk, les 8: blij, les 9: lamp**.
 
-Wil je een les bekijken zonder de vorige te doen: leerkrachtscherm (Ctrl + Shift + L), knop "Alle lessen openzetten". Zet het daarna terug met "Lessen weer normaal". Doe de volgorde zeker een keer gewoon, zonder die knop.
+Wil je een les bekijken zonder de vorige te doen: leerkrachtscherm (Ctrl + Shift + L), tabblad Instellingen, knop "Alle lessen openzetten". Zet het daarna terug met "Lessen weer normaal". Doe de volgorde zeker een keer gewoon, zonder die knop.
 
 - [ ] **Slot, stand woord (de standaard):** blijft les 2 dicht na 90% in les 1, met de knop "Typ het woord" op de kaart en in de lijst? Staat op het slotscherm van les 1 geen knop "Naar les 2", wel de regel "Voor les 2 krijg je een woord van je juf of meester."?
 - [ ] **Het woord typen:** de woorden zijn **les 2: fjjf, les 3: kjdf, les 4: kei, les 5: slee** (ze staan ook op het leerkrachtscherm). Typ eerst een verkeerd woord: staat er rustig "Dat is niet het woord. Kijk nog eens op het bord.", zonder rood en zonder schudden, en begint de volgende letter een nieuw woord? Typ het woord van een latere les: "Die les komt later."? Typ het juiste woord en Enter: "Juist! Les 2 is open." en de knop "Start de les"?
 - [ ] **Het woord typen, in de klas:** begrijpt een kind zonder uitleg wat het moet doen? Vindt het de letters (het schermtoetsenbord wijst niets aan)? Geven kinderen het woord aan elkaar door, en is dat een probleem?
 - [ ] **Zonder 90% verder:** haal in les 2 geen 90%, ga naar het startscherm en typ het woord van les 3. Toont de kaart "Verder waar je was" les 3, en blijft les 2 in de lijst open met een open stip en "Opnieuw"? Staat op het leerkrachtscherm bij les 2 "nog geen 90%"?
-- [ ] **Slot, stand 90%:** zet op het leerkrachtscherm "Bij 90% (het kind mag doorwerken)". Gaat de volgende les nu open na 90% op de eindoefening, zonder woord, met de knop "Naar les ..." op het slotscherm?
+- [ ] **Slot, stand 90%:** zet op het leerkrachtscherm, tabblad Instellingen, "Vanzelf bij 90% juist". Gaat de volgende les nu open na 90% op de eindoefening, zonder woord, met de knop "Naar les ..." op het slotscherm?
 - [ ] **De stand bij de tijd:** staat in de tabel "Tijd per les" onder de naam van de les "met het woord" of "bij 90%"?
 - [ ] **Per les dezelfde stappen:** intro, zoek de toets, oefenregels 1, spel, oefenregels 2, eindoefening, afsluiter. Staan er bovenaan 7 balkjes?
 - [ ] **Intro:** lichten de twee nieuwe toetsen en de juiste vingers op? Les 2: d en k. Les 3: e en i (op de zolder). Les 4: s en l. Les 5: g en h. Zegt de laatste zin wat de les brengt?
@@ -182,7 +182,7 @@ Zie `docs/beslissingen.md`, punt 37 en 38. De letters: **les 10: t en y, les 11:
 
 Zie docs/beslissingen.md, punt 48. Les 14 leert Shift en hoofdletters, les 15 de komma en de punt.
 
-- [ ] **Eerst, op een Chromebook:** open het leerkrachtscherm (Ctrl + Shift + L), "Shift en hoofdletters". Druk een keer op de linker-Shift en een keer op de rechter-Shift. Staat er "Ja. De app ziet welke Shift het is."? (Staat er "Nee", dan telt elke Shift, ook in "Zoek de hoofdletter".)
+- [ ] **Eerst, op een Chromebook:** open het leerkrachtscherm (Ctrl + Shift + L), tabblad Instellingen, "Ziet dit toestel de twee Shift-toetsen apart?". Druk een keer op de linker-Shift en een keer op de rechter-Shift. Staat er "Ja. De app ziet welke Shift het is."? (Staat er "Nee", dan telt elke Shift, ook in "Zoek de hoofdletter".)
 - [ ] **Les 14, het schermtoetsenbord:** staan de twee Shift-toetsen er met hun naam en de kleur van de pink? Blijven de letters klein?
 - [ ] **Les 14, Zoek de hoofdletter:** lichten bij de J twee toetsen op (de linker-Shift en de j), en twee vingers? Staat de hulpzin in twee stappen ("1 Hou Shift vast met je linkerpink. 2 Tik de j met je rechterwijsvinger.") op een regel? Kleurt de Shift-toets vol en krijgt stap 1 een vinkje zolang je de juiste Shift vasthoudt?
 - [ ] **Les 14, de verkeerde Shift:** typ de J met de rechter-Shift. Blijft de kaart staan, met "Dat is de Shift van dezelfde hand. Neem de andere Shift, met je linkerpink."? Typ de j zonder Shift: staat er "Dat is de kleine j. Hou eerst Shift vast met je linkerpink."?
@@ -318,7 +318,7 @@ Zie docs/beslissingen.md, punt 47. Rustpunt 1 komt na les 6, rustpunt 2 na les 9
 - [ ] **Chromebook:** ziet alles eruit zoals voor het schalen (niets groter of kleiner dan verwacht), ook met de adresbalk en de tabbladen in beeld?
 - [ ] **Chromebook, volledig scherm (de toets met het vierkantje):** vult de app het scherm, zonder schuifbalk?
 - [ ] **Groot scherm (thuis of digibord):** is alles hetzelfde als op de Chromebook, alleen groter? Blijft er links en rechts (of boven en onder) alleen achtergrondkleur over?
-- [ ] Werken de muis, Enter en het typen op het grote scherm zoals op de Chromebook? Kan je het scherm voor de leerkracht (Ctrl + Shift + L) nog scrollen?
+- [ ] Werken de muis, Enter en het typen op het grote scherm zoals op de Chromebook? Past elk tabblad van het scherm voor de leerkracht (Ctrl + Shift + L), en schuift alleen de inhoud van een tabblad als je iets opent?
 - [ ] Maak het venster kleiner en groter: past het scherm zich meteen aan?
 
 ## Algemeen
@@ -328,9 +328,13 @@ Zie docs/beslissingen.md, punt 47. Rustpunt 1 komt na les 6, rustpunt 2 na les 9
 - [ ] Zet de hoofdletters aan (Alt + zoektoets): verschijnt er een melding?
 - [ ] **Oefenbord** (kleine knop bovenaan het startscherm): toont het de gedrukte toets groot, in de kleur van de vinger, met de vinger op de hand?
 - [ ] **Oefenbord, letters:** staat elke letter netjes in de kaart, ook de p, g en j, zonder de onderrand te raken? Houdt de kaart dezelfde maat bij "spatie"?
-- [ ] **Leerkrachtscherm (Ctrl + Shift + L):** zie je de voortgang per les? Kloppen de lesfiches?
-- [ ] **Leerkrachtscherm, tabel "Toetsen":** doe eerst de oefenregels van les 1 en typ expres een paar keer j waar f moet komen, en een paar keer g waar f moet komen. Staat er dan bij f: het aantal, het aantal fouten, en als meest getypte verkeerde toets "j ... (spiegelfout)" of "g ... (buurfout)"? Druk op een letter drie keer verkeerd: telt dat als een fout? Wacht bij een toets langer dan 4 seconden: komt er een lange pauze bij? Staat er een tijd (mediaan) in milliseconden?
-- [ ] **Leerkrachtscherm, tabel "Tijd per les (laatste keer)":** staat er na een les die tot het slotscherm gedaan is een rij met de actieve tijd, de stille tijd en per stap de tijd, naast de geplande tijd? Wacht eens langer dan een minuut in een stap: komt die tijd bij "Stil"? Past de tabel zonder schuiven op het scherm, zodat je er een foto van kan nemen?
+- [ ] **Leerkrachtscherm (Ctrl + Shift + L), drie tabbladen:** opent het scherm op **Dit toestel**? Past elk tabblad (Dit toestel, Lessen, Instellingen) op het scherm zonder dat de pagina schuift? Blijven de tabbladen op hun plaats als je wisselt? Kan je ze ook kiezen met Tab en Enter?
+- [ ] **Dit toestel:** staat er per les een rij met de tijd (bijvoorbeeld 14:32), het tempo in tekens per minuut, juist getypt en de pogingen, Start en les 1 tot 16 in twee kolommen? Blijft een les die niet gedaan is leeg? Typ de naam van het kind: staat die er nog als je het scherm sluit en weer opent? Klopt de datum? Lees je de cijfers op een foto van het scherm?
+- [ ] **Dit toestel, "Meer cijfers":** staan daar de voortgang per les, de tijd per stap, extra oefenen, de toetsen en de Shift-tellingen? Brengt "Terug naar de tabel" je terug?
+- [ ] **Lessen:** opent het tabblad op de groep van de les waar het kind zit? Staat per les de naam, de titel, het woord en de stand (klaar, nu bezig, dicht)? Opent "Fiche" de lesfiche van die les? Staat elk rustpunt op zijn plaats, en toont "Bekijk resultaten" de drie vakken, de keuze voor het dictee en de lijst om voor te lezen? Staat de reispas bij rustpunt 4?
+- [ ] **Instellingen:** staat "Hoe opent de volgende les?" bovenaan, met "Met een woord" en "Vanzelf bij 90% juist"? Staat bij elke schakelaar een zin uitleg? Staat "Voortgang wissen" apart onder "Opgelet", en moet je nog altijd "wissen" typen?
+- [ ] **Leerkrachtscherm, "Meer cijfers", tabel "Toetsen":** doe eerst de oefenregels van les 1 en typ expres een paar keer j waar f moet komen, en een paar keer g waar f moet komen. Staat er dan bij f: het aantal, het aantal fouten, en als meest getypte verkeerde toets "j ... (spiegelfout)" of "g ... (buurfout)"? Druk op een letter drie keer verkeerd: telt dat als een fout? Wacht bij een toets langer dan 4 seconden: komt er een lange pauze bij? Staat er een tijd (mediaan) in milliseconden?
+- [ ] **Leerkrachtscherm, "Meer cijfers", tabel "Tijd per les (laatste keer)":** staat er na een les die tot het slotscherm gedaan is een rij met de actieve tijd, de stille tijd en per stap de tijd, naast de geplande tijd? Wacht eens langer dan een minuut in een stap: komt die tijd bij "Stil"? (De tabel voor de foto is die van het tabblad Dit toestel.)
 - [ ] Ziet het kind nergens cijfers per toets of een snelheid?
 - [ ] **90%-regel:** maak in de eindoefening van les 1 precies 4 fouten (een keer verkeerd drukken op 4 letters): 1 ster en les gelukt. Met 5 fouten: geen ster. Probeer de instelling "Toon de hulp pas na een fout": verschijnt de hulp in de oefenregels dan pas na een fout of na 3 seconden? Zet ze daarna terug.
 - [ ] Sluit het tabblad en open de link opnieuw: is de voortgang bewaard?
@@ -339,7 +343,7 @@ Zie docs/beslissingen.md, punt 47. Rustpunt 1 komt na les 6, rustpunt 2 na les 9
 ## De proef van het verhaal (alleen voor de leerkracht)
 
 - [ ] **Schakelaar uit (standaard):** staat er op het startscherm niets van het verhaal?
-- [ ] Zet op het leerkrachtscherm (Ctrl + Shift + L), onderaan, de proef aan, en zet ook "Alle lessen openzetten" aan. Staan er op het startscherm twee tabbladen, Lessen en Verhaal?
+- [ ] Zet op het leerkrachtscherm (Ctrl + Shift + L), tabblad Instellingen, de proef aan, en zet ook "Alle lessen openzetten" aan. Staan er op het startscherm twee tabbladen, Lessen en Verhaal?
 - [ ] **Het verhaal:** zie je de weg met zeven omslagen, het gekozen hoofdstuk en het lied? Kies je met de pijltjes een ander hoofdstuk? Leest Enter de strip?
 - [ ] **Het script (zeven hoofdstukken):** lees ze na elkaar. Kan je elk hoofdstuk in een zin navertellen? Wil je weten hoe het verdergaat? Staat in elk leeg vak wat er getekend moet worden, met de ballonnen er al bij? Noteer wat te lang, te vaag of te kinderachtig is.
 - [ ] **Opschriften:** staat in hoofdstuk 2 het kaartje "Gevonden aan de beek, na het hoge water." en het afgescheurde blad "Het hart van de stad is" op een stukje papier in het vak? En in hoofdstuk 4 het strookje "zoek het getik"? Zijn ze leesbaar, en bedekken ze geen tekstballon?
@@ -364,4 +368,4 @@ Zie docs/beslissingen.md, punt 47. Rustpunt 1 komt na les 6, rustpunt 2 na les 9
 - [ ] Halen ze 90% op de eindoefening van les 1? Hoeveel pogingen hebben ze nodig?
 - [ ] Wat vinden ze van de spelletjes, nu er niets meer beweegt?
 - [ ] Begrijpen ze de tips van Fien en Jef naast de oefenregels?
-- [ ] Hoe lang duurt het online deel van les 0 en les 1 samen? En van les 2 tot 5, elk apart? (Lees het af op het leerkrachtscherm, tabel "Tijd per les", en neem er een foto van.)
+- [ ] Hoe lang duurt het online deel van les 0 en les 1 samen? En van les 2 tot 5, elk apart? (Lees het af op het leerkrachtscherm, tabblad Dit toestel, en neem er een foto van; de tijd per stap staat achter "Meer cijfers".)

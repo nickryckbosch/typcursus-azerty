@@ -1,5 +1,23 @@
-// Leerkrachtscherm (verborgen, Ctrl+Shift+L): toetsenbordinstelling,
-// voortgang per les, probleemtoetsen, lesfiches en voortgang wissen.
+// Leerkrachtscherm (verborgen, Ctrl+Shift+L), in drie tabbladen
+// (projectdocumenten 73 en 74; docs/beslissingen.md, 52):
+//
+// 1. Dit toestel (het scherm opent hier): een tabel met per les de tijd, het
+//    tempo, juist getypt en de pogingen, met de naam van het kind en de datum
+//    erboven. Bedoeld om er per Chromebook een foto van te nemen. Achter "Meer
+//    cijfers": de voortgang per les, de tijd per stap, extra oefenen deze week,
+//    de metingen per toets en de tellingen voor Shift.
+// 2. Lessen: de lessen in groepen (een groep loopt tot en met een rustpunt),
+//    per les het woord en de stand, de fiche achter een knop, en elk rustpunt
+//    als rij op zijn plek, met zijn resultaten, de dicteekeuze en de
+//    voorleeslijst (bij het laatste rustpunt ook de reispas).
+// 3. Instellingen: hoe de volgende les opent, de andere schakelaars, het
+//    toetsenbord van dit toestel, en apart onder "Opgelet": voortgang wissen.
+//
+// Elk tabblad past op 1366 x 768: de pagina zelf schuift niet, alleen het vak
+// van het tabblad als er iets openklapt. Alle onderdelen staan altijd in de
+// pagina; wat niet bij het gekozen tabblad hoort, is verborgen (hidden). Het
+// scherm tekent zichzelf opnieuw na een keuze, en onthoudt het tabblad tot het
+// sluit. Geen knop krijgt vanzelf de focus.
 
 import type { App, Scherm } from "../app";
 import { RUSTPUNTEN, lesNaam, t, type TekstSleutel } from "../content";
@@ -8,7 +26,7 @@ import { OEFENEN } from "../logica/instellingen";
 import { foutAandeel, meestVerkeerd, overzichtPerToets } from "../logica/metingen";
 import { wisVoortgang } from "../logica/opslag";
 import { bolletjesDezeWeek, weekTelling } from "../logica/beurten";
-import { nieuweVoortgang, verderZonder90, type LessenOpenen } from "../logica/voortgang";
+import { isLesOpen, nieuweVoortgang, verderZonder90, type LessenOpenen } from "../logica/voortgang";
 import { minSec, tijdenVan } from "../logica/tijden";
 import type { DicteeDoor } from "../logica/rustpunt";
 import { toetsVoorTeken } from "../logica/indeling";
@@ -32,8 +50,47 @@ function procent(x: number | null): string {
   return x === null ? "-" : `${Math.round(x * 100)}%`;
 }
 
+export type LeerkrachtTab = "toestel" | "lessen" | "instellingen";
+const TABS: LeerkrachtTab[] = ["toestel", "lessen", "instellingen"];
+
+/** Tekens per minuut uit woorden per minuut: een woord telt als vijf tekens (logica/typen.ts). */
+export function tekensPerMinuut(wpm: number): number {
+  return Math.round(wpm * 5);
+}
+
+/** De groepen van het tabblad Lessen: elke groep loopt tot en met de les voor een rustpunt. */
+export function lesGroepen(lesIds: number[], naLessen: number[]): number[][] {
+  const groepen: number[][] = [[]];
+  for (const id of lesIds) {
+    groepen[groepen.length - 1].push(id);
+    if (naLessen.includes(id) && id !== lesIds[lesIds.length - 1]) groepen.push([]);
+  }
+  return groepen.filter((g) => g.length > 0);
+}
+
 export function leerkrachtScherm(app: App, wortel: HTMLElement): Scherm {
   const volgorde = app.lessen.map((l) => l.id);
+  const GROEPEN = lesGroepen(volgorde, RUSTPUNTEN.map((r) => r.naLes));
+  // Wat het scherm onthoudt tot het sluit: het tabblad, de groep lessen, wat openstaat.
+  const eersteOpen = app.lessen.find((l) => !app.voortgang.lessen[String(l.id)]?.afgewerkt) ?? app.lessen[app.lessen.length - 1];
+  const staat: { tab: LeerkrachtTab; groep: number; open: string | null; meer: boolean } = {
+    tab: "toestel",
+    groep: Math.max(0, GROEPEN.findIndex((g) => g.includes(eersteOpen.id))),
+    open: null,
+    meer: false,
+  };
+  let stopShift: () => void = () => {};
+
+  /** Teken het scherm opnieuw, na een keuze. Het tabblad en wat openstaat, blijven. */
+  function herteken(): void {
+    stopShift();
+    const schuif = wortel.querySelector(".lk-paneel:not([hidden])")?.scrollTop ?? 0;
+    wortel.replaceChildren(bouw());
+    const paneel = wortel.querySelector<HTMLElement>(".lk-paneel:not([hidden])");
+    if (paneel) paneel.scrollTop = schuif;
+  }
+
+  function bouw(): HTMLElement {
   const v = app.voortgang;
 
   const toetsenbordStatus = el(
@@ -276,29 +333,27 @@ export function leerkrachtScherm(app: App, wortel: HTMLElement): Scherm {
         onclick: () => {
           v.instellingen.dictee = stand;
           app.bewaar();
-          app.naarLeerkracht();
+          herteken();
         },
       },
       t(tekst),
     );
-  const dicteeLijsten = RUSTPUNTEN.map((rp) =>
+  /** De dicteekeuze met de voorleeslijst van een rustpunt: ze staat bij dat rustpunt, op het tabblad Lessen. */
+  const dicteeVoor = (rp: (typeof RUSTPUNTEN)[number]) =>
     el(
-      "details",
-      { class: "dictee-lijst", "data-rustpunt": rp.nummer },
-      el("summary", {}, t("leerkracht.dicteeLijstKop", { nummer: rp.nummer, les: rp.naLes })),
-      el("ol", {}, ...rp.dictee.map((item) => el("li", {}, dicteeZin(item)))),
-    ),
-  );
-  const dicteeSectie = el(
-    "section",
-    { class: "dictee-keuze" },
-    el("h2", {}, t("leerkracht.dicteeTitel")),
-    el("p", {}, t("leerkracht.dicteeUitleg")),
-    el("div", { class: "knoppen" }, dicteeKeuze("app", "leerkracht.dicteeApp"), dicteeKeuze("juf", "leerkracht.dicteeJuf")),
-    el("h3", {}, t("leerkracht.dicteeLijst")),
-    el("p", { class: "klein" }, t("leerkracht.dicteeLijstUitleg")),
-    ...dicteeLijsten,
-  );
+      "section",
+      { class: "dictee-keuze" },
+      el("h4", {}, t("leerkracht.dicteeTitel")),
+      el("p", { class: "klein" }, t("leerkracht.dicteeUitleg")),
+      el("div", { class: "knoppen" }, dicteeKeuze("app", "leerkracht.dicteeApp"), dicteeKeuze("juf", "leerkracht.dicteeJuf")),
+      el(
+        "details",
+        { class: "dictee-lijst", "data-rustpunt": rp.nummer, ...(v.instellingen.dictee === "juf" ? { open: true } : {}) },
+        el("summary", {}, `${t("leerkracht.dicteeLijst")}: ${t("leerkracht.dicteeLijstKop", { nummer: rp.nummer, les: rp.naLes })}`),
+        el("p", { class: "klein" }, t("leerkracht.dicteeLijstUitleg")),
+        el("ol", {}, ...rp.dictee.map((item) => el("li", {}, dicteeZin(item)))),
+      ),
+    );
 
   // Shift (projectdocument 67, S10; docs/beslissingen.md, 48): drie tellingen
   // voor de leerkracht, en een testregel: ziet dit toestel welke Shift het is?
@@ -320,8 +375,9 @@ export function leerkrachtScherm(app: App, wortel: HTMLElement): Scherm {
     shiftBesluit.textContent = t(gezien.links && gezien.rechts ? "leerkracht.shiftTestJa" : gezien.zonderKant ? "leerkracht.shiftTestNee" : "leerkracht.shiftTestWacht");
   }
   werkShiftTestBij();
-  const stopShift = opShift(werkShiftTestBij);
-  const shiftSectie = el(
+  stopShift = opShift(werkShiftTestBij);
+  // De tellingen horen bij de cijfers van het kind ("Meer cijfers"); de testregel hoort bij het toestel (Instellingen).
+  const shiftTellingen = el(
     "section",
     { class: "shift-lk" },
     el("h2", {}, t("leerkracht.shiftTitel")),
@@ -334,6 +390,10 @@ export function leerkrachtScherm(app: App, wortel: HTMLElement): Scherm {
       el("li", {}, t("leerkracht.shiftVergeten", { aantal: shiftVergeten })),
       el("li", {}, t("leerkracht.shiftPuntkomma", { aantal: puntkomma })),
     ),
+  );
+  const shiftTest = el(
+    "div",
+    { class: "shift-lk shift-test-vak" },
     el("h3", {}, t("leerkracht.shiftTestTitel")),
     el("p", { class: "klein" }, t("leerkracht.shiftTestUitleg")),
     el("ul", { class: "shift-test" }, shiftLinks, shiftRechts),
@@ -351,20 +411,12 @@ export function leerkrachtScherm(app: App, wortel: HTMLElement): Scherm {
         onclick: () => {
           v.instellingen.lessenOpenen = stand;
           app.bewaar();
-          app.naarLeerkracht();
+          herteken();
         },
       },
       t(tekst),
     );
   const codes = app.lessen.filter((l) => l.lescode).map((l) => `${lesNaam(l.id, true)}: ${l.lescode}`).join(", ");
-  const openenSectie = el(
-    "section",
-    { class: "lessen-openen" },
-    el("h2", {}, t("leerkracht.openenTitel")),
-    el("p", {}, t("leerkracht.openenUitleg")),
-    el("div", { class: "knoppen" }, openenKeuze("woord", "leerkracht.openenWoord"), openenKeuze("90", "leerkracht.openen90")),
-    el("p", { class: "klein" }, t("leerkracht.openenCodes", { codes })),
-  );
 
   const allesOpenKnop = el(
     "button",
@@ -374,7 +426,7 @@ export function leerkrachtScherm(app: App, wortel: HTMLElement): Scherm {
       onclick: () => {
         v.allesOpen = !v.allesOpen;
         app.bewaar();
-        app.naarLeerkracht();
+        herteken();
       },
     },
     t(v.allesOpen ? "leerkracht.allesDicht" : "leerkracht.allesOpen"),
@@ -389,7 +441,7 @@ export function leerkrachtScherm(app: App, wortel: HTMLElement): Scherm {
       onclick: () => {
         v.instellingen.hulpPasNaFout = !v.instellingen.hulpPasNaFout;
         app.bewaar();
-        app.naarLeerkracht();
+        herteken();
       },
     },
     t(v.instellingen.hulpPasNaFout ? "leerkracht.hulpAltijdKnop" : "leerkracht.hulpNaFoutKnop"),
@@ -405,7 +457,7 @@ export function leerkrachtScherm(app: App, wortel: HTMLElement): Scherm {
       onclick: () => {
         v.instellingen.verhaalProef = !v.instellingen.verhaalProef;
         app.bewaar();
-        app.naarLeerkracht();
+        herteken();
       },
     },
     t(v.instellingen.verhaalProef ? "leerkracht.verhaalUit" : "leerkracht.verhaalAan"),
@@ -427,101 +479,326 @@ export function leerkrachtScherm(app: App, wortel: HTMLElement): Scherm {
         wisVoortgang();
         app.voortgang = nieuweVoortgang();
         app.bewaar();
-        app.naarLeerkracht();
+        herteken();
       },
     },
     t("leerkracht.wis"),
   );
 
-  wortel.append(
+  // ---------------------------------------------------------------- tabblad 1: Dit toestel
+
+  // De naam van het kind: bewaard op het toestel, zodat een foto zegt van wie ze is.
+  // Nog geen naam getypt, maar wel een reispas: de naam van de reispas staat er al.
+  const naamVeld = el("input", { type: "text", id: "lk-naam", class: "invoer lk-naam", autocomplete: "off", spellcheck: "false", maxlength: "30" });
+  naamVeld.value = v.kindNaam || v.reispas?.naam || "";
+  naamVeld.addEventListener("input", () => {
+    v.kindNaam = naamVeld.value.trim();
+    app.bewaar();
+  });
+  const vandaag = new Date().toLocaleDateString("nl-BE", { day: "numeric", month: "long", year: "numeric" });
+
+  /** Een rij van de fototabel: tijd (laatste keer), tempo (laatste eindoefening), juist (beste), pogingen. Niet gedaan: leeg. */
+  const fotoRij = (les: (typeof app.lessen)[number]) => {
+    const lv = v.lessen[String(les.id)];
+    const metingen = tijdenVan(v, les.id, false);
+    const laatste = metingen[metingen.length - 1];
+    const gedaan = laatste !== undefined || (lv !== undefined && (lv.pogingen > 0 || lv.afgewerkt));
+    const tempo = lv && lv.snelheden.length > 0 ? String(tekensPerMinuut(lv.snelheden[lv.snelheden.length - 1])) : gedaan ? "–" : "";
+    const juist = lv && lv.besteNauwkeurigheid !== null ? procent(lv.besteNauwkeurigheid) : gedaan ? "–" : "";
+    return el(
+      "tr",
+      { "data-les": les.id },
+      el("th", { scope: "row" }, lesNaam(les.id)),
+      el("td", {}, laatste ? minSec(laatste.actiefMs) : gedaan ? "–" : ""),
+      el("td", {}, tempo),
+      el("td", {}, juist),
+      el("td", {}, gedaan ? String(lv?.pogingen ?? 0) : ""),
+    );
+  };
+  const helft = Math.ceil(app.lessen.length / 2);
+  const fotoTabel = (lessen: typeof app.lessen) =>
+    el(
+      "table",
+      { class: "lk-foto-tabel" },
+      el("thead", {}, el("tr", {}, ...["leerkracht.kolLes", "leerkracht.fotoTijd", "leerkracht.fotoTempo", "leerkracht.fotoJuist", "leerkracht.fotoPogingen"].map((k) => el("th", { scope: "col" }, t(k as TekstSleutel))))),
+      el("tbody", {}, ...lessen.map(fotoRij)),
+    );
+
+  const meerKnop = el(
+    "button",
+    {
+      class: "knop",
+      type: "button",
+      "aria-expanded": String(staat.meer),
+      onclick: () => {
+        staat.meer = !staat.meer;
+        herteken();
+      },
+    },
+    t(staat.meer ? "leerkracht.terugTabel" : "leerkracht.meerCijfers"),
+  );
+
+  const meerCijfers = el(
+    "div",
+    { class: "lk-meer", ...(staat.meer ? {} : { hidden: true }) },
+    el("section", {}, el("h2", {}, t("leerkracht.voortgangTitel")), tabel(
+      [t("leerkracht.kolLes"), t("leerkracht.kolAf"), t("leerkracht.kolPogingen"), t("leerkracht.kolBeste"), t("leerkracht.kolSterren"), t("leerkracht.kolSnelheid")],
+      lesRijen,
+    ), el("p", { class: "klein" }, t("leerkracht.snelheidUitleg")), el("p", { class: "klein" }, t("leerkracht.geen90Uitleg"))),
+    el(
+      "section",
+      {},
+      el("h2", {}, t("leerkracht.tijdTitel")),
+      el(
+        "div",
+        { class: "tabel-scroll" },
+        tabel(
+          [
+            t("leerkracht.kolLes"),
+            t("leerkracht.kolGemeten"),
+            t("leerkracht.kolActief"),
+            t("leerkracht.kolStil"),
+            t("leerkracht.kolGepland"),
+            ...Array.from({ length: stappenMax }, (_, i) => t("leerkracht.kolStap", { nummer: i + 1 })),
+            t("leerkracht.kolExtra"),
+          ],
+          tijdRijen,
+        ),
+      ),
+      ...tijdLegende,
+      el("p", { class: "klein" }, t("leerkracht.tijdUitleg")),
+      el("p", { class: "klein" }, t("leerkracht.tijdStandUitleg")),
+    ),
+    el(
+      "section",
+      { class: "oefenen-week" },
+      el("h2", {}, t("leerkracht.oefenTitel")),
+      tabel([t("leerkracht.kolWaar"), t("leerkracht.kolBeurtenAf"), t("leerkracht.kolBeurtenGestopt"), t("leerkracht.kolOefenMinuten")], oefenRijen),
+      el("p", {}, `${t("leerkracht.kolBolletjes")}: ${t("oefenen.weekTeller", { aantal: bolletjesDezeWeek(v), totaal: OEFENEN.bolletjes })}`),
+      el("p", { class: "klein" }, t("leerkracht.oefenUitleg")),
+    ),
+    el("section", { class: "toetsen-lk" }, el("h2", {}, t("leerkracht.toetsenTitel")), toetsRijen.length === 0
+      ? el("p", {}, t("leerkracht.geenToetsen"))
+      : tabel(
+          [t("leerkracht.kolToets"), t("leerkracht.kolAanslagen"), t("leerkracht.kolFouten"), t("leerkracht.kolFoutPct"), t("leerkracht.kolVerkeerd"), t("leerkracht.kolTijd"), t("leerkracht.kolPauzes")],
+          toetsRijen,
+        ),
+      el("p", { class: "klein" }, t("leerkracht.toetsenUitleg"))),
+    shiftTellingen,
+  );
+
+  const tabToestel = el(
+    "div",
+    { class: "lk-toestel" },
     el(
       "div",
-      { class: "scherm scherm-leerkracht" },
-      kop(app, t("leerkracht.titel")),
-      el(
-        "main",
-        {},
-        el("p", {}, t("leerkracht.uitleg")),
-        toetsenbordStatus,
-        el("section", {}, el("h2", {}, t("leerkracht.voortgangTitel")), tabel(
-          [t("leerkracht.kolLes"), t("leerkracht.kolAf"), t("leerkracht.kolPogingen"), t("leerkracht.kolBeste"), t("leerkracht.kolSterren"), t("leerkracht.kolSnelheid")],
-          lesRijen,
-        ), el("p", { class: "klein" }, t("leerkracht.snelheidUitleg")), el("p", { class: "klein" }, t("leerkracht.geen90Uitleg"))),
-        openenSectie,
-        el("section", { class: "rustpunten-lk" }, el("h2", {}, t("leerkracht.rustpuntTitel")), el("p", {}, t("leerkracht.rustpuntUitleg")), ...rustpuntBlokken),
-        reispasSectie,
-        dicteeSectie,
-        shiftSectie,
+      { class: "lk-toestel-kop" },
+      el("h2", {}, t(staat.meer ? "leerkracht.meerCijfers" : "leerkracht.toestelTitel")),
+      el("label", { class: "lk-naam-label", for: "lk-naam" }, t("leerkracht.naamLabel")),
+      naamVeld,
+      el("span", { class: "lk-datum" }, vandaag),
+      meerKnop,
+    ),
+    el(
+      "div",
+      { class: "lk-foto", ...(staat.meer ? { hidden: true } : {}) },
+      el("div", { class: "lk-foto-kolommen" }, fotoTabel(app.lessen.slice(0, helft)), fotoTabel(app.lessen.slice(helft))),
+      el("p", { class: "klein lk-foto-uitleg" }, t("leerkracht.fotoUitleg")),
+    ),
+    meerCijfers,
+  );
+
+  // ---------------------------------------------------------------- tabblad 2: Lessen
+
+  const lesMet = (id: number) => app.lessen.find((l) => l.id === id)!;
+  const groepNaam = (g: number[]) => (g[0] === 0 ? t("leerkracht.groepStart", { tot: g[g.length - 1] }) : t("leerkracht.groep", { van: g[0], tot: g[g.length - 1] }));
+  const groepKnoppen = GROEPEN.map((g, i) =>
+    el(
+      "button",
+      {
+        class: `knop ${staat.groep === i ? "knop-hoofd" : ""}`,
+        type: "button",
+        "aria-pressed": String(staat.groep === i),
+        onclick: () => {
+          staat.groep = i;
+          staat.open = null;
+          herteken();
+        },
+      },
+      groepNaam(g),
+    ),
+  );
+  /** Klapt een rij open of dicht: er staat hoogstens een ding open. */
+  // De knop Fiche toont de fiche meteen open: geen tweede klik op het driehoekje.
+  const ficheOpen = (fiche: HTMLElement | undefined, open: boolean) => {
+    if (fiche instanceof HTMLDetailsElement) fiche.open = open;
+    return fiche ?? null;
+  };
+  const klapKnop = (sleutel: string, open: TekstSleutel, dicht: TekstSleutel) =>
+    el(
+      "button",
+      {
+        class: "knop knop-klein",
+        type: "button",
+        "aria-expanded": String(staat.open === sleutel),
+        onclick: () => {
+          staat.open = staat.open === sleutel ? null : sleutel;
+          herteken();
+        },
+      },
+      t(staat.open === sleutel ? dicht : open),
+    );
+  const standVan = (les: (typeof app.lessen)[number]): "klaar" | "nu" | "open" | "dicht" => {
+    if (v.lessen[String(les.id)]?.afgewerkt) return "klaar";
+    if (!isLesOpen(v, les.id, volgorde)) return "dicht";
+    return les.id === (app.lessen.find((l) => !v.lessen[String(l.id)]?.afgewerkt)?.id ?? -1) ? "nu" : "open";
+  };
+  const lesGroepRijen = GROEPEN.map((g, i) => {
+    const rijen: HTMLElement[] = [];
+    for (const id of g) {
+      const les = lesMet(id);
+      const stand = standVan(les);
+      const sleutel = `fiche-${id}`;
+      rijen.push(
         el(
-          "section",
-          {},
-          el("h2", {}, t("leerkracht.tijdTitel")),
+          "div",
+          { class: "lk-les-rij", "data-les": id },
+          el("span", { class: "lk-les-naam" }, lesNaam(id)),
+          el("span", { class: "lk-les-titel" }, les.titel),
+          el("span", { class: "lk-les-woord" }, les.lescode ? el("strong", {}, les.lescode) : t("leerkracht.geenWoord")),
           el(
-            "div",
-            { class: "tabel-scroll" },
-            tabel(
-              [
-                t("leerkracht.kolLes"),
-                t("leerkracht.kolGemeten"),
-                t("leerkracht.kolActief"),
-                t("leerkracht.kolStil"),
-                t("leerkracht.kolGepland"),
-                ...Array.from({ length: stappenMax }, (_, i) => t("leerkracht.kolStap", { nummer: i + 1 })),
-                t("leerkracht.kolExtra"),
-              ],
-              tijdRijen,
-            ),
+            "span",
+            { class: "lk-les-stand" },
+            el("span", { class: `lk-stand is-${stand}` }, t(`leerkracht.stand.${stand}` as TekstSleutel)),
+            verderZonder90(v, id, volgorde) ? el("span", { class: "merk-geen90" }, t("leerkracht.geen90")) : null,
           ),
-          ...tijdLegende,
-          el("p", { class: "klein" }, t("leerkracht.tijdUitleg")),
-          el("p", { class: "klein" }, t("leerkracht.tijdStandUitleg")),
+          klapKnop(sleutel, "leerkracht.fiche", "leerkracht.ficheSluit"),
+        ),
+        el("div", { class: "lk-open", ...(staat.open === sleutel ? {} : { hidden: true }) }, ficheOpen(fiches[app.lessen.indexOf(les)], staat.open === sleutel)),
+      );
+    }
+    // Het rustpunt staat op zijn plek in de reeks: na de laatste les van de groep.
+    const rp = RUSTPUNTEN.find((r) => r.naLes === g[g.length - 1]);
+    if (rp) {
+      const sleutel = `rustpunt-${rp.nummer}`;
+      const gedaan = v.rustpunten[String(rp.nummer)] !== undefined;
+      rijen.push(
+        el(
+          "div",
+          { class: "lk-les-rij lk-rustpunt-rij", "data-rustpunt-rij": rp.nummer },
+          el("span", { class: "lk-les-naam" }, t("leerkracht.rustpuntRij", { nummer: rp.nummer })),
+          el("span", { class: "lk-les-titel" }, t("leerkracht.rustpuntRijTitel")),
+          el("span", { class: "lk-les-woord" }, ""),
+          el("span", { class: "lk-les-stand" }, el("span", { class: `lk-stand is-${gedaan ? "klaar" : "dicht"}` }, t(gedaan ? "leerkracht.rustpuntGedaan" : "leerkracht.rustpuntKomt"))),
+          klapKnop(sleutel, "leerkracht.bekijk", "leerkracht.verberg"),
         ),
         el(
-          "section",
-          { class: "oefenen-week" },
-          el("h2", {}, t("leerkracht.oefenTitel")),
-          tabel([t("leerkracht.kolWaar"), t("leerkracht.kolBeurtenAf"), t("leerkracht.kolBeurtenGestopt"), t("leerkracht.kolOefenMinuten")], oefenRijen),
-          el("p", {}, `${t("leerkracht.kolBolletjes")}: ${t("oefenen.weekTeller", { aantal: bolletjesDezeWeek(v), totaal: OEFENEN.bolletjes })}`),
-          el("p", { class: "klein" }, t("leerkracht.oefenUitleg")),
+          "div",
+          { class: "lk-open lk-rustpunt-open", ...(staat.open === sleutel ? {} : { hidden: true }) },
+          rustpuntBlokken[RUSTPUNTEN.indexOf(rp)],
+          dicteeVoor(rp),
+          rp.reispas ? reispasSectie : null,
         ),
-        el("section", {}, el("h2", {}, t("leerkracht.toetsenTitel")), toetsRijen.length === 0
-          ? el("p", {}, t("leerkracht.geenToetsen"))
-          : tabel(
-              [t("leerkracht.kolToets"), t("leerkracht.kolAanslagen"), t("leerkracht.kolFouten"), t("leerkracht.kolFoutPct"), t("leerkracht.kolVerkeerd"), t("leerkracht.kolTijd"), t("leerkracht.kolPauzes")],
-              toetsRijen,
-            ),
-          el("p", { class: "klein" }, t("leerkracht.toetsenUitleg"))),
-        el("section", {}, el("h2", {}, t("leerkracht.fichesTitel")), ...fiches),
-        el(
-          "section",
-          {},
-          el("h2", {}, t("leerkracht.hulpTitel")),
-          el("p", {}, t(v.instellingen.hulpPasNaFout ? "leerkracht.hulpNaFout" : "leerkracht.hulpAltijd")),
-          hulpKnop,
-        ),
-        el("section", {}, el("h2", {}, t("leerkracht.testTitel")), el("p", {}, t("leerkracht.testUitleg")), allesOpenKnop),
-        el(
-          "section",
-          { class: "proef-verhaal" },
-          el("h2", {}, t("leerkracht.verhaalTitel")),
-          el("p", {}, t("leerkracht.verhaalUitleg")),
-          el("p", {}, el("strong", {}, t(v.instellingen.verhaalProef ? "leerkracht.verhaalStaatAan" : "leerkracht.verhaalStaatUit"))),
-          verhaalKnop,
-        ),
-        el(
-          "section",
-          { class: "gevaar" },
-          el("h2", {}, t("leerkracht.wisTitel")),
-          el("p", {}, t("leerkracht.wisUitleg")),
-          el("label", { for: "wis-bevestig" }, t("leerkracht.wisLabel")),
-          " ",
-          bevestig,
-          " ",
-          wisKnop,
-          wisMelding,
-        ),
+      );
+    }
+    return el("div", { class: "lk-les-groep", "data-groep": i, ...(staat.groep === i ? {} : { hidden: true }) }, ...rijen);
+  });
+  const tabLessen = el(
+    "div",
+    { class: "lk-lessen rustpunten-lk" },
+    el("div", { class: "lk-groepen" }, ...groepKnoppen),
+    el("div", { class: "lk-les-rij lk-les-kop", "aria-hidden": "true" }, el("span", {}, t("leerkracht.kolLes")), el("span", {}, t("leerkracht.kolTitel")), el("span", {}, t("leerkracht.kolWoord")), el("span", {}, t("leerkracht.kolStand")), el("span", {}, "")),
+    ...lesGroepRijen,
+    el("p", { class: "klein" }, t("leerkracht.lessenUitleg")),
+    el("p", { class: "klein" }, t("leerkracht.geen90Uitleg")),
+  );
+
+  // ---------------------------------------------------------------- tabblad 3: Instellingen
+
+  const instRij = (klasse: string, titel: string, uitleg: (string | Node)[], ...knoppen: Node[]) =>
+    el("div", { class: `lk-inst-rij ${klasse}` }, el("div", { class: "lk-inst-tekst" }, el("h3", {}, titel), ...uitleg.map((u) => (typeof u === "string" ? el("p", { class: "klein" }, u) : u))), el("div", { class: "knoppen" }, ...knoppen));
+  const tabInstellingen = el(
+    "div",
+    { class: "lk-instellingen" },
+    el(
+      "section",
+      { class: "lk-inst-links" },
+      instRij(
+        "lessen-openen",
+        t("leerkracht.openenTitel"),
+        [t("leerkracht.openenUitleg"), t("leerkracht.openenCodes", { codes })],
+        openenKeuze("woord", "leerkracht.openenWoord"),
+        openenKeuze("90", "leerkracht.openen90"),
+      ),
+      instRij("alles-open", t("leerkracht.testTitel"), [t("leerkracht.testUitleg")], allesOpenKnop),
+      instRij(
+        "proef-verhaal",
+        t("leerkracht.verhaalTitel"),
+        [t("leerkracht.verhaalUitleg"), el("p", { class: "klein" }, el("strong", {}, t(v.instellingen.verhaalProef ? "leerkracht.verhaalStaatAan" : "leerkracht.verhaalStaatUit")))],
+        verhaalKnop,
+      ),
+      instRij("hulp-toetsenbord", t("leerkracht.hulpTitel"), [t(v.instellingen.hulpPasNaFout ? "leerkracht.hulpNaFout" : "leerkracht.hulpAltijd")], hulpKnop),
+    ),
+    el(
+      "div",
+      { class: "lk-inst-rechts" },
+      el("section", { class: "lk-inst-toestel" }, toetsenbordStatus, shiftTest),
+      el(
+        "section",
+        { class: "gevaar" },
+        el("h2", {}, t("leerkracht.opgelet")),
+        el("h3", {}, t("leerkracht.wisTitel")),
+        el("p", { class: "klein" }, t("leerkracht.wisUitleg")),
+        el("label", { for: "wis-bevestig" }, t("leerkracht.wisLabel")),
+        " ",
+        bevestig,
+        " ",
+        wisKnop,
+        wisMelding,
       ),
     ),
   );
-  return { opruimen: stopShift };
+
+  // ---------------------------------------------------------------- het geheel
+
+  const panelen: Record<LeerkrachtTab, HTMLElement> = { toestel: tabToestel, lessen: tabLessen, instellingen: tabInstellingen };
+  // De tabbladen zijn echte knoppen: met de muis, en met Tab en Enter. Ze staan altijd op dezelfde plek.
+  const tabKnoppen = TABS.map((tab) =>
+    el(
+      "button",
+      {
+        class: "tab lk-tab",
+        type: "button",
+        role: "tab",
+        id: `lk-tab-${tab}`,
+        "aria-selected": String(staat.tab === tab),
+        "aria-controls": `lk-paneel-${tab}`,
+        onclick: () => {
+          if (staat.tab === tab) return;
+          staat.tab = tab;
+          herteken();
+          wortel.querySelector<HTMLElement>(`#lk-tab-${tab}`)?.focus();
+        },
+      },
+      t(`leerkracht.tab.${tab}` as TekstSleutel),
+    ),
+  );
+
+  return el(
+    "div",
+    { class: "scherm scherm-leerkracht" },
+    kop(app, t("leerkracht.titel")),
+    el(
+      "main",
+      {},
+      el("div", { class: "lk-balk" }, el("div", { class: "tabs lk-tabs", role: "tablist", "aria-label": t("leerkracht.titel") }, ...tabKnoppen), el("p", { class: "klein lk-uitleg" }, t("leerkracht.uitleg"))),
+      ...TABS.map((tab) =>
+        el("div", { class: "lk-paneel", role: "tabpanel", id: `lk-paneel-${tab}`, "aria-labelledby": `lk-tab-${tab}`, "data-tab": tab, ...(staat.tab === tab ? {} : { hidden: true }) }, panelen[tab]),
+      ),
+    ),
+  );
+  }
+
+  wortel.append(bouw());
+  return { opruimen: () => stopShift() };
 }

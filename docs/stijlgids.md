@@ -435,3 +435,16 @@ Het scherm waar het kind het woord typt dat een les opent (beslissingen, punt 32
 - **Op het leerkrachtscherm:** "nog geen 90%" staat in een klein vakje met een rode rand naast "nee". Rood mag hier: het kind ziet dit scherm niet.
 
 Waarop steunt dit? **Eigen keuze** (Nick, na een mock-up, 1 december 2026), in de lijn van deel 1 (rust), deel 6 (vaste zones) en deel 10 (overzicht).
+
+## 16. Het leerkrachtscherm in tabbladen (3 december 2026)
+
+Het scherm voor de leerkracht (Ctrl + Shift + L) was een lange pagina. Het is nu drie tabbladen, in de stijl van de app (beslissingen, punt 52). Het kind ziet dit scherm niet.
+
+- **Opbouw:** de bovenbalk met "Voor de leerkracht", daaronder een rij met links de drie tabbladen (Dit toestel, Lessen, Instellingen) en rechts een regel uitleg, en daaronder een witte kaart met het gekozen tabblad. Het scherm is precies zo hoog als het venster: de pagina schuift nooit. Alleen de inhoud van de kaart schuift, en alleen als de leerkracht zelf iets opent (Meer cijfers, een fiche, de resultaten van een rustpunt).
+- **De tabbladen** zijn de pillen van het startscherm: het gekozen tabblad donker met witte letters, de andere licht. Ze hebben een vaste maat en een vaste plaats; er verspringt niets als je wisselt (deel 6). Het zijn echte knoppen (muis, Tab en Enter). Het gekozen tabblad blijft staan tot het scherm sluit.
+- **Dit toestel** is gemaakt voor een foto per Chromebook: bovenaan de naam van het kind (een typvak) en de datum van vandaag, daaronder twee tabellen naast elkaar (Start tot les 8, les 9 tot 16). Rijen van 46 px, cijfers van 24 px, vet: leesbaar op een foto van het hele scherm. Een les die niet gedaan is, blijft leeg (geen streepjes: een lege rij leest rustiger). Onderaan een regel die de eenheden uitlegt. De knop "Meer cijfers" wisselt de tabel met de andere cijfers; "Terug naar de tabel" brengt je terug.
+- **Lessen:** vier groepsknoppen (pillen, de gekozen in accentblauw), een rij per les (naam, titel, het woord in vet, de stand, de knop Fiche) en het rustpunt als laatste rij van zijn groep, op een lichtere band. De stand is een klein vakje: Klaar (zachtgroen), Nu bezig (zachtblauw), Dicht (lichtgrijs). Wat opengaat (de fiche, de resultaten), komt onder zijn eigen rij.
+- **Instellingen:** twee kolommen. Links de schakelaars, elk een rij met links de titel en een zin uitleg en rechts de knop of knoppen; de gekozen stand is de hoofdknop. Rechts het toetsenbord van dit toestel en, apart, een vak met een rode rand en de kop "Opgelet" voor het wissen. Rood mag hier: het kind ziet dit scherm niet.
+- **Geen knop krijgt vanzelf de focus** als het scherm opent (zoals op het slotscherm, beslissing 50).
+
+Waarop steunt dit? **Eigen keuze** (Nick, na een mock-up, 3 december 2026; projectdocumenten 73 en 74), in de lijn van deel 6 (vaste zones) en deel 10 (overzicht).

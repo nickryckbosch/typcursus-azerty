@@ -1665,3 +1665,49 @@ Beslist door Nick op 2 december 2026 (projectdocumenten 71 en 72; bundel 1, pull
 **Nagekeken** in een browser op 1366 x 768: Start bij "Gevonden!" en het aftellen, les 1 en les 3 net na een woord en midden in een woord, les 5 bij de start en op het einde, en alle stroken van les 1 tot 13 bij de start en op het einde. **Niet nagekeken:** een echte Chromebook en een kind.
 
 **Tests:** tests/stuk-na-woord.test.ts; tests/les0.test.ts (de opdracht tijdens het aftellen). De tests die de witte plek of een stap per toets nakeken, kijken nu de lichte kringen en de woorden na.
+
+## 52. Het leerkrachtscherm in drie tabbladen (3 december 2026)
+
+Beslist door Nick op 3 december 2026 (projectdocumenten 73 en 74, met een mock-up). Het scherm voor de leerkracht (Ctrl + Shift + L) is niet langer een lange pagina, maar drie tabbladen: **Dit toestel**, **Lessen** en **Instellingen**. Elk tabblad past op 1366 x 768 zonder dat de pagina schuift. De tabbladen Vandaag en Klas uit de mock-up en de accounts horen hier niet bij: die komen later (document 73).
+
+**Waarom:** op de lange pagina moest een leerkracht zoeken en schuiven, en de cijfers die ze het vaakst nodig heeft (hoe lang, hoe snel, hoe juist) stonden verspreid. Zolang er geen accounts zijn, is een foto per Chromebook de manier om de cijfers van een klas te verzamelen: daarvoor moet alles van een kind op een scherm staan, groot genoeg, met een naam en een datum.
+
+**Niets verdwijnt.** Elk onderdeel van het oude scherm staat op een tabblad:
+
+| Onderdeel van het oude scherm | Waar het nu staat |
+| --- | --- |
+| De uitleg (Ctrl + Shift + L, alles blijft op dit toestel) | Naast de tabbladen, altijd zichtbaar |
+| Voortgang per les (gelukt, pogingen, beste nauwkeurigheid, sterren, snelheid) | Dit toestel: de kern in de tabel, de volledige tabel achter "Meer cijfers" |
+| Tijd per les, per stap, met de geplande tijd | Dit toestel: de tijd in de tabel, de stappen achter "Meer cijfers" |
+| Extra oefenen deze week | Dit toestel, "Meer cijfers" |
+| Metingen per toets | Dit toestel, "Meer cijfers" |
+| Shift en hoofdletters: de tellingen van dit kind | Dit toestel, "Meer cijfers" |
+| De lesfiches | Lessen: de knop Fiche in de rij van de les |
+| De rustpunten (de drie vakken en het voorstel) | Lessen: de rij van het rustpunt, "Bekijk resultaten" |
+| Wie zegt het dictee, en de lijsten om voor te lezen | Lessen: bij elk rustpunt, onder de resultaten |
+| De reispas | Lessen: bij rustpunt 4 |
+| De woorden van de lessen | Lessen: in de rij van de les; de hele lijst ook op Instellingen |
+| "nog geen 90%" | Lessen: in de rij van de les (en in "Meer cijfers") |
+| Hoe gaan de lessen open (woord of 90%) | Instellingen, bovenaan |
+| Alle lessen openzetten, de proef van het verhaal, de hulp op het schermtoetsenbord | Instellingen |
+| De stand van het toetsenbord (AZERTY) en de test van de twee Shift-toetsen | Instellingen, rechts |
+| Voortgang wissen | Instellingen, apart onder "Opgelet"; de bevestiging (het woord typen) is dezelfde |
+
+**Dit toestel.** Een rij per les, Start en les 1 tot 16 in twee kolommen. **Tijd:** de actieve tijd van de laatste keer dat het kind de les deed, in minuten en seconden (14:32). **Tempo:** tekens per minuut in de laatste eindoefening. De app bewaart woorden per minuut, met een woord van vijf tekens; het scherm toont dat getal maal vijf (`tekensPerMinuut`). **Waarom tekens:** een kind van acht typt geen woorden van vijf letters; "62 tekens per minuut" zegt een leerkracht meer dan "12,4 woorden". **Juist:** de beste eindoefening. **Pogingen:** hoe vaak het kind de eindoefening deed. Een les die niet gedaan is, blijft leeg. Een regel onder de tabel legt de eenheden uit.
+
+**De naam van het kind** is het enige nieuwe wat de app bewaart (`kindNaam` in de voortgang, hoogstens 30 tekens, alleen op het toestel). Heeft het kind al een reispas en is er nog geen naam getypt, dan staat de naam van de reispas er. De datum is die van vandaag. Aan wat de app meet, verandert niets.
+
+**Lessen.** Vier groepen, telkens tot aan een rustpunt (Start tot les 6, les 7 tot 9, les 10 tot 13, les 14 tot 16); de groepen volgen uit de rustpunten in de inhoud (`lesGroepen`), niet uit een vaste lijst. Het tabblad opent op de groep van de eerste les die het kind nog niet af heeft. De stand van een les: Klaar, Nu bezig (de eerste les die niet af is), Open (open, maar niet aan de beurt: alleen met "Alle lessen openzetten") of Dicht. Een rustpunt: Gedaan of Nog niet.
+
+**Instellingen.** De schakelaar heet nu "Hoe opent de volgende les?", met "Met een woord" (de standaard) en "Vanzelf bij 90% juist". Alleen de woorden zijn anders; de werking is die van beslissing 32.
+
+**Eigen keuzes bij het bouwen:**
+
+- Het gekozen tabblad, de groep en wat openstaat, zitten in het scherm zelf; een schakelaar tekent het scherm opnieuw zonder het te sluiten (vroeger opende het scherm opnieuw, bovenaan).
+- De drie tabbladen staan altijd in de pagina; wat niet gekozen is, is verborgen. Zo is elk onderdeel met een test terug te vinden.
+- De tabbladen zijn knoppen die ook met Tab en Enter werken (document 74). Dat botst niet met document 70: geen knop krijgt de focus als het scherm opent, en een kind komt hier alleen met Ctrl + Shift + L.
+- De knop Fiche toont de fiche meteen open.
+
+**Nagekeken** in een browser op 1366 x 768, met een toestel waarop een script Start, les 1 tot 7 en rustpunt 1 echt speelde (les 7 zonder 90%): de drie tabbladen, "Meer cijfers", een open fiche en een open rustpunt. Het script typt sneller dan een kind; voor de schermafbeeldingen liep de klok acht keer sneller, zodat de tijden en het tempo op die van een kind lijken. **Niet nagekeken:** een echte Chromebook, een foto met een gsm, en een leerkracht die het scherm voor het eerst ziet.
+
+**Tests:** tests/leerkracht-tabbladen.test.ts; tests/lessen-openen.test.ts en tests/rustpunt.test.ts (aangepast aan de nieuwe plaats en de nieuwe woorden).

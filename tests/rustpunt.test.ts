@@ -681,13 +681,18 @@ describe("het rustpunt op het leerkrachtscherm", () => {
   it("de schakelaar: de app spreekt (standaard) of de juf of meester dicteert, met de lijst om voor te lezen", () => {
     const v = gedaanTot(6);
     const { wortel, app } = leerkracht(v);
-    const knoppen = [...wortel.querySelectorAll<HTMLButtonElement>(".dictee-keuze .knoppen .knop")];
+    // de keuze staat bij elk rustpunt, op het tabblad Lessen (projectdocument 74)
+    const knoppen = [...wortel.querySelectorAll<HTMLButtonElement>(".lk-rustpunt-open:first-of-type .dictee-keuze .knoppen .knop, .dictee-keuze .knoppen .knop")].slice(0, 2);
     expect(knoppen.map((k) => [k.textContent, k.getAttribute("aria-pressed")])).toEqual([["De app spreekt", "true"], ["De juf of meester dicteert", "false"]]);
+    expect(wortel.querySelectorAll(".dictee-keuze")).toHaveLength(4);
     knoppen[1].click();
     expect(v.instellingen.dictee).toBe("juf");
     expect(app.bewaar).toHaveBeenCalled();
+    // na de keuze: bij elk rustpunt is "De juf of meester dicteert" ingedrukt, en de voorleeslijst staat open
+    expect([...wortel.querySelectorAll(".dictee-keuze .knop[aria-pressed=\"true\"]")].map((k) => k.textContent)).toEqual(Array(4).fill("De juf of meester dicteert"));
     // de lijst per rustpunt, in de volgorde van de app
     const lijsten = [...wortel.querySelectorAll(".dictee-lijst")];
+    expect(lijsten.every((l) => l.hasAttribute("open"))).toBe(true);
     expect(lijsten).toHaveLength(4);
     expect([...lijsten[0].querySelectorAll("li")].map((li) => li.textContent)).toEqual(rp(1).dictee.map(dicteeZin));
     expect(lijsten[2].textContent).toContain("Typ de zin. de taxi is zwart. de taxi is zwart.");

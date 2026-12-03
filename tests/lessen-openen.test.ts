@@ -605,16 +605,23 @@ describe("het leerkrachtscherm", () => {
     const w = wortel();
     leerkrachtScherm(app as never, w);
     const sectie = w.querySelector(".lessen-openen")!;
-    expect(sectie.querySelector("h2")!.textContent).toBe("Hoe gaan de lessen open op dit toestel?");
+    // de schakelaar staat bovenaan het tabblad Instellingen, met de nieuwe vraag (projectdocument 74)
+    expect(sectie.closest(".lk-paneel")!.getAttribute("data-tab")).toBe("instellingen");
+    expect(sectie.parentElement!.firstElementChild).toBe(sectie);
+    expect(sectie.querySelector("h3")!.textContent).toBe("Hoe opent de volgende les?");
     const [woord, negentig] = [...sectie.querySelectorAll<HTMLButtonElement>(".knoppen .knop")];
-    expect(woord.textContent).toBe("Met het woord van de leerkracht");
-    expect(negentig.textContent).toBe("Bij 90% (het kind mag doorwerken)");
+    expect(woord.textContent).toBe("Met een woord");
+    expect(negentig.textContent).toBe("Vanzelf bij 90% juist");
     expect(woord.getAttribute("aria-pressed")).toBe("true");
     expect(negentig.getAttribute("aria-pressed")).toBe("false");
     negentig.click();
     expect(app.voortgang.instellingen.lessenOpenen).toBe("90");
     expect(app.bewaar).toHaveBeenCalled();
-    expect(app.naarLeerkracht).toHaveBeenCalled(); // het scherm tekent zich opnieuw
+    // het scherm tekent zichzelf opnieuw: de andere knop is nu ingedrukt
+    const na = [...w.querySelectorAll<HTMLButtonElement>(".lessen-openen .knoppen .knop")];
+    expect(na.map((k) => k.getAttribute("aria-pressed"))).toEqual(["false", "true"]);
+    na[0].click();
+    expect(app.voortgang.instellingen.lessenOpenen).toBe("woord");
   });
 
   it("de woorden van de lessen staan erbij (Nick, 1 december: ze mogen op het leerkrachtscherm staan)", () => {
@@ -629,10 +636,11 @@ describe("het leerkrachtscherm", () => {
     openMetLescode(v, 2);
     const w = wortel();
     leerkrachtScherm(maakApp(v) as never, w);
+    // twee keer, telkens bij les 1: in de rij op het tabblad Lessen en in "Meer cijfers"
     const merken = [...w.querySelectorAll(".merk-geen90")];
-    expect(merken).toHaveLength(1);
-    expect(merken[0].textContent).toBe("nog geen 90%");
-    expect(merken[0].closest("tr")!.firstElementChild!.textContent).toBe("Les 1");
+    expect(merken).toHaveLength(2);
+    expect(merken.every((m) => m.textContent === "nog geen 90%")).toBe(true);
+    expect(merken.map((m) => m.closest("tr")?.firstElementChild!.textContent ?? m.closest(".lk-les-rij")!.querySelector(".lk-les-naam")!.textContent)).toEqual(["Les 1", "Les 1"]);
     expect(w.textContent).toContain(t("leerkracht.geen90Uitleg"));
     // zonder zo'n les: geen markering
     const w2 = wortel();

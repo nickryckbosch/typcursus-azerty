@@ -1607,20 +1607,324 @@ button {
 
 /* ---------- leerkracht ---------- */
 
+/* Drie tabbladen (docs/stijlgids.md, deel 16; beslissingen 52). Het scherm is
+   zo hoog als het venster en schuift zelf niet: alleen het vak van het
+   gekozen tabblad schuift, als er iets openklapt. */
 .scherm-leerkracht {
-  padding: 1rem clamp(14px, calc(3.5 * var(--vw)), 48px);
+  height: calc(100 * var(--vh));
+  overflow: hidden;
+  max-width: 1366px;
+  margin: 0 auto;
+  padding: clamp(10px, calc(2.4 * var(--vh)), 18px) clamp(14px, calc(3.5 * var(--vw)), 48px);
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
   font-weight: 400;
   font-family: var(--lees);
 }
 
 .scherm-leerkracht main {
-  max-width: 1000px;
-  margin: 0 auto;
-  padding: 1rem 0 3rem;
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.scherm-leerkracht [hidden] {
+  display: none !important;
 }
 
 .scherm-leerkracht section {
-  margin: 1.5rem 0;
+  margin: 0;
+}
+
+.lk-balk {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+}
+
+.lk-tab {
+  min-height: 44px;
+  padding: 0 22px;
+  font-size: 16px;
+  font-family: var(--kop);
+  /* dezelfde rand in elke stand: de tabbladen verspringen niet */
+  border: 2px solid var(--rand);
+}
+
+.lk-tab:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.lk-uitleg {
+  flex: 1;
+  text-align: right;
+  color: var(--zacht);
+}
+
+.lk-paneel {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  background: var(--vlak);
+  border: 1px solid var(--rand);
+  border-radius: 18px;
+  padding: 14px 22px;
+}
+
+.scherm-leerkracht .klein {
+  font-size: 13px;
+  color: var(--zacht);
+}
+
+/* ----- tabblad Dit toestel: de tabel voor de foto ----- */
+.lk-toestel {
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.lk-toestel-kop {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.lk-toestel-kop h2 {
+  margin: 0 auto 0 0;
+  font-size: 22px;
+}
+
+.lk-naam-label {
+  font-family: var(--kop);
+  font-weight: 800;
+}
+
+.scherm-leerkracht .lk-naam {
+  width: 220px;
+  min-height: 44px;
+  font-size: 22px;
+  font-weight: 700;
+}
+
+.lk-datum {
+  font-family: var(--kop);
+  font-size: 20px;
+  font-weight: 800;
+  margin-right: 8px;
+}
+
+.lk-foto {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.lk-foto-kolommen {
+  flex: 1;
+  min-height: 0;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 28px;
+  align-items: start;
+}
+
+.scherm-leerkracht .lk-foto-tabel {
+  table-layout: fixed;
+  font-family: var(--kop);
+}
+
+.scherm-leerkracht .lk-foto-tabel th,
+.scherm-leerkracht .lk-foto-tabel td {
+  border: 0;
+  border-bottom: 1px solid var(--rand);
+  padding: 0 10px;
+  height: 46px;
+  font-size: 24px;
+  font-weight: 700;
+}
+
+.scherm-leerkracht .lk-foto-tabel thead th {
+  height: 30px;
+  font-size: 14px;
+  font-weight: 800;
+  color: var(--zacht);
+}
+
+.scherm-leerkracht .lk-foto-tabel tbody th {
+  font-weight: 800;
+  font-size: 20px;
+  white-space: nowrap;
+}
+
+.lk-meer {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  padding-bottom: 12px;
+}
+
+/* ----- tabblad Lessen ----- */
+.lk-lessen {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.lk-groepen {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 4px;
+}
+
+.lk-groepen .knop {
+  min-height: 44px;
+  border-radius: 999px;
+  /* dezelfde maat, gekozen of niet: de knoppen verspringen niet */
+  font-size: 15px;
+  padding: 0 16px;
+}
+
+.lk-les-rij {
+  display: grid;
+  grid-template-columns: 110px 1fr 150px 230px 170px;
+  align-items: center;
+  gap: 12px;
+  min-height: 50px;
+  padding: 2px 4px;
+  border-bottom: 1px solid var(--rand);
+  font-size: 17px;
+}
+
+.lk-les-kop {
+  min-height: 28px;
+  font-family: var(--kop);
+  font-size: 13px;
+  font-weight: 800;
+  color: var(--zacht);
+}
+
+.lk-les-naam {
+  font-family: var(--kop);
+  font-weight: 800;
+}
+
+.lk-les-woord strong {
+  font-size: 19px;
+}
+
+.lk-les-rij .knop {
+  justify-self: end;
+  min-height: 40px;
+}
+
+.lk-rustpunt-rij {
+  background: #f8f5f0;
+}
+
+.lk-stand {
+  display: inline-block;
+  min-width: 96px;
+  padding: 5px 10px;
+  border-radius: 10px;
+  font-family: var(--kop);
+  font-size: 14px;
+  font-weight: 800;
+  text-align: center;
+  background: #efeae2;
+}
+
+.lk-stand.is-klaar { background: #d3eedf; }
+.lk-stand.is-nu { background: #e4eefc; }
+.lk-stand.is-open { background: #fff3c4; }
+
+.lk-les-stand .merk-geen90 {
+  margin-left: 6px;
+}
+
+.lk-open {
+  padding: 8px 4px 14px;
+  border-bottom: 1px solid var(--rand);
+}
+
+.lk-open .lesfiche {
+  margin: 0;
+}
+
+.lk-rustpunt-open {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+/* ----- tabblad Instellingen ----- */
+.lk-instellingen {
+  display: grid;
+  grid-template-columns: 1.35fr 1fr;
+  gap: 22px;
+  align-items: start;
+}
+
+.lk-inst-rij {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 10px 0;
+  border-bottom: 1px solid var(--rand);
+}
+
+.lk-inst-rij:first-child {
+  padding-top: 0;
+}
+
+.lk-inst-tekst {
+  flex: 1;
+}
+
+.scherm-leerkracht .lk-inst-rij h3,
+.scherm-leerkracht .lk-inst-rechts h3 {
+  margin: 0;
+  font-family: var(--kop);
+  font-size: 17px;
+}
+
+.scherm-leerkracht .lk-inst-rij .knoppen {
+  flex-direction: column;
+  align-items: stretch;
+  gap: 6px;
+  margin: 0;
+}
+
+.lk-inst-rij .knop {
+  min-height: 44px;
+  white-space: nowrap;
+}
+
+.lk-inst-rechts {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.lk-inst-rechts > section {
+  border: 1px solid var(--rand);
+  border-radius: 14px;
+  padding: 12px 16px;
+}
+
+.scherm-leerkracht .lk-inst-rechts h2 {
+  margin: 0 0 4px;
+  font-size: 18px;
+}
+
+.scherm-leerkracht .lk-inst-rechts .gevaar {
+  border: 2px solid #a32a2a;
 }
 
 .scherm-leerkracht h2 {
@@ -5500,4 +5804,11 @@ html.als-dia #app {
 
 .afdruk-reispas {
   page: reispas;
+}
+
+/* De uitleg bij het toetsenbord is naslag: kleiner, zodat Instellingen op 1366 x 768 past zonder schuiven. */
+.scherm-leerkracht .lk-inst-toestel p,
+.scherm-leerkracht .lk-inst-toestel li {
+  font-size: 14px;
+  line-height: 1.4;
 }
