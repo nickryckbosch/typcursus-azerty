@@ -472,7 +472,12 @@ export function lesScherm(app: App, les: Les, wortel: HTMLElement, opties: LesOp
       // Het verhaal bewaart ook (blok "machine"): de metingen per toets tellen mee, de les verandert niet.
       // Elke bewaarde poging krijgt de stand erbij (woord of 90%; projectdocument 34).
       // Een rustpunt bewaart ook (blok "rustpunt"): de lettercheck en het overtypen tellen mee voor de moeilijke letters.
-      const poging = vatSamen(regels, { les: les.id, blok: rustpunt ? "rustpunt" : extra ? "extra" : (blokken[index]?.type ?? ""), openen: app.voortgang.instellingen.lessenOpenen });
+      // "Extra" hoort, net als een beurt op de oefenpagina, bij de laatste les die het kind deed: zo telt
+      // "Extra" bij een oudere les mee voor de letters van die les (docs/beslissingen.md, punt 54). Een les
+      // opnieuw doen, een rustpunt en het verhaal houden het nummer van hun eigen les.
+      const gedaan = extra && !rustpunt ? oefenLessen(app.voortgang, app.lessen) : [];
+      const lesNummer = gedaan[gedaan.length - 1]?.id ?? les.id;
+      const poging = vatSamen(regels, { les: lesNummer, blok: rustpunt ? "rustpunt" : extra ? "extra" : (blokken[index]?.type ?? ""), openen: app.voortgang.instellingen.lessenOpenen });
       voegPogingToe(app.voortgang, poging);
       app.bewaar();
       return nauwkeurigheidVan(poging);

@@ -13,7 +13,7 @@ De volledige bronnenlijst staat in projectdocument 13 (onderzoeksagenda) en 14 (
 Beslist met Nick (27 november 2026):
 
 - **Voorlezen staat standaard uit**, met een duidelijke knop om het aan te zetten.
-- **Sterren:** 1 vanaf 90%, 2 vanaf 95%, 3 vanaf 98%.
+- **Sterren:** 1 vanaf 90%, 2 vanaf 95%, 3 vanaf 98% of met hoogstens een fout (de fout-regel sinds 3 december 2026, alleen in de volledige eindoefening; zie punt 54).
 - **Eigen login:** elk kind heeft een eigen Google-login van de school op de Chromebooks (zie document 01). De voortgang per browserprofiel is dus per kind; er komt geen "kies je naam"-scherm.
 
 ## 1. Vite + TypeScript, zonder framework
@@ -1756,7 +1756,7 @@ Beslist door Nick op 3 december 2026 (projectdocumenten 74 tot 77). Alleen de re
 **Gevolgen om te kennen:**
 
 - De komma en de punt (les 15) kunnen nooit een moeilijke letter worden: er is geen les 17. De w en de x (les 13) tellen vanaf les 15.
-- "Extra" bij een oudere les en een les opnieuw doen bewaren het nummer van die les. Wat een kind van les 8 typt in "Extra" bij les 3, telt dus niet voor de e en de i (de letters van les 3), wel voor de letters van les 1. Dat is niet veranderd: document 77 vraagt alleen de oefenpagina.
+- "Extra" bij een oudere les en een les opnieuw doen bewaren het nummer van die les. Wat een kind van les 8 typt in "Extra" bij les 3, telt dus niet voor de e en de i (de letters van les 3), wel voor de letters van les 1. Dat is niet veranderd: document 77 vraagt alleen de oefenpagina. **Herzien op 3 december 2026 (punt 54):** "Extra" bewaart nu de laatste les die het kind deed; een les opnieuw doen niet.
 - Hoofdletters tellen niet mee voor hun kleine letter (zoals voordien).
 
 **Niet in deze wijziging** (document 77): de knop "Metingen downloaden" (vervalt, de metingen komen later uit de database, document 78), de aanduiding voor de leerkracht, "eerst de moeilijke letters, anders de nieuwste" in "Mijn oefening van vandaag", "Extra" bij een les richten, en de sterren.
@@ -1770,3 +1770,35 @@ Beslist door Nick op 3 december 2026 (projectdocumenten 74 tot 77). Alleen de re
 - Een trage k zonder fouten: nooit op de kaart.
 
 **Tests:** tests/moeilijke-letters.test.ts (de regel met uitgetelde metingen, de kaart en het logboek, de zes tests van document 77); tests/oefenpagina.test.ts (de twee momenten waarop de kaart bijgewerkt wordt, en de les van een beurt); tests/oefenen.test.ts (de oude tests op de regel zijn weg).
+
+## 54. "Extra" telt mee, en drie sterren met hoogstens een fout (3 december 2026)
+
+Beslist door Nick op 3 december 2026 (projectdocumenten 76 en 79): "Voorstel is goed van komma en punt. Voorstel van extra is ook goed. Voorstel van de sterren ook." Twee kleine wijzigingen, en een beslissing zonder bouwwerk.
+
+### 1. "Extra" bij een oudere les telt mee voor de moeilijke letters
+
+- **Wat:** een poging met blok "extra" bewaart in de metingen, net als een beurt op de oefenpagina (punt 53), de hoogste les waar extra oefenen open is (`oefenLessen`), niet de les waarbij het kind op "Extra" klikte. Is er nog geen enkele les open, dan blijft het de eigen les (`src/schermen/les.ts`, `bewaarPoging`).
+- **Alleen "Extra".** Een les opnieuw doen (de gewone blokken en de eindoefening), een rustpunt en het verhaal (blok "machine") houden het nummer van hun eigen les.
+- **Waarom:** "Extra" bij een oudere les is net de plek waar een kind een oude letter bijoefent. Met het nummer van die oude les telde dat niet mee (een letter telt pas vanaf twee lessen na haar eigen les), dus kon een letter die het kind bijoefent nooit van de kaart verdwijnen. Nu is er een regel in plaats van twee.
+- **Steunt op:** eigen keuze (projectchat, 3 december), volgt uit de regel van punt 53.
+- **Nagekeken:** niets anders leest het lesnummer van een poging in de metingen; alleen de regel voor de moeilijke letters (`src/logica/moeilijk.ts`). "Extra oefenen deze week" en "Dagen extra geoefend" op het leerkrachtscherm lezen de beurten (`lessen: [3]`) en de tijd per les leest de tijden; die bewaren nog altijd de les waarbij het kind op "Extra" klikte. Het leerkrachtscherm verandert dus niet.
+- Oude pogingen houden hun oude nummer.
+
+### 2. Drie sterren met hoogstens een fout
+
+- **Wat:** drie sterren bij 98% **of hoogstens een fout** (een positie die niet meteen juist was). Een en twee sterren blijven 90% en 95%. `sterren(nauwk, fouten)` in `src/logica/typen.ts`; de eindoefening telt de fouten zoals de nauwkeurigheid ze telt (`foutenVan`: posities min meteen juist) en geeft ze mee aan `registreerEindoefening`.
+- **Alleen de volledige eindoefening.** De korte versie (na twee mislukte pogingen, waar altijd twee fouten mogen) blijft bij de percentages: een fout op een korte tekst is veel minder werk, en drie sterren daar zou de korte versie te aantrekkelijk maken. *Eigen keuze van de projectchat; Nick kan dit omdraaien.*
+- **Wat verandert:** alleen in les 1 (40 tekens) en les 2 (38 tekens), waar 98% alleen foutloos te halen was. In les 3 tot 15 is 98% al "hoogstens een fout". In les 16 (103 tekens) mogen voor drie sterren nog altijd twee fouten zijn.
+- **Waarom:** in de lessen waar een kind begint, waren drie sterren strenger dan in elke latere les. Een kind dat 1 teken op 25 fout typt, haalde daar bijna nooit drie sterren (document 76, test 3). Nu is drie sterren overal hetzelfde: bijna foutloos.
+- **Steunt op:** de berekening en de simulatie van document 76; de waarneming van de zoon van Nick (28 november: drie fouten in les 1 is een ster).
+- Al bewaarde sterren veranderen niet: een kind dat les 1 eerder met een fout deed, houdt twee sterren tot het de eindoefening opnieuw doet.
+
+### Geen bouwwerk: de komma en de punt
+
+Bij "Gevolgen om te kennen" van punt 53: de komma en de punt (les 15) kunnen nooit een moeilijke letter worden, omdat er geen les 17 is. **Beslist: zo laten.** Waarom: de lettercheck van rustpunt 4 vraagt ze toch, en ze komen weinig voor in het venster van 40 keer.
+
+**Nagekeken** in een browser op 1366 x 768: de eindoefening van les 1 met een fout geeft op main twee sterren (97,5%) en op deze tak drie. **Niet nagekeken:** een echte Chromebook.
+
+**Niet in deze wijziging** (document 79): de aanduiding voor de leerkracht, "eerst de moeilijke letters" in "Mijn oefening van vandaag", "Extra" richten op zwakke letters, en op het slotscherm zeggen hoeveel fouten er nog mogen voor de volgende ster.
+
+**Tests:** tests/extra-en-drie-sterren.test.ts (de regel voor de sterren, les 1, 2 en 16, de korte versie, het slotscherm van les 1 met een fout; "Extra" bij les 3 na les 8 staat op les 8 en telt mee voor de e, een les opnieuw doen houdt haar eigen nummer).

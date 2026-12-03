@@ -5,6 +5,7 @@
 
 import { t } from "../content";
 import type { EindoefeningBlok } from "../content/types";
+import { foutenVan, vatSamen } from "../logica/metingen";
 import { woordenPerMinuut } from "../logica/typen";
 import { DOEL_NAUWKEURIGHEID, moetKortZijn, registreerEindoefening } from "../logica/voortgang";
 import { el } from "../weergave/dom";
@@ -30,12 +31,16 @@ export const eindoefening: BlokFunctie<EindoefeningBlok> = (blok, ctx) => {
       // terwijl de gewone versie er vier toelaat. Wie de korte versie krijgt,
       // heeft het net moeilijk: daar mogen altijd twee fouten.
       const doel = blok.doelNauwkeurigheid ?? DOEL_NAUWKEURIGHEID;
+      // Drie sterren met hoogstens een fout geldt alleen voor de volledige eindoefening: op de korte
+      // versie is een fout veel minder werk (docs/beslissingen.md, punt 54).
+      const fouten = kort ? undefined : foutenVan(vatSamen(oefeningen, { les: ctx.les.id, blok: "eindoefening" }));
       const { gehaald, sterren } = registreerEindoefening(
         ctx.app.voortgang,
         ctx.les.id,
         nauwk,
         woordenPerMinuut(tekens, duur),
         kort ? Math.min(doel, (tekens - 2) / tekens) : doel,
+        fouten,
       );
       ctx.app.bewaar();
       ctx.sessie.resultaat = { nauwkeurigheid: nauwk, gehaald, sterren, kort };

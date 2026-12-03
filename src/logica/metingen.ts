@@ -147,6 +147,11 @@ export function nauwkeurigheidVan(poging: Pick<PogingMeting, "posities" | "metee
   return poging.posities === 0 ? 1 : poging.meteenJuist / poging.posities;
 }
 
+/** Het aantal posities met een fout: geteld zoals de nauwkeurigheid (posities min "meteen juist"). */
+export function foutenVan(poging: Pick<PogingMeting, "posities" | "meteenJuist">): number {
+  return poging.posities - poging.meteenJuist;
+}
+
 /** Waar de metingen bewaard worden (een deel van de voortgang). */
 export interface MetingenOpslag {
   /** de laatste pogingen, oudste eerst (hoogstens METING.maxPogingen) */
