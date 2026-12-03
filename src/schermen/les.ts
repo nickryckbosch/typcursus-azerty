@@ -11,7 +11,7 @@ import { oefenSlot } from "../blokken/oefenslot";
 import { beterDanVorige, bolletjesDezeWeek, voegBeurtToe, type Beurt } from "../logica/beurten";
 import { maakExtraRegels } from "../logica/extraoefenen";
 import { OEFENEN } from "../logica/instellingen";
-import { volgendStuk, type OefenPlan } from "../logica/oefenen";
+import { oefenLessen, volgendStuk, type OefenPlan } from "../logica/oefenen";
 import { markeerLesdag, verderBij, zetBezigBij } from "../logica/voortgang";
 import { ActieveTijd, bewaarTijd, dagVan, Tijdmeter, type LesTijd } from "../logica/tijden";
 import type { BlokContext, BlokInstantie } from "../blokken/context";
@@ -254,7 +254,10 @@ export function lesScherm(app: App, les: Les, wortel: HTMLElement, opties: LesOp
     const plaats = oefenPoging ? app.voortgang.metingen.indexOf(oefenPoging) : -1;
     if (oefenPoging && plaats < 0) oefenRegels = [];
     oefenRegels.push(...regels);
-    const poging = vatSamen(oefenRegels, { les: les.id, blok: "oefenen", datum: oefenPoging?.datum, openen: app.voortgang.instellingen.lessenOpenen });
+    // Een beurt hoort bij de laatste les die het kind deed, niet bij de gekozen les: de regel voor de
+    // moeilijke letters telt een letter pas mee vanaf twee lessen na haar eigen les (logica/moeilijk.ts).
+    const gedaan = oefenLessen(app.voortgang, app.lessen);
+    const poging = vatSamen(oefenRegels, { les: gedaan[gedaan.length - 1]?.id ?? les.id, blok: "oefenen", datum: oefenPoging?.datum, openen: app.voortgang.instellingen.lessenOpenen });
     if (plaats >= 0) app.voortgang.metingen[plaats] = poging;
     else voegPogingToe(app.voortgang, poging);
     oefenPoging = poging;

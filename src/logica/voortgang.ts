@@ -3,6 +3,7 @@
 
 import type { Reispas } from "./reispas";
 import type { BeurtenOpslag } from "./beurten";
+import type { MoeilijkOpslag } from "./moeilijk";
 import type { LessenOpenen } from "./instellingen";
 import type { MetingenOpslag } from "./metingen";
 import type { OefenKeuze } from "./oefenen";
@@ -73,7 +74,7 @@ export interface VerhaalVoortgang {
 
 export type ToetsenbordStatus = "ok" | "fout" | "onbekend";
 
-export interface Voortgang extends MetingenOpslag, TijdenOpslag, BeurtenOpslag, RustpuntenOpslag {
+export interface Voortgang extends MetingenOpslag, TijdenOpslag, BeurtenOpslag, RustpuntenOpslag, MoeilijkOpslag {
   versie: number;
   lessen: Record<string, LesVoortgang>;
   instellingen: {
@@ -137,6 +138,8 @@ export function nieuweVoortgang(): Voortgang {
     shift: { metShift: 0, zelfdeHand: 0 },
     reispas: null,
     kindNaam: "",
+    moeilijkeKaart: [],
+    moeilijkLogboek: [],
   };
 }
 

@@ -812,7 +812,7 @@ Opdracht: `docs/opdrachten/2026-11-30-oefenpagina.md`. De redenering staat in pr
 - **Een les:** zoals "Extra" bij die les: drie kwart van de items uit die les, de rest uit vroegere lessen.
 - **Alle letters door elkaar:** alle items van alle open lessen; geen les krijgt voorrang. Elk item heeft even veel kans (de lijsten zijn ongeveer even lang). Zodra een van de lessen echte woorden heeft, vallen de groepjes ("fj jf") weg: een groepje tussen woorden leest lastig (zie "Tegen" in punt 18).
 - **Mijn moeilijke letters:** een derde van de items bevat zo'n letter, twee derde is gemengd (projectdocument 30, regel 2). Ook van de kaarten is een derde gericht. Waarom niet alles: alleen de moeilijke letters oefenen is zwaar en eentonig.
-- **Wat is een moeilijke letter?** Hoogstens twee, volgens de regel voor probleemtoetsen van projectdocument 12 (hoofdstuk 5), berekend over de laatste 5 oefeningen waarin de letter voorkomt: (1) de letter moest daarin minstens 20 keer getypt worden; (2) ze is geen nieuwe letter van de laatste open les (nieuwe letters zijn vanzelf trager en krijgen al de meeste oefening); (3) het foutpercentage is minstens dubbel zo hoog als het eigen gemiddelde over alle geleerde letters, met minstens 3 fouten, of de tijdmediaan is minstens anderhalve keer de eigen mediaan, met minstens 10 tijdmetingen. De letter met het grootste foutpercentage komt eerst. Is haar meest getypte verkeerde toets haar spiegelbeeld (zoals s en l), dan is die de tweede letter: een spiegelfout oefen je met de twee letters samen. Anders is de tweede letter de volgende moeilijke letter. De drempels staan in `OEFENEN` (`src/logica/instellingen.ts`); het zijn de startwaarden van document 12, bij te sturen na de klastest.
+- **Wat is een moeilijke letter?** **Herzien op 3 december 2026: zie punt 53.** Wat hier volgt, is de regel van 30 november tot 3 december. Hoogstens twee, volgens de regel voor probleemtoetsen van projectdocument 12 (hoofdstuk 5), berekend over de laatste 5 oefeningen waarin de letter voorkomt: (1) de letter moest daarin minstens 20 keer getypt worden; (2) ze is geen nieuwe letter van de laatste open les (nieuwe letters zijn vanzelf trager en krijgen al de meeste oefening); (3) het foutpercentage is minstens dubbel zo hoog als het eigen gemiddelde over alle geleerde letters, met minstens 3 fouten, of de tijdmediaan is minstens anderhalve keer de eigen mediaan, met minstens 10 tijdmetingen. De letter met het grootste foutpercentage komt eerst. Is haar meest getypte verkeerde toets haar spiegelbeeld (zoals s en l), dan is die de tweede letter: een spiegelfout oefen je met de twee letters samen. Anders is de tweede letter de volgende moeilijke letter. De drempels staan in `OEFENEN` (`src/logica/instellingen.ts`); het zijn de startwaarden van document 12, bij te sturen na de klastest.
   - **Waarom zo:** de bouwsessie kon document 12 niet lezen en koos eerst een eigen regel (minstens 20 keer en een op de tien fout). De projectchat legde ze naast document 12 en verving ze door de regel van daar (30 november 2026). Het eigen gemiddelde is belangrijk: een kind dat overal veel fouten maakt, krijgt zo niet al zijn letters als "moeilijk", alleen de letters die er duidelijk uitspringen. Steunt op: eigen keuze (document 12).
   - **Tegen:** de telling loopt over alle metingen. Een letter die lang geleden moeilijk was, blijft dus een tijd "moeilijk". Dat lost het adaptieve algoritme later op.
 - **Geen moeilijke letter of te weinig metingen:** de kaart staat er niet. Op haar plaats staat een leeg vak, zodat de twee andere kaarten hun breedte houden.
@@ -1711,3 +1711,62 @@ Beslist door Nick op 3 december 2026 (projectdocumenten 73 en 74, met een mock-u
 **Nagekeken** in een browser op 1366 x 768, met een toestel waarop een script Start, les 1 tot 7 en rustpunt 1 echt speelde (les 7 zonder 90%): de drie tabbladen, "Meer cijfers", een open fiche en een open rustpunt. Het script typt sneller dan een kind; voor de schermafbeeldingen liep de klok acht keer sneller, zodat de tijden en het tempo op die van een kind lijken. **Niet nagekeken:** een echte Chromebook, een foto met een gsm, en een leerkracht die het scherm voor het eerst ziet.
 
 **Tests:** tests/leerkracht-tabbladen.test.ts; tests/lessen-openen.test.ts en tests/rustpunt.test.ts (aangepast aan de nieuwe plaats en de nieuwe woorden).
+
+## 53. De nieuwe regel voor "Mijn moeilijke letters" (3 december 2026)
+
+Beslist door Nick op 3 december 2026 (projectdocumenten 74 tot 77). Alleen de regel verandert die beslist welke letters "moeilijk" zijn. De kaart "Mijn moeilijke letters", "Mijn oefening van vandaag" en het leerkrachtscherm blijven zoals ze zijn; ze krijgen alleen andere letters. **Herziet** de regel van punt 26 ("Wat is een moeilijke letter?").
+
+**De regel** (`src/logica/moeilijk.ts`):
+
+1. **Het venster: de laatste 40 keer.** Per letter loopt de app door de bewaarde pogingen terug, van nieuw naar oud, tot de letter 40 keer gevraagd is. Niet meer "de laatste 5 oefeningen".
+2. **De eerste twee lessen van een letter tellen niet mee.** Een poging telt voor een letter alleen als ze bij een les hoort die minstens twee lessen na de les komt waarin de letter nieuw was (de letters van les 4 tellen vanaf de pogingen van les 6). Dat vervangt "geen nieuwe letter van de laatste les".
+3. **Genoeg gezien:** een letter kan pas moeilijk zijn als ze in haar venster minstens 30 keer gevraagd is.
+4. **Alleen fouten.** De tijd beslist niet meer mee. De tijd per toets blijft bewaard en blijft op het leerkrachtscherm staan.
+5. **Op de kaart komen:** minstens 7 fouten in het venster, en een foutpercentage van minstens 2 keer het eigen gemiddelde (alle fouten in de vensters van de geleerde letters, gedeeld door alle keren gevraagd).
+6. **Op de kaart blijven:** een letter die op de kaart staat, blijft erop zolang ze minstens 30 keer gevraagd is, minstens 5 fouten telt en minstens 1,3 keer het eigen gemiddelde haalt.
+7. **Hoogstens twee letters.** Eerst de letters die blijven, dan de nieuwe, telkens de zwakste eerst. Is er maar een letter en typt het kind bij die letter het vaakst haar spiegelletter, dan komt de spiegelletter erbij.
+
+**Waarom:** de regel van punt 26 vond een zwakke letter vaak niet (in vijf korte oefeningen komt ze geen 20 keer voor) en wees bij een gewoon kind vooral de letters van de vorige les aan (document 74). In de simulatie van de projectchat vindt de nieuwe regel een zwakke f of j in ongeveer 80% van de lessen, bij veel en bij weinig oefenen, en krijgt een gewoon kind zelden een letter (documenten 75 en 76). **7 fouten en niet 6:** met 6 kreeg een gewoon kind dat weinig oefent te vaak een letter; een onterechte aanwijzing kost het vertrouwen van de leerkracht (document 76, test 1).
+
+**Tegen:** een letter die bijna nooit gevraagd wordt (de q) en een letter die traag maar juist gaat, ziet de regel niet (document 75, V2 en V3). De lettercheck van elk rustpunt vraagt wel elke letter.
+
+**Steunt op:** eigen keuze, getoetst met nagespeelde kinderen (documenten 74 tot 76). Vergelijken met het kind zelf: Van den Bergh e.a. (2015), via projectdocument 12.
+
+**Wat ons van mening zou doen veranderen:** echte metingen die tonen dat de aannames van de simulatie niet kloppen, of een juf die bij de kinderen andere letters ziet misgaan dan de kaart toont.
+
+**De getallen** staan in `OEFENEN` (`src/logica/instellingen.ts`), elk met een regel uitleg: `venster` 40, `genoegGezien` 30, `foutenErop` 7, `factorErop` 2, `foutenBlijven` 5, `factorBlijven` 1,3, `leerfaseLessen` 2, `maxMoeilijk` 2, `maxLogboek` 100. Het zijn startwaarden: ze worden bijgestuurd met echte metingen. `laatsteOefeningen`, `minAantal`, `minFouten`, `foutFactor`, `tijdFactor` en `minTijdMetingen` zijn weg.
+
+**Wat erbij bewaard wordt** (in de voortgang, alleen op het toestel):
+
+- **De kaart van nu** (`moeilijkeKaart`): per letter sinds welke dag ze op de kaart staat. Nodig voor punt 6, en later voor de aanduiding voor de leerkracht.
+- **Een logboek van de kaart** (`moeilijkLogboek`): telkens als er andere letters op de kaart staan, een regel met de datum, het uur en de letters; hoogstens de laatste 100. Ook als de kaart leeg wordt. Nodig om na een test te zien wat de regel deed (document 78).
+- De kaart wordt op een plek bijgewerkt (`werkKaartBij`), op twee momenten: bij het openen van de oefenpagina en bij de start van "Mijn oefening van vandaag". Wie de letters alleen nodig heeft, leest de kaart (`kaartLetters`). Twee keer na elkaar bijwerken geeft hetzelfde. Een beurt na een rustpunt (de letters van "Dit oefenen we nog even") verandert de kaart niet.
+- Een bestaande voortgang zonder kaart blijft werken: de kaart begint leeg.
+
+**Een beurt op de oefenpagina hoort bij de laatste les die het kind deed.** Vroeger bewaarde een beurt het nummer van de gekozen les (bij "Een les": les 2, ook voor een kind dat al in les 8 zit). Met punt 2 zouden de letters van die beurt dan niet meetellen. Een beurt bewaart nu de hoogste les waar extra oefenen open is (`src/schermen/les.ts`). Pogingen van voor deze wijziging houden hun oude nummer.
+
+**Eigen keuzes bij het bouwen:**
+
+- **Het oudste stuk van het venster telt naar verhouding.** Een poging is een samenvatting: de volgorde van de aanslagen is niet bewaard. Staat de letter in de oudste poging van het venster vaker dan er nog plaats is, dan telt die poging voor dat deel mee (80 keer gevraagd met 14 fouten telt als 40 keer met 7 fouten). Zo is het venster altijd precies 40, ook na een lange beurt op de oefenpagina. Het aantal fouten kan daardoor een komma hebben.
+- **De spiegelletter blijft niet uit zichzelf.** Ze staat op de kaart zolang de andere letter er alleen staat. De mildere regel om te blijven (punt 6) geldt niet voor haar; wordt ze zelf zwak genoeg, dan komt ze er als gewone letter op.
+- **Op de kaart staat de zwakste letter vooraan**, ook als de andere er al langer staat. "Eerst de letters die blijven" beslist wie een plaats krijgt, niet wie vooraan staat.
+- **Het logboek** krijgt alleen een regel als er andere letters op de kaart staan, niet als twee letters van plaats wisselen.
+- De regel staat in een eigen bestand (`src/logica/moeilijk.ts`), niet meer in `oefenen.ts`.
+
+**Gevolgen om te kennen:**
+
+- De komma en de punt (les 15) kunnen nooit een moeilijke letter worden: er is geen les 17. De w en de x (les 13) tellen vanaf les 15.
+- "Extra" bij een oudere les en een les opnieuw doen bewaren het nummer van die les. Wat een kind van les 8 typt in "Extra" bij les 3, telt dus niet voor de e en de i (de letters van les 3), wel voor de letters van les 1. Dat is niet veranderd: document 77 vraagt alleen de oefenpagina.
+- Hoofdletters tellen niet mee voor hun kleine letter (zoals voordien).
+
+**Niet in deze wijziging** (document 77): de knop "Metingen downloaden" (vervalt, de metingen komen later uit de database, document 78), de aanduiding voor de leerkracht, "eerst de moeilijke letters, anders de nieuwste" in "Mijn oefening van vandaag", "Extra" bij een les richten, en de sterren.
+
+**Nagekeken:** met tests, niet op een scherm (er verandert niets aan het scherm van het kind). **Niet nagekeken:** echte kinderen. De nagespeelde kinderen in de tests zijn eenvoudiger dan die van de projectchat (4% fouten, 12% en 8% bij een nieuwe letter in haar eerste twee lessen, 40 kinderen met vast toeval). Hun cijfers tonen dat de regel doet wat ze moet doen, niet hoe vaak iets in een klas gebeurt:
+
+- Een kind dat f en j een keer op vijf verwisselt: f en j staan samen op de kaart in 93% (alleen de lessen) en 98% (met de oefenpagina) van de lessen vanaf les 7, en na les 13 bij 36 en 40 van de 40 kinderen; de kaart wisselt gemiddeld 1,2 keer in 13 lessen.
+- Een gewoon kind: in 1,1% en 0,3% van de lessen staat er toch een letter; nooit een letter van de laatste twee lessen.
+- Een s die tot les 9 zwak is en daarna goed gaat: bij de 31 kinderen waar ze op de kaart stond, staat ze er nog na een eerste goede oefening, en bij geen enkel na les 13.
+- Een zwakke q: wordt nooit 30 keer gevraagd na haar eerste twee lessen, en komt nooit op de kaart.
+- Een trage k zonder fouten: nooit op de kaart.
+
+**Tests:** tests/moeilijke-letters.test.ts (de regel met uitgetelde metingen, de kaart en het logboek, de zes tests van document 77); tests/oefenpagina.test.ts (de twee momenten waarop de kaart bijgewerkt wordt, en de les van een beurt); tests/oefenen.test.ts (de oude tests op de regel zijn weg).

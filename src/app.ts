@@ -7,7 +7,8 @@ import { bewaarVoortgang, leesVoortgang } from "./logica/opslag";
 import { verraadtVerkeerdeIndeling } from "./logica/toetsenbordcheck";
 import { teltAlsTeken } from "./logica/typen";
 import { blokkenVan, lesVan, markeerGelezen, staatVan } from "./logica/verhaal";
-import { geldigeKeuze, geleerdeLetters, maakPlan, moeilijkeLetters, oefenLessen, type OefenKeuze } from "./logica/oefenen";
+import { geldigeKeuze, geleerdeLetters, maakPlan, oefenLessen, type OefenKeuze } from "./logica/oefenen";
+import { kaartLetters, werkKaartBij } from "./logica/moeilijk";
 import { OEFENEN } from "./logica/instellingen";
 import { REISPAS_STAP, rustpuntBlokken } from "./logica/rustpunt";
 import { vergeetShift, volgShift } from "./logica/shift";
@@ -97,8 +98,11 @@ export class App {
    */
   naarOefenbeurt(gevraagd: OefenKeuze, gericht?: string[]): void {
     const open = oefenLessen(this.voortgang, this.lessen);
+    // "Mijn oefening van vandaag" werkt de kaart "Mijn moeilijke letters" bij (zoals het openen van de
+    // oefenpagina); de andere keuzes lezen de kaart zoals ze is (docs/beslissingen.md, punt 53).
+    if (!gericht && gevraagd.bron === "vandaag" && werkKaartBij(this.voortgang, this.lessen, geleerdeLetters(open))) this.bewaar();
     // Met `gericht` (na een rustpunt): de letters van "Dit oefenen we nog even", in plaats van wat de metingen zeggen.
-    const moeilijk = gericht ?? moeilijkeLetters(this.voortgang, geleerdeLetters(open), open[open.length - 1]?.nieuweToetsen ?? []);
+    const moeilijk = gericht ?? kaartLetters(this.voortgang);
     const keuze = geldigeKeuze(gevraagd, open, this.lessen, moeilijk);
     const plan = maakPlan(keuze, open, this.lessen, moeilijk);
     if (!plan) return this.naarStart();

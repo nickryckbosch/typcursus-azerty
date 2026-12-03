@@ -22,7 +22,8 @@
 import type { App, Scherm } from "../app";
 import { t, type TekstSleutel } from "../content";
 import { OEFENEN } from "../logica/instellingen";
-import { geldigeKeuze, geleerdeLetters, moeilijkeLetters, oefenLessen, soortKnoppen, type OefenKeuze, type Soort } from "../logica/oefenen";
+import { geldigeKeuze, geleerdeLetters, oefenLessen, soortKnoppen, type OefenKeuze, type Soort } from "../logica/oefenen";
+import { kaartLetters, werkKaartBij } from "../logica/moeilijk";
 import { toetsChip } from "../weergave/chip";
 import { tekenInZin } from "../weergave/hulpzin";
 import { el } from "../weergave/dom";
@@ -39,7 +40,9 @@ export function keuzeTitel(keuze: OefenKeuze): string {
 export function oefenScherm(app: App, wortel: HTMLElement): Scherm {
   const open = oefenLessen(app.voortgang, app.lessen);
   const letters = geleerdeLetters(open);
-  const moeilijk = moeilijkeLetters(app.voortgang, letters, open[open.length - 1]?.nieuweToetsen ?? []);
+  // De oefenpagina openen werkt de kaart "Mijn moeilijke letters" bij; daarna lezen we ze alleen nog.
+  if (werkKaartBij(app.voortgang, app.lessen, letters)) app.bewaar();
+  const moeilijk = kaartLetters(app.voortgang);
   let keuze = geldigeKeuze(app.voortgang.oefenkeuze, open, app.lessen, moeilijk);
   /** de les die de kaart "Een les" kiest als het kind op de kaart zelf klikt */
   let lesNummer = keuze.les ?? open[open.length - 1]?.id ?? null;

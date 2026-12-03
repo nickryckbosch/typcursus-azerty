@@ -8,7 +8,10 @@
 
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { LESSEN } from "../src/content";
-import { geleerdeLetters, maakPlan, moeilijkeLetters, oefenLessen, standaardKeuze, type OefenKeuze } from "../src/logica/oefenen";
+import { geleerdeLetters, maakPlan, oefenLessen, standaardKeuze, type OefenKeuze } from "../src/logica/oefenen";
+import { App } from "../src/app";
+import { kaartLetters, moeilijkeLetters } from "../src/logica/moeilijk";
+import { bewaarVoortgang, leesVoortgang } from "../src/logica/opslag";
 import { markeerAfgewerkt, markeerEindeBereikt, nieuweVoortgang, type Voortgang } from "../src/logica/voortgang";
 import { lesScherm } from "../src/schermen/les";
 import { keuzeTitel, oefenScherm } from "../src/schermen/oefenen";
@@ -40,11 +43,14 @@ function gedaanTot(n: number): Voortgang {
   return v;
 }
 
-/** Een oefening waarin de s veel fouten heeft (vaak l in plaats van s) en de andere letters weinig (regel van projectdocument 12). */
+/**
+ * Een oefening waarin de s veel fouten heeft (vaak l in plaats van s) en de andere letters weinig. Ze hoort bij
+ * les 6: de s is nieuw in les 4, en haar eerste twee lessen tellen niet mee (docs/beslissingen.md, punt 53).
+ */
 function metMoeilijkeS(v: Voortgang): Voortgang {
   const meting = (aantal: number, fouten: number, verkeerd: Record<string, number> = {}) => ({ aantal, fouten, verkeerd, tijdMediaanMs: 400, tijdMetingen: 20, langePauzes: 0 });
   const toetsen = Object.fromEntries(["f", "j", "d", "k", "e", "i", "l"].map((x) => [x, meting(40, 1)]));
-  v.metingen.push({ les: 4, blok: "extra", datum: "2026-11-30T10:00:00", posities: 320, meteenJuist: 303, toetsen: { ...toetsen, s: meting(40, 10, { l: 8 }) } });
+  v.metingen.push({ les: 6, blok: "extra", datum: "2026-11-30T10:00:00", posities: 320, meteenJuist: 303, toetsen: { ...toetsen, s: meting(40, 10, { l: 8 }) } });
   return v;
 }
 
@@ -125,7 +131,7 @@ describe("de oefenpagina", () => {
   });
 
   it("met een moeilijke letter: de kaart toont de letters, en de zin van vandaag noemt ze", () => {
-    oefenScherm(maakApp(metMoeilijkeS(gedaanTot(5))) as never, wortel);
+    oefenScherm(maakApp(metMoeilijkeS(gedaanTot(6))) as never, wortel);
     expect(wortel.querySelector(".kies-raster")?.children.length).toBe(3);
     expect([...wortel.querySelectorAll(".kies-moeilijk .chip")].map((c) => c.textContent)).toEqual(["s", "l"]);
     expect(knop(".kies-vandaag").textContent).toContain("de s en de l");
@@ -158,8 +164,31 @@ describe("de oefenpagina", () => {
     expect(knop("[data-soort='zinnen']").disabled).toBe(false);
   });
 
+  it("de oefenpagina openen werkt de kaart bij en bewaart ze; een tweede keer openen verandert niets", () => {
+    const app = maakApp(metMoeilijkeS(gedaanTot(6)));
+    oefenScherm(app as never, wortel);
+    expect(app.voortgang.moeilijkeKaart).toEqual([
+      { letter: "s", sinds: "2026-12-02" },
+      { letter: "l", sinds: "2026-12-02", spiegel: true },
+    ]);
+    expect(app.voortgang.moeilijkLogboek).toEqual([{ datum: "2026-12-02T09:00:00", letters: ["s", "l"] }]);
+    expect(app.bewaar).toHaveBeenCalledTimes(1);
+    vi.setSystemTime(new Date(2026, 11, 4, 9, 0, 0));
+    oefenScherm(app as never, wortel);
+    expect(app.bewaar).toHaveBeenCalledTimes(1);
+    expect(app.voortgang.moeilijkeKaart[0].sinds).toBe("2026-12-02");
+    expect(app.voortgang.moeilijkLogboek).toHaveLength(1);
+  });
+
+  it("zonder moeilijke letter verandert het openen niets en bewaart het niets", () => {
+    const app = maakApp(gedaanTot(6));
+    oefenScherm(app as never, wortel);
+    expect(app.voortgang.moeilijkeKaart).toEqual([]);
+    expect(app.bewaar).not.toHaveBeenCalled();
+  });
+
   it("kiezen voegt niets toe en haalt niets weg: dezelfde elementen, alleen de stand verandert", () => {
-    oefenScherm(maakApp(metMoeilijkeS(gedaanTot(5))) as never, wortel);
+    oefenScherm(maakApp(metMoeilijkeS(gedaanTot(6))) as never, wortel);
     const aantal = () => wortel.querySelectorAll("*").length;
     const voor = aantal();
     for (const selector of [".kies-alles", ".keuze-les[data-les='3']", "[data-soort='toetsen']", "[data-minuten='15']", ".kies-moeilijk", ".kies-vandaag"]) {
@@ -221,7 +250,7 @@ function verwacht(): string | null {
 function startBeurt(v: Voortgang, keuze: Partial<OefenKeuze> = {}) {
   const app = maakApp(v);
   const open = oefenLessen(v, LESSEN);
-  const moeilijk = moeilijkeLetters(v, geleerdeLetters(open));
+  const moeilijk = moeilijkeLetters(v, LESSEN, geleerdeLetters(open));
   const gekozen = { ...standaardKeuze(), bron: "alles" as const, minuten: 5, ...keuze };
   const plan = maakPlan(gekozen, open, LESSEN, moeilijk)!;
   const terug = vi.fn();
@@ -421,7 +450,7 @@ describe("een beurt van de oefenpagina", () => {
   });
 
   it("een moeilijke letter die beter ging dan de vorige keer, krijgt een zin op het slotscherm", () => {
-    const v = metMoeilijkeS(gedaanTot(4));
+    const v = metMoeilijkeS(gedaanTot(6));
     v.beurten.push({ id: 1, datum: "2026-12-01", bron: "moeilijk", soort: "toetsen", lessen: [1, 2, 3, 4], letters: ["s", "l"], geplandMin: 5, actiefMs: 300_000, af: true, toetsen: { s: { aantal: 30, fouten: 9 }, l: { aantal: 30, fouten: 6 } } });
     const { app, scherm, typ } = startBeurt(v, { bron: "moeilijk", soort: "toetsen" });
     scherm.opToets?.(toets("Enter"));
@@ -431,6 +460,40 @@ describe("een beurt van de oefenpagina", () => {
     expect(wortel.querySelector(".oefenslot-beter")?.textContent).toBe("De s en de l gingen al beter dan vorige keer.");
     // Twee dagen geoefend deze week (1 en 2 december): twee bolletjes.
     expect(wortel.querySelectorAll(".week-bolletje.vol").length).toBe(2);
+  });
+});
+
+describe("de kaart 'Mijn moeilijke letters' en een beurt (docs/beslissingen.md, punt 53)", () => {
+  afterEach(() => localStorage.clear());
+
+  it("een beurt hoort in de metingen bij de laatste les die het kind deed, niet bij de gekozen les", () => {
+    const { app, scherm, typ } = startBeurt(gedaanTot(6), { bron: "les", les: 2, soort: "woorden" });
+    scherm.opToets?.(toets("Enter"));
+    typ(30, 500);
+    expect(app.voortgang.metingen).toHaveLength(1);
+    expect(app.voortgang.metingen[0]).toMatchObject({ blok: "oefenen", les: 6 });
+  });
+
+  it("'Mijn oefening van vandaag' werkt de kaart bij; een andere keuze leest de kaart zoals ze is", () => {
+    bewaarVoortgang(metMoeilijkeS(gedaanTot(6)));
+    const app = new App(wortel);
+    expect(kaartLetters(app.voortgang)).toEqual([]);
+    // "Alle letters": de kaart is nog leeg en blijft leeg
+    app.naarOefenbeurt({ ...standaardKeuze(), bron: "alles" });
+    expect(kaartLetters(app.voortgang)).toEqual([]);
+    expect(leesVoortgang().moeilijkeKaart).toEqual([]);
+    // "Mijn oefening van vandaag": de kaart wordt bijgewerkt en bewaard
+    app.naarOefenbeurt({ ...standaardKeuze(), bron: "vandaag" });
+    expect(kaartLetters(app.voortgang)).toEqual(["s", "l"]);
+    expect(leesVoortgang().moeilijkeKaart.map((k) => k.letter)).toEqual(["s", "l"]);
+    expect(leesVoortgang().moeilijkLogboek).toHaveLength(1);
+  });
+
+  it("na een rustpunt (gerichte letters) verandert de kaart niet", () => {
+    bewaarVoortgang(metMoeilijkeS(gedaanTot(6)));
+    const app = new App(wortel);
+    app.naarOefenLetters(["d", "k"]);
+    expect(kaartLetters(app.voortgang)).toEqual([]);
   });
 });
 

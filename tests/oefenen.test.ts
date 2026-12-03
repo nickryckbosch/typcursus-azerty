@@ -10,7 +10,6 @@ import {
   geleerdeLetters,
   leesKeuze,
   maakPlan,
-  moeilijkeLetters,
   oefenLessen,
   soortKnoppen,
   standaardKeuze,
@@ -78,84 +77,7 @@ describe("welke lessen en letters er te kiezen zijn", () => {
   });
 });
 
-describe("mijn moeilijke letters (regel van projectdocument 12)", () => {
-  const geleerd = geleerdeLetters(tot(4));
-  type M = [aantal: number, fouten: number, verkeerd?: Record<string, number>, tijdMs?: number];
-  /** Een oefening: per letter aantal, fouten, welke toetsen het kind typte en de tijdmediaan. Alle andere geleerde letters: 40 keer, 1 fout, 400 ms. */
-  function oefening(v: Voortgang, letters: Record<string, M>, basis = true): void {
-    const toetsen: Voortgang["metingen"][number]["toetsen"] = {};
-    const zet = (x: string, [aantal, fouten, verkeerd = {}, tijdMs = 400]: M) => (toetsen[x] = { aantal, fouten, verkeerd, tijdMediaanMs: tijdMs, tijdMetingen: Math.max(0, aantal - fouten - 5), langePauzes: 0 });
-    if (basis) for (const x of geleerd) zet(x, [40, 1]);
-    for (const [x, m] of Object.entries(letters)) zet(x, m);
-    v.metingen.push({ les: 4, blok: "extra", datum: "2026-11-30T10:00:00", posities: 300, meteenJuist: 280, toetsen });
-  }
-
-  it("geen metingen: geen moeilijke letters", () => {
-    expect(moeilijkeLetters(nieuweVoortgang(), geleerd)).toEqual([]);
-  });
-
-  it("minder dan 20 keer getypt in de laatste oefeningen: nog geen moeilijke letter, hoeveel fouten ook", () => {
-    const v = nieuweVoortgang();
-    oefening(v, { s: [OEFENEN.minAantal - 1, 15] });
-    expect(moeilijkeLetters(v, geleerd)).toEqual([]);
-  });
-
-  it("veel fouten: minstens dubbel het eigen gemiddelde en minstens 3 fouten", () => {
-    const v = nieuweVoortgang();
-    oefening(v, { s: [40, 8] });
-    expect(moeilijkeLetters(v, geleerd)).toEqual(["s"]);
-  });
-
-  it("niet dubbel het eigen gemiddelde: geen moeilijke letter, ook al zijn het veel fouten", () => {
-    const v = nieuweVoortgang();
-    // Alle letters 5 fouten op 40, de s 8: dat is minder dan dubbel het gemiddelde.
-    oefening(v, Object.fromEntries([...geleerd.map((x) => [x, [40, 5] as M]), ["s", [40, 8] as M]]));
-    expect(moeilijkeLetters(v, geleerd)).toEqual([]);
-  });
-
-  it("dubbel het gemiddelde maar minder dan 3 fouten: geen moeilijke letter", () => {
-    const v = nieuweVoortgang();
-    oefening(v, Object.fromEntries([...geleerd.map((x) => [x, [40, 0] as M]), ["s", [40, 2] as M]]));
-    expect(moeilijkeLetters(v, geleerd)).toEqual([]);
-  });
-
-  it("traag: minstens anderhalve keer de eigen tijdmediaan, met genoeg tijdmetingen", () => {
-    const v = nieuweVoortgang();
-    oefening(v, { k: [40, 1, {}, 700] });
-    expect(moeilijkeLetters(v, geleerd)).toEqual(["k"]);
-  });
-
-  it("een nieuwe letter van de huidige les telt niet mee", () => {
-    const v = nieuweVoortgang();
-    oefening(v, { s: [40, 10], e: [40, 8] });
-    expect(moeilijkeLetters(v, geleerd, ["s", "l"])).toEqual(["e"]);
-  });
-
-  it("alleen de laatste 5 oefeningen met die letter tellen", () => {
-    const v = nieuweVoortgang();
-    oefening(v, { s: [40, 20] });
-    for (let i = 0; i < OEFENEN.laatsteOefeningen; i++) oefening(v, {});
-    expect(moeilijkeLetters(v, geleerd)).toEqual([]);
-  });
-
-  it("hoogstens twee, de moeilijkste eerst", () => {
-    const v = nieuweVoortgang();
-    oefening(v, { d: [40, 6, { f: 6 }], e: [40, 12, { r: 12 }], i: [40, 8, { o: 8 }] });
-    expect(moeilijkeLetters(v, geleerd)).toEqual(["e", "i"]);
-  });
-
-  it("een spiegelfout: de twee letters komen samen, ook als de tweede zelf weinig fouten heeft", () => {
-    const v = nieuweVoortgang();
-    oefening(v, { s: [40, 10, { l: 8, d: 2 }], e: [40, 6, { r: 6 }], l: [40, 1] });
-    expect(moeilijkeLetters(v, geleerd)).toEqual(["s", "l"]);
-  });
-
-  it("een letter die nog niet geleerd is, telt niet mee", () => {
-    const v = nieuweVoortgang();
-    oefening(v, { g: [40, 20], s: [40, 10, { g: 10 }] });
-    expect(moeilijkeLetters(v, geleerd)).toEqual(["s"]);
-  });
-});
+// De regel voor "Mijn moeilijke letters" en de kaart: tests/moeilijke-letters.test.ts.
 
 describe("de grijze knoppen bij 'Wat typ je?'", () => {
   const knoppen = (k: Partial<OefenKeuze>, n: number) => soortKnoppen(keuze(k), tot(n), LESSEN);
