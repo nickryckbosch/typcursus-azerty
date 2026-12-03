@@ -1,7 +1,9 @@
 // Het slot van een rustpunt (projectdocument 65, scherm 5). Fien en Jef samen,
 // hun zin in een tekstballon erboven. Links "Dit kennen je vingers" met de
 // letters als toetsjes, rechts "Dit oefenen we nog even" met hoogstens drie
-// letters. De hoofdknop gaat meteen oefenen met die letters.
+// letters. De hoofdknop gaat meteen oefenen met die letters; de tweede knop
+// gaat naar de volgende les ("Naar les 7"), zodat het kind ziet hoe het
+// verdergaat (projectdocument 71, N2). Kiezen is klikken (projectdocument 70).
 //
 // Geen sterren, geen cijfer, geen percent, geen "geslaagd": het kind ziet
 // alleen letters. Een rustpunt blokkeert niet (RP1). Hier wordt het rustpunt
@@ -12,6 +14,8 @@ import type { RustpuntSlotBlok } from "../content/types";
 import { datumNu } from "../logica/metingen";
 import { oefenLessen } from "../logica/oefenen";
 import { bewaarRustpunt, uitslag } from "../logica/rustpunt";
+import { isLesOpen, vraagtLescode } from "../logica/voortgang";
+import { lesNaam } from "../content";
 import { el } from "../weergave/dom";
 import { toetsChip } from "../weergave/chip";
 import { tekenInZin } from "../weergave/hulpzin";
@@ -70,18 +74,27 @@ export const rustpuntSlot: BlokFunctie<RustpuntSlotBlok> = (blok, ctx) => {
   // De hoofdknop oefent meteen de letters, als de oefenpagina open is; anders is er een knop.
   // Bij het laatste rustpunt gaat de hoofdknop naar de reispas; oefenen kan daarna, vanaf de oefenpagina.
   const kanOefenen = !metReispas && oefenen.length > 0 && oefenLessen(app.voortgang, app.lessen).length > 0;
+  // De les na het rustpunt: een knop als ze open is; in de stand "woord" een noot, zoals op het slot van een les.
+  // (Niet via isBeschikbaar uit ./index: dat bestand laadt dit bestand, en een kring geeft een leeg blok.)
+  const volgendeLes = app.lessen.find((l) => l.id > ctx.les.id);
+  const volgendeOpen = volgendeLes !== undefined && isLesOpen(app.voortgang, volgendeLes.id, app.lessen.map((l) => l.id));
+  const woordNodig = !metReispas && !volgendeOpen && volgendeLes !== undefined && vraagtLescode(app.voortgang, volgendeLes.id);
   const scherm = slotscherm(ctx, {
     figuren: "duim",
     zin,
     klasse: "blok-rustpunt-slot",
     naast: vak("vak-oefenen", t("rustpunt.oefenen"), oefenen, t("rustpunt.oefenenNiets"), t("rustpunt.oefenenGewoon")),
     knoppen: metReispas
-      ? [{ tekst: t("rustpunt.naarReispas"), actie: () => ctx.volgende(), enter: true }]
+      ? [{ tekst: t("rustpunt.naarReispas"), actie: () => ctx.volgende() }]
       : [
           ...(kanOefenen ? [{ tekst: t("rustpunt.oefenKnop", { letters: lettersInZin(oefenen) }), actie: () => app.naarOefenLetters(oefenen) }] : []),
-          { tekst: t("knop.naarBegin"), actie: () => app.naarStart() },
+          ...(volgendeOpen ? [{ tekst: t("knop.volgendeLes", { nummer: volgendeLes.id }), actie: () => app.naarLes(volgendeLes) }] : []),
         ],
   });
+  if (woordNodig) {
+    scherm.voet.classList.add("met-noot");
+    scherm.voet.append(el("p", { class: "slot-noot" }, t("eind.woordNodig", { les: lesNaam(volgendeLes.id, true) })));
+  }
   // Links van Fien en Jef: wat de vingers kennen. Rechts (optie "naast"): wat nog oefening vraagt.
   scherm.element.querySelector(".slot-rij")?.prepend(vak("vak-kent", t("rustpunt.kent"), kent, t("rustpunt.kentNiets")));
 

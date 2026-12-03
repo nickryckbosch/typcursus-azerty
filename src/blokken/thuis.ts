@@ -24,7 +24,6 @@ export const thuis: BlokFunctie<ThuisBlok> = (blok, ctx) => {
     zin: blok.tekst ?? "",
     knoppen: [{ tekst: t("knop.verder"), actie: () => ctx.volgende(), enter: true }],
     toetsenbord: true,
-    focus: false,
     klasse: "blok-thuis",
   });
   const knoppen = scherm.voet.firstElementChild!;

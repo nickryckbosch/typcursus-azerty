@@ -9,6 +9,7 @@ import { LESSEN, t } from "../src/content";
 import type { Les } from "../src/content/types";
 import { lesScherm } from "../src/schermen/les";
 import { nieuweVoortgang } from "../src/logica/voortgang";
+import { klik } from "./klik";
 
 const CODE: Record<string, string> = { f: "KeyF", j: "KeyJ", " ": "Space", Enter: "Enter" };
 
@@ -53,7 +54,7 @@ describe("de kop van het slotscherm", () => {
     expect(s.kop()).toBe(`Les 1 · ${t("eind.titelNietGehaald")}`);
     expect(s.kop()).toBe("Les 1 · Nog eens proberen");
     const opnieuw = [...s.wortel.querySelectorAll("button")].find((b) => b.textContent === t("knop.opnieuw"))!;
-    opnieuw.click();
+    klik(opnieuw);
     s.typ(false);
     expect(s.kop()).toBe("Les 1 · Goed gedaan");
   });

@@ -14,6 +14,8 @@
 // - Heeft het kind al een reispas (het opent ze opnieuw vanaf het startscherm),
 //   dan staat ze er meteen.
 // - Afdrukken doet de juf of meester, op het leerkrachtscherm.
+// - "Naar de lessen" kies je met de muis of een tik, zoals op een slotscherm:
+//   een Enter na de naam slaat de reispas niet over (projectdocument 70).
 
 import { t } from "../content";
 import type { ReispasBlok } from "../content/types";
@@ -24,6 +26,7 @@ import { el } from "../weergave/dom";
 import { samen } from "../weergave/figuren";
 import { reispasKaart } from "../weergave/reispas";
 import type { BlokFunctie } from "./context";
+import { alleenMuis } from "./oefenscherm";
 
 export const reispas: BlokFunctie<ReispasBlok> = (_blok, ctx) => {
   const { app } = ctx;
@@ -46,7 +49,6 @@ export const reispas: BlokFunctie<ReispasBlok> = (_blok, ctx) => {
 
   const enter = () => el("span", { class: "toets-in-tekst", "aria-hidden": "true" }, t("toets.enter"));
   let invoer: HTMLInputElement | null = null;
-  let hoofdknop: HTMLButtonElement | null = null;
   /** de Enter die het invoerveld al afhandelde */
   let verwerkt: KeyboardEvent | null = null;
 
@@ -72,7 +74,6 @@ export const reispas: BlokFunctie<ReispasBlok> = (_blok, ctx) => {
     });
     veld.addEventListener("input", () => (melding.textContent = t("reispas.wis")));
     invoer = veld;
-    hoofdknop = null;
     ballon.textContent = t("reispas.vraag");
     naast.replaceChildren(veld);
     knoppen.replaceChildren(el("button", { class: "knop knop-hoofd knop-verder", type: "button", onclick: dienIn }, el("span", {}, t("reispas.klaar")), enter()));
@@ -102,12 +103,10 @@ export const reispas: BlokFunctie<ReispasBlok> = (_blok, ctx) => {
     invoer = null;
     ballon.textContent = t("reispas.zin");
     naast.replaceChildren(reispasKaart(pas));
-    const naarLessen = el("button", { class: "knop knop-hoofd knop-verder", type: "button", onclick: () => app.naarStart() }, el("span", {}, t("reispas.naarLessen")), enter());
-    hoofdknop = naarLessen;
-    knoppen.replaceChildren(naarLessen, el("button", { class: "knop knop-tweede", type: "button", onclick: vraagNaam }, t("reispas.naamVerbeteren")));
+    const naarLessen = el("button", { class: "knop knop-hoofd", type: "button", onclick: alleenMuis(() => app.naarStart()) }, t("reispas.naarLessen"));
+    knoppen.replaceChildren(naarLessen, el("button", { class: "knop knop-tweede", type: "button", onclick: alleenMuis(vraagNaam) }, t("reispas.naamVerbeteren")));
     melding.textContent = t("reispas.afdrukken");
     ctx.zeg(t("reispas.zin"));
-    ctx.later(() => naarLessen.focus(), 700);
   }
 
   if (app.voortgang.reispas) toonReispas();
@@ -126,7 +125,7 @@ export const reispas: BlokFunctie<ReispasBlok> = (_blok, ctx) => {
         invoer.focus();
         return;
       }
-      if (e.key === "Enter" && !e.repeat && document.activeElement !== hoofdknop) app.naarStart();
+      // Op de reispas zelf doet een toets niets: kiezen is klikken.
     },
   };
 };

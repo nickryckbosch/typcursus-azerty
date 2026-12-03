@@ -13,6 +13,7 @@ import { markeerAfgewerkt, markeerEindeBereikt, nieuweVoortgang, type Voortgang 
 import { lesScherm } from "../src/schermen/les";
 import { keuzeTitel, oefenScherm } from "../src/schermen/oefenen";
 import { startScherm } from "../src/schermen/start";
+import { klik } from "./klik";
 
 function maakApp(voortgang: Voortgang) {
   return {
@@ -366,13 +367,14 @@ describe("een beurt van de oefenpagina", () => {
     expect([...slot.querySelectorAll("button")].map((k) => k.textContent)).toEqual(["Nog 5 minuten", "Terug naar oefenen"]);
     // Er staan geen sterren en geen snelheid.
     expect(slot.querySelector(".ster")).toBeNull();
-    // De focus komt pas na een korte tijd op de eerste knop.
-    expect(document.activeElement).not.toBe(slot.querySelector("button"));
+    // Geen knop krijgt vanzelf de focus, en een klik van het toetsenbord kiest niets (projectdocument 70).
     vi.advanceTimersByTime(800);
-    expect(document.activeElement).toBe(slot.querySelector("button"));
+    expect(document.activeElement).not.toBe(slot.querySelector("button"));
     slot.querySelectorAll("button")[0].click();
+    expect(nogEens).not.toHaveBeenCalled();
+    klik(slot.querySelectorAll("button")[0]);
     expect(nogEens).toHaveBeenCalled();
-    slot.querySelectorAll("button")[1].click();
+    klik(slot.querySelectorAll("button")[1]);
     expect(terug).toHaveBeenCalled();
     expect(app.voortgang.beurten).toHaveLength(1);
     expect(app.voortgang.beurten[0]).toMatchObject({ af: true, geplandMin: 5 });

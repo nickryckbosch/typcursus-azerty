@@ -181,7 +181,6 @@ export const bultjes: BlokFunctie<BultjesBlok> = (blok, ctx) => {
         zin: blok.slot,
         knoppen: [{ tekst: t("knop.verder"), actie: () => ctx.volgende(), enter: true }],
         toetsenbord: true,
-        focus: false,
         klasse: "blok-thuis",
       });
       ctx.handen.toon(ALLE_VINGERS);
