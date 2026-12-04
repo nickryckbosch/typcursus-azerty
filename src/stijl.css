@@ -861,6 +861,25 @@ button {
   display: none;
 }
 
+/* De inhoud onder de titel wisselt met de gekozen rij; de titel blijft staan. */
+.verder-rest {
+  display: contents;
+}
+
+/* "Na les 4", met het slotje ervoor, op de kaart van een les op slot. */
+.verder-slot {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+/* "Terug naar les 4" onder de knoppen: een tekstknop met een pijltje, met de
+   tekst gelijk met de linkerrand van de knoppen. */
+.knop-terug-kaart {
+  margin: 0 0 0 -10px;
+  gap: 6px;
+}
+
 .knop-start {
   min-height: clamp(44px, calc(7.3 * var(--vh)), 56px);
   padding: 0 20px;
@@ -905,14 +924,41 @@ button {
 }
 
 /* Een rij per les: het nummer, de titel, en rechts de stempels, "Hier ben je"
-   of een slotje. Tussen twee rijen een stippellijn. */
+   of een slotje. Tussen twee rijen een stippellijn. De hele rij is een knop:
+   een klik kiest de rij, en de grote kaart toont die les (projectdocument 87). */
 .les-rij {
   height: clamp(42px, calc(7.55 * var(--vh)), 58px);
   box-sizing: border-box;
+}
+
+.rij-knop {
+  width: 100%;
+  height: 100%;
+  box-sizing: border-box;
+  margin: 0;
   padding: 0 16px;
   display: flex;
   align-items: center;
   gap: 14px;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+/* Klikbaar: het handje en bij hover een lichte achtergrond. Geen pijltje.
+   Op de gele rij blijft het geel. */
+.les-rij:not(.is-hier) .rij-knop:hover {
+  background: #f3ebd8;
+}
+
+/* De gekozen rij ("dit bekijk je"): een inktlijn binnen de rij, zodat de rij
+   niet hoger of breder wordt. Geel blijft "hier ben je" (stijlgids, deel 19). */
+.rij-knop.is-gekozen {
+  box-shadow: inset 0 0 0 var(--lijn) var(--inkt);
 }
 
 .les-rij + .les-rij {
@@ -990,25 +1036,10 @@ button {
   white-space: nowrap;
 }
 
-/* De knoppen van een rij: altijd even breed, zodat de stempels onder elkaar staan. */
-.rij-acties {
-  flex: none;
-  min-width: 150px;
-  display: flex;
-  justify-content: flex-end;
-  gap: 8px;
-}
-
-.rij-acties:empty {
-  display: none;
-}
-
-/* De kleine knoppen in de lijst (Opnieuw, Extra, Start, Reispas): rustige
-   tekstknoppen zonder inktlijn en zonder vulling (projectdocument 86, deel 3).
-   De inktlijn hoort bij wat het belangrijkst is: de grote kaart en haar
-   knoppen. Het klikvlak blijft even groot; de rand is er nog, maar
-   doorzichtig, zodat niets verspringt. Bij hover en focus een lichte
-   achtergrond, en voor wie met het toetsenbord werkt de focusring. */
+/* Een rustige tekstknop zonder inktlijn en zonder vulling (projectdocument 86,
+   deel 3): sinds projectdocument 87 alleen nog "Terug naar les 4" op de
+   grote kaart. In de lijst staan geen knoppen meer. Bij hover en focus een
+   lichte achtergrond, en voor wie met het toetsenbord werkt de focusring. */
 .knop-rij {
   min-height: 40px;
   padding: 0 10px;

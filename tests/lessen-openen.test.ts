@@ -373,7 +373,7 @@ describe("het startscherm", () => {
     expect(app.naarLescode).not.toHaveBeenCalled();
   });
 
-  it("stand woord: met het woord naar les 3 zonder 90% in les 2: de kaart toont les 3, les 2 blijft open met \"Opnieuw\"", () => {
+  it("stand woord: met het woord naar les 3 zonder 90% in les 2: de kaart toont les 3, les 2 blijft open en start op haar kaart vanaf het begin", () => {
     const v = gehaaldTot(1);
     openMetLescode(v, 2);
     registreerEindoefening(v, 2, 0.6, 5);
@@ -386,8 +386,10 @@ describe("het startscherm", () => {
     expect(rij(w, 2).classList.contains("les-rij-eerder")).toBe(true);
     // nog geen stempel: drie lege cirkels
     expect(rij(w, 2).querySelectorAll(".stempel-leeg")).toHaveLength(3);
-    const opnieuw = rij(w, 2).querySelector<HTMLButtonElement>(".rij-acties .knop")!;
-    expect(opnieuw.textContent).toBe(t("knop.lesOpnieuw"));
+    // projectdocument 87: een klik op de rij toont les 2 op de kaart, met "Start de les"
+    rij(w, 2).querySelector<HTMLButtonElement>(".rij-knop")!.click();
+    const opnieuw = w.querySelector<HTMLButtonElement>(".verder-kaart .knop-hoofd")!;
+    expect(opnieuw.textContent).toBe(t("knop.startLes"));
     opnieuw.click();
     expect(app.naarLes).toHaveBeenCalledWith(les(2), 0);
     // het kind ziet de markering van de leerkracht nooit

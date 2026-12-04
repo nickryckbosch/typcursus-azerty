@@ -595,13 +595,16 @@ describe("het rustpunt op het startscherm", () => {
     expect(r.nextElementSibling!.textContent).toContain("Les 7");
     // geen toetsen en geen sterren in de rij
     expect(r.querySelector(".chip, .stempel")).toBeNull();
-    // het rustpunt blokkeert niet: les 7 is open en heeft haar knop
+    // het rustpunt blokkeert niet: les 7 is open; op haar kaart staat "Start de les" (projectdocument 87)
     expect(r.nextElementSibling!.classList.contains("les-rij-nu")).toBe(true);
-    expect(r.nextElementSibling!.querySelector("button")!.textContent).toBe(t("knop.startLes"));
-    // rustpunt 2 is nog dicht
+    r.nextElementSibling!.querySelector<HTMLButtonElement>(".rij-knop")!.click();
+    expect(wortel.querySelector(".verder-kaart .knop-hoofd")!.textContent).toBe(t("knop.startLes"));
+    // rustpunt 2 is nog dicht: geen knop in de rij, en op de kaart geen startknop
     expect(rij(wortel, 9)!.classList.contains("les-rij-slot")).toBe(true);
-    expect(rij(wortel, 9)!.querySelector("button")).toBeNull();
     expect(rij(wortel, 9)!.textContent).toContain("Na les 9");
+    rij(wortel, 9)!.querySelector<HTMLButtonElement>(".rij-knop")!.click();
+    expect(wortel.querySelector(".verder-kaart .verder-knoppen .knop")).toBeNull();
+    expect(wortel.querySelector(".verder-kaart .verder-slot")!.textContent).toBe("Na les 9");
   });
 
   it("gaat het kind verder met les 7, dan toont de kaart weer de les; het rustpunt blijft open in de lijst", () => {
@@ -611,18 +614,21 @@ describe("het rustpunt op het startscherm", () => {
     expect(wortel.querySelector(".verder-etiket")!.textContent).toBe("Les 7");
     const r = rij(wortel, 6)!;
     expect(r.classList.contains("les-rij-eerder")).toBe(true);
-    r.querySelector("button")!.click();
+    r.querySelector<HTMLButtonElement>(".rij-knop")!.click();
+    expect(naarRustpunt).not.toHaveBeenCalled();
+    wortel.querySelector<HTMLButtonElement>(".verder-kaart .knop-hoofd")!.click();
     expect(naarRustpunt).toHaveBeenCalledWith(rp(1));
   });
 
-  it("gedaan: een vinkje en de knop Opnieuw", () => {
+  it("gedaan: een vinkje in de rij, en Opnieuw op de kaart van het rustpunt", () => {
     const v = gedaanTot(6, "90");
     bewaarRustpunt(v, 1, rp(1).letters, {}, "2026-12-02T10:00:00");
     const { wortel } = start(v);
     expect(wortel.querySelector(".verder-etiket")!.textContent).toBe("Les 7");
     expect(rij(wortel, 6)!.classList.contains("les-rij-klaar")).toBe(true);
     expect(rij(wortel, 6)!.querySelector(".vinkje")).not.toBeNull();
-    expect(rij(wortel, 6)!.querySelector("button")!.textContent).toBe(t("knop.lesOpnieuw"));
+    rij(wortel, 6)!.querySelector<HTMLButtonElement>(".rij-knop")!.click();
+    expect([...wortel.querySelectorAll(".verder-knoppen .knop")].map((k) => k.textContent)).toEqual([t("knop.lesOpnieuw")]);
   });
 
   it("na les 9 opent het tabblad van les 9: daar staat de rij van rustpunt 2", () => {

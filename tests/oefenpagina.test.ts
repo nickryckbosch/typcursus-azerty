@@ -89,17 +89,19 @@ describe("het startscherm: tabbladen en de knop 'Extra'", () => {
     expect(tabs()).toEqual(["Lessen", "Oefenen", "Verhaal"]);
   });
 
-  it("in de lessenlijst heet de knop 'Extra'; de grote knop bovenaan blijft 'Extra oefenen bij les X'", () => {
+  it("Extra staat niet meer in de lijst maar op de kaart van de gekozen les; de knop van thuis blijft 'Extra oefenen bij les X' (projectdocument 87)", () => {
     // Les 0 en 1 gelukt; les 2 tot het einde gedaan, maar nog zonder 90%.
     const v = gedaanTot(2);
     markeerAfgewerkt(v, 0);
     markeerAfgewerkt(v, 1);
     const app = maakApp(v);
     startScherm(app as never, wortel);
-    const rijKnoppen = [...wortel.querySelectorAll<HTMLButtonElement>(".les-rij .knop-rij-extra")];
-    expect(rijKnoppen.map((k) => k.textContent)).toEqual(["Extra", "Extra"]);
+    expect(wortel.querySelector(".les-rij .knop")).toBeNull();
     expect(wortel.querySelector(".verder-knoppen .knop-tweede")?.textContent).toBe("Extra oefenen bij les 2");
-    rijKnoppen[0].click();
+    wortel.querySelector<HTMLButtonElement>('.les-rij[data-les="1"] .rij-knop')!.click();
+    const hoofd = wortel.querySelector<HTMLButtonElement>(".verder-knoppen .knop-hoofd")!;
+    expect(hoofd.textContent).toBe("Extra oefenen");
+    hoofd.click();
     expect(app.naarExtra).toHaveBeenCalledWith(LESSEN[1]);
   });
 });

@@ -8,7 +8,8 @@
 // en tests/les16-reispas.test.ts.
 
 import { afterEach, describe, expect, it, vi } from "vitest";
-import { DELEN, LESSEN, t } from "../src/content";
+import { DELEN, LESSEN, RUSTPUNTEN, t } from "../src/content";
+import { bewaarRustpunt } from "../src/logica/rustpunt";
 import { lesVoortgang, nieuweVoortgang, type Voortgang } from "../src/logica/voortgang";
 import { startScherm } from "../src/schermen/start";
 
@@ -104,8 +105,8 @@ describe("de lijst: de weg naar de stad", () => {
     expect(start(nieuweVoortgang()).w.querySelector(".lessen-totaal")!.textContent).toBe("0 stempels");
   });
 
-  it("een les die klaar is: het nummer, de titel, haar stempels en de knoppen Opnieuw en Extra", () => {
-    const { w, app } = start(gedaanTot(3, { 1: 2 }));
+  it("een les die klaar is: het nummer, de titel en haar stempels, zonder knoppen (projectdocument 87)", () => {
+    const { w } = start(gedaanTot(3, { 1: 2 }));
     const r = rij(w, 1);
     expect(r.querySelector(".rij-nummer")!.textContent).toBe("Les 1");
     expect(r.querySelector(".rij-titel")!.textContent).toBe(les(1).titel);
@@ -113,12 +114,9 @@ describe("de lijst: de weg naar de stad", () => {
     expect(groep.getAttribute("aria-label")).toBe("2 van de 3 stempels");
     expect(groep.querySelectorAll(".stempel-gezet")).toHaveLength(2);
     expect(groep.querySelectorAll(".stempel-leeg")).toHaveLength(1);
-    expect([...r.querySelectorAll(".rij-acties .knop")].map((k) => k.textContent)).toEqual(["Opnieuw", "Extra"]);
-    r.querySelector<HTMLButtonElement>(".rij-acties .knop")!.click();
-    expect(app.naarLes).toHaveBeenCalledWith(les(1), 0);
-    // Start heeft geen meting en geen extra oefenen: drie stempels, alleen Opnieuw
+    expect(r.querySelector(".knop")).toBeNull();
+    // Start heeft geen meting: drie stempels
     expect(rij(w, 0).querySelectorAll(".stempel-gezet")).toHaveLength(3);
-    expect([...rij(w, 0).querySelectorAll(".rij-acties .knop")].map((k) => k.textContent)).toEqual(["Opnieuw"]);
   });
 
   it("de les van nu: een gele rij met \"Hier ben je\", zonder knop", () => {
@@ -138,15 +136,6 @@ describe("de lijst: de weg naar de stad", () => {
     expect(r.querySelector(".slot-icoon")).not.toBeNull();
     expect(r.querySelector(".rij-tekst")!.textContent).toBe("Na les 4");
     expect(r.querySelector(".knop")).toBeNull();
-  });
-
-  it("de kleine knoppen in de lijst zijn tekstknoppen (knop-rij); de knoppen van de grote kaart niet (projectdocument 86, deel 3)", () => {
-    const { w } = start(gedaanTot(3));
-    const inLijst = [...w.querySelectorAll<HTMLButtonElement>(".les-rijen button")];
-    expect(inLijst.length).toBeGreaterThan(0);
-    expect(inLijst.every((k) => k.classList.contains("knop-rij"))).toBe(true);
-    expect(inLijst.some((k) => k.classList.contains("knop-hoofd") || k.classList.contains("knop-tweede"))).toBe(false);
-    expect(w.querySelectorAll(".verder-kaart .knop-rij")).toHaveLength(0);
   });
 
   it("geen letters meer in de rijen: de nieuwe letters staan op de grote kaart", () => {
@@ -210,5 +199,154 @@ describe("de bovenbalk", () => {
   it("is er alleen Lessen, dan staan er geen tabbladen", () => {
     const { w } = start(nieuweVoortgang());
     expect(w.querySelector(".modus-tabs")).toBeNull();
+  });
+});
+
+describe("de rij kiest wat de grote kaart toont (projectdocument 87, deel 1)", () => {
+  const titel = (w: HTMLElement) => w.querySelector(".verder-titel")!.textContent;
+  const kaartKnoppen = (w: HTMLElement) => [...w.querySelectorAll<HTMLButtonElement>(".verder-knoppen .knop")];
+  const terug = (w: HTMLElement) => w.querySelector<HTMLButtonElement>(".verder-kaart .knop-terug-kaart");
+  const kies = (w: HTMLElement, id: number) => rij(w, id).querySelector<HTMLButtonElement>(".rij-knop")!.click();
+
+  it("bij het openen toont de kaart de les van nu; die rij is geel en gekozen. Ook als het startscherm opnieuw opent", () => {
+    const v = gedaanTot(3);
+    let { w } = start(v);
+    expect(titel(w)).toBe(les(4).titel);
+    expect(rij(w, 4).classList.contains("is-hier")).toBe(true);
+    expect(rij(w, 4).querySelector(".rij-knop")!.classList.contains("is-gekozen")).toBe(true);
+    expect(w.querySelectorAll(".rij-knop.is-gekozen")).toHaveLength(1);
+    expect(terug(w)).toBeNull();
+    kies(w, 2);
+    expect(titel(w)).toBe(les(2).titel);
+    // terug uit een les of uit Extra: het startscherm opent opnieuw, en de keuze is niet onthouden
+    ({ w } = start(v));
+    expect(titel(w)).toBe(les(4).titel);
+    expect(rij(w, 4).querySelector(".rij-knop")!.classList.contains("is-gekozen")).toBe(true);
+  });
+
+  it("in de lijst staat geen enkele knop meer, behalve de rijen zelf", () => {
+    const { w } = start(gedaanTot(3));
+    const knoppen = [...w.querySelectorAll<HTMLButtonElement>(".les-rijen button")];
+    expect(knoppen.length).toBe(w.querySelectorAll(".les-rijen > li").length);
+    expect(knoppen.every((k) => k.classList.contains("rij-knop") && k.parentElement!.matches(".les-rijen > li"))).toBe(true);
+  });
+
+  it("een les die klaar is, met Extra: Extra oefenen is de hoofdknop, dan Opnieuw, en Terug naar les 4 (K2)", () => {
+    const { w, app } = start(gedaanTot(3));
+    kies(w, 2);
+    expect(titel(w)).toBe(les(2).titel);
+    expect(w.querySelector(".verder-etiket")!.textContent).toBe("Les 2");
+    expect([...w.querySelectorAll(".verder-toetsen .chip")].map((c) => c.textContent)).toEqual(["d", "k"]);
+    expect(kaartKnoppen(w).map((k) => k.textContent)).toEqual(["Extra oefenen", "Opnieuw"]);
+    expect(kaartKnoppen(w)[0].classList.contains("knop-hoofd")).toBe(true);
+    expect(terug(w)!.textContent).toBe("Terug naar les 4");
+    // geen stempels op de kaart (K7)
+    expect(w.querySelector(".verder-kaart .stempel")).toBeNull();
+    kaartKnoppen(w)[0].click();
+    expect(app.naarExtra).toHaveBeenCalledWith(les(2));
+    kaartKnoppen(w)[1].click();
+    expect(app.naarLes).toHaveBeenCalledWith(les(2), 0);
+    // een klik op een rij start nooit iets
+    expect(app.naarLes).toHaveBeenCalledTimes(1);
+  });
+
+  it("Start (geen Extra): alleen Opnieuw", () => {
+    const { w, app } = start(gedaanTot(3));
+    kies(w, 0);
+    expect(kaartKnoppen(w).map((k) => k.textContent)).toEqual(["Opnieuw"]);
+    kaartKnoppen(w)[0].click();
+    expect(app.naarLes).toHaveBeenCalledWith(les(0), 0);
+  });
+
+  it("een les op slot: geen startknop, de zin Na les 4 met het slotje, en Terug naar les 4 (K5)", () => {
+    const { w, app } = start(gedaanTot(3));
+    kies(w, 5);
+    expect(titel(w)).toBe(les(5).titel);
+    expect(kaartKnoppen(w)).toHaveLength(0);
+    expect(w.querySelector(".verder-slot")!.textContent).toBe("Na les 4");
+    expect(w.querySelector(".verder-slot .slot-icoon")).not.toBeNull();
+    expect(terug(w)!.textContent).toBe("Terug naar les 4");
+    for (const knop of w.querySelectorAll<HTMLButtonElement>("button")) if (!knop.closest(".les-rijen, .tabs, .start-kop") && knop !== terug(w)) knop.click();
+    expect(app.naarLes).not.toHaveBeenCalled();
+  });
+
+  it("stand woord: de les die op het woord wacht, toont Typ het woord op de kaart, en nergens anders", () => {
+    const v = gedaanTot(3);
+    v.instellingen.lessenOpenen = "woord";
+    const { w, app } = start(v);
+    expect(titel(w)).toBe(les(4).titel);
+    expect(kaartKnoppen(w)[0].textContent).toBe(t("lescode.knop"));
+    expect(w.querySelector(".les-rijen")!.textContent).not.toContain(t("lescode.knop"));
+    kies(w, 2);
+    expect(w.textContent).not.toContain(t("lescode.knop"));
+    terug(w)!.click();
+    kaartKnoppen(w)[0].click();
+    expect(app.naarLescode).toHaveBeenCalledWith(les(4));
+  });
+
+  it("een rustpunt in zijn vier toestanden: aan de beurt, open, gedaan en op slot", () => {
+    const rp = (n: number) => RUSTPUNTEN.find((r) => r.nummer === n)!;
+    const rpRij = (w: HTMLElement, naLes: number) => w.querySelector<HTMLElement>(`.rustpunt-rij[data-na-les="${naLes}"]`)!;
+    // aan de beurt: thuis
+    let { w, app } = start(gedaanTot(6));
+    expect(w.querySelector(".verder-etiket")!.textContent).toBe("Rustpunt 1");
+    expect(kaartKnoppen(w)[0].textContent).toBe(t("rustpunt.start"));
+    // op slot: rustpunt 2, geen knop
+    rpRij(w, 9).querySelector<HTMLButtonElement>(".rij-knop")!.click();
+    expect(w.querySelector(".verder-etiket")!.textContent).toBe("Rustpunt 2");
+    expect(kaartKnoppen(w)).toHaveLength(0);
+    expect(w.querySelector(".verder-slot")!.textContent).toBe("Na les 9");
+    expect(terug(w)!.textContent).toBe("Terug naar rustpunt 1");
+    // open, niet aan de beurt: het kind begon aan les 7
+    const v = gedaanTot(6);
+    lesVoortgang(v, 7).bezigBij = 1;
+    ({ w, app } = start(v));
+    rpRij(w, 6).querySelector<HTMLButtonElement>(".rij-knop")!.click();
+    expect(kaartKnoppen(w).map((k) => k.textContent)).toEqual([t("rustpunt.start")]);
+    kaartKnoppen(w)[0].click();
+    expect(app.naarRustpunt).toHaveBeenCalledWith(rp(1));
+    // gedaan: Opnieuw
+    bewaarRustpunt(v, 1, rp(1).letters, {}, "2026-12-02T10:00:00");
+    ({ w, app } = start(v));
+    rpRij(w, 6).querySelector<HTMLButtonElement>(".rij-knop")!.click();
+    expect(kaartKnoppen(w).map((k) => k.textContent)).toEqual([t("knop.lesOpnieuw")]);
+  });
+
+  it("Terug naar les 4 en een klik op de gele rij geven de kaart van het openen; staat de les van nu in een ander deel, dan opent dat tabblad", () => {
+    const { w } = start(gedaanTot(7));
+    const open = w.querySelector(".verder-kaart")!.innerHTML;
+    expect(w.querySelector('.tab[aria-selected="true"]')!.getAttribute("data-deel")).toBe("2");
+    w.querySelector<HTMLButtonElement>('.tab[data-deel="1"]')!.click();
+    kies(w, 2);
+    expect(titel(w)).toBe(les(2).titel);
+    terug(w)!.click();
+    expect(w.querySelector(".verder-kaart")!.innerHTML).toBe(open);
+    expect(w.querySelector('.tab[aria-selected="true"]')!.getAttribute("data-deel")).toBe("2");
+    // de gele rij
+    kies(w, 7);
+    kies(w, 8);
+    expect(w.querySelector(".verder-kaart")!.innerHTML).toBe(open);
+  });
+
+  it("wisselen van tabblad per deel verandert de kaart niet", () => {
+    const { w } = start(gedaanTot(7));
+    const open = w.querySelector(".verder-kaart")!.innerHTML;
+    w.querySelector<HTMLButtonElement>('.tab[data-deel="1"]')!.click();
+    expect(w.querySelector(".verder-kaart")!.innerHTML).toBe(open);
+    expect(w.querySelector(".rij-knop.is-gekozen")).toBeNull();
+  });
+
+  it("alle lessen klaar: geen Terug bij het openen; na een klik op een rij brengt Terug je naar Alle lessen zijn klaar!", () => {
+    const v = gedaanTot(16);
+    for (const r of RUSTPUNTEN) bewaarRustpunt(v, r.nummer, r.letters, {}, "2026-12-02T10:00:00");
+    const { w } = start(v);
+    expect(titel(w)).toBe(t("start.allesKlaar"));
+    expect(terug(w)).toBeNull();
+    expect(w.querySelector(".les-rij.is-hier")).toBeNull();
+    kies(w, 16);
+    expect(titel(w)).toBe(les(16).titel);
+    expect(terug(w)!.textContent).toBe(t("start.terug"));
+    terug(w)!.click();
+    expect(titel(w)).toBe(t("start.allesKlaar"));
   });
 });
