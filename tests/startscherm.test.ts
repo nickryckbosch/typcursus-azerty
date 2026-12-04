@@ -140,6 +140,15 @@ describe("de lijst: de weg naar de stad", () => {
     expect(r.querySelector(".knop")).toBeNull();
   });
 
+  it("de kleine knoppen in de lijst zijn tekstknoppen (knop-rij); de knoppen van de grote kaart niet (projectdocument 86, deel 3)", () => {
+    const { w } = start(gedaanTot(3));
+    const inLijst = [...w.querySelectorAll<HTMLButtonElement>(".les-rijen button")];
+    expect(inLijst.length).toBeGreaterThan(0);
+    expect(inLijst.every((k) => k.classList.contains("knop-rij"))).toBe(true);
+    expect(inLijst.some((k) => k.classList.contains("knop-hoofd") || k.classList.contains("knop-tweede"))).toBe(false);
+    expect(w.querySelectorAll(".verder-kaart .knop-rij")).toHaveLength(0);
+  });
+
   it("geen letters meer in de rijen: de nieuwe letters staan op de grote kaart", () => {
     const { w } = start(gedaanTot(3));
     expect(w.querySelector(".les-rijen .chip")).toBeNull();

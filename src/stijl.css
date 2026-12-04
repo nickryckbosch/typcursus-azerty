@@ -990,11 +990,31 @@ button {
   display: none;
 }
 
+/* De kleine knoppen in de lijst (Opnieuw, Extra, Start, Reispas): rustige
+   tekstknoppen zonder inktlijn en zonder vulling (projectdocument 86, deel 3).
+   De inktlijn hoort bij wat het belangrijkst is: de grote kaart en haar
+   knoppen. Het klikvlak blijft even groot; de rand is er nog, maar
+   doorzichtig, zodat niets verspringt. Bij hover en focus een lichte
+   achtergrond, en voor wie met het toetsenbord werkt de focusring. */
 .knop-rij {
-  min-height: 34px;
-  padding: 0 11px;
-  font-size: 14px;
+  min-height: 40px;
+  padding: 0 10px;
+  border-color: transparent;
+  background: transparent;
+  color: var(--tekst);
+  font-size: 15px;
+  font-weight: 500;
   white-space: nowrap;
+}
+
+.knop-rij:hover,
+.knop-rij:focus-visible {
+  background: #f3ebd8;
+}
+
+.knop-rij:focus-visible {
+  outline: 3px solid var(--tekst);
+  outline-offset: 2px;
 }
 
 /* De rij van een rustpunt, tussen twee lessen: de naam in de tekstkleur, de titel lichter. */
