@@ -961,6 +961,21 @@ button {
   box-shadow: inset 0 0 0 var(--lijn) var(--inkt);
 }
 
+/* De focusring voor wie met het toetsenbord werkt: 3 px in de tekstkleur,
+   binnen de rij, met afgeronde hoeken, een tussenruimte tot de rand en de
+   lichte achtergrond van hover. Het kader van de gekozen rij is recht, staat
+   tegen de rand en heeft geen achtergrond: zo zijn de twee te onderscheiden,
+   ook op dezelfde rij (deel 3). */
+.rij-knop:focus-visible {
+  outline: 3px solid var(--tekst);
+  outline-offset: -7px;
+  border-radius: 14px;
+}
+
+.les-rij:not(.is-hier) .rij-knop:focus-visible {
+  background: #f3ebd8;
+}
+
 .les-rij + .les-rij {
   border-top: 2px dashed var(--stippel);
 }

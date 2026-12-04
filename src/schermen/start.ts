@@ -234,7 +234,8 @@ export function startScherm(app: App, wortel: HTMLElement): Scherm {
 
   // De kaart bestaat een keer; bij een andere keuze wisselt haar inhoud. De
   // titel blijft hetzelfde element, zodat een schermlezer de nieuwe les meldt.
-  const kaartTitel = el("h2", { class: "verder-titel" });
+  // aria-live alleen op de titel, niet op de hele kaart (deel 3).
+  const kaartTitel = el("h2", { class: "verder-titel", "aria-live": "polite" });
   const kaartRest = el("div", { class: "verder-rest" });
   let kaartPrent: HTMLElement = el("div", { class: "verder-prent" });
   const kaart = el("section", { class: "kaart verder-kaart" }, kaartPrent, el("div", { class: "verder-links" }, kaartTitel, kaartRest));
@@ -278,11 +279,28 @@ export function startScherm(app: App, wortel: HTMLElement): Scherm {
   /**
    * Een rij is een knop over de hele rij: een klik kiest de rij, en de kaart
    * toont die les. Een klik start nooit iets (projectdocument 87, deel 1).
+   * Voor een schermlezer zegt het label alles in een keer; de toetsjes en de
+   * stempels in de knop zijn dan versiering (deel 3).
    */
-  function rijKnop(keuze: Keuze, ...inhoud: (Node | null)[]): HTMLButtonElement {
-    const knop = el("button", { class: `rij-knop ${zelfde(keuze, gekozen) ? "is-gekozen" : ""}`, type: "button", onclick: () => kiesRij(keuze) }, ...inhoud);
-    return knop;
+  function rijKnop(keuze: Keuze, label: string, ...inhoud: (Node | null)[]): HTMLButtonElement {
+    const isGekozen = zelfde(keuze, gekozen);
+    return el(
+      "button",
+      { class: `rij-knop ${isGekozen ? "is-gekozen" : ""}`, type: "button", "aria-pressed": String(isGekozen), "aria-label": label, onclick: () => kiesRij(keuze) },
+      ...inhoud,
+    );
   }
+
+  /** "nieuwe letters e en i", "nieuwe toets spatiebalk", "nieuwe tekens komma en punt"; leeg zonder nieuwe toetsen. */
+  function toetsenLabel(les: Les): string | null {
+    const naam = (x: string) => (x === " " ? t("rij.spatie") : x === SHIFT ? t("toets.shift") : x === "," ? t("teken.komma") : x === "." ? t("teken.punt") : x);
+    const namen = les.nieuweToetsen.map(naam);
+    if (namen.length === 0) return null;
+    const lijst = namen.length === 1 ? namen[0] : t("start.rijEn", { a: namen.slice(0, -1).join(", "), b: namen[namen.length - 1] });
+    if (les.nieuweToetsen.every((x) => /^[a-z]$/.test(x))) return t("start.rijLetters", { letters: lijst });
+    return t(namen.length === 1 ? "start.rijToets" : "start.rijTekens", { toets: lijst, tekens: lijst });
+  }
+  const label = (...stukken: (string | null)[]) => stukken.filter((x): x is string => !!x).join(", ");
 
   function lesRij(les: Les): HTMLElement {
     const staat = toestand(les);
@@ -293,22 +311,35 @@ export function startScherm(app: App, wortel: HTMLElement): Scherm {
     const eerder = staat === "nu" && les.id !== beurtId;
 
     let rechts: Node | null = null;
-    if (staat === "klaar" || eerder) rechts = stempelRij(staat === "klaar" ? stempelsVan(les) : 0);
-    else if (isHier) rechts = hier();
-    else if (staat === "binnenkort") rechts = el("span", { class: "rij-tekst" }, t("les.binnenkort"));
-    else if (staat === "slot") rechts = slotVak(les.id !== codeLesId && vorige ? t("les.na", { les: lesNaam(vorige.id, true) }) : null);
+    let status: string | null = null;
+    if (staat === "klaar" || eerder) {
+      const aantal = staat === "klaar" ? stempelsVan(les) : 0;
+      rechts = stempelRij(aantal);
+      status = t("les.sterren", { aantal });
+    } else if (isHier) {
+      rechts = hier();
+      status = t("start.rijHier");
+    } else if (staat === "binnenkort") {
+      rechts = el("span", { class: "rij-tekst" }, t("les.binnenkort"));
+      status = t("start.rijBinnenkort");
+    } else if (staat === "slot") {
+      const na = les.id !== codeLesId && vorige ? lesNaam(vorige.id, true) : null;
+      rechts = slotVak(na ? t("les.na", { les: na }) : null);
+      status = na ? t("start.rijSlotNa", { les: na }) : t("start.rijSlot");
+    }
 
     return el(
       "li",
       { class: `les-rij les-rij-${eerder ? "eerder" : staat} ${isHier ? "is-hier" : ""}`, "data-les": les.id },
       rijKnop(
         { soort: "les", les },
+        label(lesNaam(les.id), les.titel, toetsenLabel(les), status),
         el("span", { class: "rij-nummer" }, lesNaam(les.id)),
         el("span", { class: "rij-titel" }, les.titel),
         // De nieuwe toetsen als kleine toetsjes (projectdocument 87, deel 2; K6): de juf zegt
         // "we oefenen de s en de l", en een kind vindt de les zonder de titel te lezen.
-        el("span", { class: "rij-toetsen" }, ...les.nieuweToetsen.map((x) => toetsChip(x, "chip-klein"))),
-        el("span", { class: "rij-rechts" }, rechts),
+        el("span", { class: "rij-toetsen", "aria-hidden": "true" }, ...les.nieuweToetsen.map((x) => toetsChip(x, "chip-klein"))),
+        el("span", { class: "rij-rechts", "aria-hidden": "true" }, rechts),
       ),
     );
   }
@@ -338,11 +369,16 @@ export function startScherm(app: App, wortel: HTMLElement): Scherm {
       { class: `les-rij rustpunt-rij les-rij-${staat} ${nu ? "is-hier" : ""}`, "data-na-les": les.id },
       rijKnop(
         { soort: "rustpunt", rustpunt, naLes: les },
+        label(
+          t("rustpunt.naam", { nummer: rustpunt.nummer }),
+          t("rustpunt.rijTitel"),
+          gedaan ? t("start.rijKlaar") : nu ? t("start.rijHier") : open ? null : t("start.rijSlotNa", { les: lesNaam(les.id, true) }),
+        ),
         el("span", { class: "rij-nummer" }, t("rustpunt.naam", { nummer: rustpunt.nummer })),
         el("span", { class: "rij-titel" }, t("rustpunt.rijTitel")),
         // Een rustpunt leert geen nieuwe toetsen: de plek blijft leeg (K4).
-        el("span", { class: "rij-toetsen" }),
-        el("span", { class: "rij-rechts" }, rechts),
+        el("span", { class: "rij-toetsen", "aria-hidden": "true" }),
+        el("span", { class: "rij-rechts", "aria-hidden": "true" }, rechts),
       ),
     );
   }
@@ -380,11 +416,15 @@ export function startScherm(app: App, wortel: HTMLElement): Scherm {
     }
   }
 
-  /** Een klik op een rij: de kaart toont die les of dat rustpunt. */
+  /** De knop van de gekozen rij in de lijst die nu getoond wordt (of niets, in een ander deel). */
+  const gekozenRij = () => lijst.querySelector<HTMLButtonElement>('.rij-knop[aria-pressed="true"]');
+
+  /** Een klik op een rij: de kaart toont die les of dat rustpunt. De focus blijft op de rij (deel 3). */
   function kiesRij(keuze: Keuze): void {
     gekozen = keuze;
     toonKaart();
     tekenLijst();
+    gekozenRij()?.focus();
   }
 
   /** "Terug naar les 4": dezelfde kaart als bij het openen, met het tabblad van haar deel. */
@@ -394,6 +434,8 @@ export function startScherm(app: App, wortel: HTMLElement): Scherm {
     const deel = deelVan(thuis);
     if (deel && deel !== huidigDeel) kiesDeel(deel);
     else tekenLijst();
+    // De focus gaat naar de hoofdknop van de kaart (deel 3); heeft de kaart er geen, naar de gele rij.
+    (kaart.querySelector<HTMLButtonElement>(".knop-start") ?? gekozenRij())?.focus();
   }
 
   for (const deel of DELEN) {

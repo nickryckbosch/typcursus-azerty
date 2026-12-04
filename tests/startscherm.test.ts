@@ -365,3 +365,54 @@ describe("de rij kiest wat de grote kaart toont (projectdocument 87, deel 1)", (
     expect(titel(w)).toBe(t("start.allesKlaar"));
   });
 });
+
+describe("de rijen met het toetsenbord en de schermlezer (projectdocument 87, deel 3)", () => {
+  it("elke rij is een button met een label en aria-pressed; precies een rij is gekozen", () => {
+    const { w } = start(gedaanTot(3, { 3: 1 }));
+    const knoppen = [...w.querySelectorAll<HTMLButtonElement>(".les-rijen > li > button")];
+    expect(knoppen.length).toBe(w.querySelectorAll(".les-rijen > li").length);
+    expect(knoppen.every((k) => k.type === "button" && !!k.getAttribute("aria-label"))).toBe(true);
+    expect(knoppen.filter((k) => k.getAttribute("aria-pressed") === "true")).toHaveLength(1);
+    expect(knoppen.filter((k) => k.getAttribute("aria-pressed") === "false")).toHaveLength(knoppen.length - 1);
+    const label = (id: number) => rij(w, id).querySelector("button")!.getAttribute("aria-label");
+    expect(label(3)).toBe("Les 3, Even naar de zolder, nieuwe letters e en i, 1 van de 3 stempels");
+    expect(label(4)).toBe("Les 4, De ringvingers worden wakker, nieuwe letters s en l, hier ben je");
+    expect(label(5)).toBe("Les 5, Fien en Jef gaan op bezoek, nieuwe letters g en h, op slot, na les 4");
+    expect(label(0)).toBe("Start, Welkom in het toetsenbordhuis, nieuwe toets spatiebalk, 3 van de 3 stempels");
+    // de toetsjes en de stempels zijn versiering
+    expect(rij(w, 3).querySelector(".rij-toetsen")!.getAttribute("aria-hidden")).toBe("true");
+    expect(rij(w, 3).querySelector(".rij-rechts")!.getAttribute("aria-hidden")).toBe("true");
+    // na een klik is de nieuwe rij gekozen
+    rij(w, 2).querySelector("button")!.click();
+    expect(rij(w, 2).querySelector("button")!.getAttribute("aria-pressed")).toBe("true");
+    expect(rij(w, 4).querySelector("button")!.getAttribute("aria-pressed")).toBe("false");
+  });
+
+  it("de labels van les 14, 15 en een rustpunt", () => {
+    const { w } = start(gedaanTot(16));
+    const label = (sel: string) => w.querySelector(`${sel} button`)!.getAttribute("aria-label");
+    expect(label('.les-rij[data-les="14"]')).toContain("nieuwe toets Shift");
+    expect(label('.les-rij[data-les="15"]')).toContain("nieuwe tekens komma en punt");
+    expect(label('.les-rij[data-les="16"]')).toBe("Les 16, Alles door elkaar, 3 van de 3 stempels");
+    expect(label(".rustpunt-rij")).toBe("Rustpunt 4, Wat kennen je vingers al?, hier ben je");
+  });
+
+  it("de focus staat bij het openen op de hoofdknop, na een klik op een rij op die rij, en na Terug weer op de hoofdknop", () => {
+    const { w } = start(gedaanTot(3));
+    expect(document.activeElement!.textContent).toContain("Verder met les 4");
+    rij(w, 2).querySelector<HTMLButtonElement>("button")!.click();
+    expect(document.activeElement).toBe(rij(w, 2).querySelector("button"));
+    w.querySelector<HTMLButtonElement>(".knop-terug-kaart")!.click();
+    expect(document.activeElement!.textContent).toContain("Verder met les 4");
+  });
+
+  it("de titel van de kaart meldt de nieuwe les aan een schermlezer, en blijft hetzelfde element", () => {
+    const { w } = start(gedaanTot(3));
+    const titel = w.querySelector(".verder-titel")!;
+    expect(titel.getAttribute("aria-live")).toBe("polite");
+    expect(w.querySelector(".verder-kaart")!.getAttribute("aria-live")).toBeNull();
+    rij(w, 2).querySelector<HTMLButtonElement>("button")!.click();
+    expect(w.querySelector(".verder-titel")).toBe(titel);
+    expect(titel.textContent).toBe(les(2).titel);
+  });
+});
