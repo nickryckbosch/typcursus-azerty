@@ -171,12 +171,31 @@ describe("de bovenbalk", () => {
     expect(w.querySelector(".start-kolom .modus-tabs")).toBeNull();
   });
 
-  it("het logo, de startzin en de knoppen blijven", () => {
+  it("links het logo, rechts samen de tabbladen en de knoppen; geen ondertitel en geen startzin meer (projectdocument 86; Nick, 4 december)", () => {
     const { w } = start(gedaanTot(3));
     const kop = w.querySelector(".start-kop")!;
+    expect([...kop.children].map((c) => c.className)).toEqual(["start-merk", "start-rechts"]);
+    expect([...kop.querySelector(".start-rechts")!.children].map((c) => c.className)).toEqual(["modus-tabs", "start-knoppen"]);
+    // Oefenbord eerst, het luidsprekertje helemaal rechts
+    const knoppen = [...kop.querySelectorAll(".start-knoppen .knop")];
+    expect(knoppen[0].textContent).toBe(t("knop.oefenbord"));
+    expect(knoppen[knoppen.length - 1].classList.contains("knop-voorlezen")).toBe(true);
     expect(kop.querySelector(".logo-naam")!.textContent).toBe(t("app.titel"));
-    expect(kop.querySelector(".startzin")!.textContent).toContain(t("slogan"));
+    expect(kop.querySelector(".logo-slogan")!.textContent).toBe(t("app.slogan"));
+    expect(kop.querySelector(".startzin, .slogan")).toBeNull();
+    expect(kop.textContent).not.toContain("Tokkeldorp");
+    expect(kop.textContent).not.toContain(t("startzin"));
     expect([...kop.querySelectorAll(".start-knoppen .knop")].map((k) => k.textContent)).toContain(t("knop.oefenbord"));
+  });
+
+  it("voorlezen is een luidsprekertje zonder zin; de zin staat in aria-label en title", () => {
+    const { w } = start(gedaanTot(3));
+    const knop = w.querySelector<HTMLButtonElement>(".start-kop .knop-voorlezen")!;
+    expect(knop.textContent).toBe("");
+    expect(knop.querySelector("svg")).not.toBeNull();
+    const aan = knop.getAttribute("aria-pressed") === "true";
+    expect(knop.getAttribute("aria-label")).toBe(t(aan ? "voorlezen.aan" : "voorlezen.uit"));
+    expect(knop.title).toBe(knop.getAttribute("aria-label"));
   });
 
   it("is er alleen Lessen, dan staan er geen tabbladen", () => {

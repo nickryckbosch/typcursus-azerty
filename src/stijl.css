@@ -361,6 +361,15 @@ button {
   border-radius: 8px;
 }
 
+/* Voorlezen: alleen een luidsprekertje, in een vierkante knop van 40 px,
+   even hoog als de knoppen ernaast (Nick, 4 december 2026). De zin staat in
+   title en aria-label. */
+.knop-voorlezen {
+  width: 40px;
+  min-height: 40px;
+  padding: 0;
+}
+
 .knop-voorlezen[aria-pressed="true"] {
   border-color: var(--inkt);
   background: var(--kader);
@@ -499,18 +508,18 @@ button {
 }
 
 /* De bovenbalk, over de hele breedte, in de kaartkleur met een inktlijn eronder
-   (stijl B): links het merk (het logo, met eronder het deel), dan de
-   tabbladen, de startzin met de slogan en rechts de knoppen. Rustig: niets
-   beweegt. */
+   (stijl B): links het logo, rechts samen de tabbladen en de knoppen; niets
+   anders (projectdocument 86, deel 1; Nick, 4 december 2026).
+   Rustig: niets beweegt. */
 .start-kop {
   flex: none;
   margin: 0 calc(-1 * var(--zij));
   padding: clamp(6px, calc(1.3 * var(--vh)), 10px) var(--zij);
-  min-height: clamp(56px, calc(9.4 * var(--vh)), 72px);
+  min-height: clamp(52px, calc(8.3 * var(--vh)), 64px);
   box-sizing: border-box;
   display: flex;
   align-items: center;
-  gap: clamp(12px, calc(1.6 * var(--vw)), 22px);
+  gap: clamp(20px, calc(3 * var(--vw)), 40px);
   background: var(--vlak);
   border-bottom: var(--lijn) solid var(--inkt);
 }
@@ -575,39 +584,21 @@ button {
   color: var(--zacht);
 }
 
-.start-titel p {
-  font-size: 14px;
-  color: var(--zacht);
-  margin-top: 2px;
-}
-
-.start-knoppen {
-  /* Altijd rechts, ook als de startzin op een smal scherm wegvalt. */
+/* Rechts in de bovenbalk, samen: de tabbladen, Oefenbord en het
+   luidsprekertje (Nick, 4 december 2026). Links staat alleen het logo. */
+.start-rechts {
   margin-left: auto;
   flex: none;
   display: flex;
+  align-items: center;
+  gap: clamp(14px, calc(2 * var(--vw)), 24px);
+}
+
+.start-knoppen {
+  flex: none;
+  display: flex;
+  align-items: center;
   gap: 8px;
-}
-
-/* De startzin: wat de kinderen samen zeggen voor ze beginnen. */
-.startzin {
-  background: var(--wit);
-  border: 2px solid var(--inkt);
-  border-radius: 22px;
-  padding: 6px 18px;
-  font-size: 15px;
-  text-align: center;
-  text-wrap: balance;
-  margin: 0 auto;
-  min-width: 0;
-  line-height: 1.3;
-}
-
-/* De slogan sluit de startzin af: de leerkracht vraagt "Klaar?", de klas
-   antwoordt "Tokkelen maar!". Hij staat op een eigen regel. */
-.startzin .slogan {
-  display: block;
-  color: var(--knop);
 }
 
 .start-inhoud {
@@ -2227,16 +2218,6 @@ button {
 @media (max-width: 900px) {
   .start-figuren,
   .tip-zijde {
-    display: none;
-  }
-
-  .startzin {
-    display: none;
-  }
-}
-
-@media (max-width: 1180px) {
-  .startzin {
     display: none;
   }
 }
