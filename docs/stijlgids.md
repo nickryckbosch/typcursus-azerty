@@ -31,15 +31,26 @@ Kanttekening: dat onderzoek gaat over leren uit tekst en uitleg, niet over typen
 
 | Wat | Kleur | Variabele |
 |---|---|---|
-| Achtergrond (havermout) | `#F6F1E9` | `--achtergrond` |
-| Kaart | `#FFFFFF` | `--vlak` |
-| Rand van een kaart | `#E6DED1` | `--rand` |
-| Tekst | `#1B2A4A` | `--tekst` |
-| Secundaire tekst | `#4A5A78` | `--zacht` |
-| Knoppen en accent | `#1F5FBF` | `--accent` |
-| Accent, licht | `#E4EEFC` | `--accent-licht` |
+**Sinds 4 december 2026: stijl B, Stripalbum (deel 17).** Tot dan was de achtergrond havermout (`#F6F1E9`), de kaart wit met een rand van 1 px, en waren de knoppen blauw (`--accent`).
 
-Waarop steunt dit? **Eigen keuze** (een rustige, warme achtergrond met donkere tekst), te toetsen in de klastest.
+| Wat | Kleur | Variabele |
+|---|---|---|
+| Achtergrond (licht albumpapier) | `#FBF4E2` | `--achtergrond` |
+| Kaart | `#FFFDF7` | `--vlak` |
+| Tekstballon, letterkaart, toets | `#FFFFFF` | `--wit` |
+| Tekst en inktlijn | `#1B2A4A` | `--tekst`, `--inkt` |
+| Secundaire tekst | `#4A5A78` | `--zacht` |
+| Nog dicht, kleine bijschriften | `#66728A` | `--dicht` |
+| Getypte letters in een oefenregel | `#8A96AA` | `--vaag` |
+| Hoofdknop (terracotta) | `#B94A2F` | `--knop` |
+| Vertelkader, gekozen, "hier ben je" | `#FFE08A` | `--kader` |
+| Stempel (blauwe inkt) | `#2F5DA8` | `--stempel` |
+| Stippellijn in een lijst | `#C9BFA8` | `--stippel` |
+| Rand van een toets, lijn onder een figuur | `#CFC5AE` | `--rand-knop` |
+| Zachte scheiding in een tabel | `#DDD3BD` | `--rand` |
+| Focusring van een knop, Enter die wacht | `#1F5FBF` | `--accent` |
+
+Waarop steunt dit? **Eigen keuze** (Nick, uit drie voorstellen, 4 december 2026; projectdocumenten 83 tot 85), te toetsen in de klastest.
 
 ### Vingerkleuren (palet C)
 
@@ -70,8 +81,8 @@ Waarop steunt dit? **Eigen keuze** (een rustige, warme achtergrond met donkere t
 - **Andika**: alles wat kinderen lezen en typen (oefenregels, letters op toetsen en stenen). De kleine l heeft altijd een staartje (variant cv39, `font-feature-settings: "cv39" 1` op `:root`), zodat ze niet op een grote I of een streepje lijkt (beslissingen, punt 25).
 - **Andika, gewone dikte (400)**: lopende tekst, dus alles in een tekstballon en de zinnen van een intro.
 - **Andika, vet (700)**: de opdracht bovenaan, "Vandaag leer je ...", en korte meldingen zoals "Wacht op de lamp.". Nooit dikker dan 700.
-- **Nunito**: koppen, knoppen, de bovenbalk en korte labels van de app.
-- Waarom: bijna alle tekst stond in Nunito 700 en de opdracht in 800. Nick vond dat "heel vet en druk" (28 november 2026). Vet is voor wat moet opvallen, niet voor alles.
+- **Baloo 2** (600 en 800): koppen, knoppen, de bovenbalk en korte labels van de app. Tot 4 december 2026 was dat Nunito (deel 17). In Baloo 2 lijken de grote I en de kleine l op elkaar: daarom staat een letter die het kind moet lezen of typen altijd in Andika.
+- Waarom niet alles vet: bijna alle tekst stond in Nunito 700 en de opdracht in 800. Nick vond dat "heel vet en druk" (28 november 2026). Vet is voor wat moet opvallen, niet voor alles.
 - De lettertypes zitten in de repository (`src/lettertypes/`), alleen de Latijnse tekens. Geen Google Fonts, geen CDN. Beide vallen onder de SIL Open Font License; de licentieteksten staan in dezelfde map.
 - De huidige oefenregel is ongeveer 48 px groot.
 
@@ -79,14 +90,14 @@ Waarop steunt dit? **Eigen keuze.** Andika is door SIL ontworpen voor beginnende
 
 ## 4. Kaarten, knoppen en tekstballonnen
 
-- Kaart: wit, rand van 1 px in `--rand`, afgeronde hoeken van 18 tot 22 px.
-- Hoofdknop: achtergrond `--accent`, witte tekst. Een per scherm.
-- Tweede knop: achtergrond `--accent-licht`, zonder zichtbare rand, zodat hij niet op een invulvak lijkt (K27, deel 10).
-- Gewone knop (bovenbalk, leerkrachtscherm): wit met een grijze rand.
+- Kaart: kaartkleur, inktlijn van 2,5 px, hoeken van 12 px (deel 17). Tot 4 december 2026: wit, rand van 1 px, hoeken van 18 tot 22 px.
+- Hoofdknop: terracotta met witte tekst, inktlijn en slagschaduw; donker op een scherm met het toetsenbord (deel 17). Een per scherm.
+- Tweede knop: kaartkleur met dezelfde inktlijn en slagschaduw. Door de schaduw lijkt hij niet op een invulvak (K27, deel 10).
+- Gewone knop (bovenbalk, leerkrachtscherm): kaartkleur met een inktlijn van 2 px, zonder schaduw.
 - Knoppen zijn minstens 38 px hoog; de hoofdknop minstens 48 px.
 - De knop Verder of Start: de hoofdknop met de Enter-toets erin getekend ("Verder" en daarnaast het toetsje "Enter ↵"). Enter en de knop doen hetzelfde (K27, deel 10).
-- Focus (toetsenbordbediening): een ring van 3 px in `--tekst` rond de knop, op 3 px afstand (`outline` met `outline-offset`). De ring verandert de vorm of de maat van de knop niet.
-- Tekstballon: wat Fien en Jef zeggen staat in een witte ballon met afgeronde hoeken, een dunne rand en een staartje dat naar het figuurtje wijst.
+- Focus (toetsenbordbediening): een ring van 3 px in `--tekst`, op 3 px afstand (`outline` met `outline-offset`). Rond een knop is de ring blauw (`--accent`, 2 px) en staat hij verder af (4 px, en 7 px bij een knop met slagschaduw): zo lijkt hij niet op een tweede inktlijn. De ring verandert de vorm of de maat van de knop niet.
+- Tekstballon: wat Fien en Jef zeggen staat in een witte ballon met afgeronde hoeken (22 px), een inktlijn van 2,5 px en een staartje met dezelfde lijn dat naar het figuurtje wijst.
 - Tekst in een tekstballon: overal even groot (`--ballon-tekst`, 21 px op een Chromebook, nooit kleiner dan 16 px). Dat geldt voor de doelzin, de tip naast de oefenregels, wat Fien en Jef zeggen in de intro en op het startscherm. Een opdracht of uitleg in een ballon (`.grote-tekst`) is groter. Kleiner is Andika in gewone dikte te fijn om vlot te lezen (Nick, 28 november 2026).
 
 Waarop steunt dit? **Eigen keuze.**
@@ -120,7 +131,7 @@ Kleurstrepen per vinger en getekende handen: **andere cursussen** doen dat ook (
 
 ## 6. Opbouw van de schermen
 
-- **Startscherm:** bovenbalk met links het merk (het logo: twee toetsen F en J met "Fien en Jef" en "fijn en juist", in HTML; met eronder het deel: Tokkeldorp), in het midden de startzin met op een tweede regel de slogan "Klaar? Tokkelen maar!", rechts de knoppen. Links Fien en Jef samen op een prent (zwaaiend, stil) met hun tekstballon er vlak boven. Een grote kaart "Verder waar je was", daaronder "Alle lessen" met een tabblad per deel van het toetsenbordhuis en een compacte rij per les.
+- **Startscherm (sinds 4 december 2026, deel 17):** een bovenbalk over de hele breedte (kaartkleur, inktlijn eronder) met links het merk (het logo: twee toetsen F en J met "Fien en Jef" en "fijn en juist", in HTML; met eronder het deel: Tokkeldorp), dan de tabbladen Lessen, Oefenen en Verhaal, de startzin met op een tweede regel de slogan "Klaar? Tokkelen maar!", en rechts de knoppen voorlezen en Oefenbord. Links een grote kaart (500 px, slagschaduw) met de titelprent van de les van nu, een geel etiket "Les 4", de titel, de nieuwe letters en de hoofdknop "Verder met les 4". Rechts "De weg naar de stad" met het totaal van de stempels, een tabblad per deel en een kaart met een rij per les. Tot 4 december: links Fien en Jef met een tekstballon, rechts de kaart "Verder waar je was" en de lijst "Alle lessen".
 - **Typscherm:** bovenbalk met de knop "Lessen", in het midden "Les 2 · Oefenregels 1" met een balkje per blok, rechts voorlezen. Links een stilstaand figuurtje met een korte tip in een tekstballon. In het midden een witte kaart met de oefenregels. Onderaan het toetsenbord met de handen.
 - **Oefenkaart (zoek de toets, de lamp, de stappen van Start, "Klaar voor de start"):** dezelfde bovenbalk, en een witte kaart met vaste zones: de opdracht groot bovenaan (met de toets getekend in de zin), de prent of het signaal in het midden, Fien en Jef er vlak links naast met hun tekstballon. Bij de lamp staat de knop Start onder de lamp; bij "Licht aan" komt de knop Verder op het einde op de plaats van de opdracht.
 - **Praatscherm (K27: de intro):** Fien en Jef, hun tekstballon en de prent staan als een groep in het midden van de kaart, de knop er vlak onder (`oefenscherm(ctx, { opbouw: "midden" })`). Zie deel 10.
@@ -448,3 +459,55 @@ Het scherm voor de leerkracht (Ctrl + Shift + L) was een lange pagina. Het is nu
 - **Geen knop krijgt vanzelf de focus** als het scherm opent (zoals op het slotscherm, beslissing 50).
 
 Waarop steunt dit? **Eigen keuze** (Nick, na een mock-up, 3 december 2026; projectdocumenten 73 en 74), in de lijn van deel 6 (vaste zones) en deel 10 (overzicht).
+
+## 17. Stijl B, Stripalbum (4 december 2026)
+
+De prenten zijn klare lijn. Met inktlijnen, vertelkaders en albumpapier worden de prenten en de app een geheel: die eenheid doet een eenvoudige stijl verzorgd ogen (beslissingen, punt 55; projectdocumenten 81 tot 85). Deel 1 (rust) blijft de eerste regel: hoe dichter bij het oefenen, hoe rustiger.
+
+### De bouwstenen
+
+| Wat | Hoe |
+|---|---|
+| Papier | Achtergrond `#FBF4E2`, kaart `#FFFDF7`. De stroken van de strip hebben dezelfde papierkleur als de pagina. |
+| Inktlijn | 2,5 px in de tekstkleur (`--lijn`, `--inkt`) rond kaarten, tekstballonnen, hoofdknoppen, vertelkaders, prenten en invulvakken; 2 px rond een gewone knop. Hoeken van een kaart: 12 px. |
+| Slagschaduw | Een effen vlak in de inktkleur, 4 px naar rechts en naar onder (`--slag`); 5 of 6 px onder een kaart. Geen zachte schaduwen, geen kleurverlopen. |
+| Hoofdknop | Terracotta `#B94A2F`, witte tekst, inktlijn, hoeken 10 px, slagschaduw. |
+| Tweede knop | Kaartkleur, dezelfde lijn en schaduw. |
+| Gewone knop | Kaartkleur, inktlijn van 2 px, hoeken 8 px, geen schaduw. |
+| Tekstballon | Wit, inktlijn, hoeken 22 px, staartje met dezelfde lijn. |
+| Vertelkader | Geel `#FFE08A`, inktlijn, rechte hoeken (`.vertelkader`). Ook voor wat gekozen is (een tabblad, een keuze op de oefenpagina, een stand op het leerkrachtscherm), het etiket "Les 4" op een prent, "nieuw" en "Hier ben je". |
+| Stippellijn | 2 px gestippeld `#C9BFA8` tussen de rijen van een lijst. |
+| Koppen en knoppen | Baloo 2, 600 en 800. |
+| Stap waar je bent | De balkjes in de bovenbalk: gedaan in de inktkleur, de stap van nu geel met een inktlijn, de rest `#DDD3BD`. |
+| Handen | Omtrek in de inktkleur: 2 px, en 3 px voor de vinger die typt. |
+
+### De regels
+
+- **De slagschaduw staat alleen op knoppen en op de kaart die de blikvanger is:** de letterkaart van "Zoek de toets", de grote kaart van het startscherm en een slotscherm. De grote kaart van een oefenscherm krijgt alleen de inktlijn.
+- **Op een scherm met het toetsenbord erop is de hoofdknop donker** (de inktkleur, zonder schaduw), ook het knopje in een zin ("Druk dan op Verder"). Terracotta ligt dicht bij het oranje van de middelvinger; bij het toetsenbord mag kleur alleen een vinger betekenen. *Eigen keuze van Claude; Nick kan dit omdraaien.*
+- **De toetsen krijgen geen inktlijn:** veertig omlijnde vakjes zijn te druk. Een dunne zandkleurige rand volstaat.
+- **De oefenregel is niet veranderd** (keuze van Nick, projectdocument 84): de lichtblauwe band `#F4F8FE`, de getypte letters in `--vaag`, het teken dat moet komen in de lichte vingerkleur met een streep in de volle kleur.
+- **Wat gekozen is, is geel met een inktlijn.** Terracotta is voor de knop die iets doet.
+- **Rood en groen blijven wat ze waren:** rood alleen op het leerkrachtscherm ("Opgelet"), groen voor een vinkje.
+
+### Stempels in plaats van sterren
+
+- **De stempel van een les** (`stempelIcoon` in `src/weergave/figuren.ts`, tekenvlak 100 x 100): een cirkel (straal 45, lijn 5), een dunne cirkel (straal 36), in het midden een huisje in lijn met een deurtje, links en rechts een stip. Blauwe inkt `#2F5DA8`, niets gevuld behalve de stippen.
+- **Scheef gezet:** de drie stempels staan vast op -9, 6 en -4 graden. Vast, niet willekeurig: het scherm verschilt niet tussen twee keer kijken.
+- **Leeg:** een gestippelde cirkel in `#B9AF9E`, zonder inhoud.
+- **Geen beweging:** de stempels staan er meteen. Geen "klap".
+- **Maten:** op het slotscherm zoals de sterren vroeger (tot 64 px), in de lijst van het startscherm 32 px.
+- **Twee soorten stempels:** het huisje (Tokkeldorp) voor een les, het tandwiel (Tokkelstad) voor een rustpunt in de reispas. De tandwielen van de niveaus bij een machine blijven ook.
+- **In de code en in de bewaarde gegevens heet het nog "sterren"** (`sterren()`, `lv.sterren`): hernoemen brengt de bewaarde voortgang in gevaar en levert het kind niets op.
+
+### Het startscherm
+
+Zie deel 6. De rij van een les is 58 px hoog: het nummer ("Les 3", Baloo 2), de titel (Andika, vet) en rechts haar stempels met de knoppen Opnieuw en Extra, "Hier ben je" op een gele rij, of een slotje met "Na les 4". Een rustpunt staat als rij op zijn plaats, met een vinkje als het gedaan is. De letters van een les staan niet meer in de rij: ze staan op de grote kaart, bij de les van nu. Per deel zijn er hoogstens zes rijen: de lijst past zonder schuiven.
+
+### Nagekeken
+
+- **Contrast:** elke tekst op de nagekeken schermen haalt 4,5 op 1 (grote tekst 3 op 1), op drie uitzonderingen na die niet veranderd zijn: de getypte letters en de tweede wachtende regel in een oefenregel (`--vaag`, 2,8 tot 2,9 op 1; keuze van Nick) en de witte letter op een ingedrukte toets in Start (2,1 op 1 op oranje en paars).
+- **Afdrukken:** de reispas (liggend A5) drukt af op wit, met dezelfde lijnen; alleen de kopletter is Baloo 2. De handleiding staat niet in de repository en verandert niet mee.
+- **Niet nagekeken:** een echt Chromebookscherm. Het papier is lichter geworden; de saturatie op een dof scherm moet opnieuw bekeken worden.
+
+Waarop steunt dit? **Eigen keuze** (Nick, uit drie voorstellen van Claude; projectdocumenten 82 tot 85).

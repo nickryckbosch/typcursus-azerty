@@ -17,7 +17,10 @@ Duur: les 0 en les 1 samen ongeveer 30 minuten, met de punten over vormgeving, h
 - [ ] **De opdracht:** is de opdracht bovenaan in elke stap het duidelijkste wat je ziet, met de toets getekend in de zin?
 - [ ] **Voortgang:** staat er op elk oefenscherm onderaan de witte kaart een dunne grijze balk met rechts een teller (een spel heeft geen balk: de strook toont de stenen)?
 - [ ] **Snel typen:** typ zo snel als je kan, ook net als er een nieuwe letter, regel verschijnt, ook in "Over de beek". Telt elke toets?
-- [ ] **Startscherm:** staan Fien en Jef met hun tekstballon volledig in beeld, zonder scrollen, ook in een laag venster?
+- [ ] **Startscherm (stijl B):** staat links de grote kaart met de titelprent van de les van nu, het gele etiket ("Les 4"), de titel en de knop "Verder met les 4"? Staat rechts "De weg naar de stad" met het totaal van de stempels, een tabblad per deel en een rij per les? Is de les van nu geel met "Hier ben je", en heeft een les die dicht is een slotje? Past alles zonder scrollen, ook in een laag venster?
+- [ ] **Startscherm, een les zonder titelprent (Start, les 1, les 6 en hoger):** staan Fien en Jef in lucht en gras in het vak van de prent?
+- [ ] **Stijl B, op elk scherm:** licht papier, een donkere inktlijn rond kaarten, knoppen en tekstballonnen, een terracotta hoofdknop met een effen schaduw (donker op een scherm met het toetsenbord)? Is er nergens een zachte schaduw of een kleurverloop? Is de oefenregel dezelfde als voordien?
+- [ ] **Stijl B op een Chromebook:** zijn de kleuren niet te flets of te donker op een dof scherm? Lees je de grijze tekst ("Na les 4") nog goed?
 - [ ] **Kleuren:** kan je de vier vingerkleuren en de duim goed uit elkaar houden? Vraag het zeker aan een kind of collega die kleurenblind is.
 
 ## Startscherm
@@ -83,7 +86,7 @@ Start is herdacht na de klastest van 30 november (beslissingen, punt 31): eerst 
 - [ ] **Alleen thuis (de thuisregel):** laat iemand zonder uitleg Start doen, of lees elke opdracht als een kind van 9 dat alleen thuis zit. Is er een opdracht waarbij je niet weet wat je doet, met welke vinger of hand, of op welke toets? Noteer ze.
 - [ ] **Een toets die je indrukt** licht in Jouw toetsenbord, Toetsenjacht, Het toetsenbordhuis en De bultjes op in de kleur van de vinger. Is dat duidelijk, en niet storend?
 - [ ] **Duur:** hoe lang doet een kind dat nog niet kan typen over Start (gepland: ongeveer 6 minuten)? Welke stap duurt het langst?
-- [ ] **Goed gedaan:** staan Fien en Jef groot in het midden met hun duim omhoog, met drie sterren en de zin "Je vingers weten waar ze thuis liggen: in de woonkamer. In les 1 tik je je eerste letters." in een tekstballon erboven, en de knoppen even breed eronder? Kan je met de knop meteen naar les 1?
+- [ ] **Goed gedaan:** staan Fien en Jef groot in het midden met hun duim omhoog, met drie stempels en de zin "Je vingers weten waar ze thuis liggen: in de woonkamer. In les 1 tik je je eerste letters." in een tekstballon erboven, en de knoppen even breed eronder? Kan je met de knop meteen naar les 1?
 
 ## Les 1
 
@@ -98,10 +101,10 @@ Start is herdacht na de klastest van 30 november (beslissingen, punt 31): eerst 
 - [ ] **Over de beek (spelsjabloon):** staat de regel groot in het midden, zoals bij de oefenregels? Ligt er bij elke goede toets een stapsteen bij in de beek onderaan, en heeft de plaats van de volgende steen een donkere rand? Krijgt de letter bij een foute toets een stippelrand, zonder dat er iets schudt? Blijft alles op zijn plaats? Is de strook een prent (de oever, de beek, het huis), en vormen de stenen een pad naar het huis? Staan Fien en Jef na het hele pad (36 stenen) bij hun huis, met "Het is je gelukt! We zijn thuis." in een tekstballon boven hen, en de knop Verder in het midden?
 - [ ] **Over de beek op een lager scherm (Chromebook met adresbalk en tabbladen):** is de witte kaart even breed als de prent, zonder wit links of rechts ervan? Staan de opdracht, de letters, de tekstballon en op het einde "Het is je gelukt! We zijn thuis." volledig in de kaart? Schuift er niets over de letters of het schermtoetsenbord? Raakt de tekstballon de letters niet, ook niet bij de lange regels van les 4 en 5?
 - [ ] **Over de beek, saai of leuk:** wat zegt het kind over het spel? Ziet het een verschil met de oefenregels?
-- [ ] **Eindoefening, met veel fouten:** 0 sterren, Fien en Jef moedigen aan, en de knop "Probeer de eindoefening opnieuw".
+- [ ] **Eindoefening, met veel fouten:** geen stempel (drie lege stippelcirkels), Fien en Jef moedigen aan, en de knop "Probeer de eindoefening opnieuw".
 - [ ] **Nog een keer met veel fouten:** daarna komt een aanmoediging van Fien en Jef, en is de eindoefening korter (1 regel).
-- [ ] **Eindoefening zonder fouten:** 3 sterren. Op het startscherm heeft les 1 een vinkje en sterren, en de knop "Opnieuw".
-- [ ] **Eindoefening met een fout:** ook 3 sterren (98% of hoogstens een fout). Met twee fouten: 2 sterren.
+- [ ] **Eindoefening zonder fouten:** 3 stempels (een rond stempel in blauwe inkt met een huisje, elk een beetje scheef). Op het startscherm heeft les 1 haar stempels en de knop "Opnieuw".
+- [ ] **Eindoefening met een fout:** ook 3 stempels (98% of hoogstens een fout). Met twee fouten: 2 stempels.
 
 ## Les 2 tot 5
 
@@ -128,8 +131,8 @@ Wil je een les bekijken zonder de vorige te doen: leerkrachtscherm (Ctrl + Shift
 - [ ] **Zoek de toets:** komen de nieuwe letters vaak genoeg terug? Les 2 heeft 20 kaarten, les 4 heeft er 12; les 3 en 5 hebben er 24, met eerst een vaste reeks (zie "Terug naar je plek").
 - [ ] **Oefenregels:** alleen letters die al geleerd zijn? Vanaf les 3 echte woorden, vanaf les 4 ook zinnen (in kleine letters, zonder punt).
 - [ ] **Spel (voorlopig):** staat bovenaan "Over de beek", met de doelzin over de stapstenen, en niet de doelzin van het echte spel (bal, keien, slee, de hond)? Typt het kind de letters of woorden van de les? Eindigen Fien en Jef bij hun huis?
-- [ ] **Eindoefening:** begint ze pas na Start? Krijg je met veel fouten geen ster en de knop "Probeer de eindoefening opnieuw", en na twee keer een kortere versie?
-- [ ] **Afsluiter:** sterren, de zin van Fien en Jef, en een knop naar de volgende les?
+- [ ] **Eindoefening:** begint ze pas na Start? Krijg je met veel fouten geen stempel en de knop "Probeer de eindoefening opnieuw", en na twee keer een kortere versie?
+- [ ] **Afsluiter:** stempels, de zin van Fien en Jef, en een knop naar de volgende les?
 - [ ] **Extra oefenen** bij les 2 tot 5: tonen de tien kaarten vooral de nieuwe letters van de les? Komen de regels vooral uit de les zelf, met af en toe iets uit een vroegere les?
 - [ ] **Met een kind:** hoe lang duurt elke les? Merkt het kind dat het spel telkens hetzelfde is? Wat zegt het daarover?
 
@@ -215,9 +218,9 @@ Zie docs/beslissingen.md, punt 51.
 
 Zie docs/beslissingen.md, punt 50.
 
-- [ ] **Enter na het laatste woord:** typ de eindoefening van een les en druk daarna nog een paar keer op Enter en op de spatie. Blijft het slotscherm staan, met de sterren?
+- [ ] **Enter na het laatste woord:** typ de eindoefening van een les en druk daarna nog een paar keer op Enter en op de spatie. Blijft het slotscherm staan, met de stempels?
 - [ ] **Een tik op het scherm:** tik op een Chromebook met aanraakscherm op een knop van het slotscherm. Werkt dat?
-- [ ] **De knoppen:** gehaald met twee sterren: "Nog eens, voor meer sterren", "Extra oefenen", "Naar les X". Drie sterren: "Extra oefenen", "Naar les X". Niet gehaald: "Probeer de eindoefening opnieuw", "Extra oefenen". Nergens "Naar de lessen".
+- [ ] **De knoppen:** gehaald met twee stempels: "Nog eens, voor meer stempels", "Extra oefenen", "Naar les X". Drie stempels: "Extra oefenen", "Naar les X". Niet gehaald: "Probeer de eindoefening opnieuw", "Extra oefenen". Nergens "Naar de lessen".
 - [ ] **Extra oefenen:** op het einde alleen "Nog een keer extra oefenen". Vindt een kind "Lessen" links bovenaan om te stoppen?
 - [ ] **Rustpunt:** op het einde "Oefen de ..." en "Naar les X" (in de stand "woord" een noot in plaats van "Naar les X").
 - [ ] **Met een kind:** klikt een kind dat wil stoppen per ongeluk op "Extra oefenen", omdat het "Lessen" niet ziet?
@@ -238,7 +241,7 @@ Zie docs/beslissingen.md, punt 49.
 - [ ] **Rustpunt 2, overtypen:** staat "fien en jef rennen naar de brug" nu op een regel?
 - [ ] **Rustpunt 4, het slot:** staat er "Het laatste rustpunt is klaar! Je krijgt een reispas voor Tokkelstad.", met een knop "Naar je reispas"? Passen de 32 toetsjes in het vak, ook op 1366 x 620?
 - [ ] **De reispas, de naam:** typ een naam met een kleine letter: staat er "Je naam begint met een hoofdletter."? Werkt een naam met een trema of een accent (Zoë, André) op een Chromebook?
-- [ ] **De reispas:** staan de naam, de drie regels, de vier stempels, de datum en de lijn voor de juf of meester erop? Geen cijfer, geen tempo, geen sterren? Werkt "Naam verbeteren", en blijft de datum dan dezelfde?
+- [ ] **De reispas:** staan de naam, de drie regels, de vier stempels, de datum en de lijn voor de juf of meester erop? Geen cijfer en geen tempo? Staan er vier stempels met een tandwiel op (niet het huisje van een les)? Werkt "Naam verbeteren", en blijft de datum dan dezelfde?
 - [ ] **De reispas opnieuw bekijken:** staat op het startscherm "Bekijk je reispas" (als alle lessen klaar zijn) en de knop "Reispas" in de rij van rustpunt 4?
 - [ ] **Leerkrachtscherm, rustpunt 4:** staat het doel van de cursus (90%, ongeveer 10 woorden per minuut) naast het overtypen, zonder "geslaagd"?
 - [ ] **Leerkrachtscherm, afdrukken:** druk de reispas af op een Chromebook met een printer. Is het een blad, liggend A5, met alleen de reispas? Staat de app daarna weer gewoon op het scherm?
@@ -249,13 +252,13 @@ Zie docs/beslissingen.md, punt 49.
 Zie docs/beslissingen.md, punt 47. Rustpunt 1 komt na les 6, rustpunt 2 na les 9, rustpunt 3 na les 13.
 
 - [ ] **Het startscherm:** staat na les 6 "Rustpunt 1" in de kaart "Verder waar je was", en als rij tussen les 6 en les 7? Kan je les 7 toch gewoon openen (met het woord of de knop Start)? Staat er na het rustpunt een vinkje en de knop "Opnieuw"?
-- [ ] **Het eerste scherm:** begrijpt een kind wat er komt, en dat het geen punten en geen sterren krijgt? Klopt de duur (ongeveer vijf, zes of zeven minuten)?
+- [ ] **Het eerste scherm:** begrijpt een kind wat er komt, en dat het geen punten en geen stempels krijgt? Klopt de duur (ongeveer vijf, zes of zeven minuten)?
 - [ ] **Letters:** is er geen schermtoetsenbord en zijn er geen handen? Krijgt de kaart een stippelrand bij een verkeerde toets, zonder rood? Komt de hulpzin ("Typ de m met je rechterpink") na twee missers op dezelfde letter? Staat er na de laatste letter de knop Verder?
 - [ ] **Luisteren, de app spreekt:** spreekt de stem pas na Start? Versta je de losse letters goed op een Chromebook ("de m van melk", "de q van quiz")? Is het tempo goed? Werkt "Nog eens horen"? Staat er na Enter "Juist!" of "Zo schrijf je het: ...", zonder rood? Doet een lege Enter niets, behalve de zin "Typ eerst wat je hoort."?
 - [ ] **Luisteren, zonder Nederlandse stem of zonder geluid:** wat hoort en ziet het kind dan? (Zonder stem werkt het dictee zoals in de stand "de juf of meester dicteert".)
 - [ ] **Luisteren, de juf of meester dicteert** (schakelaar op het leerkrachtscherm): spreekt de app niet? Is het vak leeg na Enter, zonder iets over juist of fout? Blijft de klas samen? Komt na het laatste woord het overzicht, zonder rood? Klopt de lijst om voor te lezen op het leerkrachtscherm met de volgorde in de app?
 - [ ] **Overtypen:** verschijnen de zinnen pas na Start? Is er geen schermtoetsenbord? Komt de hulpzin na drie missers op hetzelfde teken? Past de langste zin ("fien en jef rennen naar de brug", rustpunt 2) op een regel?
-- [ ] **Het slot:** staan er alleen letters, zonder sterren, cijfer of percent? Staan er hoogstens drie letters bij "Dit oefenen we nog even"? Gaat de knop "Oefen de q en de m" naar een korte beurt met die letters? Voelt het niet als een uitslag?
+- [ ] **Het slot:** staan er alleen letters, zonder stempels van een les, cijfer of percent? Staan er hoogstens drie letters bij "Dit oefenen we nog even"? Gaat de knop "Oefen de q en de m" naar een korte beurt met die letters? Voelt het niet als een uitslag?
 - [ ] **Op een lager scherm (Chromebook met adresbalk en tabbladen):** past elk scherm van het rustpunt, ook het slot van rustpunt 3 met zesentwintig letters?
 - [ ] **Het leerkrachtscherm:** zie je per rustpunt de drie vakken (letters, luisteren en typen, overtypen) en het voorstel in een zin? Weet je in tien seconden wat dit kind best oefent?
 - [ ] **Duur:** hoe lang duurt elk rustpunt in de klas (gepland: 5 tot 7 minuten, hooguit 10)?
@@ -264,11 +267,11 @@ Zie docs/beslissingen.md, punt 47. Rustpunt 1 komt na les 6, rustpunt 2 na les 9
 ## Extra oefenen
 
 - [ ] Les 0 heeft geen "Extra oefenen".
-- [ ] Doe les 1 tot het einde, met veel fouten in de eindoefening (geen ster). Op het einde staat de knop "Extra oefenen". Op het startscherm blijft les 2 dicht, maar staat "Extra oefenen bij les 1" in de kaart en "Extra" in de rij van les 1.
+- [ ] Doe les 1 tot het einde, met veel fouten in de eindoefening (geen stempel). Op het einde staat de knop "Extra oefenen". Op het startscherm blijft les 2 dicht, maar staat "Extra oefenen bij les 1" in de kaart en "Extra" in de rij van les 1.
 - [ ] Start extra oefenen: bovenaan staat "Les 1 · Extra oefenen". Je krijgt eerst tien kaarten "Druk op de toets die je ziet" (alleen f, j en de spatie), daarna 4 regels van ongeveer 15 tot 25 tekens, met alleen f, j en de spatie.
 - [ ] Doe het nog eens ("Nog een keer extra oefenen"): zijn het andere kaarten en andere regels?
-- [ ] Na de kaarten en de 4 regels: een korte afsluiter van Fien en Jef, zonder sterren: groot in het midden, met twee even brede knoppen.
-- [ ] Ga terug naar het startscherm: de sterren en het slot van les 2 zijn niet veranderd.
+- [ ] Na de kaarten en de 4 regels: een korte afsluiter van Fien en Jef, zonder stempels: groot in het midden, met twee even brede knoppen.
+- [ ] Ga terug naar het startscherm: de stempels en het slot van les 2 zijn niet veranderd.
 - [ ] Leerkrachtscherm: is het aantal bij "Toetsen" gestegen na extra oefenen?
 - [ ] "Extra" staat alleen bij een les die je tot het einde gedaan hebt.
 
@@ -307,13 +310,13 @@ Zie docs/beslissingen.md, punt 47. Rustpunt 1 komt na les 6, rustpunt 2 na les 9
 
 **Het slotscherm**
 
-- [ ] Staat er "Goed geoefend!", hoe lang je oefende, drie bolletjes en de knoppen "Nog 5 minuten" en "Terug naar oefenen"? Geen sterren?
+- [ ] Staat er "Goed geoefend!", hoe lang je oefende, drie bolletjes en de knoppen "Nog 5 minuten" en "Terug naar oefenen"? Geen stempels?
 - [ ] Is er een bolletje vol na je eerste beurt van vandaag? Blijft het een bolletje na een tweede beurt op dezelfde dag? (Op een dag waarop je een nieuwe les begon, komt er geen bolletje bij.)
 - [ ] Telt een gestopte beurt niet mee voor de bolletjes?
 - [ ] "Nog 5 minuten": begint er een nieuwe beurt van 5 minuten met dezelfde keuze?
-- [ ] Ga terug naar de lessen: zijn de sterren en de slotjes niet veranderd?
+- [ ] Ga terug naar de lessen: zijn de stempels en de slotjes niet veranderd?
 - [ ] **Leerkrachtscherm:** staat er onder "Extra oefenen deze week" een regel voor de oefenpagina en een voor "Extra bij een les", met het aantal beurten en de actieve tijd? Is het aantal bij "Toetsen" gestegen?
-- [ ] **Oude voortgang:** open de nieuwe versie op een toestel waar al lessen gedaan zijn: zijn alle sterren, slotjes en cijfers op het leerkrachtscherm er nog?
+- [ ] **Oude voortgang:** open de nieuwe versie op een toestel waar al lessen gedaan zijn: zijn alle stempels (vroeger sterren), slotjes en cijfers op het leerkrachtscherm er nog?
 - [ ] **Met kinderen:** kiezen ze zelf, of drukken ze meteen op Start? Kijken ze naar de balk of naar hun regel? Vinden ze twee keer Start storend? Komen woorden te vaak terug in 10 of 15 minuten?
 
 ## Schalen als een dia
@@ -339,7 +342,7 @@ Zie docs/beslissingen.md, punt 47. Rustpunt 1 komt na les 6, rustpunt 2 na les 9
 - [ ] **Leerkrachtscherm, "Meer cijfers", tabel "Toetsen":** doe eerst de oefenregels van les 1 en typ expres een paar keer j waar f moet komen, en een paar keer g waar f moet komen. Staat er dan bij f: het aantal, het aantal fouten, en als meest getypte verkeerde toets "j ... (spiegelfout)" of "g ... (buurfout)"? Druk op een letter drie keer verkeerd: telt dat als een fout? Wacht bij een toets langer dan 4 seconden: komt er een lange pauze bij? Staat er een tijd (mediaan) in milliseconden?
 - [ ] **Leerkrachtscherm, "Meer cijfers", tabel "Tijd per les (laatste keer)":** staat er na een les die tot het slotscherm gedaan is een rij met de actieve tijd, de stille tijd en per stap de tijd, naast de geplande tijd? Wacht eens langer dan een minuut in een stap: komt die tijd bij "Stil"? (De tabel voor de foto is die van het tabblad Dit toestel.)
 - [ ] Ziet het kind nergens cijfers per toets of een snelheid?
-- [ ] **90%-regel:** maak in de eindoefening van les 1 precies 4 fouten (een keer verkeerd drukken op 4 letters): 1 ster en les gelukt. Met 5 fouten: geen ster. Probeer de instelling "Toon de hulp pas na een fout": verschijnt de hulp in de oefenregels dan pas na een fout of na 3 seconden? Zet ze daarna terug.
+- [ ] **90%-regel:** maak in de eindoefening van les 1 precies 4 fouten (een keer verkeerd drukken op 4 letters): 1 stempel en les gelukt. Met 5 fouten: geen stempel. Probeer de instelling "Toon de hulp pas na een fout": verschijnt de hulp in de oefenregels dan pas na een fout of na 3 seconden? Zet ze daarna terug.
 - [ ] Sluit het tabblad en open de link opnieuw: is de voortgang bewaard?
 - [ ] Stop midden in les 1 (knop "Lessen") en open de les opnieuw: vraagt de app of je wil verdergaan?
 
@@ -361,7 +364,7 @@ Zie docs/beslissingen.md, punt 47. Rustpunt 1 komt na les 6, rustpunt 2 na les 9
 - [ ] **De slotstrook:** komt na "Verder" de strook waarin de speurhond wegloopt? Lees het hoofdstuk nog eens: gaat "Verder" in het wek-vak nu meteen naar die strook?
 - [ ] **Hoofdstuk 4, 5 en 7:** de lantaarn, de verkenner en de ridder hebben nog geen prent. Staat hun beschrijving in het wek-vak, en werkt het wekken (zonder spoor)?
 - [ ] **Moeilijk:** is het schermtoetsenbord weg?
-- [ ] **Na het verhaal:** is er aan de lessen niets veranderd (geen "Je was al bezig", dezelfde sterren)?
+- [ ] **Na het verhaal:** is er aan de lessen niets veranderd (geen "Je was al bezig", dezelfde stempels)?
 - [ ] Zet de proef weer uit: is het tabblad weg?
 
 ## Met kinderen (als dat al kan)
