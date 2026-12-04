@@ -21,16 +21,18 @@ Duur: les 0 en les 1 samen ongeveer 30 minuten, met de punten over vormgeving, h
 - [ ] **Startscherm, een les zonder titelprent (Start, les 1, les 6 en hoger):** staan Fien en Jef in lucht en gras in het vak van de prent?
 - [ ] **Stijl B, op elk scherm:** de rustige achtergrond van voordien, een donkere inktlijn rond kaarten, knoppen en tekstballonnen, een terracotta hoofdknop met een effen schaduw (donker op een scherm met het toetsenbord)? Is er nergens een zachte schaduw of een kleurverloop? Is de oefenregel dezelfde als voordien?
 - [ ] **Stijl B op een Chromebook:** zijn de kleuren niet te flets of te donker op een dof scherm? Lees je de grijze tekst ("Na les 4") nog goed?
+- [ ] **Minder vet (4 december 2026):** valt op het startscherm eerst de titel van de les van nu en de knop "Verder met les X" op, en daarna pas de rest? Is de kleine tekst (de tellers, "Na les 4", de koppen van de tabellen op het leerkrachtscherm) goed leesbaar op een Chromebook? Zie je de hulpzin boven het toetsenbord nog goed?
+- [ ] **De kleine knoppen in de lijst (Opnieuw, Extra):** ziet een kind zonder uitleg dat het erop kan klikken, nu ze geen lijn meer hebben? Kleurt de knop licht als je erover gaat? Zie je met Tab duidelijk op welke knop je staat?
 - [ ] **Kleuren:** kan je de vier vingerkleuren en de duim goed uit elkaar houden? Vraag het zeker aan een kind of collega die kleurenblind is.
 
 ## Startscherm
 
-- [ ] Bovenaan staat links het logo van Fien en Jef (de twee kinderen leunen op de schuine toetsen F en J, met ernaast de naam en "fijn en juist") met eronder "Tokkeldorp", in het midden de startzin "Voeten plat, rug recht, schouders los, vingers thuis!" met eronder "Klaar? Tokkelen maar!", rechts de knoppen. Het tabblad van de browser toont het icoon met de toetsen F en J en de naam "Fien en Jef". Oogt de bovenbalk aantrekkelijk en rustig?
+- [ ] Bovenaan staat links alleen het logo van Fien en Jef (de twee toetsen F en J met de naam en "fijn en juist"); rechts staan samen de tabbladen, Oefenbord en het luidsprekertje voor voorlezen. Er staat geen "Tokkeldorp" en geen startzin meer in de balk (4 december 2026). Het tabblad van de browser toont het icoon met de toetsen F en J en de naam "Fien en Jef". Oogt de bovenbalk aantrekkelijk en rustig?
 - [ ] Links staan Fien en Jef, stil en zwaaiend, met hun tekstballon er vlak boven (met een staartje naar de figuurtjes), ook op een groot scherm.
 - [ ] De kaart "Verder waar je was" toont les 0, met de knop "Start de les". Enter start de les meteen.
 - [ ] Op het eerste scherm van elke les staat op de knop "Tokkelen maar!". Op alle andere schermen staat "Verder" of "Start".
 - [ ] Onder "Alle lessen" staan twee tabbladen: "1 · Eerste letters" (Start tot les 5) en "2 · Meer letters" (les 6 tot 9, met een slotje zolang geen les ervan open is). Les 0 heet "Start" en is "nu aan de beurt" (blauwe stip), les 1 tot 5 staan op slot ("Na Start", "Na les 1" ...). In de kaart bovenaan staat "Begin hier".
-- [ ] Zet voorlezen aan met de kleine knop bovenaan. Hoor je een Vlaamse of Nederlandse stem in de les? Klinkt ze goed genoeg voor de klas?
+- [ ] Zet voorlezen aan met het luidsprekertje bovenaan. Begrijpt een kind zonder uitleg dat dat het voorlezen is, en ziet het of het aan of uit staat? Hoor je een Vlaamse of Nederlandse stem in de les? Klinkt ze goed genoeg voor de klas?
 
 ## Schermtoetsenbord en handen
 

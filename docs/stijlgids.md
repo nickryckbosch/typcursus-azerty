@@ -80,8 +80,8 @@ Waarop steunt dit? **Eigen keuze** (Nick, uit drie voorstellen, 4 december 2026;
 
 - **Andika**: alles wat kinderen lezen en typen (oefenregels, letters op toetsen en stenen). De kleine l heeft altijd een staartje (variant cv39, `font-feature-settings: "cv39" 1` op `:root`), zodat ze niet op een grote I of een streepje lijkt (beslissingen, punt 25).
 - **Andika, gewone dikte (400)**: lopende tekst, dus alles in een tekstballon en de zinnen van een intro.
-- **Andika, vet (700)**: de opdracht bovenaan, "Vandaag leer je ...", en korte meldingen zoals "Wacht op de lamp.". Nooit dikker dan 700.
-- **Baloo 2** (600 en 800): koppen, knoppen, de bovenbalk en korte labels van de app. Tot 4 december 2026 was dat Nunito (deel 17). In Baloo 2 lijken de grote I en de kleine l op elkaar: daarom staat een letter die het kind moet lezen of typen altijd in Andika.
+- **Andika, vet (700)**: alleen waar het iets aanduidt: de opdracht bovenaan, "Vandaag leer je ...", korte meldingen zoals "Wacht op de lamp.", de hulpzin boven het toetsenbord, de les van nu in de lijst, en de letters op toetsen en kaarten. Nooit dikker dan 700. Een titel in de lijst van de lessen is gewoon (400).
+- **Baloo 2** (500, 600 en 800; de trap staat in deel 18): koppen, knoppen, de bovenbalk en korte labels van de app. Tot 4 december 2026 was dat Nunito (deel 17). In Baloo 2 lijken de grote I en de kleine l op elkaar: daarom staat een letter die het kind moet lezen of typen altijd in Andika.
 - Waarom niet alles vet: bijna alle tekst stond in Nunito 700 en de opdracht in 800. Nick vond dat "heel vet en druk" (28 november 2026). Vet is voor wat moet opvallen, niet voor alles.
 - De lettertypes zitten in de repository (`src/lettertypes/`), alleen de Latijnse tekens. Geen Google Fonts, geen CDN. Beide vallen onder de SIL Open Font License; de licentieteksten staan in dezelfde map.
 - De huidige oefenregel is ongeveer 48 px groot.
@@ -131,8 +131,8 @@ Kleurstrepen per vinger en getekende handen: **andere cursussen** doen dat ook (
 
 ## 6. Opbouw van de schermen
 
-- **Startscherm (sinds 4 december 2026, deel 17):** een bovenbalk over de hele breedte (kaartkleur, inktlijn eronder) met links het merk (het logo: twee toetsen F en J met "Fien en Jef" en "fijn en juist", in HTML; met eronder het deel: Tokkeldorp), dan de tabbladen Lessen, Oefenen en Verhaal, de startzin met op een tweede regel de slogan "Klaar? Tokkelen maar!", en rechts de knoppen voorlezen en Oefenbord. Links een grote kaart (500 px, slagschaduw) met de titelprent van de les van nu, een geel etiket "Les 4", de titel, de nieuwe letters en de hoofdknop "Verder met les 4". Rechts "De weg naar de stad" met het totaal van de stempels, een tabblad per deel en een kaart met een rij per les. Tot 4 december: links Fien en Jef met een tekstballon, rechts de kaart "Verder waar je was" en de lijst "Alle lessen".
-- **Typscherm:** bovenbalk met de knop "Lessen", in het midden "Les 2 · Oefenregels 1" met een balkje per blok, rechts voorlezen. Links een stilstaand figuurtje met een korte tip in een tekstballon. In het midden een witte kaart met de oefenregels. Onderaan het toetsenbord met de handen.
+- **Startscherm (sinds 4 december 2026, deel 17):** een bovenbalk over de hele breedte (kaartkleur, inktlijn eronder) met links het logo (twee toetsen F en J met "Fien en Jef" en "fijn en juist", in HTML) en rechts samen de tabbladen Lessen, Oefenen en Verhaal, de knop Oefenbord en het luidsprekertje voor voorlezen; niets meer (deel 18). Tot 4 december stonden er ook "Tokkeldorp · leer tokkelen met tien vingers" onder het logo en de startzin met de slogan. Links een grote kaart (500 px, slagschaduw) met de titelprent van de les van nu, een geel etiket "Les 4", de titel, de nieuwe letters en de hoofdknop "Verder met les 4". Rechts "De weg naar de stad" met het totaal van de stempels, een tabblad per deel en een kaart met een rij per les. Tot 4 december: links Fien en Jef met een tekstballon, rechts de kaart "Verder waar je was" en de lijst "Alle lessen".
+- **Typscherm:** bovenbalk met de knop "Lessen", in het midden "Les 2 · Oefenregels 1" met een balkje per blok, rechts het luidsprekertje voor voorlezen. Links een stilstaand figuurtje met een korte tip in een tekstballon. In het midden een witte kaart met de oefenregels. Onderaan het toetsenbord met de handen.
 - **Oefenkaart (zoek de toets, de lamp, de stappen van Start, "Klaar voor de start"):** dezelfde bovenbalk, en een witte kaart met vaste zones: de opdracht groot bovenaan (met de toets getekend in de zin), de prent of het signaal in het midden, Fien en Jef er vlak links naast met hun tekstballon. Bij de lamp staat de knop Start onder de lamp; bij "Licht aan" komt de knop Verder op het einde op de plaats van de opdracht.
 - **Praatscherm (K27: de intro):** Fien en Jef, hun tekstballon en de prent staan als een groep in het midden van de kaart, de knop er vlak onder (`oefenscherm(ctx, { opbouw: "midden" })`). Zie deel 10.
 - **De intro met de titelprent (projectdocument 39, V2; vanaf les 2):** links een vast vak van 405 x 270 (3 op 2), met eronder "Les 2", de titel van de les en de nieuwe toetsen, en daaronder een regel voor de openingszin van het verhaal. Rechts de tekstballon, met de knop "Tokkelen maar!" er vlak onder. Fien en Jef staan in het vak. Zonder prent toont het vak lucht en gras met de prent "samen wijzen" erin, zonder tekst. Het vak en de regels hebben altijd dezelfde plek en maat. Les 0 (het huis) en les 1 (twee ballonnen) houden hun eigen intro.
@@ -477,7 +477,7 @@ De prenten zijn klare lijn. Met inktlijnen en vertelkaders worden de prenten en 
 | Tekstballon | Wit, inktlijn, hoeken 22 px, staartje met dezelfde lijn. |
 | Vertelkader | Geel `#FFE08A`, inktlijn, rechte hoeken (`.vertelkader`). Ook voor wat gekozen is (een tabblad, een keuze op de oefenpagina, een stand op het leerkrachtscherm), het etiket "Les 4" op een prent, "nieuw" en "Hier ben je". |
 | Stippellijn | 2 px gestippeld `#C9BFA8` tussen de rijen van een lijst. |
-| Koppen en knoppen | Baloo 2, 600 en 800. |
+| Koppen en knoppen | Baloo 2, 500, 600 en 800 (de trap: deel 18). |
 | Stap waar je bent | De balkjes in de bovenbalk: gedaan in de inktkleur, de stap van nu geel met een inktlijn, de rest `#DDD3BD`. |
 | Handen | Omtrek in de inktkleur: 2 px, en 3 px voor de vinger die typt. |
 
@@ -502,7 +502,7 @@ De prenten zijn klare lijn. Met inktlijnen en vertelkaders worden de prenten en 
 
 ### Het startscherm
 
-Zie deel 6. De rij van een les is 58 px hoog: het nummer ("Les 3", Baloo 2), de titel (Andika, vet) en rechts haar stempels met de knoppen Opnieuw en Extra, "Hier ben je" op een gele rij, of een slotje met "Na les 4". Een rustpunt staat als rij op zijn plaats, met een vinkje als het gedaan is. De letters van een les staan niet meer in de rij: ze staan op de grote kaart, bij de les van nu. Per deel zijn er hoogstens zes rijen: de lijst past zonder schuiven.
+Zie deel 6. De rij van een les is 58 px hoog: het nummer ("Les 3", Baloo 2, gewoon), de titel (Andika, gewoon; de les van nu vet) en rechts haar stempels met de knoppen Opnieuw en Extra, "Hier ben je" op een gele rij, of een slotje met "Na les 4". Een rustpunt staat als rij op zijn plaats, met een vinkje als het gedaan is. De letters van een les staan niet meer in de rij: ze staan op de grote kaart, bij de les van nu. Per deel zijn er hoogstens zes rijen: de lijst past zonder schuiven.
 
 ### Nagekeken
 
@@ -511,3 +511,39 @@ Zie deel 6. De rij van een les is 58 px hoog: het nummer ("Les 3", Baloo 2), de 
 - **Niet nagekeken:** een echt Chromebookscherm. De kaarten zijn iets warmer geworden; de kleuren op een dof scherm moeten opnieuw bekeken worden.
 
 Waarop steunt dit? **Eigen keuze** (Nick, uit drie voorstellen van Claude; projectdocumenten 82 tot 85).
+
+## 18. Een rustiger bovenbalk en minder vet (4 december 2026)
+
+Een bijsturing van stijl B, geen terugdraaiing (beslissingen, punt 56; projectdocument 86). Nick: "het geheel oogt te druk, we gaan wat aan de vetgedrukte tekst moeten doen, de bovenste banner eenvoudiger maken met minder drukte".
+
+### De bovenbalk
+
+- **Links het logo, rechts de rest samen:** links staat alleen het logo; rechts staan samen de tabbladen, Oefenbord en helemaal rechts het luidsprekertje voor voorlezen (Nick, 4 december 2026: "de knoppen lessen en oefenen en oefenbord samen groeperen rechts"). Tussen de tabbladen en de knoppen staat wat lucht. Niets meer: geen "Tokkeldorp · leer tokkelen met tien vingers" onder het logo, geen startzin, geen slogan. De balk is hoogstens 64 px hoog (was 72).
+- **Voorlezen is een icoon:** een vierkante knop van 40 px met alleen een luidsprekertje, op elk scherm (ook in de lessen en het verhaal). Aan: de luidspreker met twee geluidsgolven, geel zoals een gekozen tabblad. Uit: de luidspreker met een kruisje, in de kaartkleur. De zin "Voorlezen aan" of "Voorlezen uit" staat in aria-label (voor een schermlezer) en in title (als je erover gaat). Tot 4 december stond de zin in de knop.
+- **Waarom:** een kind heeft er alleen de tabbladen en de twee knoppen nodig. Alles wat het kind kiest staat zo op een plek; het logo staat er alleen. De startzin hoort bij het begin van een les (Start, het houdingsblok, Vingers thuis), niet op een balk die altijd in beeld staat. "Tokkeldorp" staat al in de prenten en in het verhaal.
+
+### De trap van de dikte
+
+Als alles vet is, valt niets meer op. Daarom een vaste trap:
+
+| Dikte | Waarvoor |
+|---|---|
+| **Extra vet (800)**, een keer per scherm | Wat het kind eerst moet zien. Op het startscherm: de titel van de les van nu in de grote kaart en de hoofdknop. Op een oefenscherm: alleen de hoofdknop, als die er staat. |
+| **Halfvet (600)** | Koppen ("De weg naar de stad", de titel van een les in de bovenbalk), tabbladen, het etiket "Les 4", "Hier ben je", de gewone knoppen en de tweede knop. |
+| **Gewoon (500 in Baloo 2, 400 in Andika)** | Al de rest: labels, tellers ("1 van 4", "6 van 12"), "Les 1" in de lijst, de titels in de lijst, kleine bijschriften, de cijfers op het leerkrachtscherm. |
+
+- **De basis van de app staat op 500**, niet meer op 700. Een element zonder eigen dikte is dus gewoon.
+- **Andika** blijft voor alles wat het kind leest of typt, in 400; vet (700) alleen waar het iets aanduidt (deel 3).
+- **Wat niet veranderd is:** de letters op de toetsen, de letterkaart van "Zoek de toets", de letterchips, wat het kind typt (het woord van de juf of meester, het dictee, de naam op de reispas), het logo, het woord "REISPAS" op de reispas, en het grote cijfer van het aftellen in Start.
+- **Het leerkrachtscherm** volgt dezelfde trap, zakelijk: koppen in 600, de kop van een tabel in 600, de cijfers in 500.
+
+### De kleine knoppen in de lijst van de lessen
+
+- **Opnieuw, Extra, Start en Reispas in de lijst zijn tekstknoppen:** zonder inktlijn en zonder vulling, in de inktkleur, gewoon (500). Bij hover en focus een lichte achtergrond (`#F3EBD8`); voor wie met het toetsenbord werkt de focusring van 3 px in de tekstkleur.
+- **Het klikvlak blijft groot:** 40 px hoog. De rand is er nog, maar doorzichtig, zodat er niets verspringt.
+- **De grote kaart en haar knoppen** ("Verder met les 4" en "Extra oefenen bij les 3") houden hun inktlijn en slagschaduw: zij dragen de stripstijl.
+- **Waarom:** de inktlijn is de taal van de strip; op twaalf kleine knopjes wordt ze ruis. Ze hoort bij wat het belangrijkst is op het scherm.
+- **Te bekijken:** zonder lijn lijkt een kleine knop meer op tekst. Ziet een kind niet dat het op "Opnieuw" kan klikken, dan komt er een dunne onderstreping bij.
+
+Waarop steunt dit? **Eigen keuze** (Nick, 4 december 2026); de trap en de rustige knoppen zijn een voorstel van Claude.
+
