@@ -1,5 +1,5 @@
 // Startscherm in stijl B (projectdocument 85, deel 3; docs/beslissingen.md, 55):
-// bovenaan een balk met het logo, de tabbladen, de startzin en de knoppen.
+// bovenaan een balk met het logo, de tabbladen en de knoppen.
 // Links een grote kaart met de titelprent van de les van nu, haar titel en de
 // hoofdknop; rechts "De weg naar de stad": een tabblad per deel van het
 // toetsenbordhuis en een rij per les, met haar stempels. De delen komen uit
@@ -322,24 +322,30 @@ export function startScherm(app: App, wortel: HTMLElement): Scherm {
 
 /**
  * De bovenbalk van het startscherm en van de oefenpagina, over de hele breedte
- * met een inktlijn eronder: links het merk (het logo van Fien en Jef, met
- * eronder het deel: Tokkeldorp), dan de tabbladen Lessen, Oefenen en Verhaal,
- * de startzin met de slogan, en rechts de twee knoppen. Het logo is sinds
- * 30 november geen prent meer maar HTML: twee toetsen F en J met de naam
- * (projectdocument 37, T12).
+ * met een inktlijn eronder: links het logo van Fien en Jef, rechts samen de
+ * tabbladen Lessen, Oefenen en Verhaal, de knop Oefenbord en helemaal rechts
+ * het luidsprekertje voor voorlezen (Nick, 4 december 2026). Niets meer
+ * (projectdocument 86, deel 1): de regel "Tokkeldorp ·
+ * leer tokkelen met tien vingers" en de startzin met de slogan staan er niet
+ * meer. Een kind heeft hier alleen de tabbladen en de knoppen nodig; de
+ * startzin hoort bij het begin van een les (Start, het houdingsblok). Het logo
+ * is HTML: twee toetsen F en J met de naam (projectdocument 37, T12).
  */
 export function startKop(app: App, actief: "lessen" | "oefenen"): HTMLElement {
   return el(
     "header",
     { class: "start-kop" },
-    el("div", { class: "start-merk" }, el("div", { class: "start-titel" }, logo(), el("p", {}, t("app.ondertitel")))),
-    modusTabs(app, actief),
-    el("p", { class: "startzin" }, t("startzin"), " ", el("strong", { class: "slogan" }, t("slogan"))),
+    el("div", { class: "start-merk" }, logo()),
     el(
       "div",
-      { class: "start-knoppen" },
-      voorleesKnop(app),
-      el("button", { class: "knop knop-klein", type: "button", onclick: () => app.naarOefenbord() }, t("knop.oefenbord")),
+      { class: "start-rechts" },
+      modusTabs(app, actief),
+      el(
+        "div",
+        { class: "start-knoppen" },
+        el("button", { class: "knop knop-klein", type: "button", onclick: () => app.naarOefenbord() }, t("knop.oefenbord")),
+        voorleesKnop(app),
+      ),
     ),
   );
 }

@@ -1872,3 +1872,59 @@ Beslist door Nick op 4 december 2026 (projectdocumenten 82 tot 85, met een mock-
 **Nagekeken** in een browser op 1366 x 768: alle schermen van document 85 voor en na, en daarnaast Start, het oefenbord, de strip, een machine, de rustpunten, de reispas en het woord van de juf of meester; het startscherm ook op 1366 x 640, 1100 x 620 en 1920 x 1080. **Niet nagekeken:** een echte Chromebook, en kinderen.
 
 **Tests:** tests/stempels.test.ts (de tekening, de vaste hoeken, het slotscherm, geen tekst zegt nog "ster"); tests/startscherm.test.ts (de grote kaart, de lijst, de bovenbalk); de bestaande tests op het aantal sterren slagen ongewijzigd; de tests op de tekst "sterren", op de klasse van een ster en op het oude startscherm zijn aangepast. Daarnaast is een test van punt 54 stabiel gemaakt ("Extra" bij een oudere les): ze hing af van het toeval van de kaarten en faalde ongeveer een keer op zeven.
+
+## 56. Een rustiger bovenbalk en minder vet (4 december 2026)
+
+Gevraagd door Nick op 4 december 2026 (projectdocument 86): "Ik ben misschien wel tevreden maar het geheel oogt te druk, we gaan wat aan de vetgedrukte tekst moeten doen, de bovenste banner eenvoudiger maken met minder drukte (bijvoorbeeld de houdingzin weg, en van tokkeldorp... weg)." Een bijsturing van stijl B (punt 55), geen terugdraaiing. Een pull request met een commit per deel; elk deel kan apart teruggedraaid worden (nagekeken: daarna slagen alle tests). De regels staan in `docs/stijlgids.md`, deel 18.
+
+**Wat niet verandert:** stijl B zelf (de kleuren, de inktlijnen rond kaarten, de slagschaduw, het vertelkader, de terracotta hoofdknop, de stempels, de opbouw van het startscherm), de oefenregel, de vingerkleuren, de toetsen, de handen, het logo, en de startzin in de lessen.
+
+### Deel 1. Een eenvoudiger bovenbalk
+
+- **Wat:** de regel onder het logo ("Tokkeldorp · leer tokkelen met tien vingers") en de ballon met de startzin en de slogan zijn weg uit de bovenbalk van het startscherm en de oefenpagina. Links staat alleen het logo; rechts staan samen de tabbladen, Oefenbord en helemaal rechts voorlezen (bijgestuurd door Nick op 4 december, voor de pull request: eerst stonden de tabbladen naast het logo). Voorlezen is op elk scherm een vierkante knop met alleen een luidsprekertje (aan: met geluidsgolven en geel; uit: met een kruisje); de zin staat in aria-label en title. De balk is iets lager (hoogstens 64 px, was 72); de schermen eronder schuiven mee op en passen nog op 1366 x 768.
+- **Waarom:** de bovenbalk zei vier dingen tegelijk; een kind heeft er alleen de tabbladen en de twee knoppen nodig. De startzin hoort bij het begin van een les en in de klas. "Tokkeldorp" staat al in de prenten en in het verhaal.
+- **Steunt op:** eigen keuze (Nick).
+- **De teksten:** `app.ondertitel` is weg uit `teksten.json` (niets anders gebruikte ze). `startzin` en `slogan` blijven staan: de code gebruikt ze nu nergens meer, maar "Klaar? Tokkelen maar!" komt terug op de introductiepagina (document 83), en de startzin kan elders terugkomen. De startzin in Start, in het houdingsblok en in "Vingers thuis" staat in de lesbestanden en is niet veranderd.
+
+### Deel 2. Minder vet
+
+- **Wat:** Baloo 2 ook in 500 (in de repository, Latijnse tekens, dezelfde licentie). De basis van de app staat op 500 in plaats van 700. Een vaste trap: extra vet (800) een keer per scherm (de titel van de les van nu en de hoofdknop), halfvet (600) voor koppen, tabbladen en knoppen, gewoon voor al de rest. De titels in de lijst van de lessen zijn Andika 400, behalve de les van nu (700).
+- **Waarom:** als alles vet is, valt niets meer op. Met een vaste trap ziet een kind in een oogopslag wat het eerst moet lezen.
+- **Steunt op:** eigen keuze (Nick); de trap is een voorstel van Claude.
+- **Gedaan:** 56 regels in `src/stijl.css` zijn lichter gezet (met de basis en de koppen h1 en h2); twee kregen er een vet bij (de titel van de les van nu en de les van nu in de lijst); 31 regels in 700 of 800 bleven, elk om een reden (zie hieronder).
+
+**Wat vet bleef, en waarom** (document 86 vroeg te melden waar vet iets betekende):
+
+- **De hulpzin boven het toetsenbord** ("Typ de k met je rechtermiddelvinger") blijft Andika 700. Document 86 zet hulpzinnen op gewoon, maar deze zin werd op vraag van Nick vetter gemaakt omdat hij hem niet zag (punt 12w). *Eigen keuze; Nick kan hem op gewoon zetten.*
+- **De opdracht bovenaan een oefenscherm** ("Druk op de letter die je ziet.") en "Vandaag leer je ..." blijven Andika 700: dat is wat het kind eerst moet lezen, en Andika in 700 is niet het extra vet van de trap.
+- **Korte meldingen** ("Wacht op de lamp.", de melding bij het woord van de juf of meester, de hulp in een rustpunt) blijven Andika 700.
+- **Wat het kind typt of als toets ziet** (de toetsen, de letterkaart, de letterchips, het woord, het dictee, de naam op de reispas) blijft zoals het was.
+- **Het logo, het woord "REISPAS" en het grote cijfer van het aftellen in Start** blijven 800: het logo verandert niet, de reispas is een blad om af te drukken, en het cijfer is op dat scherm het enige waar het kind naar kijkt.
+- **Het knopje in een zin** ("Druk dan op Verder") is 600, niet 800 zoals de knop zelf: het staat in een zin.
+- **De cijfers op het leerkrachtscherm** (tijd, tempo, juist) zijn 500 in plaats van 700; ze blijven 24 px groot, voor de foto per Chromebook.
+
+**Nagekeken:**
+
+- Met een script is van elke zichtbare tekst op ruim veertig schermen het lettertype en de dikte gemeten, voor en na. In Andika viel het vet alleen weg bij de titels in de lijst, zoals bedoeld; nergens anders.
+- **Contrast:** dunnere letters ogen lichter. Gemeten op dezelfde schermen: alles haalt nog 4,5 op 1, met dezelfde twee uitzonderingen als voordien (de getypte letters en de tweede wachtende regel in een oefenregel, keuze van Nick).
+- **Kleine tekst onder 14 px in 500** (de teller "1 van 4", de kop van een tabel op het leerkrachtscherm): op een gewoon scherm goed leesbaar; op een Chromebook nog niet bekeken.
+
+### Deel 3. Rustiger knoppen in de lijst van de lessen
+
+- **Wat:** de kleine knoppen in "De weg naar de stad" (Opnieuw, Extra, Start, Reispas, Typ het woord) zijn tekstknoppen zonder inktlijn en zonder vulling, in de inktkleur, gewoon (500). Bij hover en focus een lichte achtergrond (`#F3EBD8`); de focusring is 3 px in de tekstkleur. De grote kaart en haar knoppen houden hun inktlijn en slagschaduw.
+- **Waarom:** de inktlijn is de taal van de strip; op twaalf kleine knopjes wordt ze ruis.
+- **Steunt op:** voorstel van Claude; Nick beslist na de schermafbeeldingen.
+- **Eigen keuze:** het klikvlak is 40 px hoog (was 34): document 86 vraagt minstens 40. De rij blijft 58 px.
+- **Tegen:** zonder lijn lijkt een knop meer op tekst. Te bekijken met een kind; zo nodig komt er een dunne onderstreping bij.
+
+### Bijsturing. De grote kaart op een lager venster
+
+- **Wat:** op een venster lager dan 768 px (een laptop met de schaal van Windows op 125 of 150 %) blijft de grote kaart van het startscherm heel in beeld. Alleen de prent krimpt (niet onder 110 px); de titel, de uitleg en de knoppen houden hun plaats. De prent wordt bijgesneden rond 30 % van boven, zodat er eerder van de voeten wegvalt dan van de hoofden. De twee knoppen staan weer naast elkaar: wat minder lucht ertussen (10 px, was 14), de hoofdknop iets smaller (20 px aan de zijkant, was 24), en de kaart 22 px aan de zijkant (was 26).
+- **Waarom:** op Nicks laptop van 15 inch (schaal 125 %) liep de kaart onder het scherm uit en stonden de knoppen onder elkaar. Dat oogde niet mooi.
+- **Steunt op:** gevraagd door Nick (4 december 2026, voor de pull request).
+- **Nagekeken op:** 1366 x 768 (zoals voordien), 1536 x 700, 1280 x 580, 1250 x 555 en 1280 x 500.
+
+**Niet nagekeken:** een echte Chromebook, en kinderen.
+
+**Tests:** tests/startscherm.test.ts (de bovenbalk heeft links het logo en rechts samen de tabbladen en de knoppen, geen ondertitel of startzin; voorlezen is een luidsprekertje met de zin in aria-label en title; de knoppen in de lijst zijn tekstknoppen, die van de grote kaart niet). De andere tests slagen ongewijzigd.
+

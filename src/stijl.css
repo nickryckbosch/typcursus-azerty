@@ -26,9 +26,18 @@
   src: url("./lettertypes/andika-latin-700-normal.woff2") format("woff2");
 }
 
-/* Baloo 2 (koppen en knoppen), in twee diktes: 600 en 800. Het bestand van
-   600 dient ook voor 700, zodat "vet" overal de rustige dikte is en alleen
-   800 de zware. */
+/* Baloo 2 (koppen, knoppen, labels) in drie diktes: 500 (gewoon), 600
+   (halfvet) en 800 (extra vet). Het bestand van 600 dient ook voor 700. De trap
+   staat in de stijlgids, deel 18: extra vet een keer per scherm, halfvet voor
+   koppen en tabbladen, gewoon voor al de rest (projectdocument 86). */
+@font-face {
+  font-family: "Baloo 2";
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+  src: url("./lettertypes/baloo-2-latin-500-normal.woff2") format("woff2");
+}
+
 @font-face {
   font-family: "Baloo 2";
   font-weight: 600 700;
@@ -105,7 +114,7 @@
   --k: clamp(28px, min(calc(3.5 * var(--vw)), calc(6.2 * var(--vh))), 56px);
 
   font-family: var(--kop);
-  font-weight: 700;
+  font-weight: 500;
   font-size: 17px;
   line-height: 1.35;
   color: var(--tekst);
@@ -136,7 +145,7 @@ h1,
 h2 {
   margin: 0;
   line-height: 1.2;
-  font-weight: 800;
+  font-weight: 600;
 }
 
 p {
@@ -329,7 +338,7 @@ button {
   background: var(--vlak);
   color: var(--tekst);
   border-radius: 10px;
-  font-weight: 800;
+  font-weight: 600;
   box-shadow: var(--slag);
   border: var(--lijn) solid var(--inkt);
 }
@@ -359,6 +368,15 @@ button {
 .knop-klein {
   min-height: 40px;
   border-radius: 8px;
+}
+
+/* Voorlezen: alleen een luidsprekertje, in een vierkante knop van 40 px,
+   even hoog als de knoppen ernaast (Nick, 4 december 2026). De zin staat in
+   title en aria-label. */
+.knop-voorlezen {
+  width: 40px;
+  min-height: 40px;
+  padding: 0;
 }
 
 .knop-voorlezen[aria-pressed="true"] {
@@ -444,7 +462,7 @@ button {
 
 .kop-titel {
   font-size: 20px;
-  font-weight: 800;
+  font-weight: 600;
   line-height: 1.1;
 }
 
@@ -499,18 +517,18 @@ button {
 }
 
 /* De bovenbalk, over de hele breedte, in de kaartkleur met een inktlijn eronder
-   (stijl B): links het merk (het logo, met eronder het deel), dan de
-   tabbladen, de startzin met de slogan en rechts de knoppen. Rustig: niets
-   beweegt. */
+   (stijl B): links het logo, rechts samen de tabbladen en de knoppen; niets
+   anders (projectdocument 86, deel 1; Nick, 4 december 2026).
+   Rustig: niets beweegt. */
 .start-kop {
   flex: none;
   margin: 0 calc(-1 * var(--zij));
   padding: clamp(6px, calc(1.3 * var(--vh)), 10px) var(--zij);
-  min-height: clamp(56px, calc(9.4 * var(--vh)), 72px);
+  min-height: clamp(52px, calc(8.3 * var(--vh)), 64px);
   box-sizing: border-box;
   display: flex;
   align-items: center;
-  gap: clamp(12px, calc(1.6 * var(--vw)), 22px);
+  gap: clamp(20px, calc(3 * var(--vw)), 40px);
   background: var(--vlak);
   border-bottom: var(--lijn) solid var(--inkt);
 }
@@ -575,39 +593,21 @@ button {
   color: var(--zacht);
 }
 
-.start-titel p {
-  font-size: 14px;
-  color: var(--zacht);
-  margin-top: 2px;
-}
-
-.start-knoppen {
-  /* Altijd rechts, ook als de startzin op een smal scherm wegvalt. */
+/* Rechts in de bovenbalk, samen: de tabbladen, Oefenbord en het
+   luidsprekertje (Nick, 4 december 2026). Links staat alleen het logo. */
+.start-rechts {
   margin-left: auto;
   flex: none;
   display: flex;
+  align-items: center;
+  gap: clamp(14px, calc(2 * var(--vw)), 24px);
+}
+
+.start-knoppen {
+  flex: none;
+  display: flex;
+  align-items: center;
   gap: 8px;
-}
-
-/* De startzin: wat de kinderen samen zeggen voor ze beginnen. */
-.startzin {
-  background: var(--wit);
-  border: 2px solid var(--inkt);
-  border-radius: 22px;
-  padding: 6px 18px;
-  font-size: 15px;
-  text-align: center;
-  text-wrap: balance;
-  margin: 0 auto;
-  min-width: 0;
-  line-height: 1.3;
-}
-
-/* De slogan sluit de startzin af: de leerkracht vraagt "Klaar?", de klas
-   antwoordt "Tokkelen maar!". Hij staat op een eigen regel. */
-.startzin .slogan {
-  display: block;
-  color: var(--knop);
 }
 
 .start-inhoud {
@@ -670,7 +670,7 @@ button {
 /* Het etiket boven een kaart van de oefenpagina ("Fien en Jef kiezen voor jou"). */
 .verder-label {
   font-size: 15px;
-  font-weight: 800;
+  font-weight: 500;
   color: var(--zacht);
   text-transform: uppercase;
   letter-spacing: 0.06em;
@@ -728,7 +728,7 @@ button {
   background: transparent;
   color: var(--zacht);
   font-size: 14px;
-  font-weight: 800;
+  font-weight: 600;
   cursor: pointer;
 }
 
@@ -740,17 +740,20 @@ button {
 
 .tab:disabled {
   cursor: default;
-  font-weight: 700;
+  font-weight: 500;
 }
 
 /* ---------- Het startscherm "Lessen" (stijl B; projectdocument 85, deel 3) ----------
    Links een grote kaart met de titelprent van de les van nu, haar titel en de
    hoofdknop: een kind ziet in een oogopslag wat het moet doen. Rechts "De weg
    naar de stad": een tabblad per deel en een rij per les, met haar stempels.
-   Alles past op 1366 x 768; er schuift niets. */
+   Alles past op 1366 x 768; er schuift niets. Op een lager venster (een
+   laptop met de schaal op 125 of 150 %) krimpt alleen de prent: de kaart
+   blijft heel in beeld, met de knoppen naast elkaar (Nick, 4 december 2026). */
 .scherm-lessen .start-inhoud {
   display: grid;
   grid-template-columns: minmax(340px, 500px) minmax(0, 1fr);
+  grid-template-rows: minmax(0, 1fr);
   align-items: start;
   gap: clamp(20px, calc(3.5 * var(--vw)), 48px);
   padding-top: clamp(4px, calc(2.2 * var(--vh)), 18px);
@@ -759,6 +762,7 @@ button {
 /* De grote kaart: de blikvanger, met de slagschaduw. */
 .verder-kaart {
   min-width: 0;
+  max-height: calc(100% - 5px);
   margin: 0 5px 5px 0;
   display: flex;
   flex-direction: column;
@@ -766,11 +770,13 @@ button {
   box-shadow: 5px 5px 0 var(--inkt);
 }
 
-/* Het vak met de prent: zo breed als de kaart, met een inktlijn eronder. */
+/* Het vak met de prent: zo breed als de kaart, met een inktlijn eronder. Is er
+   te weinig plaats, dan geeft alleen de prent wat hoogte af (niet onder 110 px). */
 .verder-prent {
   position: relative;
-  flex: none;
+  flex: 0 1 auto;
   height: clamp(130px, calc(40 * var(--vh)), 308px);
+  min-height: 110px;
   overflow: hidden;
   background: var(--vlak);
   border-bottom: var(--lijn) solid var(--inkt);
@@ -785,6 +791,8 @@ button {
   width: 100%;
   height: 100%;
   object-fit: cover;
+  /* wordt het vak lager, dan valt er eerder van onder weg dan van de hoofden */
+  object-position: 50% 30%;
   display: block;
 }
 
@@ -804,14 +812,15 @@ button {
   top: 14px;
   padding: 3px 12px 1px;
   font-family: var(--kop);
-  font-weight: 800;
+  font-weight: 600;
   font-size: 17px;
   line-height: 1.4;
 }
 
 .verder-links {
+  flex: none;
   min-width: 0;
-  padding: clamp(10px, calc(2.9 * var(--vh)), 22px) 26px clamp(12px, calc(3.4 * var(--vh)), 26px);
+  padding: clamp(10px, calc(2.9 * var(--vh)), 22px) 22px clamp(12px, calc(3.4 * var(--vh)), 26px);
   display: flex;
   flex-direction: column;
   align-items: flex-start;
@@ -821,6 +830,7 @@ button {
 .verder-titel {
   font-size: clamp(21px, calc(3.9 * var(--vh)), 30px);
   line-height: 1.15;
+  font-weight: 800;
 }
 
 .verder-toetsen {
@@ -838,10 +848,12 @@ button {
   color: var(--zacht);
 }
 
+/* De twee knoppen naast elkaar, ook op een smalle kaart van 340 px niet altijd:
+   dan wikkelt de tweede naar onder, en krimpt de prent. */
 .verder-knoppen {
   display: flex;
   flex-wrap: wrap;
-  gap: 14px;
+  gap: 10px;
   margin-top: clamp(0px, calc(0.8 * var(--vh)), 6px);
 }
 
@@ -851,7 +863,7 @@ button {
 
 .knop-start {
   min-height: clamp(44px, calc(7.3 * var(--vh)), 56px);
-  padding: 0 24px;
+  padding: 0 20px;
   font-size: 20px;
 }
 
@@ -916,7 +928,7 @@ button {
   flex: none;
   min-width: 58px;
   font-family: var(--kop);
-  font-weight: 800;
+  font-weight: 500;
   font-size: 17px;
   color: var(--zacht);
   white-space: nowrap;
@@ -926,7 +938,7 @@ button {
   flex: 1;
   min-width: 0;
   font-family: var(--lees);
-  font-weight: 700;
+  font-weight: 400;
   font-size: 18px;
   white-space: nowrap;
   overflow: hidden;
@@ -942,6 +954,7 @@ button {
 /* Op het geel van "hier ben je" blijft de titel donker, ook als de les nog op een woord wacht. */
 .les-rij.is-hier .rij-titel {
   color: var(--tekst);
+  font-weight: 700;
 }
 
 .stempels-klein {
@@ -954,7 +967,7 @@ button {
 .rij-hier {
   flex: none;
   font-family: var(--kop);
-  font-weight: 800;
+  font-weight: 600;
   font-size: 17px;
   white-space: nowrap;
 }
@@ -988,11 +1001,31 @@ button {
   display: none;
 }
 
+/* De kleine knoppen in de lijst (Opnieuw, Extra, Start, Reispas): rustige
+   tekstknoppen zonder inktlijn en zonder vulling (projectdocument 86, deel 3).
+   De inktlijn hoort bij wat het belangrijkst is: de grote kaart en haar
+   knoppen. Het klikvlak blijft even groot; de rand is er nog, maar
+   doorzichtig, zodat niets verspringt. Bij hover en focus een lichte
+   achtergrond, en voor wie met het toetsenbord werkt de focusring. */
 .knop-rij {
-  min-height: 34px;
-  padding: 0 11px;
-  font-size: 14px;
+  min-height: 40px;
+  padding: 0 10px;
+  border-color: transparent;
+  background: transparent;
+  color: var(--tekst);
+  font-size: 15px;
+  font-weight: 500;
   white-space: nowrap;
+}
+
+.knop-rij:hover,
+.knop-rij:focus-visible {
+  background: #f3ebd8;
+}
+
+.knop-rij:focus-visible {
+  outline: 3px solid var(--tekst);
+  outline-offset: 2px;
 }
 
 /* De rij van een rustpunt, tussen twee lessen: de naam in de tekstkleur, de titel lichter. */
@@ -1119,7 +1152,7 @@ button {
 
 .teller {
   font-size: 15px;
-  font-weight: 800;
+  font-weight: 500;
   color: var(--zacht);
   white-space: nowrap;
 }
@@ -1416,7 +1449,7 @@ button {
   border-radius: 8px;
   background: var(--accent-licht);
   color: var(--accent-donker);
-  font-weight: 800;
+  font-weight: 600;
   white-space: nowrap;
 }
 
@@ -1431,7 +1464,7 @@ button {
   background: var(--knop);
   color: #fff;
   font-family: var(--kop);
-  font-weight: 800;
+  font-weight: 600;
   white-space: nowrap;
 }
 
@@ -1506,7 +1539,7 @@ button {
 }
 
 .leerkracht-uitleg summary {
-  font-weight: 800;
+  font-weight: 600;
   cursor: pointer;
 }
 
@@ -1539,7 +1572,7 @@ button {
 }
 
 .stempels-tekst {
-  font-weight: 800;
+  font-weight: 500;
   font-size: 1.1rem;
   text-align: center;
 }
@@ -1878,20 +1911,20 @@ button {
 
 .lk-naam-label {
   font-family: var(--kop);
-  font-weight: 800;
+  font-weight: 500;
 }
 
 .scherm-leerkracht .lk-naam {
   width: 220px;
   min-height: 44px;
   font-size: 22px;
-  font-weight: 700;
+  font-weight: 500;
 }
 
 .lk-datum {
   font-family: var(--kop);
   font-size: 20px;
-  font-weight: 800;
+  font-weight: 600;
   margin-right: 8px;
 }
 
@@ -1924,18 +1957,18 @@ button {
   padding: 0 10px;
   height: 46px;
   font-size: 24px;
-  font-weight: 700;
+  font-weight: 500;
 }
 
 .scherm-leerkracht .lk-foto-tabel thead th {
   height: 30px;
   font-size: 14px;
-  font-weight: 800;
+  font-weight: 600;
   color: var(--zacht);
 }
 
 .scherm-leerkracht .lk-foto-tabel tbody th {
-  font-weight: 800;
+  font-weight: 600;
   font-size: 20px;
   white-space: nowrap;
 }
@@ -1983,13 +2016,13 @@ button {
   min-height: 28px;
   font-family: var(--kop);
   font-size: 13px;
-  font-weight: 800;
+  font-weight: 600;
   color: var(--zacht);
 }
 
 .lk-les-naam {
   font-family: var(--kop);
-  font-weight: 800;
+  font-weight: 600;
 }
 
 .lk-les-woord strong {
@@ -2012,7 +2045,7 @@ button {
   border-radius: 10px;
   font-family: var(--kop);
   font-size: 14px;
-  font-weight: 800;
+  font-weight: 500;
   text-align: center;
   background: #efe8d8;
 }
@@ -2140,7 +2173,7 @@ button {
 
 .lesfiche summary {
   font-family: var(--kop);
-  font-weight: 800;
+  font-weight: 600;
   cursor: pointer;
 }
 
@@ -2227,16 +2260,6 @@ button {
 @media (max-width: 900px) {
   .start-figuren,
   .tip-zijde {
-    display: none;
-  }
-
-  .startzin {
-    display: none;
-  }
-}
-
-@media (max-width: 1180px) {
-  .startzin {
     display: none;
   }
 }
@@ -2428,7 +2451,7 @@ button {
   min-width: 4.6em;
   text-align: right;
   font-size: 13px;
-  font-weight: 700;
+  font-weight: 500;
   color: var(--zacht);
   font-variant-numeric: tabular-nums;
 }
@@ -3142,7 +3165,7 @@ html.als-dia #app {
 .zit-kaartje b {
   font-family: var(--kop);
   font-size: clamp(15px, 6.6cqh, 23px);
-  font-weight: 800;
+  font-weight: 600;
   color: var(--tekst);
 }
 
@@ -3190,7 +3213,7 @@ html.als-dia #app {
   text-align: center;
   font-family: var(--kop);
   font-size: clamp(18px, 9cqh, 32px);
-  font-weight: 800;
+  font-weight: 600;
   line-height: 1.1;
   color: var(--tekst);
 }
@@ -3273,7 +3296,7 @@ html.als-dia #app {
   height: 1.3em;
   font-family: var(--kop);
   font-size: clamp(16px, 8cqh, 26px);
-  font-weight: 800;
+  font-weight: 600;
   line-height: 1.3;
   text-align: center;
   white-space: nowrap;
@@ -3464,7 +3487,7 @@ html.als-dia #app {
 .titelprent-les {
   flex: none;
   font-family: var(--kop);
-  font-weight: 700;
+  font-weight: 500;
   font-size: clamp(12px, 4.2cqh, 16px);
   color: var(--zacht);
 }
@@ -3472,7 +3495,7 @@ html.als-dia #app {
 .titelprent-titel {
   min-width: 0;
   font-family: var(--kop);
-  font-weight: 800;
+  font-weight: 600;
   font-size: clamp(11px, 4.1cqh, 18px);
   white-space: nowrap;
   overflow: hidden;
@@ -3662,7 +3685,7 @@ html.als-dia #app {
   color: var(--zacht);
   font-family: var(--kop);
   font-size: 17px;
-  font-weight: 800;
+  font-weight: 600;
   cursor: pointer;
 }
 
@@ -3687,7 +3710,7 @@ html.als-dia #app {
   color: var(--tekst);
   font-family: var(--kop);
   font-size: 12px;
-  font-weight: 800;
+  font-weight: 600;
   line-height: 1.5;
 }
 
@@ -3828,7 +3851,7 @@ html.als-dia #app {
 
 .weg-titel {
   font-size: 14px;
-  font-weight: 800;
+  font-weight: 600;
   line-height: 1.25;
   min-height: 2.5em;
 }
@@ -3840,7 +3863,7 @@ html.als-dia #app {
   min-height: 22px;
   color: var(--zacht);
   font-size: 13px;
-  font-weight: 700;
+  font-weight: 500;
 }
 
 .weg-staat.is-gelezen {
@@ -3887,7 +3910,7 @@ html.als-dia #app {
   color: var(--zacht);
   font-family: var(--kop);
   font-size: 12.5px;
-  font-weight: 800;
+  font-weight: 500;
   letter-spacing: 0.1em;
   text-transform: uppercase;
 }
@@ -3997,7 +4020,7 @@ html.als-dia #app {
   margin: 2px 0 0;
   color: var(--zacht);
   font-size: 13px;
-  font-weight: 700;
+  font-weight: 500;
 }
 
 .lied-balk,
@@ -4094,7 +4117,7 @@ html.als-dia #app {
   display: block;
   font-family: var(--kop);
   font-size: clamp(15px, 3.2cqh, 20px);
-  font-weight: 800;
+  font-weight: 600;
 }
 
 .wek-tekst span {
@@ -4216,7 +4239,7 @@ html.als-dia #app {
 
 .niveau-kop strong {
   font-size: clamp(17px, 4cqh, 22px);
-  font-weight: 800;
+  font-weight: 600;
 }
 
 /* De Enter-toets staat alleen in de kaart die de focus heeft: die kiest Enter. */
@@ -4245,7 +4268,7 @@ html.als-dia #app {
   gap: 5px;
   color: #1e7a4a;
   font-size: 13px;
-  font-weight: 800;
+  font-weight: 500;
 }
 
 .niveau-gewekt .vinkje {
@@ -4266,7 +4289,7 @@ html.als-dia #app {
   color: var(--zacht);
   font-family: var(--kop);
   font-size: 14px;
-  font-weight: 800;
+  font-weight: 500;
 }
 
 .wek-niveau .tandwielen {
@@ -4293,7 +4316,7 @@ html.als-dia #app {
 
 .meter-kop strong {
   color: var(--tekst);
-  font-weight: 800;
+  font-weight: 600;
 }
 
 .meter-vak {
@@ -4367,7 +4390,7 @@ html.als-dia #app {
   padding: clamp(8px, calc(2 * var(--vh)), 16px) 20px;
   color: var(--tekst);
   font-family: var(--kop);
-  font-weight: 700;
+  font-weight: 500;
   text-align: left;
   cursor: pointer;
 }
@@ -4388,7 +4411,7 @@ html.als-dia #app {
 
 .kies-titel {
   font-size: 19px;
-  font-weight: 800;
+  font-weight: 600;
   line-height: 1.2;
 }
 
@@ -4407,7 +4430,7 @@ html.als-dia #app {
 
 .oefen-label {
   font-size: 15px;
-  font-weight: 800;
+  font-weight: 500;
   color: var(--zacht);
 }
 
@@ -4445,7 +4468,7 @@ html.als-dia #app {
   color: var(--tekst);
   font-family: var(--kop);
   font-size: 15px;
-  font-weight: 800;
+  font-weight: 600;
   /* "Losse toetsen" en "5 min" blijven op een regel: twee regels maken de balk hoger */
   white-space: nowrap;
   cursor: pointer;
@@ -4516,7 +4539,7 @@ html.als-dia #app {
 
 .balk-label {
   font-size: 14px;
-  font-weight: 800;
+  font-weight: 500;
   color: var(--zacht);
 }
 
@@ -4836,7 +4859,7 @@ html.als-dia #app {
   border-radius: 99px;
   color: #b3261e;
   font-size: 0.82em;
-  font-weight: 800;
+  font-weight: 600;
   white-space: nowrap;
 }
 
@@ -5256,7 +5279,7 @@ html.als-dia #app {
   background: var(--kader);
   color: var(--tekst);
   font-family: var(--kop);
-  font-weight: 800;
+  font-weight: 600;
   box-shadow: inset 0 0 0 2px var(--inkt);
 }
 
@@ -5294,7 +5317,7 @@ html.als-dia #app {
 .dictee-teller {
   margin: 0;
   font-size: clamp(14px, 3.4cqh, 19px);
-  font-weight: 800;
+  font-weight: 500;
   color: var(--zacht);
 }
 
@@ -5513,11 +5536,11 @@ html.als-dia #app {
   margin: 0.1rem 0 0.3rem;
   font-family: var(--kop);
   font-size: 1.25em;
-  font-weight: 800;
+  font-weight: 600;
 }
 
 .scherm-leerkracht .rustpunt-lk-voorstel {
-  font-weight: 700;
+  font-weight: 600;
 }
 
 .scherm-leerkracht .dictee-keuze .knoppen {
@@ -5539,7 +5562,7 @@ html.als-dia #app {
 
 .dictee-lijst summary {
   cursor: pointer;
-  font-weight: 700;
+  font-weight: 600;
 }
 
 @media (max-width: 760px) {
@@ -5628,7 +5651,7 @@ html.als-dia #app {
   background: var(--licht);
   font-family: var(--kop);
   font-size: 0.82em;
-  font-weight: 800;
+  font-weight: 600;
   line-height: 1;
 }
 
@@ -5680,7 +5703,7 @@ html.als-dia #app {
 }
 
 .scherm-leerkracht .shift-besluit {
-  font-weight: 700;
+  font-weight: 600;
 }
 
 /* Oefenregels met een lange zin (vanaf les 14): kleinere letters, zodat de zin op een regel past. */
