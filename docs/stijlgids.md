@@ -545,5 +545,11 @@ Als alles vet is, valt niets meer op. Daarom een vaste trap:
 - **Waarom:** de inktlijn is de taal van de strip; op twaalf kleine knopjes wordt ze ruis. Ze hoort bij wat het belangrijkst is op het scherm.
 - **Te bekijken:** zonder lijn lijkt een kleine knop meer op tekst. Ziet een kind niet dat het op "Opnieuw" kan klikken, dan komt er een dunne onderstreping bij.
 
+### De grote kaart op een lager venster
+
+- **De kaart blijft heel in beeld**, ook als het venster lager is dan 768 px (een laptop met de schaal op 125 of 150 %). Alleen de prent geeft hoogte af, tot 110 px. De titel, de uitleg en de knoppen veranderen niet.
+- **De prent wordt bijgesneden rond 30 % van boven:** zo vallen eerder de voeten weg dan de hoofden.
+- **De twee knoppen staan naast elkaar:** 10 px ertussen. Op de smalste kaart (340 px) mag de tweede knop naar onder wikkelen; dan krimpt de prent wat meer.
+
 Waarop steunt dit? **Eigen keuze** (Nick, 4 december 2026); de trap en de rustige knoppen zijn een voorstel van Claude.
 

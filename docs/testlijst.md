@@ -22,6 +22,7 @@ Duur: les 0 en les 1 samen ongeveer 30 minuten, met de punten over vormgeving, h
 - [ ] **Stijl B, op elk scherm:** de rustige achtergrond van voordien, een donkere inktlijn rond kaarten, knoppen en tekstballonnen, een terracotta hoofdknop met een effen schaduw (donker op een scherm met het toetsenbord)? Is er nergens een zachte schaduw of een kleurverloop? Is de oefenregel dezelfde als voordien?
 - [ ] **Stijl B op een Chromebook:** zijn de kleuren niet te flets of te donker op een dof scherm? Lees je de grijze tekst ("Na les 4") nog goed?
 - [ ] **Minder vet (4 december 2026):** valt op het startscherm eerst de titel van de les van nu en de knop "Verder met les X" op, en daarna pas de rest? Is de kleine tekst (de tellers, "Na les 4", de koppen van de tabellen op het leerkrachtscherm) goed leesbaar op een Chromebook? Zie je de hulpzin boven het toetsenbord nog goed?
+- [ ] **Op een laptop met de schaal op 125 of 150 %:** staat de grote kaart van het startscherm helemaal in beeld, met de twee knoppen naast elkaar? Zie je op de prent de hoofden van Fien en Jef?
 - [ ] **De kleine knoppen in de lijst (Opnieuw, Extra):** ziet een kind zonder uitleg dat het erop kan klikken, nu ze geen lijn meer hebben? Kleurt de knop licht als je erover gaat? Zie je met Tab duidelijk op welke knop je staat?
 - [ ] **Kleuren:** kan je de vier vingerkleuren en de duim goed uit elkaar houden? Vraag het zeker aan een kind of collega die kleurenblind is.
 

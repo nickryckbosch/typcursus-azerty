@@ -1917,6 +1917,13 @@ Gevraagd door Nick op 4 december 2026 (projectdocument 86): "Ik ben misschien we
 - **Eigen keuze:** het klikvlak is 40 px hoog (was 34): document 86 vraagt minstens 40. De rij blijft 58 px.
 - **Tegen:** zonder lijn lijkt een knop meer op tekst. Te bekijken met een kind; zo nodig komt er een dunne onderstreping bij.
 
+### Bijsturing. De grote kaart op een lager venster
+
+- **Wat:** op een venster lager dan 768 px (een laptop met de schaal van Windows op 125 of 150 %) blijft de grote kaart van het startscherm heel in beeld. Alleen de prent krimpt (niet onder 110 px); de titel, de uitleg en de knoppen houden hun plaats. De prent wordt bijgesneden rond 30 % van boven, zodat er eerder van de voeten wegvalt dan van de hoofden. De twee knoppen staan weer naast elkaar: wat minder lucht ertussen (10 px, was 14), de hoofdknop iets smaller (20 px aan de zijkant, was 24), en de kaart 22 px aan de zijkant (was 26).
+- **Waarom:** op Nicks laptop van 15 inch (schaal 125 %) liep de kaart onder het scherm uit en stonden de knoppen onder elkaar. Dat oogde niet mooi.
+- **Steunt op:** gevraagd door Nick (4 december 2026, voor de pull request).
+- **Nagekeken op:** 1366 x 768 (zoals voordien), 1536 x 700, 1280 x 580, 1250 x 555 en 1280 x 500.
+
 **Niet nagekeken:** een echte Chromebook, en kinderen.
 
 **Tests:** tests/startscherm.test.ts (de bovenbalk heeft links het logo en rechts samen de tabbladen en de knoppen, geen ondertitel of startzin; voorlezen is een luidsprekertje met de zin in aria-label en title; de knoppen in de lijst zijn tekstknoppen, die van de grote kaart niet). De andere tests slagen ongewijzigd.

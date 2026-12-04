@@ -747,10 +747,13 @@ button {
    Links een grote kaart met de titelprent van de les van nu, haar titel en de
    hoofdknop: een kind ziet in een oogopslag wat het moet doen. Rechts "De weg
    naar de stad": een tabblad per deel en een rij per les, met haar stempels.
-   Alles past op 1366 x 768; er schuift niets. */
+   Alles past op 1366 x 768; er schuift niets. Op een lager venster (een
+   laptop met de schaal op 125 of 150 %) krimpt alleen de prent: de kaart
+   blijft heel in beeld, met de knoppen naast elkaar (Nick, 4 december 2026). */
 .scherm-lessen .start-inhoud {
   display: grid;
   grid-template-columns: minmax(340px, 500px) minmax(0, 1fr);
+  grid-template-rows: minmax(0, 1fr);
   align-items: start;
   gap: clamp(20px, calc(3.5 * var(--vw)), 48px);
   padding-top: clamp(4px, calc(2.2 * var(--vh)), 18px);
@@ -759,6 +762,7 @@ button {
 /* De grote kaart: de blikvanger, met de slagschaduw. */
 .verder-kaart {
   min-width: 0;
+  max-height: calc(100% - 5px);
   margin: 0 5px 5px 0;
   display: flex;
   flex-direction: column;
@@ -766,11 +770,13 @@ button {
   box-shadow: 5px 5px 0 var(--inkt);
 }
 
-/* Het vak met de prent: zo breed als de kaart, met een inktlijn eronder. */
+/* Het vak met de prent: zo breed als de kaart, met een inktlijn eronder. Is er
+   te weinig plaats, dan geeft alleen de prent wat hoogte af (niet onder 110 px). */
 .verder-prent {
   position: relative;
-  flex: none;
+  flex: 0 1 auto;
   height: clamp(130px, calc(40 * var(--vh)), 308px);
+  min-height: 110px;
   overflow: hidden;
   background: var(--vlak);
   border-bottom: var(--lijn) solid var(--inkt);
@@ -785,6 +791,8 @@ button {
   width: 100%;
   height: 100%;
   object-fit: cover;
+  /* wordt het vak lager, dan valt er eerder van onder weg dan van de hoofden */
+  object-position: 50% 30%;
   display: block;
 }
 
@@ -810,8 +818,9 @@ button {
 }
 
 .verder-links {
+  flex: none;
   min-width: 0;
-  padding: clamp(10px, calc(2.9 * var(--vh)), 22px) 26px clamp(12px, calc(3.4 * var(--vh)), 26px);
+  padding: clamp(10px, calc(2.9 * var(--vh)), 22px) 22px clamp(12px, calc(3.4 * var(--vh)), 26px);
   display: flex;
   flex-direction: column;
   align-items: flex-start;
@@ -839,10 +848,12 @@ button {
   color: var(--zacht);
 }
 
+/* De twee knoppen naast elkaar, ook op een smalle kaart van 340 px niet altijd:
+   dan wikkelt de tweede naar onder, en krimpt de prent. */
 .verder-knoppen {
   display: flex;
   flex-wrap: wrap;
-  gap: 14px;
+  gap: 10px;
   margin-top: clamp(0px, calc(0.8 * var(--vh)), 6px);
 }
 
@@ -852,7 +863,7 @@ button {
 
 .knop-start {
   min-height: clamp(44px, calc(7.3 * var(--vh)), 56px);
-  padding: 0 24px;
+  padding: 0 20px;
   font-size: 20px;
 }
 
