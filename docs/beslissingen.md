@@ -13,7 +13,7 @@ De volledige bronnenlijst staat in projectdocument 13 (onderzoeksagenda) en 14 (
 Beslist met Nick (27 november 2026):
 
 - **Voorlezen staat standaard uit**, met een duidelijke knop om het aan te zetten.
-- **Sterren:** 1 vanaf 90%, 2 vanaf 95%, 3 vanaf 98% of met hoogstens een fout (de fout-regel sinds 3 december 2026, alleen in de volledige eindoefening; zie punt 54).
+- **Sterren (sinds 4 december 2026: stempels, punt 55):** 1 vanaf 90%, 2 vanaf 95%, 3 vanaf 98% of met hoogstens een fout (de fout-regel sinds 3 december 2026, alleen in de volledige eindoefening; zie punt 54).
 - **Eigen login:** elk kind heeft een eigen Google-login van de school op de Chromebooks (zie document 01). De voortgang per browserprofiel is dus per kind; er komt geen "kies je naam"-scherm.
 
 ## 1. Vite + TypeScript, zonder framework
@@ -641,7 +641,7 @@ Opmerkingen van Nick op les 0 (projectdocument 35, 29 november 2026). Hij keurde
 ## 13. Privacy en veiligheid
 
 - Geen externe bronnen: geen CDN, geen analytics, geen Google Fonts.
-- **Lettertypes zitten in de repository** (`src/lettertypes/`): Andika (alles wat kinderen lezen en typen) en Nunito (koppen en knoppen), als woff2, alleen de Latijnse tekens (vier bestanden, samen ongeveer 72 kB). Ze komen uit de npm-pakketten van Fontsource (versie 5.3.0) en zijn gekopieerd, zodat er geen extra afhankelijkheid is. Beide vallen onder de SIL Open Font License 1.1; de licentieteksten staan in dezelfde map.
+- **Lettertypes zitten in de repository** (`src/lettertypes/`): Andika (alles wat kinderen lezen en typen) en Nunito (koppen en knoppen), als woff2, alleen de Latijnse tekens (vier bestanden, samen ongeveer 72 kB). Ze komen uit de npm-pakketten van Fontsource (versie 5.3.0) en zijn gekopieerd, zodat er geen extra afhankelijkheid is. Beide vallen onder de SIL Open Font License 1.1; de licentieteksten staan in dezelfde map. **Sinds 4 december 2026 is Baloo 2 het lettertype van koppen en knoppen, niet meer Nunito (punt 55).**
 - **Waarop steunt de keuze voor Andika? Eigen keuze.** Andika is door SIL ontworpen voor beginnende lezers; er is geen effectstudie die we kennen.
 - Een Content-Security-Policy in `index.html` verbiedt dat de pagina iets van een andere website laadt. De eigen lettertypes vallen onder `default-src 'self'`.
 
@@ -1802,3 +1802,73 @@ Bij "Gevolgen om te kennen" van punt 53: de komma en de punt (les 15) kunnen noo
 **Niet in deze wijziging** (document 79): de aanduiding voor de leerkracht, "eerst de moeilijke letters" in "Mijn oefening van vandaag", "Extra" richten op zwakke letters, en op het slotscherm zeggen hoeveel fouten er nog mogen voor de volgende ster.
 
 **Tests:** tests/extra-en-drie-sterren.test.ts (de regel voor de sterren, les 1, 2 en 16, de korte versie, het slotscherm van les 1 met een fout; "Extra" bij les 3 na les 8 staat op les 8 en telt mee voor de e, een les opnieuw doen houdt haar eigen nummer).
+
+## 55. Stijl B (Stripalbum), stempels in plaats van sterren en het nieuwe startscherm (4 december 2026)
+
+Beslist door Nick op 4 december 2026 (projectdocumenten 82 tot 85, met een mock-up): de app krijgt stijl B, "Stripalbum"; de sterren worden stempels; het startscherm "Lessen" krijgt de opbouw van het blad "B · Lessen". Gebouwd in een pull request met een commit per deel, zodat een deel bijgestuurd of teruggedraaid kan worden. De volledige regels staan in `docs/stijlgids.md`, deel 17.
+
+**Wat niet verandert:** de oefenregel (uitdrukkelijke keuze van Nick, document 84), de vingerkleuren, de toetsen en hun strepen, Andika voor alles wat het kind leest of typt, de rust (er beweegt niets, niets verspringt, alles past op 1366 x 768), de opbouw van de oefenschermen, alle lesteksten, de regel voor het aantal (1 vanaf 90%, 2 vanaf 95%, 3 vanaf 98% of hoogstens een fout), de prenten en de opbouw van het leerkrachtscherm.
+
+### Deel 1. De basis van stijl B
+
+- **Wat:** een kaart in een warme papierkleur (`#FFFDF7`), een inktlijn van 2,5 px in de tekstkleur rond kaarten, tekstballonnen, knoppen, kaders en prenten, hoeken van 12 px, een terracotta hoofdknop (`#B94A2F`) met een effen slagschaduw, gele vertelkaders (`#FFE08A`), een stippellijn in lijsten, Baloo 2 voor koppen en knoppen (in de repository, met de licentie; Nunito is weg), handen met een omtrek in de inktkleur, en balkjes in de bovenbalk in inkt en geel.
+- **Waarom:** de prenten zijn klare lijn; met inktlijnen en vertelkaders worden de prenten en de app een geheel. Die eenheid doet een eenvoudige stijl verzorgd ogen (document 81). Nick: het "past bij het stripreeksgevoel".
+- **Steunt op:** eigen keuze (Nick, uit drie voorstellen), documenten 83 en 84.
+- **De achtergrond blijft havermout (`#F6F1E9`), niet het albumpapier van de mock-up (`#FBF4E2`).** Beslist door Nick op 4 december 2026, na een voorbeeld van het nieuwe startscherm met de twee kleuren naast elkaar: het albumpapier was "misschien iets te fel". **Waarom:** de minder gele achtergrond is rustiger, het geel van "Hier ben je" en van het gekozen tabblad valt er meer op, en de kaarten steken er beter tegen af; op 30 november zag Nick op een Chromebook dat een gele tint de kleuren te donker maakt op een dof scherm. Het stripgevoel komt van de inktlijnen, de vertelkaders en de prenten, niet van de tint. **Tegen:** de achtergrond sluit iets minder aan bij het vergeelde papier van de prenten. Nick: misschien wordt dat papier bij de tekenronde ook een tint minder geel. **Steunt op:** eigen keuze (Nick, op advies van Claude), beoordeeld op een gewoon scherm, niet op een Chromebook. De kleur is een regel in `src/stijl.css`.
+- **Regels:** geen zachte schaduwen en geen kleurverlopen; de slagschaduw alleen op knoppen en op de kaart die de blikvanger is (de letterkaart van "Zoek de toets", de grote kaart van het startscherm, een slotscherm); de toetsen krijgen geen inktlijn.
+
+**Eigen keuzes bij het bouwen** (Nick kan ze omdraaien):
+
+- **Op een scherm met het toetsenbord erop is de hoofdknop donker** (de inktkleur), ook het knopje in een zin. Terracotta ligt dicht bij het oranje van de middelvinger (document 85). De donkere knop heeft geen slagschaduw: die heeft dezelfde kleur en viel weg.
+- **Wat gekozen is, is geel met een inktlijn** (een tabblad, een keuze op de oefenpagina, de stand van een schakelaar op het leerkrachtscherm, "nieuw" bij een hoofdstuk), niet blauw of terracotta. Terracotta blijft voor de knop die iets doet.
+- **Het blauw (`--accent`) blijft op twee plaatsen:** de focusring rond een knop (zo lijkt de ring niet op een tweede inktlijn; bij een knop met slagschaduw staat hij 7 px af) en de Enter-toets die wacht op het schermtoetsenbord (de toetsen veranderen niet).
+- **De strip en het verhaal:** de kaders rond de prenten en de tekstballonnen hebben dezelfde inktlijn als de app (vroeger bijna zwart, 2 px), het vertelkader hetzelfde geel, en de strook dezelfde kleur als de pagina (vroeger een eigen albumpapier, `#F5EEDD`): een kleur voor beide.
+- **De lijnen van de reispas** hebben de inktkleur; de reispas zelf en haar stempels met het tandwiel zijn niet veranderd.
+- **Invulvakken** (het woord van de juf of meester, het dictee, de naam op de reispas): wit, met de inktlijn en een dikkere lijn onderaan in inkt (vroeger blauw).
+- **Het leerkrachtscherm** kreeg alleen de kaartkleur, de inktlijn, de kopletter, de stippellijn in de lijsten en geel voor wat gekozen is.
+- **Een beschadigde regel in `src/stijl.css` is weg:** een tweede `.knop-in-tekst` met een stuk van een andere selector ervoor (sinds de aanpassing van les 1). Hij deed niets zichtbaars, maar hield de oude blauwe kleur vast.
+
+**Nagekeken en te melden** (document 85 vroeg dit):
+
+- **Contrast:** met een script is op 40 schermen van elke zichtbare tekst het contrast gemeten. Alles haalt 4,5 op 1 (grote tekst 3 op 1), behalve wat niet veranderd is: de getypte letters en de tweede wachtende regel in een oefenregel (`--vaag` op de lichtblauwe band en op de kaart: 2,8 en 2,9 op 1; keuze van Nick) en de witte letter op een ingedrukte toets in Start (2,1 op 1). Voor wat nog dicht is en voor kleine bijschriften is er een nieuwe kleur, `--dicht` (`#66728A`), die op het papier wel 4,5 op 1 haalt.
+- **De l en de I in Baloo 2** lijken op elkaar ("Il" in een kop is niet te onderscheiden). Baloo 2 staat alleen in koppen, knoppen en labels; een letter die het kind moet lezen of typen (toetsen, letterchips, oefenregels, opdrachten, tekstballonnen) staat in Andika, met de l met het staartje.
+- **De focusring:** standaard 3 px in de tekstkleur, zoals voordien; rond een knop blauw (zie boven).
+- **Afdrukken:** de reispas drukt af zoals voordien (wit blad, liggend A5); alleen de kopletter is Baloo 2. De handleiding staat niet in de repository en verandert niet mee.
+- **Het verhaal:** een kleur voor de strook en de pagina.
+
+### Deel 2. Stempels in plaats van sterren
+
+- **Wat:** overal waar een ster stond, staat een stempel: een ronde stempel in blauwe inkt (`#2F5DA8`) met het huisje van Tokkeldorp, vast scheef gezet (-9, 6 en -4 graden); leeg is een gestippelde cirkel. Geen beweging. De teksten zeggen "stempels" ("2 van de 3 stempels", "Nog eens, voor meer stempels", "Nog geen stempel."). Op het leerkrachtscherm heet de kolom "Stempels".
+- **Waarom:** het diploma is de reispas voor de stad (R6); stempels maken van elke les een stap op die weg, en ze onderscheiden de methode van Typetuin en andere, die sterren gebruiken (document 82).
+- **Steunt op:** eigen keuze (Nick, uit vijf voorstellen), document 82.
+- **De namen in de code en de bewaarde gegevens blijven** (`sterren()`, `lv.sterren`, de sleutels `les.sterren` en `knop.meerSterren`): hernoemen brengt de bewaarde voortgang in gevaar en levert het kind niets op.
+- **Twee soorten stempels:** het huisje voor een les, het tandwiel voor een rustpunt in de reispas (die blijven zoals ze zijn, net als de tandwielen van de niveaus bij een machine). Ze staan nooit samen op een scherm van het kind: op het startscherm staan alleen huisjes, in de reispas alleen tandwielen. Op het leerkrachtscherm staat de kolom "Stempels" (een getal) op het tabblad Dit toestel en de reispas met haar tandwielen op het tabblad Lessen.
+- **Eigen keuze:** de zin van het leerkrachtscherm over de reispas zei "zonder cijfer, zonder tempo en zonder sterren". "Zonder stempels" zou daar niet kloppen (de reispas heeft er vier); er staat nu "zonder cijfer en zonder tempo".
+
+### Deel 3. Het startscherm "Lessen"
+
+- **Wat:** links een grote kaart (500 px, inktlijn, slagschaduw) met de titelprent van de les van nu, linksboven een geel etiket ("Les 4"), de titel, de nieuwe letters en de hoofdknop "Verder met les 4". Rechts de kop "De weg naar de stad" met het totaal ("11 stempels"), een tabblad per deel en een kaart met een rij per les: het nummer, de titel, en rechts haar stempels, "Hier ben je" op een gele rij, of een slotje. De tabbladen Lessen, Oefenen en Verhaal staan in de bovenbalk, die over de hele breedte loopt.
+- **Waarom:** de les van nu krijgt de prent en de knop, zodat een kind in een oogopslag weet wat het moet doen; de lijst toont de weg en de stempels.
+- **Steunt op:** eigen keuze (Nick: "De lessen van B zijn ook tof"), document 83.
+- **Alles wat het startscherm kon, blijft:** een tabblad per deel van het toetsenbordhuis, de rustpunten als rij op hun plaats, "Opnieuw" en "Extra" bij een les, het woord van de juf of meester ("Typ het woord" op de grote kaart), de reispas na rustpunt 4 (op de grote kaart en in de rij van het rustpunt), "Extra oefenen bij les X" op de grote kaart, en de focus op de hoofdknop (Enter start de les). Het tabblad Spelletjes en de regel "eerst oefenen, dan spelen" bestaan nog niet in de app; er is dus niets van weggehaald.
+
+**Eigen keuzes bij het bouwen** (Nick kan ze omdraaien):
+
+- **Per deel, niet een lijst die schuift.** Een deel heeft hoogstens zes rijen (lessen en rustpunten samen): dat past altijd zonder schuiven. Een lijst met alle 21 rijen zou binnen haar kaart moeten schuiven, tegen de regel van de rust in.
+- **De begroeting van Fien en Jef staat niet meer op het startscherm** ("Hoi! Vandaag worden je ringvingers wakker: de s en de l."). Document 85: Fien en Jef staan niet meer apart, ze staan in de prent. De nieuwe letters staan nog op de grote kaart ("Nieuwe letters voor je ringvingers"). De teksten staan nog in de lesbestanden.
+- **De letters van een les staan niet meer in haar rij.** Ze staan op de grote kaart, bij de les van nu, en per les op het leerkrachtscherm. Zo blijft een rij rustig: nummer, titel, stempels, knoppen.
+- **De les van nu heeft in de lijst geen eigen knop meer:** "Hier ben je" zegt waar het kind is, de knop staat op de grote kaart.
+- **De knop zegt "Verder met les 4"**, en "Begin met Start" voor een kind dat nog nergens was.
+- **Een les die open is zonder 90%** (stand "woord") toont drie lege stempels en de knop "Opnieuw" (vroeger een open stip).
+- **Een rustpunt dat gedaan is,** heeft een vinkje, geen stempel: een rustpunt geeft geen punten, en de stempel met het tandwiel hoort in de reispas.
+- **Het totaal telt de drie stempels van Start mee:** het is de som van wat in de lijst staat.
+- **De tabbladen in de bovenbalk gelden ook voor de oefenpagina,** die dezelfde bovenbalk heeft. Daar is een rij vrijgekomen.
+- **Heeft de les van nu geen titelprent** (Start, les 1, les 6 en hoger), of is er een rustpunt aan de beurt, dan staan Fien en Jef in lucht en gras, zoals op de intro zonder prent. Zijn alle lessen klaar, dan staan ze er trots.
+
+**Terugdraaien:** deel 3 kan apart teruggedraaid worden (nagekeken: daarna slagen alle tests). Deel 2 apart terugdraaien botst met deel 3, omdat de lijst de stempels tekent; dan moet deel 3 mee, of er is een kleine aanpassing nodig. Deel 1 is de basis van de twee andere.
+
+**Niet in deze wijziging** (document 85): de introductiepagina met Inloggen (komt met de accounts), het slotscherm als stripvak, een pagina "Mijn reispas", het leerkrachtscherm hertekenen in stijl B, en de saturatie op een dof Chromebookscherm.
+
+**Nagekeken** in een browser op 1366 x 768: alle schermen van document 85 voor en na, en daarnaast Start, het oefenbord, de strip, een machine, de rustpunten, de reispas en het woord van de juf of meester; het startscherm ook op 1366 x 640, 1100 x 620 en 1920 x 1080. **Niet nagekeken:** een echte Chromebook, en kinderen.
+
+**Tests:** tests/stempels.test.ts (de tekening, de vaste hoeken, het slotscherm, geen tekst zegt nog "ster"); tests/startscherm.test.ts (de grote kaart, de lijst, de bovenbalk); de bestaande tests op het aantal sterren slagen ongewijzigd; de tests op de tekst "sterren", op de klasse van een ster en op het oude startscherm zijn aangepast. Daarnaast is een test van punt 54 stabiel gemaakt ("Extra" bij een oudere les): ze hing af van het toeval van de kaarten en faalde ongeveer een keer op zeven.

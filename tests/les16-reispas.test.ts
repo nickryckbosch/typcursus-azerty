@@ -177,7 +177,8 @@ describe("les 16: alles door elkaar", () => {
     const wortel = document.createElement("div");
     document.body.append(wortel);
     startScherm(app as never, wortel);
-    expect(wortel.querySelector(".verder-titel")!.textContent).toContain("Les 16");
+    expect(wortel.querySelector(".verder-etiket")!.textContent).toBe("Les 16");
+    expect(wortel.querySelector(".verder-titel")!.textContent).toBe(LESSEN.find((l) => l.id === 16)!.titel);
     expect(wortel.querySelector(".verder-uitleg")!.textContent).toBe(t("start.nieuw.herhaling"));
     expect(wortel.querySelectorAll(".verder-toetsen .chip")).toHaveLength(0);
   });
@@ -375,7 +376,7 @@ describe("rustpunt 4 doorlopen", () => {
     expect(d.wortel.querySelectorAll(".vak-kent .chip")).toHaveLength(31);
     const knoppen = [...d.wortel.querySelectorAll<HTMLButtonElement>(".blok-slot .knoppen .knop")];
     expect(knoppen.map((k) => k.textContent)).toEqual(["Naar je reispas"]);
-    expect(d.wortel.querySelector(".blok-slot")!.textContent).not.toMatch(/%|sterren|geslaagd|per minuut/);
+    expect(d.wortel.querySelector(".blok-slot")!.textContent).not.toMatch(/%|sterren|stempels|geslaagd|per minuut/);
     // bewaard, met de punt als teken om nog te oefenen
     expect(v.rustpunten["4"]).toMatchObject({ nummer: 4, keer: 1, oefenen: ["."], dicteeDoor: "juf" });
     expect(v.rustpunten["4"].dictee.filter((a) => a.juist)).toHaveLength(6);
@@ -540,12 +541,15 @@ describe("de reispas op het startscherm", () => {
 
   it("na les 16 staat rustpunt 4 in de kaart, en het blijft er tot het gedaan is", () => {
     const { wortel, app } = start(gedaanTot(16));
-    expect(wortel.querySelector(".verder-titel")!.textContent).toBe("Rustpunt 4");
+    expect(wortel.querySelector(".verder-etiket")!.textContent).toBe("Rustpunt 4");
     wortel.querySelector<HTMLButtonElement>(".verder-kaart .knop-start, .knop-start")!.click();
     expect(app.naarRustpunt).toHaveBeenCalledWith(rp(4));
+    // in de lijst: de rij van het rustpunt is de rij van nu ("Hier ben je"); de knop staat op de grote kaart
     const rij = wortel.querySelector(".rustpunt-rij")!;
     expect(rij.textContent).toContain("Rustpunt 4");
-    expect([...rij.querySelectorAll(".knop")].map((k) => k.textContent)).toEqual(["Start"]);
+    expect(rij.classList.contains("is-hier")).toBe(true);
+    expect(rij.textContent).toContain(t("start.hier"));
+    expect(rij.querySelector(".knop")).toBeNull();
   });
 
   it("is rustpunt 4 gedaan, dan is de reispas te bekijken: in de kaart en in de rij van het rustpunt", () => {

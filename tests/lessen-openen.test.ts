@@ -347,18 +347,18 @@ describe("het startscherm", () => {
     const w = wortel();
     startScherm(app as never, w);
     const kaart = w.querySelector<HTMLElement>(".verder-kaart")!;
-    expect(kaart.querySelector(".verder-titel")!.textContent).toContain("Les 2");
+    expect(kaart.querySelector(".verder-etiket")!.textContent).toBe("Les 2");
+    expect(kaart.querySelector(".verder-titel")!.textContent).toBe(les(2).titel);
     expect(kaart.textContent).toContain("Typ het woord van je juf of meester.");
     const knop = kaart.querySelector<HTMLButtonElement>(".knop-start")!;
     expect(knop.textContent).toBe("Typ het woord");
     knop.click();
     expect(app.naarLescode).toHaveBeenCalledWith(les(2));
     expect(app.naarLes).not.toHaveBeenCalled();
-    // in de lijst: dezelfde knop bij les 2, en les 3 blijft gewoon dicht
-    const knopRij = rij(w, 2).querySelector<HTMLButtonElement>(".rij-acties .knop")!;
-    expect(knopRij.textContent).toBe("Typ het woord");
-    knopRij.click();
-    expect(app.naarLescode).toHaveBeenCalledTimes(2);
+    // in de lijst: les 2 is de rij van nu ("Hier ben je"), zonder eigen knop; les 3 blijft gewoon dicht
+    expect(rij(w, 2).classList.contains("is-hier")).toBe(true);
+    expect(rij(w, 2).textContent).toContain(t("start.hier"));
+    expect(rij(w, 2).querySelector(".knop")).toBeNull();
     expect(rij(w, 3).querySelector(".rij-acties .knop")).toBeNull();
     expect(rij(w, 3).textContent).toContain(t("les.na", { les: "les 2" }));
   });
@@ -382,9 +382,10 @@ describe("het startscherm", () => {
     const app = maakApp(v);
     const w = wortel();
     startScherm(app as never, w);
-    expect(w.querySelector(".verder-kaart .verder-titel")!.textContent).toContain("Les 3");
+    expect(w.querySelector(".verder-kaart .verder-etiket")!.textContent).toBe("Les 3");
     expect(rij(w, 2).classList.contains("les-rij-eerder")).toBe(true);
-    expect(rij(w, 2).querySelector(".stip-open")).not.toBeNull();
+    // nog geen stempel: drie lege cirkels
+    expect(rij(w, 2).querySelectorAll(".stempel-leeg")).toHaveLength(3);
     const opnieuw = rij(w, 2).querySelector<HTMLButtonElement>(".rij-acties .knop")!;
     expect(opnieuw.textContent).toBe(t("knop.lesOpnieuw"));
     opnieuw.click();

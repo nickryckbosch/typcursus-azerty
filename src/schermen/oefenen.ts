@@ -30,7 +30,7 @@ import { el } from "../weergave/dom";
 import { samen } from "../weergave/figuren";
 import { spreek } from "../weergave/spraak";
 import { opsomming } from "../weergave/tekst";
-import { modusTabs, startKop } from "./start";
+import { startKop } from "./start";
 
 /** De titel van een keuze, voor de bovenbalk van de beurt ("Oefenen · Les 4"). */
 export function keuzeTitel(keuze: OefenKeuze): string {
@@ -190,7 +190,7 @@ export function oefenScherm(app: App, wortel: HTMLElement): Scherm {
     el(
       "div",
       { class: "scherm scherm-start scherm-oefenen" },
-      startKop(app),
+      startKop(app, "oefenen"),
       el(
         "main",
         { class: "start-inhoud" },
@@ -198,7 +198,6 @@ export function oefenScherm(app: App, wortel: HTMLElement): Scherm {
         el(
           "div",
           { class: "start-kolom oefen-kolom" },
-          modusTabs(app, "oefenen"),
           vandaag,
           el("p", { class: "oefen-label" }, t("oefenen.ofKiesZelf")),
           el("div", { class: "kies-raster" }, lesKaart, allesKaart, moeilijkKaart),

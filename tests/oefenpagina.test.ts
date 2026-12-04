@@ -96,7 +96,7 @@ describe("het startscherm: tabbladen en de knop 'Extra'", () => {
     markeerAfgewerkt(v, 1);
     const app = maakApp(v);
     startScherm(app as never, wortel);
-    const rijKnoppen = [...wortel.querySelectorAll<HTMLButtonElement>(".les-rij .knop-tweede")];
+    const rijKnoppen = [...wortel.querySelectorAll<HTMLButtonElement>(".les-rij .knop-rij-extra")];
     expect(rijKnoppen.map((k) => k.textContent)).toEqual(["Extra", "Extra"]);
     expect(wortel.querySelector(".verder-knoppen .knop-tweede")?.textContent).toBe("Extra oefenen bij les 2");
     rijKnoppen[0].click();
@@ -395,7 +395,7 @@ describe("een beurt van de oefenpagina", () => {
     expect(slot.textContent).not.toContain("beter dan vorige keer");
     expect([...slot.querySelectorAll("button")].map((k) => k.textContent)).toEqual(["Nog 5 minuten", "Terug naar oefenen"]);
     // Er staan geen sterren en geen snelheid.
-    expect(slot.querySelector(".ster")).toBeNull();
+    expect(slot.querySelector(".stempel")).toBeNull();
     // Geen knop krijgt vanzelf de focus, en een klik van het toetsenbord kiest niets (projectdocument 70).
     vi.advanceTimersByTime(800);
     expect(document.activeElement).not.toBe(slot.querySelector("button"));

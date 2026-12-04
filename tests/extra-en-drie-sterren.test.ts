@@ -114,7 +114,7 @@ describe("het slotscherm van les 1 met een fout", () => {
     const scherm = lesScherm(app as never, les(1), wortel, { startBlok: index });
     scherm.opToets?.(toets("Enter")); // Start
     let fout = false;
-    for (let i = 0; i < 200 && !wortel.querySelector(".sterren"); i++) {
+    for (let i = 0; i < 200 && !wortel.querySelector(".stempels"); i++) {
       vi.advanceTimersByTime(300);
       const c = verwacht();
       if (c === null) continue;
@@ -125,7 +125,7 @@ describe("het slotscherm van les 1 met een fout", () => {
       scherm.opToets?.(toets(c));
     }
     expect(fout).toBe(true);
-    expect(wortel.querySelector(".sterren")?.getAttribute("aria-label")).toContain("3");
+    expect(wortel.querySelector(".stempels")?.getAttribute("aria-label")).toContain("3");
     expect(v.lessen["1"]).toMatchObject({ afgewerkt: true, sterren: 3 });
     expect(v.lessen["1"].besteNauwkeurigheid).toBeCloseTo(39 / 40);
     scherm.opruimen?.();
@@ -160,11 +160,11 @@ describe("\"Extra\" bij een oudere les telt mee", () => {
 
   it("de fouten op de e tellen mee in het venster van de e: ze komt op de kaart", () => {
     const v = gedaanTot(8);
-    // twee keer "Extra" bij les 3, zodat de e minstens 30 keer gevraagd is
-    extraMetFouten(v, 3);
-    extraMetFouten(v, 3);
-    const gevraagd = v.metingen.reduce((n, m) => n + (m.toetsen.e?.aantal ?? 0), 0);
-    expect(gevraagd).toBeGreaterThanOrEqual(30);
+    // "Extra" bij les 3 tot de e minstens 30 keer gevraagd is. De kaarten van "Extra" zijn toeval:
+    // meestal volstaan twee beurten, soms is er een derde nodig.
+    const gevraagdE = () => v.metingen.reduce((n, m) => n + (m.toetsen.e?.aantal ?? 0), 0);
+    for (let beurt = 0; beurt < 8 && gevraagdE() < 30; beurt++) extraMetFouten(v, 3);
+    expect(gevraagdE()).toBeGreaterThanOrEqual(30);
     const lessen = LESSEN.filter((l) => l.id >= 1 && l.id <= 8);
     expect(moeilijkeLetters(v, LESSEN, geleerdeLetters(lessen))).toContain("e");
     // ter vergelijking: met het nummer van les 3 (zoals voordien) telt het niet, want de e is nieuw in les 3
@@ -184,7 +184,7 @@ describe("\"Extra\" bij een oudere les telt mee", () => {
     const index = les(3).online.findIndex((b) => b.type === "eindoefening");
     const scherm = lesScherm(app as never, les(3), wortel, { startBlok: index });
     scherm.opToets?.(toets("Enter"));
-    for (let i = 0; i < 400 && !wortel.querySelector(".sterren"); i++) {
+    for (let i = 0; i < 400 && !wortel.querySelector(".stempels"); i++) {
       vi.advanceTimersByTime(300);
       const c = verwacht();
       if (c !== null) scherm.opToets?.(toets(c));

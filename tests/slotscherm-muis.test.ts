@@ -140,7 +140,7 @@ describe("de kop van het slotscherm (projectdocument 63)", () => {
 describe("de knoppen per situatie (projectdocument 71, N2)", () => {
   it("gehaald met minder dan drie sterren: Nog eens, voor meer sterren · Extra oefenen · Naar les 2", () => {
     const s = slot(1, TWEE);
-    expect(s.teksten()).toEqual(["Nog eens, voor meer sterren", "Extra oefenen", "Naar les 2"]);
+    expect(s.teksten()).toEqual(["Nog eens, voor meer stempels", "Extra oefenen", "Naar les 2"]);
     // de hoofdknop zegt wat Fien en Jef zeggen
     expect(s.knoppen()[0].classList.contains("knop-hoofd")).toBe(true);
     expect(s.podium.querySelector(".ballon")!.textContent).toContain(t("eind.nietAlleSterren"));
@@ -166,7 +166,7 @@ describe("de knoppen per situatie (projectdocument 71, N2)", () => {
   it("stand \"woord\": zonder Naar les X, met de noot eronder", () => {
     const v = gedaanTot(7, "woord");
     const s = slot(7, TWEE, v);
-    expect(s.teksten()).toEqual(["Nog eens, voor meer sterren", "Extra oefenen"]);
+    expect(s.teksten()).toEqual(["Nog eens, voor meer stempels", "Extra oefenen"]);
     expect(s.noot()).toBe("Voor les 8 krijg je een woord van je juf of meester.");
     expect(slot(7, DRIE, gedaanTot(7, "woord")).teksten()).toEqual(["Extra oefenen"]);
   });
