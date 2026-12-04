@@ -114,7 +114,7 @@ describe("het slotscherm van les 1 met een fout", () => {
     const scherm = lesScherm(app as never, les(1), wortel, { startBlok: index });
     scherm.opToets?.(toets("Enter")); // Start
     let fout = false;
-    for (let i = 0; i < 200 && !wortel.querySelector(".sterren"); i++) {
+    for (let i = 0; i < 200 && !wortel.querySelector(".stempels"); i++) {
       vi.advanceTimersByTime(300);
       const c = verwacht();
       if (c === null) continue;
@@ -125,7 +125,7 @@ describe("het slotscherm van les 1 met een fout", () => {
       scherm.opToets?.(toets(c));
     }
     expect(fout).toBe(true);
-    expect(wortel.querySelector(".sterren")?.getAttribute("aria-label")).toContain("3");
+    expect(wortel.querySelector(".stempels")?.getAttribute("aria-label")).toContain("3");
     expect(v.lessen["1"]).toMatchObject({ afgewerkt: true, sterren: 3 });
     expect(v.lessen["1"].besteNauwkeurigheid).toBeCloseTo(39 / 40);
     scherm.opruimen?.();
@@ -184,7 +184,7 @@ describe("\"Extra\" bij een oudere les telt mee", () => {
     const index = les(3).online.findIndex((b) => b.type === "eindoefening");
     const scherm = lesScherm(app as never, les(3), wortel, { startBlok: index });
     scherm.opToets?.(toets("Enter"));
-    for (let i = 0; i < 400 && !wortel.querySelector(".sterren"); i++) {
+    for (let i = 0; i < 400 && !wortel.querySelector(".stempels"); i++) {
       vi.advanceTimersByTime(300);
       const c = verwacht();
       if (c !== null) scherm.opToets?.(toets(c));

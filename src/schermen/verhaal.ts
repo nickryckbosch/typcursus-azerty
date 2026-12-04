@@ -96,7 +96,7 @@ export function verhaalScherm(app: App, wortel: HTMLElement, gekozenId?: number)
         el("h3", {}, niveau > 0 ? machine.wakker : machine.slaapt),
         el("p", {}, t(niveau > 0 ? "verhaal.machineWakkerUitleg" : "verhaal.machineUitleg")),
       )),
-      // Drie tandwielen: zo moeilijk wekte je ze al (zoals de sterren bij een les).
+      // Drie tandwielen: zo moeilijk wekte je ze al (zoals de stempels bij een les).
       el(
         "div",
         { class: "machine-kaart-onder", role: "img", "aria-label": `${niveau} / 3` },

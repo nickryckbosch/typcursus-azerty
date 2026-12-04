@@ -15,7 +15,7 @@ import { staatVan } from "../logica/verhaal";
 import { isRustpuntGedaan, isRustpuntOpen, rustpuntAanDeBeurt, rustpuntVan } from "../logica/rustpunt";
 import { isExtraOpen, isLesOpen, legeLesVoortgang, lesAanDeBeurt, lesVoorLescode } from "../logica/voortgang";
 import { el, svg } from "../weergave/dom";
-import { samen, slotje, sterIcoon, vinkje } from "../weergave/figuren";
+import { samen, slotje, stempels, vinkje } from "../weergave/figuren";
 import { voorleesKnop } from "../weergave/kop";
 import { toetsChip } from "../weergave/chip";
 
@@ -146,7 +146,7 @@ export function startScherm(app: App, wortel: HTMLElement): Scherm {
     const voortgang = lv(les);
     const heeftMeting = les.online.some((b) => b.type === "eindoefening" && b.doelNauwkeurigheid !== null);
     const vorige = vorigeVan(les);
-    // Een les zonder meting (les 0) geeft iedereen drie sterren.
+    // Een les zonder meting (les 0) geeft iedereen drie stempels.
     const sterren = heeftMeting ? voortgang.sterren : 3;
     // Stand "woord": een eerdere les zonder 90% blijft open, maar is niet aan de
     // beurt. Ze krijgt een open stip en de gewone knop "Opnieuw": een rij tegelijk valt op.
@@ -197,8 +197,8 @@ export function startScherm(app: App, wortel: HTMLElement): Scherm {
         staat === "klaar"
           ? el(
               "span",
-              { class: "sterren-klein", role: "img", "aria-label": t("les.sterren", { aantal: sterren }) },
-              ...[1, 2, 3].map((i) => sterIcoon(i <= sterren, 18)),
+              { class: "stempels-klein", role: "img", "aria-label": t("les.sterren", { aantal: sterren }) },
+              ...stempels(sterren, 18),
             )
           : null,
       ),

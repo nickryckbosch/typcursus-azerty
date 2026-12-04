@@ -375,7 +375,7 @@ describe("rustpunt 4 doorlopen", () => {
     expect(d.wortel.querySelectorAll(".vak-kent .chip")).toHaveLength(31);
     const knoppen = [...d.wortel.querySelectorAll<HTMLButtonElement>(".blok-slot .knoppen .knop")];
     expect(knoppen.map((k) => k.textContent)).toEqual(["Naar je reispas"]);
-    expect(d.wortel.querySelector(".blok-slot")!.textContent).not.toMatch(/%|sterren|geslaagd|per minuut/);
+    expect(d.wortel.querySelector(".blok-slot")!.textContent).not.toMatch(/%|sterren|stempels|geslaagd|per minuut/);
     // bewaard, met de punt als teken om nog te oefenen
     expect(v.rustpunten["4"]).toMatchObject({ nummer: 4, keer: 1, oefenen: ["."], dicteeDoor: "juf" });
     expect(v.rustpunten["4"].dictee.filter((a) => a.juist)).toHaveLength(6);

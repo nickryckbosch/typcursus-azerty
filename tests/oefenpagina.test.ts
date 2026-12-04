@@ -395,7 +395,7 @@ describe("een beurt van de oefenpagina", () => {
     expect(slot.textContent).not.toContain("beter dan vorige keer");
     expect([...slot.querySelectorAll("button")].map((k) => k.textContent)).toEqual(["Nog 5 minuten", "Terug naar oefenen"]);
     // Er staan geen sterren en geen snelheid.
-    expect(slot.querySelector(".ster")).toBeNull();
+    expect(slot.querySelector(".stempel")).toBeNull();
     // Geen knop krijgt vanzelf de focus, en een klik van het toetsenbord kiest niets (projectdocument 70).
     vi.advanceTimersByTime(800);
     expect(document.activeElement).not.toBe(slot.querySelector("button"));

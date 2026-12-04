@@ -1,4 +1,4 @@
-// Afsluiter: "Goed gedaan!" met sterren. Is het doel niet gehaald, dan kan
+// Afsluiter: "Goed gedaan!" met stempels (in de code en de bewaarde gegevens heten ze nog "sterren"). Is het doel niet gehaald, dan kan
 // het kind de eindoefening meteen opnieuw doen. Het is een slotscherm: Fien en
 // Jef groot in het midden, hun zin in een tekstballon, de knoppen eronder.
 //
@@ -16,7 +16,7 @@ import type { AfsluiterBlok } from "../content/types";
 import { heeftExtraOefenen } from "../logica/extraoefenen";
 import { isLesOpen, markeerAfgewerkt, markeerEindeBereikt, vraagtLescode } from "../logica/voortgang";
 import { el } from "../weergave/dom";
-import { sterIcoon } from "../weergave/figuren";
+import { stempels } from "../weergave/figuren";
 import { slotscherm } from "./oefenscherm";
 import { isBeschikbaar } from ".";
 import type { BlokFunctie } from "./context";
@@ -81,10 +81,10 @@ export const afsluiter: BlokFunctie<AfsluiterBlok> = (blok, ctx) => {
     boven.push(
       el(
         "div",
-        { class: "sterren", role: "img", "aria-label": t("les.sterren", { aantal: resultaat.sterren }) },
-        ...[1, 2, 3].map((i) => sterIcoon(i <= resultaat.sterren, 72)),
+        { class: "stempels", role: "img", "aria-label": t("les.sterren", { aantal: resultaat.sterren }) },
+        ...stempels(resultaat.sterren, 72),
       ),
-      el("p", { class: "sterren-tekst" }, t("les.sterren", { aantal: resultaat.sterren })),
+      el("p", { class: "stempels-tekst" }, t("les.sterren", { aantal: resultaat.sterren })),
     );
     if (resultaat.gehaald) {
       // Minder dan drie sterren: Fien en Jef nodigen uit om het nog eens te proberen,

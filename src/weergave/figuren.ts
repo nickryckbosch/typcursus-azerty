@@ -82,14 +82,38 @@ export function slotje(grootte = 18): SVGSVGElement {
   );
 }
 
-export function sterIcoon(gevuld: boolean, grootte = 56): SVGSVGElement {
-  return svg(
+/** Zo scheef staan de drie stempels: vast, zodat het scherm niet verschilt tussen twee keer kijken. */
+const STEMPEL_HOEK = [-9, 6, -4];
+
+/**
+ * Een stempel voor een les (docs/beslissingen.md, punt 55): een ronde stempel
+ * in blauwe inkt met het huisje van Tokkeldorp. Niet gezet: een lege
+ * stippelcirkel. `plaats` (0, 1 of 2) bepaalt hoe scheef ze staat.
+ *
+ * Niet te verwarren met de stempel in de reispas (weergave/reispas.ts): die
+ * heeft een tandwiel, het teken van Tokkelstad, en hoort bij een rustpunt.
+ */
+export function stempelIcoon(gezet: boolean, plaats = 0, grootte = 56): SVGSVGElement {
+  const basis = { viewBox: "0 0 100 100", width: grootte, height: grootte, "aria-hidden": "true" };
+  if (!gezet) {
+    return svg("svg", { ...basis, class: "stempel stempel-leeg" }, svg("circle", { cx: 50, cy: 50, r: 44, "stroke-width": 3, "stroke-dasharray": "6 8" }));
+  }
+  const s = svg(
     "svg",
-    { class: `ster ${gevuld ? "ster-vol" : "ster-leeg"}`, viewBox: "0 0 24 24", width: grootte, height: grootte, "aria-hidden": "true" },
-    svg("path", {
-      d: "M12 2l2.9 6.6 7.1.6-5.4 4.7 1.6 7L12 17.3 5.8 20.9l1.6-7L2 9.2l7.1-.6z",
-      "stroke-width": 1.6,
-      "stroke-linejoin": "round",
-    }),
+    { ...basis, class: "stempel stempel-gezet" },
+    svg("circle", { cx: 50, cy: 50, r: 45, "stroke-width": 5 }),
+    svg("circle", { cx: 50, cy: 50, r: 36, "stroke-width": 1.5 }),
+    // het huisje, met een deurtje
+    svg("path", { d: "M37 64 V49 L50 37 L63 49 V64 Z", "stroke-width": 4, "stroke-linejoin": "round" }),
+    svg("path", { d: "M47 64 V55 H53 V64", "stroke-width": 3, "stroke-linejoin": "round" }),
+    svg("circle", { class: "stempel-stip", cx: 29, cy: 50, r: 2.4 }),
+    svg("circle", { class: "stempel-stip", cx: 71, cy: 50, r: 2.4 }),
   );
+  s.style.transform = `rotate(${STEMPEL_HOEK[plaats % STEMPEL_HOEK.length]}deg)`;
+  return s;
+}
+
+/** De drie stempels van een les naast elkaar: `aantal` gezet, de rest leeg. */
+export function stempels(aantal: number, grootte = 56): SVGSVGElement[] {
+  return [0, 1, 2].map((i) => stempelIcoon(i < aantal, i, grootte));
 }

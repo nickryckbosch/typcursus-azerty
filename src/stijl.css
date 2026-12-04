@@ -71,6 +71,7 @@
   --stippel: #c9bfa8; /* de stippellijn tussen de rijen van een lijst */
   --knop: #b94a2f; /* terracotta: de hoofdknop */
   --knop-donker: #9c3b24;
+  --stempel: #2f5da8; /* de blauwe inkt van een stempel */
   --kader: #ffe08a; /* het geel van het vertelkader: ook "gekozen" en "hier ben je" */
   --zacht: #4a5a78;
   --dicht: #66728a; /* wat nog dicht is, en kleine bijschriften: leesbaar op het papier (4,5 op 1) */
@@ -867,7 +868,7 @@ button {
   min-width: 72px;
 }
 
-.sterren-klein {
+.stempels-klein {
   display: flex;
   gap: 1px;
 }
@@ -1404,26 +1405,31 @@ button {
 
 /* ---------- afsluiter ---------- */
 
-.sterren {
+/* De stempels van een les (weergave/figuren.ts): blauwe inkt, alleen lijnen.
+   Ze staan er meteen: geen beweging, geen "klap". */
+.stempels {
   display: flex;
   gap: 0.6rem;
   justify-content: center;
 }
 
-.ster path {
-  stroke: #b88400;
+.stempel {
+  fill: none;
+  stroke: var(--stempel);
+  flex: none;
 }
 
-.ster-vol path {
-  fill: #f5b301;
+.stempel .stempel-stip {
+  fill: var(--stempel);
+  stroke: none;
 }
 
-.ster-leeg path {
-  fill: #fff;
-  stroke: #c9bfae;
+/* nog niet gezet: een lege stippelcirkel */
+.stempel-leeg {
+  stroke: #b9af9e;
 }
 
-.sterren-tekst {
+.stempels-tekst {
   font-weight: 800;
   font-size: 1.1rem;
   text-align: center;
@@ -2069,7 +2075,7 @@ button {
 .podium .leerkracht-uitleg { font-size: clamp(11px, 4.3cqh, 16px); }
 .podium .leerkracht-uitleg p { margin: 0.2em 0; }
 
-.podium .sterren .ster { width: clamp(28px, 15cqh, 64px); height: clamp(28px, 15cqh, 64px); }
+.podium .stempels .stempel { width: clamp(28px, 15cqh, 64px); height: clamp(28px, 15cqh, 64px); }
 
 
 /* De doelzin van een spel (K26): een tekstballon boven Fien en Jef */
@@ -2533,8 +2539,8 @@ button {
 
 /* ---------- Afsluiter ---------- */
 
-.podium .sterren .ster { width: clamp(28px, 22cqh, 84px); height: clamp(28px, 22cqh, 84px); }
-.sterren-tekst { font-size: clamp(13px, 5.4cqh, 18px); color: var(--zacht); }
+.podium .stempels .stempel { width: clamp(28px, 22cqh, 84px); height: clamp(28px, 22cqh, 84px); }
+.stempels-tekst { font-size: clamp(13px, 5.4cqh, 18px); color: var(--zacht); }
 
 /* ---------- De getekende spatiebalk in de kaart (zoek de toets) ----------
    De spatie is geen letter: in de kaart staat een spatiebalk, getekend zoals
@@ -2689,12 +2695,12 @@ button {
   height: min(var(--h), 38cqh);
 }
 
-.podium .oefenkaart-toren .sterren .ster {
+.podium .oefenkaart-toren .stempels .stempel {
   width: clamp(28px, 10cqh, 64px);
   height: clamp(28px, 10cqh, 64px);
 }
 
-.podium .oefenkaart-toren .sterren-tekst {
+.podium .oefenkaart-toren .stempels-tekst {
   font-size: clamp(13px, 2.8cqh, 18px);
   margin-bottom: clamp(2px, 1cqh, 8px);
 }

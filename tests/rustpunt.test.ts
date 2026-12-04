@@ -341,7 +341,7 @@ describe("een rustpunt doorlopen", () => {
     expect(tekst).toContain("Je kent al twaalf letters. Knap!");
     expect(tekst).toContain("Doe rustig. Je kan niets verliezen.");
     expect(tekst).toContain("Het duurt ongeveer vijf minuten.");
-    expect(tekst).toContain("Je krijgt geen punten en geen sterren.");
+    expect(tekst).toContain("Je krijgt geen punten en geen stempels.");
     expect(d.wortel.querySelectorAll(".rustpunt-deel")).toHaveLength(3);
     expect(d.wortel.querySelector(".scherm-les")!.classList.contains("zonder-toetsenbord")).toBe(true);
     // een ingehouden Enter (nog van het startscherm) start niet
@@ -514,7 +514,7 @@ describe("een rustpunt doorlopen", () => {
     expect([...slot.querySelectorAll(".vak-oefenen .chip")].map((c) => c.textContent)).toEqual(["q", "m"]);
     expect(slot.textContent).toContain("Dat is heel gewoon. Met een beetje oefenen gaat het vanzelf.");
     // geen sterren, geen cijfer, geen percent, geen "geslaagd"
-    expect(slot.querySelector(".sterren, .ster")).toBeNull();
+    expect(slot.querySelector(".stempels, .stempel")).toBeNull();
     expect(slot.querySelector(".slot-rij")!.textContent).not.toMatch(/\d|%|geslaagd|punten/i);
     expect(slot.querySelector(".ballon")!.textContent).not.toMatch(/\d|%|geslaagd|punten/i);
     // de knoppen: oefenen met die letters; "Naar de lessen" staat er niet meer (projectdocument 71, N2).
@@ -591,7 +591,7 @@ describe("het rustpunt op het startscherm", () => {
     expect(r.previousElementSibling!.textContent).toContain("Les 6");
     expect(r.nextElementSibling!.textContent).toContain("Les 7");
     // geen toetsen en geen sterren in de rij
-    expect(r.querySelector(".chip, .ster")).toBeNull();
+    expect(r.querySelector(".chip, .stempel")).toBeNull();
     // het rustpunt blokkeert niet: les 7 is open en heeft haar knop
     expect(r.nextElementSibling!.classList.contains("les-rij-nu")).toBe(true);
     expect(r.nextElementSibling!.querySelector("button")!.textContent).toBe(t("knop.startLes"));

@@ -7,7 +7,7 @@ import { el, svg } from "./dom";
 /**
  * Een tandwiel: het merkteken van de stad en van een machine (projectdocument
  * 31, R2). Ook de maat voor hoe moeilijk: een, twee of drie tandwielen
- * (Nick, 30 november 2026), zoals de sterren bij een les.
+ * (Nick, 30 november 2026), zoals de stempels bij een les.
  */
 export function tandwiel(grootte = 24, klasse = ""): SVGSVGElement {
   return svg(
