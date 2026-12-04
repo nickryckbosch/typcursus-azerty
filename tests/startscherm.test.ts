@@ -138,9 +138,24 @@ describe("de lijst: de weg naar de stad", () => {
     expect(r.querySelector(".knop")).toBeNull();
   });
 
-  it("geen letters meer in de rijen: de nieuwe letters staan op de grote kaart", () => {
-    const { w } = start(gedaanTot(3));
-    expect(w.querySelector(".les-rijen .chip")).toBeNull();
+  it("de nieuwe toetsen staan als kleine toetsjes in de rij; les 16 en een rustpunt hebben er geen (projectdocument 87, deel 2; K4)", () => {
+    const toetsjes = (r: HTMLElement) => [...r.querySelectorAll(".rij-toetsen .chip")].map((c) => c.textContent);
+    let { w } = start(gedaanTot(3));
+    expect(toetsjes(rij(w, 0))).toEqual([t("teken.spatie")]);
+    expect(toetsjes(rij(w, 4))).toEqual(["s", "l"]);
+    // ook bij een les op slot, maar vager (CSS)
+    expect(toetsjes(rij(w, 5))).toEqual(["g", "h"]);
+    expect(rij(w, 4).querySelector(".rij-toetsen .chip")!.classList.contains("chip-klein")).toBe(true);
+    ({ w } = start(gedaanTot(16)));
+    expect(toetsjes(rij(w, 14))).toEqual(["Shift"]);
+    expect(toetsjes(rij(w, 15))).toEqual([",", "."]);
+    expect(toetsjes(rij(w, 16))).toEqual([]);
+    const rp = w.querySelector<HTMLElement>(".rustpunt-rij")!;
+    expect(rp.querySelector(".rij-toetsen")!.children).toHaveLength(0);
+    // de stempels, "Hier ben je" en het slotje staan helemaal rechts
+    const knop = rij(w, 15).querySelector(".rij-knop")!;
+    expect(knop.lastElementChild!.classList.contains("rij-rechts")).toBe(true);
+    expect(knop.lastElementChild!.querySelector(".stempels-klein")).not.toBeNull();
   });
 
   it("een tabblad per deel; het opent op het deel van de les van nu, en een lijst past zonder schuiven", () => {

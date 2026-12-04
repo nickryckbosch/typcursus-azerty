@@ -1036,6 +1036,108 @@ button {
   white-space: nowrap;
 }
 
+/* De nieuwe toetsen van een les als kleine toetsjes (projectdocument 87, deel 2):
+   in de zachte vingerkleur met de streep van de vinger, klein, zodat ze niet
+   roepen. Een kolom met een vaste breedte, zodat ze in alle rijen onder elkaar
+   staan, ook als een rij er geen heeft (les 16, een rustpunt). */
+.rij-toetsen {
+  flex: none;
+  width: 58px;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.chip-klein {
+  min-width: 24px;
+  height: 26px;
+  box-sizing: border-box;
+  padding: 0 5px;
+  border-radius: 6px;
+  border-bottom-width: 3px;
+  background: var(--licht, var(--vlak));
+  font-size: 14px;
+  line-height: 1;
+}
+
+.chip-klein.chip-spatie {
+  font-size: 12px;
+}
+
+/* Bij een les op slot (of die nog niet bestaat) zijn de toetsjes er ook, vager,
+   zoals de grijze titel. Niet op de gele rij: de les die op het woord wacht. */
+.les-rij-slot:not(.is-hier) .rij-toetsen,
+.les-rij-binnenkort .rij-toetsen {
+  opacity: 0.5;
+}
+
+/* Helemaal rechts, in een kolom zo breed als drie stempels: de stempels,
+   "Hier ben je", het vinkje van een rustpunt of het slotje met "Na les 4". */
+.rij-rechts {
+  flex: none;
+  width: 106px;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+}
+
+/* Op een smal venster (een laptop van 1366 x 768 met de schaal op 125 % geeft
+   1093 px) staat de rij iets dichter: minder ruimte tussen de kolommen, kleinere
+   stempels en toetsjes, de titel op 16 px (op het scherm nog 20 px). Zo past
+   elke titel zonder afgekapt te worden (projectdocument 87, deel 2). */
+@media (max-width: 1200px) {
+  .rij-knop {
+    padding: 0 10px;
+    gap: 8px;
+  }
+
+  .rij-nummer {
+    min-width: 48px;
+    font-size: 16px;
+  }
+
+  .rij-titel {
+    font-size: 16px;
+  }
+
+  .rustpunt-rij .rij-titel {
+    font-size: 15px;
+  }
+
+  .rij-toetsen {
+    width: 50px;
+    gap: 3px;
+  }
+
+  .chip-klein {
+    min-width: 22px;
+    height: 24px;
+    padding: 0 4px;
+    font-size: 13px;
+  }
+
+  .chip-klein.chip-spatie {
+    font-size: 11px;
+  }
+
+  .rij-rechts {
+    width: 88px;
+  }
+
+  .rij-rechts .stempels-klein {
+    gap: 4px;
+  }
+
+  .rij-rechts .stempels-klein svg {
+    width: 26px;
+    height: 26px;
+  }
+
+  .rij-hier {
+    font-size: 15px;
+  }
+}
+
 /* Een rustige tekstknop zonder inktlijn en zonder vulling (projectdocument 86,
    deel 3): sinds projectdocument 87 alleen nog "Terug naar les 4" op de
    grote kaart. In de lijst staan geen knoppen meer. Bij hover en focus een

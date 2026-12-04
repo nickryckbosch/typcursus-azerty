@@ -301,7 +301,15 @@ export function startScherm(app: App, wortel: HTMLElement): Scherm {
     return el(
       "li",
       { class: `les-rij les-rij-${eerder ? "eerder" : staat} ${isHier ? "is-hier" : ""}`, "data-les": les.id },
-      rijKnop({ soort: "les", les }, el("span", { class: "rij-nummer" }, lesNaam(les.id)), el("span", { class: "rij-titel" }, les.titel), rechts),
+      rijKnop(
+        { soort: "les", les },
+        el("span", { class: "rij-nummer" }, lesNaam(les.id)),
+        el("span", { class: "rij-titel" }, les.titel),
+        // De nieuwe toetsen als kleine toetsjes (projectdocument 87, deel 2; K6): de juf zegt
+        // "we oefenen de s en de l", en een kind vindt de les zonder de titel te lezen.
+        el("span", { class: "rij-toetsen" }, ...les.nieuweToetsen.map((x) => toetsChip(x, "chip-klein"))),
+        el("span", { class: "rij-rechts" }, rechts),
+      ),
     );
   }
 
@@ -332,7 +340,9 @@ export function startScherm(app: App, wortel: HTMLElement): Scherm {
         { soort: "rustpunt", rustpunt, naLes: les },
         el("span", { class: "rij-nummer" }, t("rustpunt.naam", { nummer: rustpunt.nummer })),
         el("span", { class: "rij-titel" }, t("rustpunt.rijTitel")),
-        rechts,
+        // Een rustpunt leert geen nieuwe toetsen: de plek blijft leeg (K4).
+        el("span", { class: "rij-toetsen" }),
+        el("span", { class: "rij-rechts" }, rechts),
       ),
     );
   }
