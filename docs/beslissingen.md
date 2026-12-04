@@ -1928,3 +1928,9 @@ Gevraagd door Nick op 4 december 2026 (projectdocument 86): "Ik ben misschien we
 
 **Tests:** tests/startscherm.test.ts (de bovenbalk heeft links het logo en rechts samen de tabbladen en de knoppen, geen ondertitel of startzin; voorlezen is een luidsprekertje met de zin in aria-label en title; de knoppen in de lijst zijn tekstknoppen, die van de grote kaart niet). De andere tests slagen ongewijzigd.
 
+## 57. Vette nummers in de lijst van de lessen (4 december 2026)
+
+- **Wat:** "Start", "Les 1", "Les 2" en "Rustpunt 1" vooraan in de lijst "De weg naar de stad" staan in vet (Baloo 2, 700). Ze stonden in gewoon (500) sinds punt 56. De kleur blijft de zachte kleur; de titels ernaast blijven gewoon (Andika 400), behalve de les van nu.
+- **Waarom:** Nick: "nu staan ze precies dunner dan de titels van de les". In de zachte kleur en in 500 leken ze dunner dan de titels, en het nummer is waaraan een kind de rij herkent.
+- **Steunt op:** gevraagd door Nick (4 december 2026, na het samenvoegen van pull request 71).
+- **Tests:** geen nieuwe; het is een regel in `src/stijl.css`. Alle tests slagen ongewijzigd.

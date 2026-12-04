@@ -924,11 +924,13 @@ button {
   background: var(--kader);
 }
 
+/* Start, Les 1, Rustpunt 1: vet, zodat een kind de rij snel vindt (Nick,
+   4 december 2026, na projectdocument 86). De titel ernaast blijft gewoon. */
 .rij-nummer {
   flex: none;
   min-width: 58px;
   font-family: var(--kop);
-  font-weight: 500;
+  font-weight: 700;
   font-size: 17px;
   color: var(--zacht);
   white-space: nowrap;
