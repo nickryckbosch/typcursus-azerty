@@ -230,11 +230,13 @@ export function registreerEindoefening(
   nauwk: number,
   wpm: number,
   doel: number = DOEL_NAUWKEURIGHEID,
+  /** het aantal posities met een fout; alleen bij de volledige eindoefening (drie sterren met hoogstens een fout) */
+  fouten?: number,
 ): { gehaald: boolean; sterren: number } {
   const lv = lesVoortgang(v, lesId);
   const gehaald = nauwk + 1e-9 >= doel;
   // Gehaald is altijd minstens een ster (ook bij de korte versie, waar twee fouten mogen).
-  const st = gehaald ? Math.max(1, sterren(nauwk)) : 0;
+  const st = gehaald ? Math.max(1, sterren(nauwk, fouten)) : 0;
   lv.pogingen++;
   lv.snelheden = [...lv.snelheden, Math.round(wpm * 10) / 10].slice(-20);
   lv.besteNauwkeurigheid = Math.max(lv.besteNauwkeurigheid ?? 0, nauwk);

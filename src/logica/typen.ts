@@ -62,11 +62,18 @@ export function woordenPerMinuut(aantalTekens: number, duurMs: number): number {
   return aantalTekens / 5 / (duurMs / 60000);
 }
 
-/** Sterren: 1 vanaf 90%, 2 vanaf 95%, 3 vanaf 98%. */
-export function sterren(nauwk: number): 0 | 1 | 2 | 3 {
+/**
+ * Sterren: 1 vanaf 90%, 2 vanaf 95%, 3 vanaf 98% of met hoogstens een fout.
+ *
+ * `fouten`: het aantal posities met een fout ("meteen juist" niet gehaald). Zonder
+ * (de korte eindoefening) beslissen alleen de percentages. Waarom "hoogstens een
+ * fout": in les 1 (40 tekens) en les 2 (38 tekens) was 98% alleen foutloos te
+ * halen, strenger dan in elke latere les (docs/beslissingen.md, punt 54).
+ */
+export function sterren(nauwk: number, fouten?: number): 0 | 1 | 2 | 3 {
   // Kleine marge tegen afrondingsfouten (bv. 0.95 die 0.9499999 wordt).
   const n = nauwk + 1e-9;
-  if (n >= 0.98) return 3;
+  if (n >= 0.98 || (fouten !== undefined && fouten <= 1)) return 3;
   if (n >= 0.95) return 2;
   if (n >= 0.9) return 1;
   return 0;

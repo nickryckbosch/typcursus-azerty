@@ -101,6 +101,7 @@ Start is herdacht na de klastest van 30 november (beslissingen, punt 31): eerst 
 - [ ] **Eindoefening, met veel fouten:** 0 sterren, Fien en Jef moedigen aan, en de knop "Probeer de eindoefening opnieuw".
 - [ ] **Nog een keer met veel fouten:** daarna komt een aanmoediging van Fien en Jef, en is de eindoefening korter (1 regel).
 - [ ] **Eindoefening zonder fouten:** 3 sterren. Op het startscherm heeft les 1 een vinkje en sterren, en de knop "Opnieuw".
+- [ ] **Eindoefening met een fout:** ook 3 sterren (98% of hoogstens een fout). Met twee fouten: 2 sterren.
 
 ## Les 2 tot 5
 
@@ -291,6 +292,7 @@ Zie docs/beslissingen.md, punt 47. Rustpunt 1 komt na les 6, rustpunt 2 na les 9
 - [ ] Ga naar Lessen en terug naar Oefenen: staat je laatste keuze er nog? Ook na het sluiten en opnieuw openen van het tabblad?
 - [ ] **Mijn moeilijke letters:** doe dit op een toestel waar les 6 gedaan is (de s is nieuw in les 4 en telt pas mee vanaf les 6). Typ in een paar beurten expres vaak l waar s moet komen: minstens 30 keer de s, met minstens 7 fouten op de laatste 40 keer. Ga terug naar de oefenpagina. Komt de kaart er dan, met de s en de l? Zegt de ballon "De s en de l willen nog even met je spelen."? Noemt de kaart "Mijn oefening van vandaag" de letters?
 - [ ] **Mijn moeilijke letters, de nieuwe regel (3 december 2026):** staat er bij een kind dat gewoon typt geen kaart, ook niet met de letters van de laatste twee lessen? Blijft de kaart staan als de s daarna een keer goed gaat, en verdwijnt ze pas na een paar goede beurten (minder dan 5 fouten op de laatste 40 keer)? Verandert er niets op het scherm van het kind, behalve welke letters er staan?
+- [ ] **"Extra" bij een oudere les (3 december 2026):** doe op een toestel waar les 8 af is "Extra" bij les 3 en typ de e vaak fout, twee keer. Staat de e daarna op de kaart "Mijn moeilijke letters" van de oefenpagina?
 
 **Een beurt**
 
