@@ -529,8 +529,9 @@ Als alles vet is, valt niets meer op. Daarom een vaste trap:
 | Dikte | Waarvoor |
 |---|---|
 | **Extra vet (800)**, een keer per scherm | Wat het kind eerst moet zien. Op het startscherm: de titel van de les van nu in de grote kaart en de hoofdknop. Op een oefenscherm: alleen de hoofdknop, als die er staat. |
+| **Vet (700)** | "Start", "Les 1" en "Rustpunt 1" vooraan in de lijst van de lessen (Nick, 4 december 2026: in 500 en in de zachte kleur leken ze dunner dan de titels ernaast). |
 | **Halfvet (600)** | Koppen ("De weg naar de stad", de titel van een les in de bovenbalk), tabbladen, het etiket "Les 4", "Hier ben je", de gewone knoppen en de tweede knop. |
-| **Gewoon (500 in Baloo 2, 400 in Andika)** | Al de rest: labels, tellers ("1 van 4", "6 van 12"), "Les 1" in de lijst, de titels in de lijst, kleine bijschriften, de cijfers op het leerkrachtscherm. |
+| **Gewoon (500 in Baloo 2, 400 in Andika)** | Al de rest: labels, tellers ("1 van 4", "6 van 12"), de titels in de lijst, kleine bijschriften, de cijfers op het leerkrachtscherm. |
 
 - **De basis van de app staat op 500**, niet meer op 700. Een element zonder eigen dikte is dus gewoon.
 - **Andika** blijft voor alles wat het kind leest of typt, in 400; vet (700) alleen waar het iets aanduidt (deel 3).
