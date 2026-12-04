@@ -1934,3 +1934,46 @@ Gevraagd door Nick op 4 december 2026 (projectdocument 86): "Ik ben misschien we
 - **Waarom:** Nick: "nu staan ze precies dunner dan de titels van de les". In de zachte kleur en in 500 leken ze dunner dan de titels, en het nummer is waaraan een kind de rij herkent.
 - **Steunt op:** gevraagd door Nick (4 december 2026, na het samenvoegen van pull request 71).
 - **Tests:** geen nieuwe; het is een regel in `src/stijl.css`. Alle tests slagen ongewijzigd.
+
+## 58. De rij kiest wat de grote kaart toont (4 december 2026)
+
+Beslist door Nick op 4 december 2026, punt voor punt (projectdocument 87, keuzes K1 tot K7). Het idee is van Nick; de bouwchat gaf zes aandachtspunten mee.
+
+### Deel 1. De rij is een knop, de kaart toont de gekozen les
+
+- **Wat:** elke rij in "De weg naar de stad" is een knop over de hele rij, ook een rustpunt en een les op slot. Een klik kiest de rij; de grote kaart toont dan die les of dat rustpunt. Een klik start nooit iets. Alle knoppen zijn weg uit de lijst: Opnieuw, Extra, "Start de les", "Typ het woord", en Start, Opnieuw en Reispas bij een rustpunt. De knoppen staan op de kaart (de tabel in de stijlgids, deel 19).
+- **Waarom:** rust (tot twaalf knopjes minder), een plek om iets te doen (altijd de kaart), en geen les per ongeluk herstarten (Opnieuw kost een klik meer, en dat is gewild).
+- **K1, de weg terug:** het geel wijst altijd de les van nu aan; de gekozen rij krijgt een kader; op de kaart van een andere les staat "Terug naar les 4"; bij het openen toont de kaart altijd de les van nu. De keuze wordt nergens bewaard.
+- **K2:** op de kaart van een oudere les is "Extra oefenen" de hoofdknop, "Opnieuw" de tweede. Extra oefenen is wat de methode drie keer per week vraagt.
+- **K3:** "Extra oefenen bij les 3" blijft op de kaart van de les van nu.
+- **K5:** een les op slot is aanklikbaar, zonder startknop, met "Na les 4" en het slotje.
+- **K7:** geen stempels op de kaart.
+- **Eigen keuze bij het bouwen (punt 13 van de tests):** zijn alle lessen klaar, dan is er geen les van nu. Na een klik op een rij heet de knop dan gewoon "Terug"; ze brengt je terug naar "Alle lessen zijn klaar!". Er is dan geen gele rij.
+- **De teksten:** nieuw `start.terugNaar` ("Terug naar {les}"), `start.terug`, `rustpunt.naamKlein` ("rustpunt {nummer}"). Weg, omdat niets ze nog gebruikt: `knop.extraKort`, `knop.extraKortTitel`, `rustpunt.rijStart`.
+- **De regel "wat gekozen is, is geel"** krijgt een uitzondering in de lijst: geel is "hier ben je", het kader is "dit bekijk je" (stijlgids, deel 17 en 19).
+
+### Deel 2. De nieuwe toetsen als toetsjes, de stempels rechts
+
+- **Wat:** een rij is nu het nummer, de titel, de nieuwe toetsen als kleine toetsjes (26 px, de zachte vingerkleur met de streep van de vinger) en helemaal rechts de stempels, "Hier ben je", het vinkje of het slotje. Start: de spatiebalk; les 14: Shift; les 15: de komma en de punt; les 16 en de rustpunten: niets (K4). Bij een les op slot zijn de toetsjes vager (K6).
+- **Waarom:** de juf zegt "we oefenen de s en de l": een kind vindt de les aan de toetsjes, zonder de titel te lezen. Dit draait een zin uit de stijlgids om (deel 17: de letters stonden niet meer in de rij); de knoppen zijn weg, dus er is plaats.
+- **Eigen keuze bij het bouwen:** op een venster tot 1200 px breed staat de rij dichter (minder ruimte, stempels van 26 px, kleinere toetsjes, de titel op 16 px). Zonder dat waren op 1093 x 614 (een laptop van 1366 x 768 op 125 %) negen titels afgekapt; op main waren ze daar al afgekapt, tot 86 px breed. Nu is geen titel afgekapt op 1366 x 768, 1250 x 555 en 1093 x 614.
+- **Nagekeken:** de toetsjes van de gele rij zijn niet vaag, ook niet als de les van nu op het woord wacht (technisch op slot).
+
+### Deel 3. Toetsenbord en schermlezer
+
+- **Wat:** elke rij is een `<button>` met `aria-pressed` en een label dat alles in een keer zegt; de toetsjes en de stempels zijn `aria-hidden`. De titel van de kaart heeft `aria-live="polite"` en blijft hetzelfde element. De focus staat bij het openen op de hoofdknop, blijft na een klik op de rij, en gaat na "Terug naar les 4" naar de hoofdknop.
+- **Waarom:** een rij die alleen met de muis werkt, sluit kinderen uit die met het toetsenbord of een schermlezer werken. Het is een typcursus: het toetsenbord moet overal werken.
+- **Eigen keuze bij het bouwen:** de focusring staat binnen de rij, met afgeronde hoeken en de lichte achtergrond van hover. Een rechte ring binnen de rij leek te veel op het kader van de gekozen rij.
+
+### Met de hand nagekeken
+
+- **Niets verspringt:** de kaart houdt haar plaats en breedte, de lijst beweegt niet. De kaart is ongeveer 50 px hoger met "Terug naar les 4" (op 1366 x 768: 518 px voor de les van nu, 570 px voor een oudere les met twee knoppen). Te bekijken of dat stoort; anders een vaste plaats voor de knoppen.
+- **Op 1366 x 768, 1250 x 555 en 1093 x 614:** de kaart met twee knoppen en "Terug naar les 4" staat heel in beeld; geen titel is afgekapt.
+- **Met alleen het toetsenbord:** van de hoofdknop met Tab naar de tweede knop, het tabblad per deel en de rijen; Enter en de spatiebalk kiezen een rij; met Shift+Tab terug naar "Terug naar les 4"; Enter brengt de focus naar "Verder met les 4".
+- **Aanraken:** een rij is minstens 42 px hoog (op 1250 x 555).
+
+**Te bekijken (niet in deze opdracht):** of een kind ziet dat het op een rij kan klikken (zonder hover op een aanraakscherm), en een zin in de handleiding: "Staat er een andere les op de kaart? Klik op de gele rij."
+
+**Niet nagekeken:** een echte Chromebook, en kinderen.
+
+**Tests:** tests/startscherm.test.ts (vijftien nieuwe tests: de kaart bij het openen, geen knoppen in de lijst, de kaart per soort rij, de rustpunten, Terug, de tabbladen, alles klaar, de toetsjes, de labels, de focus en aria-live). Aangepast omdat ze op een knop in een rij klikten: tests/les16-reispas.test.ts, tests/lessen-openen.test.ts, tests/oefenpagina.test.ts, tests/rustpunt.test.ts.
