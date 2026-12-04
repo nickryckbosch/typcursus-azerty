@@ -3,8 +3,8 @@
   - Alle kleuren staan hier bovenaan, als variabelen: een kleur aanpassen is een regel.
   - Lettertypes zitten in de repository (src/lettertypes), geen CDN.
   - Er zijn geen animaties: tijdens het typen beweegt er niets (stijlgids, deel 1).
-  - Stijl B, "Stripalbum" (stijlgids, deel 17; beslissingen 55): licht albumpapier,
-    inktlijnen, gele vertelkaders. Geen zachte schaduwen en geen kleurverlopen:
+  - Stijl B, "Stripalbum" (stijlgids, deel 17; beslissingen 55): inktlijnen en
+    gele vertelkaders op een rustige havermoutkleur. Geen zachte schaduwen en geen kleurverlopen:
     de enige schaduw is de effen slagschaduw (--slag), op knoppen en op de
     kaart die de blikvanger is.
   - Gemaakt voor Chromebooks vanaf 1366 x 768.
@@ -59,7 +59,10 @@
   --grijs-licht: #e3e7ee;
 
   /* Stijl B, Stripalbum. */
-  --achtergrond: #fbf4e2; /* licht albumpapier: de pagina, en de stroken van de strip */
+  /* De achtergrond bleef havermout, de kleur van voor stijl B. Het albumpapier van de mock-up
+     (#fbf4e2) vond Nick iets te fel (4 december 2026): minder geel is rustiger, en het geel van
+     "hier ben je" valt er meer op. */
+  --achtergrond: #f6f1e9; /* de pagina, en de stroken van de strip */
   --vlak: #fffdf7; /* een kaart */
   --wit: #ffffff; /* een tekstballon, de letterkaart, een toets */
   --tekst: #1b2a4a;

@@ -1811,9 +1811,10 @@ Beslist door Nick op 4 december 2026 (projectdocumenten 82 tot 85, met een mock-
 
 ### Deel 1. De basis van stijl B
 
-- **Wat:** licht albumpapier (`#FBF4E2`, kaart `#FFFDF7`), een inktlijn van 2,5 px in de tekstkleur rond kaarten, tekstballonnen, knoppen, kaders en prenten, hoeken van 12 px, een terracotta hoofdknop (`#B94A2F`) met een effen slagschaduw, gele vertelkaders (`#FFE08A`), een stippellijn in lijsten, Baloo 2 voor koppen en knoppen (in de repository, met de licentie; Nunito is weg), handen met een omtrek in de inktkleur, en balkjes in de bovenbalk in inkt en geel.
-- **Waarom:** de prenten zijn klare lijn; met inktlijnen, vertelkaders en albumpapier worden de prenten en de app een geheel. Die eenheid doet een eenvoudige stijl verzorgd ogen (document 81). Nick: het "past bij het stripreeksgevoel".
+- **Wat:** een kaart in een warme papierkleur (`#FFFDF7`), een inktlijn van 2,5 px in de tekstkleur rond kaarten, tekstballonnen, knoppen, kaders en prenten, hoeken van 12 px, een terracotta hoofdknop (`#B94A2F`) met een effen slagschaduw, gele vertelkaders (`#FFE08A`), een stippellijn in lijsten, Baloo 2 voor koppen en knoppen (in de repository, met de licentie; Nunito is weg), handen met een omtrek in de inktkleur, en balkjes in de bovenbalk in inkt en geel.
+- **Waarom:** de prenten zijn klare lijn; met inktlijnen en vertelkaders worden de prenten en de app een geheel. Die eenheid doet een eenvoudige stijl verzorgd ogen (document 81). Nick: het "past bij het stripreeksgevoel".
 - **Steunt op:** eigen keuze (Nick, uit drie voorstellen), documenten 83 en 84.
+- **De achtergrond blijft havermout (`#F6F1E9`), niet het albumpapier van de mock-up (`#FBF4E2`).** Beslist door Nick op 4 december 2026, na een voorbeeld van het nieuwe startscherm met de twee kleuren naast elkaar: het albumpapier was "misschien iets te fel". **Waarom:** de minder gele achtergrond is rustiger, het geel van "Hier ben je" en van het gekozen tabblad valt er meer op, en de kaarten steken er beter tegen af; op 30 november zag Nick op een Chromebook dat een gele tint de kleuren te donker maakt op een dof scherm. Het stripgevoel komt van de inktlijnen, de vertelkaders en de prenten, niet van de tint. **Tegen:** de achtergrond sluit iets minder aan bij het vergeelde papier van de prenten. Nick: misschien wordt dat papier bij de tekenronde ook een tint minder geel. **Steunt op:** eigen keuze (Nick, op advies van Claude), beoordeeld op een gewoon scherm, niet op een Chromebook. De kleur is een regel in `src/stijl.css`.
 - **Regels:** geen zachte schaduwen en geen kleurverlopen; de slagschaduw alleen op knoppen en op de kaart die de blikvanger is (de letterkaart van "Zoek de toets", de grote kaart van het startscherm, een slotscherm); de toetsen krijgen geen inktlijn.
 
 **Eigen keuzes bij het bouwen** (Nick kan ze omdraaien):
@@ -1821,10 +1822,10 @@ Beslist door Nick op 4 december 2026 (projectdocumenten 82 tot 85, met een mock-
 - **Op een scherm met het toetsenbord erop is de hoofdknop donker** (de inktkleur), ook het knopje in een zin. Terracotta ligt dicht bij het oranje van de middelvinger (document 85). De donkere knop heeft geen slagschaduw: die heeft dezelfde kleur en viel weg.
 - **Wat gekozen is, is geel met een inktlijn** (een tabblad, een keuze op de oefenpagina, de stand van een schakelaar op het leerkrachtscherm, "nieuw" bij een hoofdstuk), niet blauw of terracotta. Terracotta blijft voor de knop die iets doet.
 - **Het blauw (`--accent`) blijft op twee plaatsen:** de focusring rond een knop (zo lijkt de ring niet op een tweede inktlijn; bij een knop met slagschaduw staat hij 7 px af) en de Enter-toets die wacht op het schermtoetsenbord (de toetsen veranderen niet).
-- **De strip en het verhaal:** de kaders rond de prenten en de tekstballonnen hebben dezelfde inktlijn als de app (vroeger bijna zwart, 2 px), het vertelkader hetzelfde geel, en de strook dezelfde papierkleur als de pagina: een kleur voor beide.
+- **De strip en het verhaal:** de kaders rond de prenten en de tekstballonnen hebben dezelfde inktlijn als de app (vroeger bijna zwart, 2 px), het vertelkader hetzelfde geel, en de strook dezelfde kleur als de pagina (vroeger een eigen albumpapier, `#F5EEDD`): een kleur voor beide.
 - **De lijnen van de reispas** hebben de inktkleur; de reispas zelf en haar stempels met het tandwiel zijn niet veranderd.
 - **Invulvakken** (het woord van de juf of meester, het dictee, de naam op de reispas): wit, met de inktlijn en een dikkere lijn onderaan in inkt (vroeger blauw).
-- **Het leerkrachtscherm** kreeg alleen het papier, de inktlijn, de kopletter, de stippellijn in de lijsten en geel voor wat gekozen is.
+- **Het leerkrachtscherm** kreeg alleen de kaartkleur, de inktlijn, de kopletter, de stippellijn in de lijsten en geel voor wat gekozen is.
 - **Een beschadigde regel in `src/stijl.css` is weg:** een tweede `.knop-in-tekst` met een stuk van een andere selector ervoor (sinds de aanpassing van les 1). Hij deed niets zichtbaars, maar hield de oude blauwe kleur vast.
 
 **Nagekeken en te melden** (document 85 vroeg dit):
@@ -1833,7 +1834,7 @@ Beslist door Nick op 4 december 2026 (projectdocumenten 82 tot 85, met een mock-
 - **De l en de I in Baloo 2** lijken op elkaar ("Il" in een kop is niet te onderscheiden). Baloo 2 staat alleen in koppen, knoppen en labels; een letter die het kind moet lezen of typen (toetsen, letterchips, oefenregels, opdrachten, tekstballonnen) staat in Andika, met de l met het staartje.
 - **De focusring:** standaard 3 px in de tekstkleur, zoals voordien; rond een knop blauw (zie boven).
 - **Afdrukken:** de reispas drukt af zoals voordien (wit blad, liggend A5); alleen de kopletter is Baloo 2. De handleiding staat niet in de repository en verandert niet mee.
-- **Het verhaal:** een papierkleur voor de strook en de pagina.
+- **Het verhaal:** een kleur voor de strook en de pagina.
 
 ### Deel 2. Stempels in plaats van sterren
 

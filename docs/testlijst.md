@@ -19,7 +19,7 @@ Duur: les 0 en les 1 samen ongeveer 30 minuten, met de punten over vormgeving, h
 - [ ] **Snel typen:** typ zo snel als je kan, ook net als er een nieuwe letter, regel verschijnt, ook in "Over de beek". Telt elke toets?
 - [ ] **Startscherm (stijl B):** staat links de grote kaart met de titelprent van de les van nu, het gele etiket ("Les 4"), de titel en de knop "Verder met les 4"? Staat rechts "De weg naar de stad" met het totaal van de stempels, een tabblad per deel en een rij per les? Is de les van nu geel met "Hier ben je", en heeft een les die dicht is een slotje? Past alles zonder scrollen, ook in een laag venster?
 - [ ] **Startscherm, een les zonder titelprent (Start, les 1, les 6 en hoger):** staan Fien en Jef in lucht en gras in het vak van de prent?
-- [ ] **Stijl B, op elk scherm:** licht papier, een donkere inktlijn rond kaarten, knoppen en tekstballonnen, een terracotta hoofdknop met een effen schaduw (donker op een scherm met het toetsenbord)? Is er nergens een zachte schaduw of een kleurverloop? Is de oefenregel dezelfde als voordien?
+- [ ] **Stijl B, op elk scherm:** de rustige achtergrond van voordien, een donkere inktlijn rond kaarten, knoppen en tekstballonnen, een terracotta hoofdknop met een effen schaduw (donker op een scherm met het toetsenbord)? Is er nergens een zachte schaduw of een kleurverloop? Is de oefenregel dezelfde als voordien?
 - [ ] **Stijl B op een Chromebook:** zijn de kleuren niet te flets of te donker op een dof scherm? Lees je de grijze tekst ("Na les 4") nog goed?
 - [ ] **Kleuren:** kan je de vier vingerkleuren en de duim goed uit elkaar houden? Vraag het zeker aan een kind of collega die kleurenblind is.
 

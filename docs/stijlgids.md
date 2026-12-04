@@ -31,11 +31,11 @@ Kanttekening: dat onderzoek gaat over leren uit tekst en uitleg, niet over typen
 
 | Wat | Kleur | Variabele |
 |---|---|---|
-**Sinds 4 december 2026: stijl B, Stripalbum (deel 17).** Tot dan was de achtergrond havermout (`#F6F1E9`), de kaart wit met een rand van 1 px, en waren de knoppen blauw (`--accent`).
+**Sinds 4 december 2026: stijl B, Stripalbum (deel 17).** Tot dan was de kaart wit met een rand van 1 px, en waren de knoppen blauw (`--accent`). De achtergrond is dezelfde gebleven.
 
 | Wat | Kleur | Variabele |
 |---|---|---|
-| Achtergrond (licht albumpapier) | `#FBF4E2` | `--achtergrond` |
+| Achtergrond (havermout) | `#F6F1E9` | `--achtergrond` |
 | Kaart | `#FFFDF7` | `--vlak` |
 | Tekstballon, letterkaart, toets | `#FFFFFF` | `--wit` |
 | Tekst en inktlijn | `#1B2A4A` | `--tekst`, `--inkt` |
@@ -462,13 +462,13 @@ Waarop steunt dit? **Eigen keuze** (Nick, na een mock-up, 3 december 2026; proje
 
 ## 17. Stijl B, Stripalbum (4 december 2026)
 
-De prenten zijn klare lijn. Met inktlijnen, vertelkaders en albumpapier worden de prenten en de app een geheel: die eenheid doet een eenvoudige stijl verzorgd ogen (beslissingen, punt 55; projectdocumenten 81 tot 85). Deel 1 (rust) blijft de eerste regel: hoe dichter bij het oefenen, hoe rustiger.
+De prenten zijn klare lijn. Met inktlijnen en vertelkaders worden de prenten en de app een geheel: die eenheid doet een eenvoudige stijl verzorgd ogen (beslissingen, punt 55; projectdocumenten 81 tot 85). Deel 1 (rust) blijft de eerste regel: hoe dichter bij het oefenen, hoe rustiger.
 
 ### De bouwstenen
 
 | Wat | Hoe |
 |---|---|
-| Papier | Achtergrond `#FBF4E2`, kaart `#FFFDF7`. De stroken van de strip hebben dezelfde papierkleur als de pagina. |
+| Papier | Achtergrond `#F6F1E9` (havermout, zoals voor stijl B), kaart `#FFFDF7`. De stroken van de strip hebben dezelfde kleur als de pagina. Het albumpapier van de mock-up (`#FBF4E2`) vond Nick iets te fel (4 december 2026): de minder gele achtergrond is rustiger, en het geel van "Hier ben je" en van het gekozen tabblad valt er meer op. Het stripgevoel komt van de inktlijnen, de vertelkaders en de prenten, niet van de tint van het papier. |
 | Inktlijn | 2,5 px in de tekstkleur (`--lijn`, `--inkt`) rond kaarten, tekstballonnen, hoofdknoppen, vertelkaders, prenten en invulvakken; 2 px rond een gewone knop. Hoeken van een kaart: 12 px. |
 | Slagschaduw | Een effen vlak in de inktkleur, 4 px naar rechts en naar onder (`--slag`); 5 of 6 px onder een kaart. Geen zachte schaduwen, geen kleurverlopen. |
 | Hoofdknop | Terracotta `#B94A2F`, witte tekst, inktlijn, hoeken 10 px, slagschaduw. |
@@ -508,6 +508,6 @@ Zie deel 6. De rij van een les is 58 px hoog: het nummer ("Les 3", Baloo 2), de 
 
 - **Contrast:** elke tekst op de nagekeken schermen haalt 4,5 op 1 (grote tekst 3 op 1), op drie uitzonderingen na die niet veranderd zijn: de getypte letters en de tweede wachtende regel in een oefenregel (`--vaag`, 2,8 tot 2,9 op 1; keuze van Nick) en de witte letter op een ingedrukte toets in Start (2,1 op 1 op oranje en paars).
 - **Afdrukken:** de reispas (liggend A5) drukt af op wit, met dezelfde lijnen; alleen de kopletter is Baloo 2. De handleiding staat niet in de repository en verandert niet mee.
-- **Niet nagekeken:** een echt Chromebookscherm. Het papier is lichter geworden; de saturatie op een dof scherm moet opnieuw bekeken worden.
+- **Niet nagekeken:** een echt Chromebookscherm. De kaarten zijn iets warmer geworden; de kleuren op een dof scherm moeten opnieuw bekeken worden.
 
 Waarop steunt dit? **Eigen keuze** (Nick, uit drie voorstellen van Claude; projectdocumenten 82 tot 85).
