@@ -160,11 +160,11 @@ describe("\"Extra\" bij een oudere les telt mee", () => {
 
   it("de fouten op de e tellen mee in het venster van de e: ze komt op de kaart", () => {
     const v = gedaanTot(8);
-    // twee keer "Extra" bij les 3, zodat de e minstens 30 keer gevraagd is
-    extraMetFouten(v, 3);
-    extraMetFouten(v, 3);
-    const gevraagd = v.metingen.reduce((n, m) => n + (m.toetsen.e?.aantal ?? 0), 0);
-    expect(gevraagd).toBeGreaterThanOrEqual(30);
+    // "Extra" bij les 3 tot de e minstens 30 keer gevraagd is. De kaarten van "Extra" zijn toeval:
+    // meestal volstaan twee beurten, soms is er een derde nodig.
+    const gevraagdE = () => v.metingen.reduce((n, m) => n + (m.toetsen.e?.aantal ?? 0), 0);
+    for (let beurt = 0; beurt < 8 && gevraagdE() < 30; beurt++) extraMetFouten(v, 3);
+    expect(gevraagdE()).toBeGreaterThanOrEqual(30);
     const lessen = LESSEN.filter((l) => l.id >= 1 && l.id <= 8);
     expect(moeilijkeLetters(v, LESSEN, geleerdeLetters(lessen))).toContain("e");
     // ter vergelijking: met het nummer van les 3 (zoals voordien) telt het niet, want de e is nieuw in les 3
