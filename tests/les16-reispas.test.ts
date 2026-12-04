@@ -552,7 +552,7 @@ describe("de reispas op het startscherm", () => {
     expect(rij.querySelector(".knop")).toBeNull();
   });
 
-  it("is rustpunt 4 gedaan, dan is de reispas te bekijken: in de kaart en in de rij van het rustpunt", () => {
+  it("is rustpunt 4 gedaan, dan is de reispas te bekijken: in de kaart, en op de kaart van het rustpunt (projectdocument 87)", () => {
     const v = gedaanTot(16);
     bewaarRustpunt(v, 4, rp(4).letters, { letters: [] }, "2026-12-02T20:50:00");
     v.reispas = { naam: "Noor", datum: "2026-12-02T20:50:00" };
@@ -561,9 +561,12 @@ describe("de reispas op het startscherm", () => {
     expect(wortel.querySelector(".verder-uitleg")!.textContent).toBe(t("start.allesKlaarReispas"));
     const knop = [...wortel.querySelectorAll<HTMLButtonElement>(".knop")].find((k) => k.textContent === "Bekijk je reispas")!;
     knop.click();
-    const rijKnoppen = [...wortel.querySelectorAll<HTMLButtonElement>(".rustpunt-rij .knop")];
-    expect(rijKnoppen.map((k) => k.textContent)).toEqual(["Reispas", "Opnieuw"]);
-    rijKnoppen[0].click();
+    // in de rij staat geen knop meer; een klik op de rij toont het rustpunt op de kaart
+    expect(wortel.querySelector(".rustpunt-rij .knop")).toBeNull();
+    wortel.querySelector<HTMLButtonElement>(".rustpunt-rij .rij-knop")!.click();
+    const kaartKnoppen = [...wortel.querySelectorAll<HTMLButtonElement>(".verder-knoppen .knop")];
+    expect(kaartKnoppen.map((k) => k.textContent)).toEqual(["Opnieuw", "Reispas"]);
+    kaartKnoppen[1].click();
     expect(app.naarReispas).toHaveBeenCalledTimes(2);
   });
 

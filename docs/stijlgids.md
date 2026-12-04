@@ -131,7 +131,7 @@ Kleurstrepen per vinger en getekende handen: **andere cursussen** doen dat ook (
 
 ## 6. Opbouw van de schermen
 
-- **Startscherm (sinds 4 december 2026, deel 17):** een bovenbalk over de hele breedte (kaartkleur, inktlijn eronder) met links het logo (twee toetsen F en J met "Fien en Jef" en "fijn en juist", in HTML) en rechts samen de tabbladen Lessen, Oefenen en Verhaal, de knop Oefenbord en het luidsprekertje voor voorlezen; niets meer (deel 18). Tot 4 december stonden er ook "Tokkeldorp · leer tokkelen met tien vingers" onder het logo en de startzin met de slogan. Links een grote kaart (500 px, slagschaduw) met de titelprent van de les van nu, een geel etiket "Les 4", de titel, de nieuwe letters en de hoofdknop "Verder met les 4". Rechts "De weg naar de stad" met het totaal van de stempels, een tabblad per deel en een kaart met een rij per les. Tot 4 december: links Fien en Jef met een tekstballon, rechts de kaart "Verder waar je was" en de lijst "Alle lessen".
+- **Startscherm (sinds 4 december 2026, deel 17):** een bovenbalk over de hele breedte (kaartkleur, inktlijn eronder) met links het logo (twee toetsen F en J met "Fien en Jef" en "fijn en juist", in HTML) en rechts samen de tabbladen Lessen, Oefenen en Verhaal, de knop Oefenbord en het luidsprekertje voor voorlezen; niets meer (deel 18). Tot 4 december stonden er ook "Tokkeldorp · leer tokkelen met tien vingers" onder het logo en de startzin met de slogan. Links een grote kaart (500 px, slagschaduw) met de titelprent van de les van nu, een geel etiket "Les 4", de titel, de nieuwe letters en de hoofdknop "Verder met les 4". Rechts "De weg naar de stad" met het totaal van de stempels, een tabblad per deel en een kaart met een rij per les: het nummer, de titel, de nieuwe toetsen als kleine toetsjes en helemaal rechts de stempels. Een klik op een rij toont die les op de grote kaart; alleen op de kaart start je iets (deel 19). Tot 4 december: links Fien en Jef met een tekstballon, rechts de kaart "Verder waar je was" en de lijst "Alle lessen".
 - **Typscherm:** bovenbalk met de knop "Lessen", in het midden "Les 2 · Oefenregels 1" met een balkje per blok, rechts het luidsprekertje voor voorlezen. Links een stilstaand figuurtje met een korte tip in een tekstballon. In het midden een witte kaart met de oefenregels. Onderaan het toetsenbord met de handen.
 - **Oefenkaart (zoek de toets, de lamp, de stappen van Start, "Klaar voor de start"):** dezelfde bovenbalk, en een witte kaart met vaste zones: de opdracht groot bovenaan (met de toets getekend in de zin), de prent of het signaal in het midden, Fien en Jef er vlak links naast met hun tekstballon. Bij de lamp staat de knop Start onder de lamp; bij "Licht aan" komt de knop Verder op het einde op de plaats van de opdracht.
 - **Praatscherm (K27: de intro):** Fien en Jef, hun tekstballon en de prent staan als een groep in het midden van de kaart, de knop er vlak onder (`oefenscherm(ctx, { opbouw: "midden" })`). Zie deel 10.
@@ -487,7 +487,7 @@ De prenten zijn klare lijn. Met inktlijnen en vertelkaders worden de prenten en 
 - **Op een scherm met het toetsenbord erop is de hoofdknop donker** (de inktkleur, zonder schaduw), ook het knopje in een zin ("Druk dan op Verder"). Terracotta ligt dicht bij het oranje van de middelvinger; bij het toetsenbord mag kleur alleen een vinger betekenen. *Eigen keuze van Claude; Nick kan dit omdraaien.*
 - **De toetsen krijgen geen inktlijn:** veertig omlijnde vakjes zijn te druk. Een dunne zandkleurige rand volstaat.
 - **De oefenregel is niet veranderd** (keuze van Nick, projectdocument 84): de lichtblauwe band `#F4F8FE`, de getypte letters in `--vaag`, het teken dat moet komen in de lichte vingerkleur met een streep in de volle kleur.
-- **Wat gekozen is, is geel met een inktlijn.** Terracotta is voor de knop die iets doet.
+- **Wat gekozen is, is geel met een inktlijn.** Terracotta is voor de knop die iets doet. **Een uitzondering:** in de lijst van de lessen betekent geel "hier ben je" (de les van nu) en een inktlijn binnen de rij "dit bekijk je" (de gekozen rij); de gekozen rij wordt niet geel (deel 19).
 - **Rood en groen blijven wat ze waren:** rood alleen op het leerkrachtscherm ("Opgelet"), groen voor een vinkje.
 
 ### Stempels in plaats van sterren
@@ -502,7 +502,7 @@ De prenten zijn klare lijn. Met inktlijnen en vertelkaders worden de prenten en 
 
 ### Het startscherm
 
-Zie deel 6. De rij van een les is 58 px hoog: het nummer ("Les 3", Baloo 2, gewoon), de titel (Andika, gewoon; de les van nu vet) en rechts haar stempels met de knoppen Opnieuw en Extra, "Hier ben je" op een gele rij, of een slotje met "Na les 4". Een rustpunt staat als rij op zijn plaats, met een vinkje als het gedaan is. De letters van een les staan niet meer in de rij: ze staan op de grote kaart, bij de les van nu. Per deel zijn er hoogstens zes rijen: de lijst past zonder schuiven.
+Zie deel 6 en deel 19. De rij van een les is 58 px hoog: het nummer ("Les 3", Baloo 2, vet), de titel (Andika, gewoon; de les van nu vet), de nieuwe toetsen als kleine toetsjes, en helemaal rechts haar stempels, "Hier ben je" op een gele rij, of een slotje met "Na les 4". Een rustpunt staat als rij op zijn plaats, met een vinkje als het gedaan is. In de lijst staan geen knoppen: de hele rij is een knop. Per deel zijn er hoogstens zes rijen: de lijst past zonder schuiven. Van 4 december (stijl B) tot document 87 stonden de letters niet in de rij; ze kwamen terug omdat de knoppen weg zijn (er is plaats) en omdat de juf naar de letters verwijst.
 
 ### Nagekeken
 
@@ -545,6 +545,7 @@ Als alles vet is, valt niets meer op. Daarom een vaste trap:
 - **De grote kaart en haar knoppen** ("Verder met les 4" en "Extra oefenen bij les 3") houden hun inktlijn en slagschaduw: zij dragen de stripstijl.
 - **Waarom:** de inktlijn is de taal van de strip; op twaalf kleine knopjes wordt ze ruis. Ze hoort bij wat het belangrijkst is op het scherm.
 - **Te bekijken:** zonder lijn lijkt een kleine knop meer op tekst. Ziet een kind niet dat het op "Opnieuw" kan klikken, dan komt er een dunne onderstreping bij.
+- **Sinds deel 19** staan er geen knoppen meer in de lijst. De stijl van de tekstknop blijft voor "Terug naar les 4" op de grote kaart.
 
 ### De grote kaart op een lager venster
 
@@ -554,3 +555,46 @@ Als alles vet is, valt niets meer op. Daarom een vaste trap:
 
 Waarop steunt dit? **Eigen keuze** (Nick, 4 december 2026); de trap en de rustige knoppen zijn een voorstel van Claude.
 
+## 19. De rij kiest wat de grote kaart toont (4 december 2026)
+
+De lijst "De weg naar de stad" is alleen de weg; de grote kaart is de enige plek waar je een les start, opnieuw doet of extra oefent (beslissingen, punt 58; projectdocument 87). Het idee is van Nick.
+
+### De lijst
+
+- **De hele rij is een knop.** Een klik kiest de rij; de kaart toont dan die les of dat rustpunt. Een klik start nooit iets. Ook een les op slot is aanklikbaar: een kind mag vooruitkijken.
+- **Klikbaar tonen:** het handje als cursor en bij hover een lichte achtergrond (`#F3EBD8`). Geen pijltje.
+- **Geel en het kader:** geel blijft "hier ben je" (de les van nu). De gekozen rij krijgt een inktlijn van 2,5 px binnen de rij, zodat niets verspringt. Bij het openen is de les van nu geel en gekozen.
+- **De focusring** is 3 px in de tekstkleur, binnen de rij, met afgeronde hoeken (14 px), een tussenruimte tot de rand en de lichte achtergrond van hover. Het kader van de gekozen rij is recht, staat tegen de rand en heeft geen achtergrond.
+- **Van links naar rechts:** het nummer, de titel, de nieuwe toetsen als kleine toetsjes, en helemaal rechts de stempels, "Hier ben je", het vinkje van een rustpunt of het slotje met "Na les 4".
+- **De toetsjes:** `toetsChip()` in klein (26 px hoog), in de zachte vingerkleur met de streep van de vinger. Start: de spatiebalk; les 14: Shift; les 15: de komma en de punt; les 16 en de rustpunten: niets, de plek blijft leeg. Bij een les op slot zijn ze vager (doorzichtigheid 0,5), niet op de gele rij. Ze staan in een kolom van 58 px, de stempels in een kolom van 106 px: zo staat alles onder elkaar.
+- **Op een smal venster** (tot 1200 px breed; een laptop van 1366 x 768 op 125 % geeft 1093 px) staat de rij dichter: minder ruimte, stempels van 26 px, kleinere toetsjes, de titel op 16 px. Zo is geen titel afgekapt.
+
+### De grote kaart
+
+- **Bij het openen** toont ze altijd de les (of het rustpunt) van nu, ook na een les, na Extra of na de oefenpagina. De keuze wordt nergens bewaard. Wisselen van tabblad per deel verandert de kaart niet.
+- **De prent met het etiket, de titel en de toetsen met hun zin** staan er altijd. Alleen de knoppen en een zin verschillen:
+
+| Gekozen rij | Hoofdknop | Tweede knop |
+|---|---|---|
+| De les van nu | "Verder met les 4" | "Extra oefenen bij les 3" |
+| Een les die klaar is | "Extra oefenen" | "Opnieuw" |
+| Een les die klaar is, zonder Extra (Start) | "Opnieuw" | |
+| Een open les die niet aan de beurt is | "Start de les" | "Extra oefenen", als Extra open is |
+| De les die op het woord wacht | "Typ het woord" | |
+| Een les op slot | geen; de zin "Na les 4" met het slotje | |
+| Een rustpunt dat open is | "Start het rustpunt" | |
+| Een rustpunt dat gedaan is | "Opnieuw" | "Reispas", bij het rustpunt met de reispas |
+| Een rustpunt op slot | geen; "Na les 6" met het slotje | |
+
+- **"Terug naar les 4"** staat onder de knoppen van elke kaart behalve die van de les van nu: een tekstknop met een pijltje naar links. Ze opent ook het tabblad van het deel van de les van nu. Zijn alle lessen klaar, dan is er geen les van nu en heet de knop "Terug": ze brengt je terug naar "Alle lessen zijn klaar!".
+- **Geen stempels op de kaart:** ze staan een keer, in de rij.
+- **De extra dikte (800)** blijft een keer per scherm: de titel op de kaart en de hoofdknop, welke les de kaart ook toont.
+- **De hoogte van de kaart** verschilt: met "Terug naar les 4" is ze ongeveer 50 px hoger. Haar plaats en breedte blijven; de lijst beweegt niet.
+
+### Toetsenbord en schermlezer
+
+- Elke rij is een `<button>` met `aria-pressed` (de gekozen rij `true`) en een label dat alles zegt, bijvoorbeeld "Les 3, Even naar de zolder, nieuwe letters e en i, 1 van de 3 stempels". De toetsjes en de stempels zijn `aria-hidden`.
+- De titel van de kaart heeft `aria-live="polite"` en meldt zo de nieuwe les.
+- De focus staat bij het openen op de hoofdknop, blijft na een klik op een rij op die rij, en gaat na "Terug naar les 4" naar de hoofdknop. De kaart staat in de tabvolgorde voor de lijst.
+
+Waarop steunt dit? **Eigen keuze** (Nick, 4 december 2026, zeven keuzes K1 tot K7 in projectdocument 87). De focusring en de compacte rij op een smal venster zijn een eigen keuze van Claude bij het bouwen.
