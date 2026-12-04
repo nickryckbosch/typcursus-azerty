@@ -581,13 +581,16 @@ describe("het rustpunt op het startscherm", () => {
 
   it("na les 6: het rustpunt staat in de kaart en als rij tussen les 6 en les 7; les 7 staat er gewoon", () => {
     const { wortel, naarRustpunt } = start(gedaanTot(6, "90"));
-    expect(wortel.querySelector(".verder-titel")!.textContent).toBe("Rustpunt 1");
-    expect(wortel.querySelector(".start-figuren .ballon")!.textContent).toBe(t("rustpunt.begroeting"));
+    expect(wortel.querySelector(".verder-etiket")!.textContent).toBe("Rustpunt 1");
+    expect(wortel.querySelector(".verder-titel")!.textContent).toBe(t("rustpunt.rijTitel"));
+    expect(wortel.querySelector(".verder-uitleg")!.textContent).toBe(t("rustpunt.kaartUitleg"));
     wortel.querySelector<HTMLButtonElement>(".verder-kaart .knop-start")!.click();
     expect(naarRustpunt).toHaveBeenCalledWith(rp(1));
     const r = rij(wortel, 6)!;
     expect(r.classList.contains("les-rij-nu")).toBe(true);
+    expect(r.classList.contains("is-hier")).toBe(true);
     expect(r.textContent).toContain("Rustpunt 1");
+    expect(r.textContent).toContain(t("start.hier"));
     expect(r.previousElementSibling!.textContent).toContain("Les 6");
     expect(r.nextElementSibling!.textContent).toContain("Les 7");
     // geen toetsen en geen sterren in de rij
@@ -605,7 +608,7 @@ describe("het rustpunt op het startscherm", () => {
     const v = gedaanTot(6, "90");
     lesVoortgang(v, 7).bezigBij = 2;
     const { wortel, naarRustpunt } = start(v);
-    expect(wortel.querySelector(".verder-titel")!.textContent).toContain("Les 7");
+    expect(wortel.querySelector(".verder-etiket")!.textContent).toBe("Les 7");
     const r = rij(wortel, 6)!;
     expect(r.classList.contains("les-rij-eerder")).toBe(true);
     r.querySelector("button")!.click();
@@ -616,7 +619,7 @@ describe("het rustpunt op het startscherm", () => {
     const v = gedaanTot(6, "90");
     bewaarRustpunt(v, 1, rp(1).letters, {}, "2026-12-02T10:00:00");
     const { wortel } = start(v);
-    expect(wortel.querySelector(".verder-titel")!.textContent).toContain("Les 7");
+    expect(wortel.querySelector(".verder-etiket")!.textContent).toBe("Les 7");
     expect(rij(wortel, 6)!.classList.contains("les-rij-klaar")).toBe(true);
     expect(rij(wortel, 6)!.querySelector(".vinkje")).not.toBeNull();
     expect(rij(wortel, 6)!.querySelector("button")!.textContent).toBe(t("knop.lesOpnieuw"));
@@ -626,7 +629,7 @@ describe("het rustpunt op het startscherm", () => {
     const v = gedaanTot(9);
     bewaarRustpunt(v, 1, rp(1).letters, {}, "2026-12-02T10:00:00");
     const { wortel } = start(v);
-    expect(wortel.querySelector(".verder-titel")!.textContent).toBe("Rustpunt 2");
+    expect(wortel.querySelector(".verder-etiket")!.textContent).toBe("Rustpunt 2");
     expect(wortel.querySelector('.tab[aria-selected="true"]')!.getAttribute("data-deel")).toBe("2");
     expect(rij(wortel, 9)!.classList.contains("les-rij-nu")).toBe(true);
   });

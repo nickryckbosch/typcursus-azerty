@@ -480,28 +480,36 @@ button {
 
 /* ---------- startscherm ---------- */
 
-/* Het startscherm is precies zo hoog als het venster: Fien en Jef en de kaart
-   "Verder waar je was" staan altijd volledig in beeld. Alleen de lijst
-   "Alle lessen" mag scrollen als ze langer wordt. */
+/* Het startscherm is precies zo hoog als het venster: de grote kaart en de
+   lijst staan altijd volledig in beeld. Ook de oefenpagina gebruikt dit kader
+   en deze bovenbalk. */
 .scherm-start {
+  --zij: clamp(16px, calc(3.5 * var(--vw)), 48px);
   height: calc(100 * var(--vh));
   overflow: hidden;
   max-width: 1366px;
   margin: 0 auto;
-  padding: clamp(10px, calc(3 * var(--vh)), 24px) clamp(16px, calc(3.5 * var(--vw)), 48px) clamp(10px, calc(3.5 * var(--vh)), 28px);
+  padding: 0 var(--zij) clamp(10px, calc(3.5 * var(--vh)), 28px);
   display: flex;
   flex-direction: column;
   gap: clamp(8px, calc(2.3 * var(--vh)), 18px);
 }
 
-/* De bovenbalk van het startscherm: links het merk (het logo, met eronder het
-   deel), in het midden de startzin met de slogan, rechts de knoppen. Rustig:
-   niets beweegt. */
+/* De bovenbalk, over de hele breedte, in de kaartkleur met een inktlijn eronder
+   (stijl B): links het merk (het logo, met eronder het deel), dan de
+   tabbladen, de startzin met de slogan en rechts de knoppen. Rustig: niets
+   beweegt. */
 .start-kop {
-  display: grid;
-  grid-template-columns: auto minmax(0, 1fr) auto;
+  flex: none;
+  margin: 0 calc(-1 * var(--zij));
+  padding: clamp(6px, calc(1.3 * var(--vh)), 10px) var(--zij);
+  min-height: clamp(56px, calc(9.4 * var(--vh)), 72px);
+  box-sizing: border-box;
+  display: flex;
   align-items: center;
-  gap: 18px;
+  gap: clamp(12px, calc(1.6 * var(--vw)), 22px);
+  background: var(--vlak);
+  border-bottom: var(--lijn) solid var(--inkt);
 }
 
 .start-merk {
@@ -572,21 +580,24 @@ button {
 
 .start-knoppen {
   /* Altijd rechts, ook als de startzin op een smal scherm wegvalt. */
-  grid-column: 3;
+  margin-left: auto;
+  flex: none;
   display: flex;
   gap: 8px;
 }
 
 /* De startzin: wat de kinderen samen zeggen voor ze beginnen. */
 .startzin {
-  justify-self: center;
   background: var(--wit);
   border: 2px solid var(--inkt);
   border-radius: 22px;
-  padding: 8px 24px;
-  font-size: 17px;
+  padding: 6px 18px;
+  font-size: 15px;
   text-align: center;
   text-wrap: balance;
+  margin: 0 auto;
+  min-width: 0;
+  line-height: 1.3;
 }
 
 /* De slogan sluit de startzin af: de leerkracht vraagt "Klaar?", de klas
@@ -653,69 +664,13 @@ button {
   gap: clamp(8px, calc(2 * var(--vh)), 16px);
 }
 
-/* kaart "Verder waar je was" */
-.verder-kaart {
-  border: var(--lijn) solid var(--inkt);
-  box-shadow: 5px 5px 0 var(--inkt);
-  padding: clamp(10px, calc(2.6 * var(--vh)), 20px) 26px;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 24px;
-}
-
-.verder-links {
-  display: flex;
-  flex-direction: column;
-  gap: clamp(4px, calc(1 * var(--vh)), 8px);
-  min-width: 0;
-}
-
+/* Het etiket boven een kaart van de oefenpagina ("Fien en Jef kiezen voor jou"). */
 .verder-label {
   font-size: 15px;
   font-weight: 800;
   color: var(--zacht);
   text-transform: uppercase;
   letter-spacing: 0.06em;
-}
-
-.verder-titel {
-  font-size: clamp(20px, calc(3.4 * var(--vh)), 26px);
-}
-
-.verder-toetsen {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-}
-
-.verder-uitleg,
-.verder-bezig {
-  font-size: 16px;
-  color: var(--zacht);
-}
-
-.verder-knoppen {
-  display: flex;
-  flex-direction: column;
-  gap: clamp(5px, calc(1.3 * var(--vh)), 10px);
-  width: 250px;
-  flex: none;
-}
-
-.verder-knoppen:empty {
-  display: none;
-}
-
-.knop-start {
-  min-height: clamp(42px, calc(7 * var(--vh)), 54px);
-  font-size: 19px;
-}
-
-.verder-knoppen .knop-tweede {
-  min-height: clamp(36px, calc(5.7 * var(--vh)), 44px);
-  border-radius: 12px;
-  font-size: 16px;
 }
 
 /* een kleine toets met de streep van zijn vinger */
@@ -753,28 +708,6 @@ button {
   padding: 0 10px;
 }
 
-/* "Alle lessen" */
-.lessen-kaart {
-  flex: 1;
-  min-height: 0;
-  padding: clamp(8px, calc(2 * var(--vh)), 16px) 20px;
-  display: flex;
-  flex-direction: column;
-  gap: clamp(6px, calc(1.5 * var(--vh)), 12px);
-  overflow: auto;
-}
-
-.lessen-kop {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 12px;
-}
-
-.lessen-kop h2 {
-  font-size: 18px;
-}
-
 .tabs {
   display: flex;
   gap: 6px;
@@ -807,94 +740,267 @@ button {
   font-weight: 700;
 }
 
+/* ---------- Het startscherm "Lessen" (stijl B; projectdocument 85, deel 3) ----------
+   Links een grote kaart met de titelprent van de les van nu, haar titel en de
+   hoofdknop: een kind ziet in een oogopslag wat het moet doen. Rechts "De weg
+   naar de stad": een tabblad per deel en een rij per les, met haar stempels.
+   Alles past op 1366 x 768; er schuift niets. */
+.scherm-lessen .start-inhoud {
+  display: grid;
+  grid-template-columns: minmax(340px, 500px) minmax(0, 1fr);
+  align-items: start;
+  gap: clamp(20px, calc(3.5 * var(--vw)), 48px);
+  padding-top: clamp(4px, calc(2.2 * var(--vh)), 18px);
+}
+
+/* De grote kaart: de blikvanger, met de slagschaduw. */
+.verder-kaart {
+  min-width: 0;
+  margin: 0 5px 5px 0;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  box-shadow: 5px 5px 0 var(--inkt);
+}
+
+/* Het vak met de prent: zo breed als de kaart, met een inktlijn eronder. */
+.verder-prent {
+  position: relative;
+  flex: none;
+  height: clamp(130px, calc(40 * var(--vh)), 308px);
+  overflow: hidden;
+  background: var(--vlak);
+  border-bottom: var(--lijn) solid var(--inkt);
+}
+
+/* Nog geen prent: lucht en gras (twee effen vlakken), met Fien en Jef erin. */
+.verder-prent.is-leeg {
+  background: linear-gradient(#dfeaf4 0 62%, #d5dfba 62% 100%);
+}
+
+.verder-prent .titelprent-beeld {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.verder-prent .figuur {
+  position: absolute;
+  left: 50%;
+  bottom: 4.5%;
+  height: 87%;
+  width: auto;
+  transform: translateX(-50%);
+}
+
+/* Het gele etiket op de prent: "Les 4". */
+.verder-etiket {
+  position: absolute;
+  left: 14px;
+  top: 14px;
+  padding: 3px 12px 1px;
+  font-family: var(--kop);
+  font-weight: 800;
+  font-size: 17px;
+  line-height: 1.4;
+}
+
+.verder-links {
+  min-width: 0;
+  padding: clamp(10px, calc(2.9 * var(--vh)), 22px) 26px clamp(12px, calc(3.4 * var(--vh)), 26px);
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: clamp(6px, calc(1.6 * var(--vh)), 12px);
+}
+
+.verder-titel {
+  font-size: clamp(21px, calc(3.9 * var(--vh)), 30px);
+  line-height: 1.15;
+}
+
+.verder-toetsen {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.verder-uitleg,
+.verder-bezig {
+  font-family: var(--lees);
+  font-weight: 400;
+  font-size: 16px;
+  color: var(--zacht);
+}
+
+.verder-knoppen {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+  margin-top: clamp(0px, calc(0.8 * var(--vh)), 6px);
+}
+
+.verder-knoppen:empty {
+  display: none;
+}
+
+.knop-start {
+  min-height: clamp(44px, calc(7.3 * var(--vh)), 56px);
+  padding: 0 24px;
+  font-size: 20px;
+}
+
+.verder-knoppen .knop-tweede {
+  min-height: clamp(44px, calc(7.3 * var(--vh)), 56px);
+  padding: 0 16px;
+  font-size: 16px;
+}
+
+/* Rechts: de kop met het totaal, de tabbladen per deel en de lijst. */
+.lessen-kop {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.lessen-kop h2 {
+  font-size: clamp(24px, calc(4.7 * var(--vh)), 36px);
+  line-height: 1.1;
+}
+
+.lessen-totaal {
+  font-family: var(--lees);
+  font-weight: 400;
+  font-size: 17px;
+  color: var(--zacht);
+  white-space: nowrap;
+}
+
+.lessen-kaart {
+  overflow: hidden;
+}
+
 .les-rijen {
   list-style: none;
   margin: 0;
   padding: 0;
-  display: flex;
-  flex-direction: column;
-  gap: 4px;
 }
 
+/* Een rij per les: het nummer, de titel, en rechts de stempels, "Hier ben je"
+   of een slotje. Tussen twee rijen een stippellijn. */
 .les-rij {
-  display: grid;
-  grid-template-columns: 26px 52px minmax(0, 1fr) auto 62px auto;
+  height: clamp(42px, calc(7.55 * var(--vh)), 58px);
+  box-sizing: border-box;
+  padding: 0 16px;
+  display: flex;
   align-items: center;
   gap: 14px;
-  min-height: clamp(38px, calc(5.9 * var(--vh)), 46px);
-  padding: 0 10px;
-  border-radius: 12px;
 }
 
-.les-rij-nu {
+.les-rij + .les-rij {
+  border-top: 2px dashed var(--stippel);
+}
+
+/* De les (of het rustpunt) van nu: het geel van het vertelkader. */
+.les-rij.is-hier {
   background: var(--kader);
 }
 
-.rij-status {
-  display: flex;
-  justify-content: center;
-}
-
-.stip-nu {
-  width: 14px;
-  height: 14px;
-  border-radius: 50%;
-  background: var(--accent);
-}
-
 .rij-nummer {
-  font-size: 15px;
+  flex: none;
+  min-width: 58px;
+  font-family: var(--kop);
   font-weight: 800;
+  font-size: 17px;
   color: var(--zacht);
+  white-space: nowrap;
 }
 
 .rij-titel {
-  font-size: 17px;
+  flex: 1;
+  min-width: 0;
+  font-family: var(--lees);
+  font-weight: 700;
+  font-size: 18px;
+  white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
-  white-space: nowrap;
 }
 
+/* Nog dicht: grijze tekst en een slotje. */
 .les-rij-slot .rij-titel,
-.les-rij-binnenkort .rij-titel,
-.les-rij-slot .chip,
-.les-rij-binnenkort .chip {
-  color: var(--zacht);
+.les-rij-binnenkort .rij-titel {
+  color: var(--dicht);
 }
 
-.rij-toetsen {
-  display: flex;
-  gap: 5px;
-  min-width: 72px;
+/* Op het geel van "hier ben je" blijft de titel donker, ook als de les nog op een woord wacht. */
+.les-rij.is-hier .rij-titel {
+  color: var(--tekst);
 }
 
 .stempels-klein {
+  flex: none;
   display: flex;
-  gap: 1px;
+  align-items: center;
+  gap: 5px;
 }
 
-.rij-acties {
+.rij-hier {
+  flex: none;
+  font-family: var(--kop);
+  font-weight: 800;
+  font-size: 17px;
+  white-space: nowrap;
+}
+
+.rij-slot,
+.rij-status {
+  flex: none;
   display: flex;
-  gap: 6px;
-  justify-content: flex-end;
-  min-width: 236px;
+  align-items: center;
+  gap: 10px;
 }
 
 .rij-tekst {
+  font-family: var(--lees);
+  font-weight: 400;
   font-size: 14px;
-  color: var(--zacht);
+  color: var(--dicht);
+  white-space: nowrap;
+}
+
+/* De knoppen van een rij: altijd even breed, zodat de stempels onder elkaar staan. */
+.rij-acties {
+  flex: none;
+  min-width: 150px;
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+}
+
+.rij-acties:empty {
+  display: none;
 }
 
 .knop-rij {
-  white-space: nowrap;
+  min-height: 34px;
+  padding: 0 11px;
   font-size: 14px;
+  white-space: nowrap;
 }
 
-.knop-rij.knop-hoofd {
-  min-height: 38px;
-  padding: 0 16px;
-  border-radius: 10px;
-  font-size: 14px;
+/* De rij van een rustpunt, tussen twee lessen: de naam in de tekstkleur, de titel lichter. */
+.rustpunt-rij .rij-nummer {
+  color: var(--tekst);
+}
+
+.rustpunt-rij .rij-titel {
+  font-weight: 400;
+  font-size: 16px;
+  color: var(--zacht);
 }
 
 /* ---------- lesscherm ---------- */
@@ -3534,18 +3640,19 @@ html.als-dia #app {
    de kleuren van het verhaal (albumpapier, zwarte kaders) blijven binnen de
    prenten en het paneel. De knoppen zijn de gewone knoppen van de app. */
 
-/* Startscherm: Lessen | Verhaal (alleen als de leerkracht de proef aanzette). */
+/* De tabbladen Lessen, Oefenen en Verhaal in de bovenbalk van het startscherm. */
 .modus-tabs {
   display: flex;
-  gap: 8px;
+  gap: 6px;
+  flex: none;
 }
 
 .modus-tab {
   display: inline-flex;
   align-items: center;
   gap: 10px;
-  min-height: clamp(36px, calc(5.8 * var(--vh)), 46px);
-  padding: 0 20px;
+  min-height: 44px;
+  padding: 0 16px;
   border: var(--lijn) solid transparent;
   border-radius: 8px;
   background: transparent;
@@ -4734,12 +4841,6 @@ html.als-dia #app {
   justify-content: flex-start;
 }
 
-/* Startscherm, stand "woord": een les die open is maar niet aan de beurt. */
-.stip-nu.stip-open {
-  background: transparent;
-  border: 2px solid var(--accent);
-}
-
 /* Slotscherm, stand "woord": hoe het verdergaat, rustig onder de knoppen. */
 .podium .slot-noot {
   margin: clamp(4px, 2cqh, 12px) 0 0;
@@ -4954,27 +5055,6 @@ html.als-dia #app {
    in elke stap: de opdracht boven, Fien links en Jef rechts, het werk in het
    midden met eronder de hulpzin en de knop, de voortgang langs de onderrand.
    Wat later verschijnt, heeft zijn plaats al: er verspringt niets (K20). */
-
-/* startscherm: de rij van een rustpunt, tussen twee lessen */
-.les-rij.rustpunt-rij {
-  grid-template-columns: 26px auto minmax(0, 1fr) auto;
-  border-top: 2px dashed var(--stippel);
-  border-bottom: 2px dashed var(--stippel);
-  border-radius: 0;
-}
-
-.rustpunt-rij .rij-nummer {
-  color: var(--tekst);
-}
-
-.rustpunt-rij .rij-titel {
-  font-size: 15px;
-  color: var(--zacht);
-}
-
-.rustpunt-rij .rij-acties {
-  min-width: 0;
-}
 
 .podium .blok.rustpuntkaart {
   display: grid;

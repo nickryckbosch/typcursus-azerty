@@ -406,9 +406,10 @@ describe("het woord, het toetsenbord en het startscherm", () => {
     const wortel = document.createElement("div");
     document.body.append(wortel);
     startScherm(app as never, wortel);
-    expect(wortel.querySelector(".verder-titel")!.textContent).toContain("Les 14");
+    expect(wortel.querySelector(".verder-etiket")!.textContent).toBe("Les 14");
+    expect([...wortel.querySelectorAll(".verder-toetsen .chip")].map((x) => x.textContent)).toEqual(["Shift"]);
     expect(wortel.querySelector(".verder-uitleg")!.textContent).toBe(t("start.nieuw.shift"));
     expect(wortel.querySelector('.tab[aria-selected="true"]')!.textContent).toContain("Zinnen");
-    expect([...wortel.querySelectorAll(".les-rijen .rij-toetsen")].map((x) => x.textContent)).toEqual(["Shift", ",.", ""]);
+    expect([...wortel.querySelectorAll(".les-rijen .les-rij:not(.rustpunt-rij) .rij-nummer")].map((x) => x.textContent)).toEqual(["Les 14", "Les 15", "Les 16"]);
   });
 });

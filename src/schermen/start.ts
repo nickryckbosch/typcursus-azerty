@@ -1,8 +1,10 @@
-// Startscherm (K18): bovenaan het logo en de startzin met de slogan, links Fien en Jef met
-// een tekstballon, rechts de kaart "Verder waar je was" en daaronder "Alle
-// lessen", met een tabblad per deel van het toetsenbordhuis en een compacte
-// rij per les. De delen komen uit src/content/nl-BE/delen.json: een deel
-// toevoegen is daar een stukje tekst, geen code.
+// Startscherm in stijl B (projectdocument 85, deel 3; docs/beslissingen.md, 55):
+// bovenaan een balk met het logo, de tabbladen, de startzin en de knoppen.
+// Links een grote kaart met de titelprent van de les van nu, haar titel en de
+// hoofdknop; rechts "De weg naar de stad": een tabblad per deel van het
+// toetsenbordhuis en een rij per les, met haar stempels. De delen komen uit
+// src/content/nl-BE/delen.json: een deel toevoegen is daar een stukje tekst,
+// geen code.
 
 import type { App, Scherm } from "../app";
 import { DELEN, RUSTPUNTEN, VERHAAL, lesNaam, t, type TekstSleutel } from "../content";
@@ -16,10 +18,13 @@ import { isRustpuntGedaan, isRustpuntOpen, rustpuntAanDeBeurt, rustpuntVan } fro
 import { isExtraOpen, isLesOpen, legeLesVoortgang, lesAanDeBeurt, lesVoorLescode } from "../logica/voortgang";
 import { el, svg } from "../weergave/dom";
 import { samen, slotje, stempels, vinkje } from "../weergave/figuren";
+import { titelprent } from "../weergave/prenten";
 import { voorleesKnop } from "../weergave/kop";
 import { toetsChip } from "../weergave/chip";
 
 type Toestand = "klaar" | "nu" | "slot" | "binnenkort";
+
+const pijl = () => svg("svg", { class: "icoon", viewBox: "0 0 24 24", width: 20, height: 20, "aria-hidden": "true" }, svg("path", { d: "M5 12h14" }), svg("path", { d: "M13 6l6 6-6 6" }));
 
 /** "Nieuwe letters voor je middelvingers": afgeleid uit de vingers van de nieuwe toetsen. */
 function nieuwVoor(les: Les): string {
@@ -65,33 +70,44 @@ export function startScherm(app: App, wortel: HTMLElement): Scherm {
   const magReispas = RUSTPUNTEN.some((r) => r.reispas === true && isRustpuntGedaan(app.voortgang, r));
   const heeftReispas = magReispas && app.voortgang.reispas != null;
 
-  // ---------- kaart "Verder waar je was" ----------
+  // ---------- de grote kaart: de les (of het rustpunt) van nu ----------
+
+  /**
+   * Het vak met de prent, 3 op 2, met linksboven een geel etiket ("Les 4").
+   * Heeft de les geen titelprent, of is er geen les (een rustpunt, alles klaar),
+   * dan staan Fien en Jef in lucht en gras, zoals op de intro zonder prent.
+   */
+  function prentVak(les: Les | undefined, etiket: string | null, pose: "wijzen" | "trots"): HTMLElement {
+    const prent = les ? titelprent(les.titelprent, les.titel) : undefined;
+    return el(
+      "div",
+      { class: prent ? "verder-prent" : "verder-prent is-leeg" },
+      prent ?? samen(pose, 236),
+      etiket ? el("span", { class: "verder-etiket vertelkader" }, etiket) : null,
+    );
+  }
 
   function verderKaart(): HTMLElement {
     const knoppen: HTMLElement[] = [];
     let inhoud: (Node | null)[];
+    let prent: HTMLElement;
+    // Wie nog nergens was, gaat niet "verder": dan staat er "Begin".
+    const nieuw = Object.keys(app.voortgang.lessen).length === 0;
     if (rustpuntNu) {
-      inhoud = [
-        el("h2", { class: "verder-titel" }, t("rustpunt.naam", { nummer: rustpuntNu.nummer })),
-        el("p", { class: "verder-uitleg" }, t("rustpunt.kaartUitleg")),
-      ];
-      knoppen.push(
-        el(
-          "button",
-          { class: "knop knop-hoofd knop-start", type: "button", onclick: () => app.naarRustpunt(rustpuntNu) },
-          t("rustpunt.start"),
-          svg("svg", { class: "icoon", viewBox: "0 0 24 24", width: 20, height: 20, "aria-hidden": "true" }, svg("path", { d: "M9 6l6 6-6 6" })),
-        ),
-      );
+      prent = prentVak(undefined, t("rustpunt.naam", { nummer: rustpuntNu.nummer }), "wijzen");
+      inhoud = [el("h2", { class: "verder-titel" }, t("rustpunt.rijTitel")), el("p", { class: "verder-uitleg" }, t("rustpunt.kaartUitleg"))];
+      knoppen.push(el("button", { class: "knop knop-hoofd knop-start", type: "button", onclick: () => app.naarRustpunt(rustpuntNu) }, t("rustpunt.start"), pijl()));
     } else if (!beurt) {
       // Alle lessen zijn klaar. Deed het kind ook het laatste rustpunt, dan kan het zijn reispas bekijken.
+      prent = prentVak(undefined, null, "trots");
       inhoud = [el("h2", { class: "verder-titel" }, t("start.allesKlaar")), el("p", { class: "verder-uitleg" }, t(heeftReispas ? "start.allesKlaarReispas" : "start.allesKlaarUitleg"))];
       if (magReispas) knoppen.push(el("button", { class: "knop knop-hoofd knop-start", type: "button", onclick: () => app.naarReispas() }, t("reispas.bekijk")));
     } else {
       const staat = toestand(beurt);
       const bezig = lv(beurt).bezigBij;
+      prent = prentVak(beurt, lesNaam(beurt.id), "wijzen");
       inhoud = [
-        el("h2", { class: "verder-titel" }, t("les.kop", { les: lesNaam(beurt.id), titel: beurt.titel })),
+        el("h2", { class: "verder-titel" }, beurt.titel),
         el(
           "div",
           { class: "verder-toetsen" },
@@ -108,8 +124,8 @@ export function startScherm(app: App, wortel: HTMLElement): Scherm {
           el(
             "button",
             { class: "knop knop-hoofd knop-start", type: "button", onclick: () => app.naarLes(beurt) },
-            t("knop.startLes"),
-            svg("svg", { class: "icoon", viewBox: "0 0 24 24", width: 20, height: 20, "aria-hidden": "true" }, svg("path", { d: "M9 6l6 6-6 6" })),
+            t(nieuw ? "start.beginMet" : "start.verderMet", { les: lesNaam(beurt.id, true) }),
+            pijl(),
           ),
         );
       } else if (staat === "slot" && beurt.id === codeLesId) {
@@ -129,56 +145,57 @@ export function startScherm(app: App, wortel: HTMLElement): Scherm {
         ),
       );
     }
-    // Wie nog nergens was, kan niet "verder waar je was": dan staat er "Begin hier".
-    const label = t(Object.keys(app.voortgang.lessen).length === 0 ? "start.begin" : "start.verder");
     return el(
       "section",
-      { class: "kaart verder-kaart", "aria-label": label },
-      el("div", { class: "verder-links" }, el("p", { class: "verder-label" }, label), ...inhoud),
-      el("div", { class: "verder-knoppen" }, ...knoppen),
+      { class: "kaart verder-kaart", "aria-label": t(nieuw ? "start.begin" : "start.verder") },
+      prent,
+      el("div", { class: "verder-links" }, ...inhoud, el("div", { class: "verder-knoppen" }, ...knoppen)),
     );
   }
 
-  // ---------- "Alle lessen": een rij per les ----------
+  // ---------- "De weg naar de stad": een rij per les ----------
+
+  /** Het aantal stempels van een les. Een les zonder meting (Start) geeft iedereen er drie. */
+  function stempelsVan(les: Les): number {
+    const heeftMeting = les.online.some((b) => b.type === "eindoefening" && b.doelNauwkeurigheid !== null);
+    return heeftMeting ? lv(les).sterren : 3;
+  }
+
+  const slotVak = (tekst: string | null) =>
+    el("span", { class: "rij-slot" }, tekst ? el("span", { class: "rij-tekst" }, tekst) : null, el("span", { role: "img", "aria-label": t("status.slot") }, slotje(20)));
+  const hier = () => el("span", { class: "rij-hier" }, t("start.hier"));
+  const stempelRij = (aantal: number) => el("span", { class: "stempels-klein", role: "img", "aria-label": t("les.sterren", { aantal }) }, ...stempels(aantal, 32));
 
   function lesRij(les: Les): HTMLElement {
     const staat = toestand(les);
-    const voortgang = lv(les);
-    const heeftMeting = les.online.some((b) => b.type === "eindoefening" && b.doelNauwkeurigheid !== null);
     const vorige = vorigeVan(les);
-    // Een les zonder meting (les 0) geeft iedereen drie stempels.
-    const sterren = heeftMeting ? voortgang.sterren : 3;
+    // De les van nu: "Hier ben je". Is er een rustpunt aan de beurt, dan staat dat op de rij van het rustpunt.
+    const isHier = les.id === beurtId && !rustpuntNu;
     // Stand "woord": een eerdere les zonder 90% blijft open, maar is niet aan de
-    // beurt. Ze krijgt een open stip en de gewone knop "Opnieuw": een rij tegelijk valt op.
+    // beurt. Ze toont haar lege stempels en de gewone knop "Opnieuw".
     const eerder = staat === "nu" && les.id !== beurtId;
 
-    const icoon =
-      staat === "klaar"
-        ? el("span", { class: "rij-status", role: "img", "aria-label": t("status.klaar") }, vinkje(22))
-        : staat === "nu"
-          ? el("span", { class: "rij-status", role: "img", "aria-label": t("status.nu") }, el("span", { class: eerder ? "stip-nu stip-open" : "stip-nu" }))
-          : el("span", { class: "rij-status", role: "img", "aria-label": t("status.slot") }, slotje(18));
+    const midden: (Node | null)[] = [];
+    if (staat === "klaar" || eerder) midden.push(stempelRij(staat === "klaar" ? stempelsVan(les) : 0));
+    else if (isHier) midden.push(hier());
+    else if (staat === "binnenkort") midden.push(el("span", { class: "rij-tekst" }, t("les.binnenkort")));
+    else if (staat === "slot") midden.push(slotVak(les.id !== codeLesId && vorige ? t("les.na", { les: lesNaam(vorige.id, true) }) : null));
 
     const acties: (Node | null)[] = [];
-    if (staat === "klaar") {
+    if (staat === "klaar" || eerder) {
       acties.push(el("button", { class: "knop knop-rij", type: "button", onclick: () => app.naarLes(les, 0) }, t("knop.lesOpnieuw")));
-    } else if (eerder) {
-      acties.push(el("button", { class: "knop knop-rij", type: "button", onclick: () => app.naarLes(les, 0) }, t("knop.lesOpnieuw")));
-    } else if (staat === "nu") {
-      acties.push(el("button", { class: "knop knop-rij knop-hoofd", type: "button", onclick: () => app.naarLes(les) }, t("knop.startLes")));
-    } else if (staat === "binnenkort") {
-      acties.push(el("span", { class: "rij-tekst" }, t("les.binnenkort")));
-    } else if (les.id === codeLesId) {
+    } else if (staat === "nu" && !isHier) {
+      // Een les die open is zonder dat ze aan de beurt is (een rustpunt gaat voor): ze start van hieruit.
+      acties.push(el("button", { class: "knop knop-rij", type: "button", onclick: () => app.naarLes(les) }, t("knop.startLes")));
+    } else if (staat === "slot" && les.id === codeLesId && !isHier) {
       acties.push(typHetWoord(les, "knop-rij"));
-    } else if (vorige) {
-      acties.push(el("span", { class: "rij-tekst" }, t("les.na", { les: lesNaam(vorige.id, true) })));
     }
     if ((staat === "klaar" || staat === "nu") && magExtra(les)) {
       // In de lijst heet de knop kort "Extra" (idee van Nick, 30 november 2026): de rij blijft rustig.
       acties.push(
         el(
           "button",
-          { class: "knop knop-rij knop-tweede", type: "button", title: t("knop.extraKortTitel", { nummer: les.id }), onclick: () => app.naarExtra(les) },
+          { class: "knop knop-rij knop-rij-extra", type: "button", title: t("knop.extraKortTitel", { nummer: les.id }), onclick: () => app.naarExtra(les) },
           t("knop.extraKort"),
         ),
       );
@@ -186,31 +203,19 @@ export function startScherm(app: App, wortel: HTMLElement): Scherm {
 
     return el(
       "li",
-      { class: `les-rij les-rij-${eerder ? "eerder" : staat}` },
-      icoon,
+      { class: `les-rij les-rij-${eerder ? "eerder" : staat} ${isHier ? "is-hier" : ""}`, "data-les": les.id },
       el("span", { class: "rij-nummer" }, lesNaam(les.id)),
       el("span", { class: "rij-titel" }, les.titel),
-      el("span", { class: "rij-toetsen" }, ...les.nieuweToetsen.map((x) => toetsChip(x))),
-      el(
-        "span",
-        { class: "rij-sterren" },
-        staat === "klaar"
-          ? el(
-              "span",
-              { class: "stempels-klein", role: "img", "aria-label": t("les.sterren", { aantal: sterren }) },
-              ...stempels(sterren, 18),
-            )
-          : null,
-      ),
+      ...midden,
       el("span", { class: "rij-acties" }, ...acties),
     );
   }
 
   /**
-   * De rij van het rustpunt na een les (na les 6, 9 en 13), tussen de twee
-   * lessen. Open zodra de les ervoor tot het einde gedaan is. Geen toetsen en
-   * geen sterren: een rustpunt geeft geen punten. De rij zet geen slot op de
-   * volgende les (RP1).
+   * De rij van het rustpunt na een les (na les 6, 9, 13 en 16), tussen de twee
+   * lessen. Open zodra de les ervoor tot het einde gedaan is. Geen stempels:
+   * een rustpunt geeft geen punten (gedaan is een vinkje). De rij zet geen
+   * slot op de volgende les (RP1).
    */
   function rustpuntRij(les: Les): HTMLElement | null {
     const rustpunt: Rustpunt | undefined = rustpuntVan(les, RUSTPUNTEN);
@@ -219,22 +224,24 @@ export function startScherm(app: App, wortel: HTMLElement): Scherm {
     const open = isRustpuntOpen(app.voortgang, rustpunt);
     const nu = rustpunt === rustpuntNu;
     const staat = gedaan ? "klaar" : open ? (nu ? "nu" : "eerder") : "slot";
-    const icoon = gedaan
-      ? el("span", { class: "rij-status", role: "img", "aria-label": t("status.klaar") }, vinkje(22))
-      : open
-        ? el("span", { class: "rij-status", role: "img", "aria-label": t("status.nu") }, el("span", { class: nu ? "stip-nu" : "stip-nu stip-open" }))
-        : el("span", { class: "rij-status", role: "img", "aria-label": t("status.slot") }, slotje(18));
+    const midden = gedaan
+      ? el("span", { class: "rij-status", role: "img", "aria-label": t("status.klaar") }, vinkje(24))
+      : nu
+        ? hier()
+        : open
+          ? null
+          : slotVak(t("les.na", { les: lesNaam(les.id, true) }));
     const actie = gedaan
       ? el("button", { class: "knop knop-rij", type: "button", onclick: () => app.naarRustpunt(rustpunt) }, t("knop.lesOpnieuw"))
-      : open
-        ? el("button", { class: `knop knop-rij ${nu ? "knop-hoofd" : ""}`, type: "button", onclick: () => app.naarRustpunt(rustpunt) }, t("rustpunt.rijStart"))
-        : el("span", { class: "rij-tekst" }, t("les.na", { les: lesNaam(les.id, true) }));
+      : open && !nu
+        ? el("button", { class: "knop knop-rij", type: "button", onclick: () => app.naarRustpunt(rustpunt) }, t("rustpunt.rijStart"))
+        : null;
     return el(
       "li",
-      { class: `les-rij rustpunt-rij les-rij-${staat}`, "data-na-les": les.id },
-      icoon,
+      { class: `les-rij rustpunt-rij les-rij-${staat} ${nu ? "is-hier" : ""}`, "data-na-les": les.id },
       el("span", { class: "rij-nummer" }, t("rustpunt.naam", { nummer: rustpunt.nummer })),
       el("span", { class: "rij-titel" }, t("rustpunt.rijTitel")),
+      midden,
       el(
         "span",
         { class: "rij-acties" },
@@ -244,6 +251,9 @@ export function startScherm(app: App, wortel: HTMLElement): Scherm {
       ),
     );
   }
+
+  /** Alle stempels samen: rechts van de kop "De weg naar de stad". */
+  const totaal = app.lessen.filter((les) => toestand(les) === "klaar").reduce((som, les) => som + stempelsVan(les), 0);
 
   // ---------- tabbladen per deel ----------
 
@@ -279,65 +289,51 @@ export function startScherm(app: App, wortel: HTMLElement): Scherm {
   }
   if (startDeel) kiesDeel(startDeel);
 
-  // ---------- Fien en Jef met een tekstballon ----------
-
-  const begroeting = rustpuntNu
-    ? t("rustpunt.begroeting")
-    : !beurt
-    ? t("begroeting.allesKlaar")
-    : toestand(beurt) === "binnenkort"
-      ? t("begroeting.binnenkort")
-      : (beurt.begroeting ?? t("begroeting.standaard"));
-
   wortel.append(
     el(
       "div",
-      { class: "scherm scherm-start" },
-      startKop(app),
+      { class: "scherm scherm-start scherm-lessen" },
+      startKop(app, "lessen"),
       el(
         "main",
         { class: "start-inhoud" },
-        el(
-          "aside",
-          { class: "start-figuren" },
-          el("p", { class: "ballon staart-onder" }, begroeting),
-          el("div", { class: "figuren" }, samen("zwaaien", 320)),
-        ),
+        verderKaart(),
         el(
           "div",
           { class: "start-kolom" },
-          modusTabs(app, "lessen"),
-          verderKaart(),
           el(
-            "section",
-            { class: "kaart lessen-kaart", "aria-label": t("start.alleLessen") },
-            // Zolang er maar een deel is, staat er geen tabblad: er valt niets te kiezen,
-            // en "Woonkamer" klopte niet (les 3 gaat al naar de zolder, voor de e en de i).
-            el("div", { class: "lessen-kop" }, el("h2", {}, t("start.alleLessen")), DELEN.length > 1 ? tabs : null),
-            lijst,
+            "div",
+            { class: "lessen-kop" },
+            el("h2", {}, t("start.weg")),
+            el("span", { class: "lessen-totaal" }, t(totaal === 1 ? "start.stempel" : "start.stempels", { aantal: totaal })),
           ),
+          // Zolang er maar een deel is, staat er geen tabblad: er valt niets te kiezen.
+          DELEN.length > 1 ? tabs : null,
+          el("section", { class: "kaart lessen-kaart", "aria-label": t("start.weg") }, lijst),
         ),
       ),
     ),
   );
 
-  // Zet de focus op "Start de les": Enter start ze meteen.
-  (wortel.querySelector<HTMLButtonElement>(".knop-start") ?? wortel.querySelector<HTMLButtonElement>(".les-rij-nu .knop"))?.focus();
+  // Zet de focus op de hoofdknop van de grote kaart: Enter start de les meteen.
+  wortel.querySelector<HTMLButtonElement>(".knop-start")?.focus();
   return {};
 }
 
 /**
- * De bovenbalk van het startscherm en van de oefenpagina: links het merk (het
- * logo van Fien en Jef, met eronder het deel: Tokkeldorp), in het midden de
- * startzin met de slogan, rechts de twee knoppen: drie rustige blokken. Het
- * logo is sinds 30 november geen prent meer maar HTML: twee toetsen F en J
- * met de naam (projectdocument 37, T12).
+ * De bovenbalk van het startscherm en van de oefenpagina, over de hele breedte
+ * met een inktlijn eronder: links het merk (het logo van Fien en Jef, met
+ * eronder het deel: Tokkeldorp), dan de tabbladen Lessen, Oefenen en Verhaal,
+ * de startzin met de slogan, en rechts de twee knoppen. Het logo is sinds
+ * 30 november geen prent meer maar HTML: twee toetsen F en J met de naam
+ * (projectdocument 37, T12).
  */
-export function startKop(app: App): HTMLElement {
+export function startKop(app: App, actief: "lessen" | "oefenen"): HTMLElement {
   return el(
     "header",
     { class: "start-kop" },
     el("div", { class: "start-merk" }, el("div", { class: "start-titel" }, logo(), el("p", {}, t("app.ondertitel")))),
+    modusTabs(app, actief),
     el("p", { class: "startzin" }, t("startzin"), " ", el("strong", { class: "slogan" }, t("slogan"))),
     el(
       "div",
@@ -349,8 +345,9 @@ export function startKop(app: App): HTMLElement {
 }
 
 /**
- * De tabbladen Lessen · Oefenen · Verhaal, in die volgorde (later komt
- * Spelletjes rechts ernaast; Nick, 30 november 2026).
+ * De tabbladen Lessen · Oefenen · Verhaal, in die volgorde, in de bovenbalk
+ * (later komt Spelletjes rechts ernaast; Nick, 30 november 2026). Het gekozen
+ * tabblad is geel met een inktlijn.
  * - Oefenen staat er zodra extra oefenen bij minstens een les open is (K15).
  *   Oefenen hoort bij de kern: daarom staat het naast Lessen, voor Verhaal.
  * - Verhaal staat er alleen als de leerkracht de proef aanzette (projectdocument 39, V6).
