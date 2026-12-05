@@ -1977,3 +1977,43 @@ Beslist door Nick op 4 december 2026, punt voor punt (projectdocument 87, keuzes
 **Niet nagekeken:** een echte Chromebook, en kinderen.
 
 **Tests:** tests/startscherm.test.ts (vijftien nieuwe tests: de kaart bij het openen, geen knoppen in de lijst, de kaart per soort rij, de rustpunten, Terug, de tabbladen, alles klaar, de toetsjes, de labels, de focus en aria-live). Aangepast omdat ze op een knop in een rij klikten: tests/les16-reispas.test.ts, tests/lessen-openen.test.ts, tests/oefenpagina.test.ts, tests/rustpunt.test.ts.
+
+## 59. Licht papier: de prenten met vergeeld papier afgewerkt met een script (5 december 2026)
+
+Beslist door Nick op 5 december 2026, na een contactblad voor en na van de 15 prenten (projectdocument 94; ook 90, punt 13 en 14, en 81, W5 en W6). Een pull request met twee commits: eerst het script, dan de afgewerkte beelden.
+
+- **Wat:** een nieuw script, `scripts/afwerk-prenten.py` (Python 3 met Pillow en NumPy), maakt het vergeelde papier van 15 prenten bijna wit en hun kleuren zuiverder. Er wordt niets opnieuw getekend: lijnen, verhoudingen en formaat blijven exact gelijk; alleen de kleur verandert. De bestanden in `src/beelden/` zijn vervangen door de afgewerkte versie, met dezelfde naam en dezelfde maat, dus de code en de lessen hoeven niet aangepast. Het gaat om de titelprenten van les 2 tot 5, de strip van Start (`les0-1-huis`, `les0-2-wei`, `les0-3-torens`), de boomgaard van hoofdstuk 3 (`h3-1-boomgaard`), de drie omslagen van het verhaal en de vier machines.
+- **Hoe:** in de kleurruimte Lab. Het papier is het gemiddelde van de lichtste 3 % van de pixels. De kleurzweem van het papier gaat weg, het sterkst in de lichte delen en nauwelijks in de inktlijn en de schaduw; de helderheid wordt geschaald tot het papier bijna wit is (L 97); de kleur gaat x 1,30; wat dicht bij de kleur van het papier ligt, verliest zijn restkleur (geen roze zweem). Het script draai je een keer per prent: een tweede keer maakt de kleur nog eens voller.
+- **Waarom:**
+  - **Nick koos voor licht papier** (projectdocument 81, W6; al in 90, punt 14): naast elkaar op het startscherm spreekt de lichte prent meer en past ze bij het frisse papier en de vingerkleuren van de app; de vergeelde prent oogt grauw.
+  - **Een script, geen nieuwe tekening** (W5): een bewerking in ChatGPT tekent de hele prent opnieuw, met dikkere zwarte lijnen en soms een ander formaat. Het script verandert alleen de kleur.
+  - **Het is de proef die document 90 vroeg** ("eerst een proefprent"): Nick ziet de nieuwe kleur in de echte app voor er een hele tekenronde in gaat.
+  - **Hetzelfde script dient later voor de tekenronde:** dan gaat het over de nieuwe originelen.
+- **Les 4 maar half** ("De ringvingers worden wakker"): de warme ochtendlucht met de zon is bewust. Met de volle afwerking werd ze wit en kreeg de trui van Fien een roze zweem. Daarom krijgt ze de helft van de verandering. Les 4 is ook een maatstafprent (projectdocument 83, V2). Niet bijsturen zonder Nick.
+- **Les 3** (de zolder) verandert nauwelijks, en dat is goed: het lichtste deel is het daglicht door het raam; de zolder mag warm blijven.
+- **De machines:** het oranje vlak wordt bijna wit (RGB rond 243, 242, 240), zonder roze zweem.
+- **Tegenover variant C (document 90, punt 13 en 14): geen tegenspraak.** Op 4 december koos Nick voor minder geel (variant C: de gele tinten 30 % minder verzadigd) en voor de tekenronde een kleur tussen C en de molen, zonder vergeeld papier. Op 5 december vroeg hij "fellere kleuren". Nagemeten (gemiddelde verzadiging in HSV, van 0 tot 1; "geel" = tinten van 20 tot 70 graden, zoals bij variant C):
+
+| Prent | Voor (alles / geel) | Na (alles / geel) |
+|---|---|---|
+| titelprenten/les-2-buren | 0,34 / 0,38 | 0,29 / 0,30 |
+| titelprenten/les-4-ringvingers (half) | 0,53 / 0,54 | 0,44 / 0,44 |
+| titelprenten/les-5-op-bezoek | 0,50 / 0,52 | 0,40 / 0,40 |
+| strip/les0-1-huis | 0,38 / 0,42 | 0,22 / 0,23 |
+| strip/h3-1-boomgaard | 0,56 / 0,60 | 0,46 / 0,48 |
+| verhaal/omslag-1-torens | 0,33 / 0,39 | 0,30 / 0,28 |
+
+Ter vergelijking: de molen 0,34; les 4 in variant C 0,41. **De prenten worden minder verzadigd, niet meer, en het meest in het geel:** het wegnemen van de gele zweem weegt zwaarder dan de x 1,30. Het script doet dus wat variant C wou, en brengt de prenten naar "tussen C en de molen", met een blauwe lucht waar het dag is. Dat ze toch feller ogen, komt doordat het grauwe weg is: de kleuren zijn zuiverder, niet sterker. **Variant C hoeft er niet meer bovenop** voor deze 15 prenten. Voor de knipsels en de spelstroken blijft de vraag van document 90 open.
+- **Steunt op:** eigen keuze (Nick, 5 december 2026), na een contactblad voor en na; script en proef van Claude.
+- **Wat niet verandert:** geen code van de app (geen `.ts`, geen `.css`, geen lesdata). De knipsels met een doorzichtige achtergrond (Fien en Jef in `src/beelden/*.png`, `houding/`, de knipsels in `spel/`) en de 13 decors van de spelstroken (`spel/*/decor.webp`) zijn niet aangeraakt: in een knipsel is het lichtste deel een gezicht of een citroen, in het decor van de zandweg het zand. Die krijgen later een eigen behandeling (nog te beslissen). `docs/prentenlijst.md` is niet veranderd.
+- **De regel:** prenten staan op licht papier, niet vergeeld; papier en kleurtoon komen uit het script, niet uit de opdracht aan het tekenprogramma (stijlgids, deel 7).
+
+**Nagekeken:** het script gaf voor elke prent dezelfde papierwaarden als de proef op main (commit df41941). De bestanden werden samen ongeveer 18 % groter (1,29 MB naar 1,51 MB; per bestand 2 tot 36 %), niets werd dubbel zo groot. De verzadiging in de tabel hierboven is bij het bouwen opnieuw gemeten op de afgewerkte bestanden: op 0,01 na dezelfde waarden. In de app laden de 15 beelden (geen gebroken beeld). Contactblad en schermafbeeldingen voor en na, op 1366 x 768: `docs/beelden/schermafbeeldingen/2026-12-05-licht-papier/`.
+
+**Te bekijken (niet in deze opdracht):**
+
+- **Het wek-vak in een strook** (hoofdstuk 3, de speurhond): de prent stond op bijna wit, maar het vak links en rechts van de vierkante prent had nog de oude oranje papierkleur (`.wek-vak`, `#fad5a2`), met oranje banden naast de lichte machine. **Opgelost in dezelfde tak, op vraag van Nick (5 december):** `.wek-vak` krijgt `#f4f2f1` en `.wek-vak.is-slaapt` `#f2f2f2`, gemeten op de randen van de vier afgewerkte machineprenten; de stijlgids (het wek-vak) zegt het ook.
+- **De machine op de kaart van het verhaal** (het rondje bij het gekozen hoofdstuk): het bijna witte vlak is een tikje koeler dan de kaart (`#FFFDF7`), maar de inktlijn van het rondje scheidt ze; er is geen rand te zien.
+- **Fien en Jef naast de prenten:** de knipsels zijn nog warm getint (de trui van Fien beige, de broek van Jef kaki); na elkaar bekeken (startscherm bij les 1 en bij les 2) ogen ze iets geler dan de lichte prenten. Op de nagekeken schermen staan ze niet samen met een lichte prent. De behandeling van de knipsels is een volgende stap (Nick beslist).
+
+**Tests:** geen nieuwe. Aan de code veranderde alleen de achtergrondkleur van het wek-vak in `src/stijl.css`. Alle tests slagen ongewijzigd.
