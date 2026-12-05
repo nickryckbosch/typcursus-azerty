@@ -2012,8 +2012,8 @@ Ter vergelijking: de molen 0,34; les 4 in variant C 0,41. **De prenten worden mi
 
 **Te bekijken (niet in deze opdracht):**
 
-- **Het wek-vak in een strook** (hoofdstuk 3, de speurhond): de prent staat nu op bijna wit, maar het vak links en rechts van de vierkante prent heeft nog de oude oranje papierkleur (`.wek-vak`, `#fad5a2` in `src/stijl.css`). Daardoor staan er duidelijk oranje banden naast de lichte machine. Een regel in de CSS (de kleur van het nieuwe papier, ongeveer `#f3f1ef`) lost dat op; een keuze voor een volgende opdracht.
+- **Het wek-vak in een strook** (hoofdstuk 3, de speurhond): de prent stond op bijna wit, maar het vak links en rechts van de vierkante prent had nog de oude oranje papierkleur (`.wek-vak`, `#fad5a2`), met oranje banden naast de lichte machine. **Opgelost in dezelfde tak, op vraag van Nick (5 december):** `.wek-vak` krijgt `#f4f2f1` en `.wek-vak.is-slaapt` `#f2f2f2`, gemeten op de randen van de vier afgewerkte machineprenten; de stijlgids (het wek-vak) zegt het ook.
 - **De machine op de kaart van het verhaal** (het rondje bij het gekozen hoofdstuk): het bijna witte vlak is een tikje koeler dan de kaart (`#FFFDF7`), maar de inktlijn van het rondje scheidt ze; er is geen rand te zien.
 - **Fien en Jef naast de prenten:** de knipsels zijn nog warm getint (de trui van Fien beige, de broek van Jef kaki); na elkaar bekeken (startscherm bij les 1 en bij les 2) ogen ze iets geler dan de lichte prenten. Op de nagekeken schermen staan ze niet samen met een lichte prent. De behandeling van de knipsels is een volgende stap (Nick beslist).
 
-**Tests:** geen nieuwe; er is geen code veranderd. Alle tests slagen ongewijzigd.
+**Tests:** geen nieuwe. Aan de code veranderde alleen de achtergrondkleur van het wek-vak in `src/stijl.css`. Alle tests slagen ongewijzigd.

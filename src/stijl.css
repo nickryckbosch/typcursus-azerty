@@ -4223,15 +4223,17 @@ html.als-dia #app {
 
 /* ---------- Het wek-vak in een strook (V9) ---------- */
 
-/* De achtergrond heeft de kleur van het papier in de machineprent (in kleur en in grijs). */
+/* De achtergrond heeft de kleur van het papier in de machineprent (in kleur en in grijs).
+   Sinds de afwerking met licht papier (beslissingen 59) is dat bijna wit: gemeten op de
+   randen van de vier machineprenten. Verandert het papier, pas deze twee kleuren mee aan. */
 .wek-vak {
   display: flex;
   flex-direction: column;
-  background: #fad5a2;
+  background: #f4f2f1;
 }
 
 .wek-vak.is-slaapt {
-  background: #dadada;
+  background: #f2f2f2;
 }
 
 .wek-beeld {
