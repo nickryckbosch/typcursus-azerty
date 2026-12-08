@@ -23,7 +23,7 @@ import { staatVan } from "../logica/verhaal";
 import { isRustpuntGedaan, isRustpuntOpen, rustpuntAanDeBeurt, rustpuntVan } from "../logica/rustpunt";
 import { isExtraOpen, isLesOpen, legeLesVoortgang, lesAanDeBeurt, lesVoorLescode } from "../logica/voortgang";
 import { el, svg } from "../weergave/dom";
-import { samen, slotje, stempels, vinkje } from "../weergave/figuren";
+import { samen, slotje, stempelIcoon, stempels, vinkje } from "../weergave/figuren";
 import { titelprent } from "../weergave/prenten";
 import { voorleesKnop } from "../weergave/kop";
 import { toetsChip } from "../weergave/chip";
@@ -398,6 +398,30 @@ export function startScherm(app: App, wortel: HTMLElement): Scherm {
   /** Alle stempels samen: rechts van de kop "De weg naar de stad". */
   const totaal = app.lessen.filter((les) => toestand(les) === "klaar").reduce((som, les) => som + stempelsVan(les), 0);
 
+  /**
+   * Het totaal van de stempels (Nick, 8 december 2026, variant B; projectdocument
+   * 103, O10): het stempelicoon uit de lijst (30 px, iets scheef), het getal vet
+   * in het blauw van een stempel, en het woord in de leesletter, grijs. Het icoon
+   * is versiering; het getal en het woord blijven een zin ("38 stempels"), ook
+   * voor een schermlezer. De zin komt uit teksten.json, met het getal op zijn
+   * plaats: zo kan een andere taal een andere volgorde hebben.
+   */
+  function stempelTotaal(): HTMLElement {
+    const zin = t(totaal === 1 ? "start.stempel" : "start.stempels", { aantal: "\u0000" });
+    const [voor, na = ""] = zin.split("\u0000");
+    const icoon = stempelIcoon(true, 0, 30);
+    icoon.style.transform = "rotate(-8deg)";
+    const woord = (tekst: string) => (tekst.trim() ? el("span", { class: "totaal-woord" }, tekst) : null);
+    return el(
+      "span",
+      { class: "lessen-totaal stempel-totaal" },
+      el("span", { class: "totaal-icoon", "aria-hidden": "true" }, icoon),
+      woord(voor),
+      el("span", { class: "totaal-getal" }, String(totaal)),
+      woord(na),
+    );
+  }
+
   // ---------- tabbladen per deel ----------
 
   const lessenVan = (deel: Deel): Les[] => deel.lessen.map((id) => app.lessen.find((l) => l.id === id)).filter((l): l is Les => l !== undefined);
@@ -480,7 +504,7 @@ export function startScherm(app: App, wortel: HTMLElement): Scherm {
             "div",
             { class: "lessen-kop" },
             el("h2", {}, t("start.weg")),
-            el("span", { class: "lessen-totaal" }, t(totaal === 1 ? "start.stempel" : "start.stempels", { aantal: totaal })),
+            stempelTotaal(),
           ),
           // Zolang er maar een deel is, staat er geen tabblad: er valt niets te kiezen.
           DELEN.length > 1 ? tabs : null,

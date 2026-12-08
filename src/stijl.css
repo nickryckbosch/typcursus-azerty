@@ -1027,6 +1027,30 @@ button {
   white-space: nowrap;
 }
 
+/* Het totaal van de stempels (Nick, 8 december 2026, variant B; projectdocument
+   103, O10): het stempelicoon uit de lijst, 30 px en iets scheef (-8 graden),
+   dan het getal vet in de koptekst (20 px) in het blauw van een stempel, dan het
+   woord "stempels" in de leesletter, grijs, zoals voordien. Tot dan stond er
+   alleen "38 stempels" in grijs: dat stond er wat verloren. */
+.stempel-totaal {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.totaal-icoon {
+  display: inline-flex;
+  margin-right: 2px;
+}
+
+.totaal-getal {
+  font-family: var(--kop);
+  font-weight: 700;
+  font-size: 20px;
+  line-height: 1;
+  color: var(--stempel);
+}
+
 .lessen-kaart {
   overflow: hidden;
 }
