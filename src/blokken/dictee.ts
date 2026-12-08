@@ -6,6 +6,12 @@
 // - "app" (standaard, zo werkt het thuis): de stem van de app zegt elk item,
 //   met de knop "Nog eens horen". Na Enter staat er "Juist!" of "Zo schrijf je
 //   het: melk", zonder rood. Met Enter gaat het kind naar het volgende item.
+//   De knop "Nog eens horen" staat gecentreerd onder het typvak, in een vaste
+//   strook; na Enter komt in dezelfde strook de zin. Knop en zin zijn nooit
+//   tegelijk te zien: er komt geen hoogte bij en er verspringt niets (K20). Zo
+//   is de kolom van Jef vrij voor zijn tekstballon (Nick, 8 december 2026,
+//   variant A; docs/beslissingen.md, 63). Tot dan stond de knop rechts naast
+//   het vak, tot onder de ballon van Jef.
 // - "juf": de juf of meester dicteert voor de hele klas. De app spreekt niet en
 //   er is geen knop "Nog eens horen". Na Enter is het vak leeg en wacht het
 //   kind op het volgende item; over juist of fout verschijnt niets, zodat
@@ -14,7 +20,8 @@
 //
 // - Niets start vanzelf: de stem spreekt pas na de knop Start (K28).
 // - Het kind mag wissen met Backspace. Een lege Enter doet niets, behalve een
-//   rustige zin: zo slaat een dubbele Enter geen item over.
+//   rustige zin op de vaste regel onder het werk ("Typ eerst wat je hoort."):
+//   zo slaat een dubbele Enter geen item over.
 // - Heeft het toestel geen stem, dan werkt het dictee zoals in de stand "juf".
 // - Er telt niets mee voor de metingen per toets: het kind typt vrij.
 
@@ -70,7 +77,9 @@ export const dictee: BlokFunctie<DicteeBlok> = (blok, ctx) => {
     t("dictee.nogEens"),
   );
   const na = el("p", { class: "dictee-na onzichtbaar", "aria-live": "polite" }, " ");
-  const werk = el("div", { class: "dictee-werk" }, teller, el("div", { class: "dictee-rij" }, vak, metStem ? horen : null), na);
+  // De vaste strook onder het vak: de knop "Nog eens horen" tijdens het typen, de zin na Enter. Nooit samen.
+  const strook = el("div", { class: "dictee-strook" }, metStem ? horen : null, na);
+  const werk = el("div", { class: "dictee-werk" }, teller, vak, strook);
   kaart.veld.append(werk);
 
   // Zonder losse letters (rustpunt 4): "een woord of een zin" in plaats van "een letter of een woord".
@@ -90,6 +99,13 @@ export const dictee: BlokFunctie<DicteeBlok> = (blok, ctx) => {
     toon(na, tekst !== null);
   }
 
+  // De vaste herinnering bij een item, op de regel onder het werk: een zin begint met een hoofdletter
+  // en eindigt met een punt (rustpunt 4); net zo bij een naam: het dictee meet typen, geen spelling.
+  function herinnering(): string | null {
+    const item = items[nummer];
+    return item.soort === "zin" && /[A-Z.]/.test(item.tekst) ? t("dictee.zinRegel") : isNaam(item) ? t("dictee.naamRegel") : null;
+  }
+
   function toonItem(): void {
     fase = "typen";
     getypt = "";
@@ -103,9 +119,7 @@ export const dictee: BlokFunctie<DicteeBlok> = (blok, ctx) => {
     toon(teller);
     kaart.voortgang.zetBalk(nummer, items.length);
     kaart.zetOpdracht(t(metStem ? "dictee.opdracht" : "dictee.opdrachtJuf"), false);
-    // Een zin begint met een hoofdletter en eindigt met een punt: een vaste herinnering (rustpunt 4).
-    // Net zo bij een naam: het dictee meet typen, geen spelling.
-    kaart.zetMelding(item.soort === "zin" && /[A-Z.]/.test(item.tekst) ? t("dictee.zinRegel") : isNaam(item) ? t("dictee.naamRegel") : null);
+    kaart.zetMelding(herinnering());
     if (metStem) {
       toon(horen);
       zegHardop(dicteeZin(item));
@@ -138,7 +152,8 @@ export const dictee: BlokFunctie<DicteeBlok> = (blok, ctx) => {
     const item = items[nummer];
     const antwoord = netjes(getypt);
     if (antwoord === "") {
-      zetNa(t("dictee.eerstTypen"));
+      // Op de regel onder het werk, niet in de strook: daar staat nu de knop "Nog eens horen".
+      kaart.zetMelding(t("dictee.eerstTypen"));
       return;
     }
     const juist = dicteeJuist(item, getypt);
@@ -198,7 +213,7 @@ export const dictee: BlokFunctie<DicteeBlok> = (blok, ctx) => {
       if (e.key === "Enter") return dienIn();
       if (e.key === "Backspace") {
         getypt = getypt.slice(0, -1);
-        zetNa(null);
+        kaart.zetMelding(herinnering());
         toonGetypt();
         return;
       }
@@ -207,7 +222,7 @@ export const dictee: BlokFunctie<DicteeBlok> = (blok, ctx) => {
       if (e.key === " " && (getypt === "" || getypt.endsWith(" "))) return;
       if (getypt.length >= RUSTPUNT.maxDicteeTekens) return;
       getypt += e.key;
-      zetNa(null);
+      kaart.zetMelding(herinnering());
       toonGetypt();
     },
   };

@@ -5649,27 +5649,21 @@ html.als-dia #app {
   color: var(--zacht);
 }
 
-/* Het vak staat in het midden van de kaart; de knop "Nog eens horen" staat er rechts naast. */
-.dictee-rij {
-  width: 100%;
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, clamp(260px, 42cqw, 560px)) minmax(0, 1fr);
-  align-items: center;
-  gap: clamp(8px, 1.2cqw, 16px);
-}
-
+/* Het typvak staat in het midden van de kaart, hoogstens 520 px breed. Een
+   rand rondom in een kleur en een dikte: de dunne inktlijn van een gewone knop
+   (Nick, 5 december 2026, keuze 28; beslissingen 63). Geen dikkere onderrand
+   meer, en geen grijsbeige onderrand voor de start of na Enter: het streepje
+   toont dat het kind mag typen. Een fout krijgt geen eigen kleur. */
 .dictee-vak {
-  grid-column: 2;
+  width: min(100%, clamp(260px, 44cqw, 520px));
   min-width: 0;
+  box-sizing: border-box;
   display: flex;
   align-items: flex-end;
   justify-content: center;
   gap: 4px;
   height: clamp(48px, 13cqh, 84px);
   padding: 0 18px clamp(4px, 2cqh, 12px);
-  /* Een rand rondom in een kleur en een dikte: de dunne inktlijn van een gewone
-     knop (Nick, 5 december 2026, keuze 28; beslissingen 63). Tot dan: een
-     dikkere onderrand, grijsbeige voor de start en na Enter. */
   border: var(--lijn-knop);
   border-radius: 16px;
   background: var(--wit);
@@ -5692,27 +5686,42 @@ html.als-dia #app {
   background: var(--tekst);
 }
 
-/* Voor de start en na Enter typt het kind niet: geen streepje. De rand blijft
-   dezelfde; het streepje toont dat het kind mag typen. Een fout krijgt geen eigen kleur. */
+/* voor de start en na Enter typt het kind niet: geen streepje. De rand blijft dezelfde. */
 .dictee-vak.is-wachtend .dictee-streep,
 .dictee-vak.is-af .dictee-streep {
   visibility: hidden;
 }
 
+/* De vaste strook onder het vak (variant A; Nick, 8 december 2026, keuze 34):
+   tijdens het typen de knop "Nog eens horen", na Enter de zin ("Juist!" of "Zo
+   schrijf je het: slim"). Ze staan op dezelfde plaats en zijn nooit tegelijk
+   te zien: er komt geen hoogte bij en er verspringt niets. De knop staat zo
+   niet meer in de kolom van Jef, onder zijn tekstballon. */
+.dictee-strook {
+  width: 100%;
+  min-height: clamp(36px, 9.4cqh, 52px);
+  display: grid;
+  place-items: center;
+}
+
+.dictee-strook > * {
+  grid-area: 1 / 1;
+}
+
+/* Een gewone knop (de dunne inktlijn). Op een laag venster 36 px hoog. */
 .podium .dictee-horen {
-  grid-column: 3;
-  justify-self: start;
   white-space: nowrap;
   font-size: clamp(14px, 3.2cqh, 17px);
-  min-height: clamp(36px, 8cqh, 48px);
+  min-height: clamp(36px, 8cqh, 44px);
 }
 
 .dictee-na {
   margin: 0;
-  min-height: 1.4em;
   font-family: var(--lees);
   font-size: clamp(17px, 4.6cqh, 26px);
   font-weight: 700;
+  line-height: 1.2;
+  white-space: nowrap;
 }
 
 .dictee-overzicht {

@@ -2162,3 +2162,17 @@ Beslist door Nick op 5 december 2026 (projectdocument 93, keuze 21, 22, 28, 29 e
 - **Het streepje** waar de volgende letter komt, toont dat het kind mag typen; voor de start en na Enter is het er niet. Een fout krijgt geen eigen kleur (zoals voordien: geen rood).
 - **Waarom:** de dikke onderrand maakte van het vak een toets, en de rand die van kleur wisselde, leek iets te betekenen (juist of fout) wat hij niet betekende (projectdocument 91, O1 en O3).
 - **De dikte is een voorstel van Claude** (het document: "toon het"): dun genoeg om geen derde dikke lijn te zijn naast de kaart en de knop Verder, en dezelfde lijn als de knop eronder. In het blad "Dictee A" is de rand 2,5 px; wil Nick die, dan is het een regel.
+
+### 2. De knop "Nog eens horen" onder het vak (variant A)
+
+Gekozen door Nick op 8 december 2026 uit twee varianten (projectdocument 97, deel 2; keuze 34). Hij liet de plaats eerst aan Fable ("Fable kiest de beste plek"), en koos dan A.
+
+- **Wat was er mis:** de knop stond in een derde kolom rechts naast het vak. Die kolom loopt door tot onder de tekstballon van Jef, die van onder naar boven groeit: bij een ballon van twee of drie regels lagen de knop en de ballon over elkaar (op een laptop op 125 % altijd; zie de schermafbeelding "voor").
+- **Wat nu:** de knop staat gecentreerd onder het typvak, in een vaste strook (`.dictee-strook`). Na Enter komt in dezelfde strook de zin ("Juist!" of "Zo schrijf je het: slim"), en daaronder de knop Verder op haar vaste plaats. Knop en zin zijn nooit tegelijk te zien: er komt geen hoogte bij en er verspringt niets (K20). De kolom van Jef is vrij voor zijn ballon.
+- **Het typvak is breder:** hoogstens 520 px (was ongeveer 400 naast de knop).
+- **"Typ eerst wat je hoort."** (na een lege Enter) staat nu op de vaste regel onder het werk, waar ook "Een zin begint met een hoofdletter en eindigt met een punt." staat; in de strook staat op dat moment de knop. Bij de volgende toets staat de herinnering er weer.
+- **De knop is een gewone knop:** wit, de dunne inktlijn, geen schaduw (punt 60). Op een laag venster is hij 36 px hoog, zoals voordien.
+- **Waarom A en niet B** (de knop rechts aan het vak): A haalt de knop uit de kolom van Jef in plaats van hem op te schuiven, de knop staat waar het kind kijkt en waar de ballon van Jef naar verwijst ("Klik op Nog eens horen"), en het vak mag breed blijven voor de zinnen van rustpunt 3 en 4.
+- **Nagemeten in Chrome** (rustpunt 1 en 4; 1366 x 768, 1093 x 614 en 1366 x 600; voor de start, tijdens het typen en na Enter): het vak, de strook, de regel eronder en de knop Verder staan in de drie toestanden op exact dezelfde plaats. Tussen de knop en de ballon van Jef blijft 221 tot 295 px; tussen het vak en de ballonnen 71 tot 108 px. De ballon van Jef is drie regels hoog.
+- **De stem in het dictee is niet gewijzigd** (keuze 40): ze spreekt ook als voorlezen uitstaat. Dat blijft om over na te denken.
+- **Tests:** `tests/rustpunt.test.ts` (de bestaande test van het dictee, uitgebreid): de strook staat onder het vak; de knop en de zin zijn nooit samen te zien; de zin na een lege Enter staat op de regel onder het werk.
