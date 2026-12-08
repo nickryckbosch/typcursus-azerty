@@ -12,8 +12,13 @@
 // woord "spatie": de spatie is geen letter.
 //
 // Met `metStart` (de eerste kaarten van een beurt op de oefenpagina, K28): de
-// kaart is leeg tot het kind op Start drukt. Daarna loopt de tijd van de beurt.
-// Een toets voor de start geeft in de hulpregel "Druk eerst op Start."
+// knop Start staat in het midden, op de plaats van de kaart, tot het kind op
+// Start drukt; dan verschijnt de kaart op die plaats en loopt de tijd van de
+// beurt. Tot 8 december 2026 stond er een lege kaart met de knop ernaast: een
+// kaart zonder toets oogde vreemd (Nick: "Misschien startknop in het midden?";
+// projectdocument 103, O7). De kaart en de knop staan op elkaar (.stapel): de
+// zone heeft van bij het begin haar hoogte, er verspringt niets. Een toets voor
+// de start geeft in de hulpregel "Druk eerst op Start."
 //
 // Een aanslag gaat nooit verloren: de volgende letter is geldig vanaf het
 // moment dat de vorige juist getypt is, en op het einde gaat het blok meteen
@@ -27,7 +32,7 @@ import { t } from "../content";
 import { lampMetWachtzin, lampTekening } from "../weergave/lamp";
 import { tekenTonen } from "../weergave/tekens";
 import type { BlokFunctie } from "./context";
-import { oefenscherm } from "./oefenscherm";
+import { oefenscherm, toon } from "./oefenscherm";
 
 export const zoekToets: BlokFunctie<ZoekToetsBlok> = (blok, ctx) => {
   const reeks = zoekReeks(blok.toetsen, blok.nadruk, blok.aantal, Math.random, blok.begin);
@@ -44,7 +49,12 @@ export const zoekToets: BlokFunctie<ZoekToetsBlok> = (blok, ctx) => {
   const tekenNaam = el("small", { class: "grote-toets-naam" });
   const kaart = el("div", { class: "grote-toets" }, letter, spatiebalk, tekenNaam);
   const lamp = lampMetWachtzin(t("lamp.wacht"), () => scherm.element, metLamp ? scherm.enter : undefined);
-  scherm.veld.append(metLamp ? lamp.element : kaart);
+  // Met Start (en zonder lamp): de knop Start staat in het midden, op de plaats van de kaart (projectdocument 103, O7).
+  const startInHetMidden = metStart && !metLamp;
+  if (startInHetMidden) {
+    scherm.veld.append(el("div", { class: "stapel zoek-start" }, kaart, scherm.enter));
+    toon(kaart, false);
+  } else scherm.veld.append(metLamp ? lamp.element : kaart);
   // In de opdracht staat naast het woord "lamp" een klein beeldje van dezelfde lamp.
   scherm.zetOpdracht(blok.tekst ?? "", true, metLamp ? { lamp: () => lampTekening(true) } : {});
 
@@ -53,7 +63,7 @@ export const zoekToets: BlokFunctie<ZoekToetsBlok> = (blok, ctx) => {
     scherm.voortgang.zetBalk(oef.positie, reeks.length);
     if (teken === null) return;
     if (!gestart && metStart) {
-      // Voor de start: de kaart staat er, leeg. Er licht nog niets op.
+      // Voor de start: de kaart staat er, leeg en onzichtbaar (de knop Start staat op haar plaats). Er licht nog niets op.
       letter.textContent = "";
       ctx.toonHulp(null);
       return;
@@ -79,6 +89,8 @@ export const zoekToets: BlokFunctie<ZoekToetsBlok> = (blok, ctx) => {
     if (gestart) return;
     gestart = true;
     scherm.verbergEnter();
+    // De kaart verschijnt op de plaats van de knop.
+    if (startInHetMidden) toon(kaart);
     ctx.opStart?.();
     if (!metLamp) {
       ctx.toonHulpzin(null);

@@ -338,6 +338,29 @@ describe("een beurt van de oefenpagina", () => {
     expect(app.voortgang.beurten[0]).toMatchObject({ datum: "2026-12-02", bron: "alles", soort: "woorden", lessen: [1, 2, 3], geplandMin: 5, af: false });
   });
 
+  it("voor de start staat de knop Start in het midden, op de plaats van de kaart; na Start verschijnt de kaart daar (projectdocument 104, deel 6)", () => {
+    const { scherm } = startBeurt(gedaanTot(3));
+    const veld = wortel.querySelector<HTMLElement>(".blok-zoek .zone-veld")!;
+    const stapel = veld.querySelector<HTMLElement>(".stapel.zoek-start")!;
+    const kaart = wortel.querySelector<HTMLElement>(".grote-toets")!;
+    const knopRij = wortel.querySelector<HTMLElement>(".enter-rij")!;
+    // de kaart en de knop staan op elkaar in het midden; rechts (de voet) staat niets meer
+    expect([...stapel.children]).toEqual([kaart, knopRij]);
+    expect(wortel.querySelector(".blok-zoek .zone-voet")!.children).toHaveLength(0);
+    expect(knopRij.querySelector(".knop-verder")!.textContent).toContain("Start");
+    // voor de start: de knop is te zien, de lege kaart niet (ze houdt wel haar plaats: onzichtbaar, niet weg)
+    expect(knopRij.classList.contains("onzichtbaar")).toBe(false);
+    expect(kaart.classList.contains("onzichtbaar")).toBe(true);
+    expect(kaart.isConnected).toBe(true);
+    // Enter start, zoals voordien: de kaart verschijnt op de plaats van de knop
+    scherm.opToets?.(toets("Enter"));
+    expect(kaart.classList.contains("onzichtbaar")).toBe(false);
+    expect(knopRij.classList.contains("onzichtbaar")).toBe(true);
+    expect(verwacht()).not.toBeNull();
+    // er komt niets bij en er gaat niets weg: de zone verspringt niet
+    expect([...stapel.children]).toEqual([kaart, knopRij]);
+  });
+
   it("na 5 kaarten komen 2 oefenregels, dan weer kaarten", () => {
     const { scherm, typ } = startBeurt(gedaanTot(3));
     scherm.opToets?.(toets("Enter"));
