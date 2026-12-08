@@ -13,6 +13,7 @@ import { lesVoortgang, nieuweVoortgang } from "../src/logica/voortgang";
 import { stempelIcoon, stempels } from "../src/weergave/figuren";
 import { reispasKaart } from "../src/weergave/reispas";
 import teksten from "../src/content/nl-BE/teksten.json";
+import { waarde } from "./stijl";
 
 describe("de stempel van een les", () => {
   it("gezet: twee cirkels, het huisje met een deurtje en twee stippen", () => {
@@ -94,6 +95,26 @@ describe("het slotscherm toont stempels", () => {
     expect(p.querySelector(".ster, .sterren")).toBeNull();
     expect(p.textContent).toContain("Nog niet alle stempels?");
     expect(p.textContent).not.toMatch(/\bster(ren)?\b/);
+  });
+
+  it("de stempels staan in een eigen vak, met het etiket \"Reispas · Les 4\" erboven en de zin eronder (docs/beslissingen.md, 63)", () => {
+    const p = slot(2);
+    const vak = p.querySelector(".stempel-vak")!;
+    expect([...vak.children].map((c) => c.className)).toEqual(["etiket", "stempels", "stempels-tekst"]);
+    // typemachineletters, het nummer zonder nul; de hoofdletters zet de stijl
+    expect(vak.querySelector(".etiket")!.textContent).toBe("Reispas \u00b7 Les 4");
+    expect(vak.querySelector(".etiket")!.textContent).not.toMatch(/0\d/);
+    // het vak staat boven de tekstballon van Fien en Jef, in de kaart van het slotscherm
+    expect(vak.nextElementSibling!.classList.contains("ballon")).toBe(true);
+    expect(p.querySelector(".blok-afsluiter")!.classList.contains("met-stempels")).toBe(true);
+    // de stijl: wit met een lichte lijn; de zin in Andika 700; de tweede knoppen zonder schaduw
+    expect(waarde(".stempel-vak", "border")).toBe("1px solid var(--lijn-licht)");
+    expect(waarde(".stempel-vak", "background")).toBe("var(--wit)");
+    expect(waarde(".podium .oefenkaart-toren .stempel-vak .stempels-tekst", "font-weight")).toBe("700");
+    expect(waarde(".podium .oefenkaart-toren .stempel-vak .stempels-tekst", "font-family")).toBe("var(--lees)");
+    const knoppen = [...p.querySelectorAll<HTMLButtonElement>(".zone-voet .knop")];
+    expect(knoppen.filter((k) => k.classList.contains("knop-hoofd"))).toHaveLength(1);
+    expect(knoppen.slice(1).every((k) => k.classList.contains("knop-tweede"))).toBe(true);
   });
 
   it("geen stempel: drie lege cirkels en een zin die moed geeft", () => {

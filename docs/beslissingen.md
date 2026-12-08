@@ -2196,3 +2196,13 @@ Beslist door Nick op 5 december 2026 (keuze 29): eerst meer lucht tussen de lich
 - **De spelletjes met een lange regel** (les 15 en 16) hebben een lagere band; daar was er al lucht (25 px), en dat is nu 34 tot 38 px.
 - **Meer lucht dan dit** kan alleen als de strook lager wordt (bijvoorbeeld 54% in plaats van 56%: ongeveer 8 px erbij op 1366 x 768). Niet gedaan; Nick beslist of het nodig is, en of de kleur van de band nu nog stoort.
 - **Tests:** geen nieuwe (jsdom meet geen lay-out); de bestaande tests van de spelstroken slagen ongewijzigd. De tabel hierboven is de controle.
+
+### 4. Het slotscherm: de stempels in een eigen vak
+
+Beslist door Nick op 5 december 2026 (keuze 30, "zoals de mock-up B + rust"; het nummer zonder nul: keuze 39).
+
+- **De stempels staan in een eigen vak** (`.stempel-vak`): wit, een lichte lijn, met bovenaan het etiket "REISPAS · LES 4" in typemachineletters (een nieuwe tekst, `eind.reispas`), lucht boven de stempels, en eronder "2 van de 3 stempels" in Andika 700 (was klein en in de zachte kleur).
+- **De kaart en de hoofdknop zijn de twee dikke lijnen.** De andere knoppen ("Extra oefenen", "Naar les 5") hebben de dunne inktlijn, zonder schaduw (punt 60).
+- **De opbouw van het slotscherm is die van de app gebleven:** de stempels bovenaan, wat Fien en Jef zeggen in hun tekstballon, Fien en Jef eronder, de knoppen onderaan. In de mock-up staan Fien en Jef links met een vertelkader en de stempels rechts; bij een verschil gaat de opbouw van de app voor (projectdocument 98).
+- **Fien en Jef staan iets kleiner** als er stempels zijn (30% van het podium in plaats van 38%): zo past het vak erboven in de kaart, ook bij twee stempels, als de tekstballon vier regels telt. Nagemeten in Chrome met nul tot drie stempels, op 1366 x 768 en op 1093 x 614: alles blijft binnen de kaart (boven het vak blijft 9 tot 48 px).
+- **Tests:** `tests/stempels.test.ts` (een nieuwe test: het vak, het etiket zonder nul, de zin, een hoofdknop).

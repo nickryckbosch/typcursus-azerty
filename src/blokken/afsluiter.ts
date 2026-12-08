@@ -1,6 +1,9 @@
 // Afsluiter: "Goed gedaan!" met stempels (in de code en de bewaarde gegevens heten ze nog "sterren"). Is het doel niet gehaald, dan kan
 // het kind de eindoefening meteen opnieuw doen. Het is een slotscherm: Fien en
 // Jef groot in het midden, hun zin in een tekstballon, de knoppen eronder.
+// De kaart en de hoofdknop zijn de twee dikke lijnen van het scherm; de stempels
+// staan in een eigen vak met een lichte lijn, de andere knoppen hebben de dunne
+// inktlijn (docs/beslissingen.md, 60 en 63).
 //
 // De knoppen (projectdocument 71, N2; docs/beslissingen.md, 50): hoogstens drie,
 // de eerste is de hoofdknop en zegt wat Fien en Jef zeggen. "Naar de lessen"
@@ -78,13 +81,21 @@ export const afsluiter: BlokFunctie<AfsluiterBlok> = (blok, ctx) => {
   const boven: Node[] = [];
 
   if (resultaat) {
+    // De stempels staan in een eigen vak (wit, een lichte lijn), met erboven het etiket
+    // "REISPAS · LES 4" in typemachineletters en eronder "2 van de 3 stempels"
+    // (Nick, 5 december 2026, keuze 30; docs/beslissingen.md, 63).
     boven.push(
       el(
         "div",
-        { class: "stempels", role: "img", "aria-label": t("les.sterren", { aantal: resultaat.sterren }) },
-        ...stempels(resultaat.sterren, 72),
+        { class: "stempel-vak" },
+        el("span", { class: "etiket" }, t("eind.reispas", { les: lesNaam(les.id) })),
+        el(
+          "div",
+          { class: "stempels", role: "img", "aria-label": t("les.sterren", { aantal: resultaat.sterren }) },
+          ...stempels(resultaat.sterren, 72),
+        ),
+        el("p", { class: "stempels-tekst" }, t("les.sterren", { aantal: resultaat.sterren })),
       ),
-      el("p", { class: "stempels-tekst" }, t("les.sterren", { aantal: resultaat.sterren })),
     );
     if (resultaat.gehaald) {
       // Minder dan drie sterren: Fien en Jef nodigen uit om het nog eens te proberen,
@@ -114,7 +125,8 @@ export const afsluiter: BlokFunctie<AfsluiterBlok> = (blok, ctx) => {
     figuren: nietGehaald ? "aanmoedigend" : "duim",
     zin,
     boven,
-    klasse: "blok-afsluiter",
+    // met-stempels: Fien en Jef staan iets kleiner, zodat het vak van de stempels erboven past
+    klasse: resultaat ? "blok-afsluiter met-stempels" : "blok-afsluiter",
     knoppen: keuzes,
   }).voet;
   if (woordNodig) {

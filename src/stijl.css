@@ -1755,12 +1755,36 @@ button {
 
 /* ---------- afsluiter ---------- */
 
-/* De stempels van een les (weergave/figuren.ts): blauwe inkt, alleen lijnen.
-   Ze staan er meteen: geen beweging, geen "klap". */
+/* De stempels van een les (weergave/figuren.ts): blauwe inkt, alleen lijnen. */
 .stempels {
   display: flex;
   gap: 0.6rem;
   justify-content: center;
+}
+
+/* Op het slotscherm van een les staan de stempels in een eigen vak (Nick,
+   5 december 2026, keuze 30; beslissingen 63): wit, een lichte lijn, met
+   bovenaan het etiket "REISPAS · LES 4" in typemachineletters, lucht boven de
+   stempels, en eronder "2 van de 3 stempels" in het vet. */
+.stempel-vak {
+  flex: none;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: clamp(4px, 1.5cqh, 10px);
+  padding: clamp(6px, 1.9cqh, 14px) clamp(16px, 2.2cqw, 28px) clamp(6px, 1.7cqh, 12px);
+  border: 1px solid var(--lijn-licht);
+  border-radius: 10px;
+  background: var(--wit);
+}
+
+.stempel-vak .etiket {
+  font-size: 13px;
+}
+
+.stempel-vak .stempels {
+  gap: clamp(10px, 1.4cqw, 18px);
+  padding-top: clamp(2px, 0.9cqh, 6px);
 }
 
 .stempel {
@@ -3065,6 +3089,21 @@ button {
 .podium .oefenkaart-toren .stempels-tekst {
   font-size: clamp(13px, 2.8cqh, 18px);
   margin-bottom: clamp(2px, 1cqh, 8px);
+}
+
+/* Met het vak van de stempels erboven staan Fien en Jef iets kleiner (30% van
+   het podium in plaats van 38%): zo past alles in de kaart, ook met een
+   tekstballon van vier regels. */
+.podium .oefenkaart-toren.met-stempels .zone-figuren .figuur {
+  height: min(var(--h), 30cqh);
+}
+
+/* In het vak: "2 van de 3 stempels" in Andika 700, in de tekstkleur. */
+.podium .oefenkaart-toren .stempel-vak .stempels-tekst {
+  margin: 0;
+  font-family: var(--lees);
+  font-weight: 700;
+  color: var(--tekst);
 }
 
 /* Alle knoppen van een slotscherm zijn even breed: zo breed als de breedste. */
