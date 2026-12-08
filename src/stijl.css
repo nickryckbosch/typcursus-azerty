@@ -1787,6 +1787,75 @@ button {
   padding-top: clamp(2px, 0.9cqh, 6px);
 }
 
+/* Het stempelen (beslissingen 63; Nick, 5 en 8 december 2026, keuze 21 en 35).
+   Elke plek is een lege stippelcirkel met de stempel erbovenop. Het slotscherm
+   opent met drie lege cirkels; na 0,4 seconde komt de eerste stempel neer: hij
+   begint 20 % groter en doorzichtig en zakt in 0,2 seconde op zijn plaats
+   (grootte en dekking, geen draaiing, geen stuiter). Elke volgende begint 0,4
+   seconde later: drie stempels zijn klaar na 1,4 seconde. Daarna beweegt er
+   niets meer. Dezelfde getallen staan in blokken/afsluiter.ts (STEMPELEN), voor
+   de klank.
+   Zonder de klasse .komt-neer (terugkeren naar het scherm) en met "minder
+   beweging" op het toestel staan de stempels er meteen. */
+.stempel-plek {
+  position: relative;
+  flex: none;
+  display: flex;
+}
+
+/* de stempel ligt precies op zijn cirkel */
+.stempel-plek .stempel-gezet {
+  position: absolute;
+  left: 0;
+  top: 0;
+}
+
+/* de cirkel onder een stempel die er staat, is niet te zien */
+.stempel-plek .stempel-onder {
+  opacity: 0;
+}
+
+.komt-neer .stempel-plek .stempel-gezet {
+  animation: stempel-neer 200ms ease-out both;
+}
+
+.komt-neer .stempel-plek .stempel-onder {
+  animation: stempel-cirkel-weg 200ms ease-out both;
+}
+
+.komt-neer .stempel-plek:nth-child(1) > * { animation-delay: 400ms; }
+.komt-neer .stempel-plek:nth-child(2) > * { animation-delay: 800ms; }
+.komt-neer .stempel-plek:nth-child(3) > * { animation-delay: 1200ms; }
+
+/* scale, niet transform: de vaste schuine stand van de stempel (een transform) blijft zoals hij is */
+@keyframes stempel-neer {
+  from {
+    opacity: 0;
+    scale: 1.2;
+  }
+
+  to {
+    opacity: 1;
+    scale: 1;
+  }
+}
+
+@keyframes stempel-cirkel-weg {
+  from {
+    opacity: 1;
+  }
+
+  to {
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .komt-neer .stempel-plek > * {
+    animation: none !important;
+  }
+}
+
 .stempel {
   fill: none;
   stroke: var(--stempel);

@@ -51,6 +51,7 @@ docs/                  ontwerp, beslissingen, stijlgids, testlijst
 src/
   content/nl-BE/       ALLE tekst: les-0.json ... les-5.json, delen.json en teksten.json
   lettertypes/         Andika, Baloo 2 en Courier Prime (met hun licenties)
+  geluid/              de stempelklank van het slotscherm (berekend met scripts/maak-stempelklank.py)
   beelden/             de prenten van Fien en Jef en de beekprent
   logica/              de typ-logica, zonder scherm (met tests)
   weergave/            schermtoetsenbord, handen, Fien en Jef, voorlezen
