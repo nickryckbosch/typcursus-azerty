@@ -3,11 +3,17 @@
   - Alle kleuren staan hier bovenaan, als variabelen: een kleur aanpassen is een regel.
   - Lettertypes zitten in de repository (src/lettertypes), geen CDN: Andika, Baloo 2
     en, alleen voor korte etiketten, Courier Prime.
-  - Er zijn geen animaties: tijdens het typen beweegt er niets (stijlgids, deel 1).
+  - Tijdens het oefenen beweegt er niets. Buiten het typen mag er weinig bewegen
+    (het stempelen op het slotscherm); "minder beweging" van het toestel gaat
+    altijd voor (stijlgids, deel 1; beslissingen 60).
   - Stijl B, "Stripalbum" (stijlgids, deel 17; beslissingen 55): inktlijnen en
     gele vertelkaders op een rustige havermoutkleur. Geen zachte schaduwen en geen kleurverlopen:
-    de enige schaduw is de effen slagschaduw (--slag), op knoppen en op de
+    de enige schaduw is de effen slagschaduw (--slag), op de hoofdknop en op de
     kaart die de blikvanger is.
+  - De trap in de lijnen (beslissingen 60): de dikke inktlijn met slagschaduw
+    hoogstens twee keer per scherm; een gewone knop de dunne inktlijn
+    (--lijn-knop); een grote kaart de lichte lijn (--lijn-licht). Wat gekozen
+    is, heeft een ring (--ring); geel is klein en betekent "hier ben je".
   - Gemaakt voor Chromebooks vanaf 1366 x 768.
 */
 
@@ -89,15 +95,22 @@
   --wit: #ffffff; /* een tekstballon, de letterkaart, een toets */
   --tekst: #1b2a4a;
   --inkt: var(--tekst); /* de inktlijn rond kaarten, knoppen, kaders en prenten */
-  --lijn: 2.5px; /* de dikte van de inktlijn */
-  --slag: 4px 4px 0 var(--inkt); /* de slagschaduw: effen, naar rechts en naar onder */
+  --lijn: 2.5px; /* de dikte van de dikke inktlijn: de blikvanger, de hoofdknop, een ballon, een prent */
+  --slag: 4px 4px 0 var(--inkt); /* de slagschaduw: effen, naar rechts en naar onder; hoogstens twee keer per scherm */
+  /* De lijn van een gewone knop en een tweede knop, op een plaats (beslissingen 60, deel 2).
+     Nu geldt de dunne inktlijn (Nick, 8 december 2026, keuze 38). De terugval die Nick wil
+     onthouden, is de lichte lijn van de mock-up van 4 december; wisselen is deze ene regel:
+       --lijn-knop: 1px solid rgba(27, 42, 74, 0.3); */
+  --lijn-knop: 1.5px solid var(--inkt);
+  --lijn-licht: rgba(27, 42, 74, 0.18); /* de lichte lijn (1 px) rond een grote kaart: de inktkleur op 18 % */
+  --ring: inset 0 0 0 3px var(--inkt); /* wat gekozen is: een ring binnen het vak; het vak houdt zijn maat */
   --rand: #ddd3bd; /* een zachte scheiding binnen een kaart (een tabel, een lijn) */
   --rand-knop: #cfc5ae; /* de rand van een toets, de lijn onder een figuur */
   --stippel: #c9bfa8; /* de stippellijn tussen de rijen van een lijst */
   --knop: #b94a2f; /* terracotta: de hoofdknop */
   --knop-donker: #9c3b24;
   --stempel: #2f5da8; /* de blauwe inkt van een stempel */
-  --kader: #ffe08a; /* het geel van het vertelkader: ook "gekozen" en "hier ben je" */
+  --kader: #ffe08a; /* het geel van het vertelkader; klein ook voor "hier ben je" en "nieuw". Niet voor wat gekozen is: dat is de ring */
   --zacht: #4a5a78;
   --dicht: #66728a; /* wat nog dicht is, en kleine bijschriften: leesbaar op het papier (4,5 op 1) */
   --vaag: #8a96aa; /* alleen de letters die al getypt zijn in een oefenregel (keuze van Nick, document 84) */
@@ -242,6 +255,13 @@ button {
   border-radius: 12px;
 }
 
+/* Een grote kaart waar niets op te klikken valt (de lijst van de lessen, de balk
+   van de oefenpagina, een paneel van het leerkrachtscherm): een lichte lijn,
+   geen schaduw. De dikke lijn blijft voor de kaart die de blikvanger is. */
+.kaart-licht {
+  border: 1px solid var(--lijn-licht);
+}
+
 /* Wat Fien en Jef zeggen: een witte ballon met een inktlijn en een staartje
    naar het figuurtje, zoals in de strip. */
 .ballon {
@@ -282,8 +302,8 @@ button {
   transform: translateX(-50%) rotate(-45deg);
 }
 
-/* Het vertelkader van de strip: geel, met een inktlijn en rechte hoeken. Ook
-   voor wat gekozen is (een tabblad, een keuze) en voor "hier ben je". */
+/* Het vertelkader van de strip: geel, met een inktlijn en rechte hoeken. Alleen
+   voor wat de verteller zegt; wat gekozen is, heeft een ring (--ring). */
 .vertelkader {
   background: var(--kader);
   border: var(--lijn) solid var(--inkt);
@@ -313,9 +333,9 @@ button {
 }
 
 /* ---------- knoppen ----------
-   De gewone knop (de bovenbalk): kaartkleur met een inktlijn, zonder schaduw.
-   De hoofdknop: terracotta met een slagschaduw. De tweede knop: kaartkleur
-   met dezelfde lijn en schaduw. Er beweegt niets als je drukt. */
+   De gewone knop (de bovenbalk) en de tweede knop: wit met de dunne inktlijn
+   (--lijn-knop), zonder schaduw. De hoofdknop: terracotta met de dikke
+   inktlijn en de slagschaduw, een per scherm. Er beweegt niets als je drukt. */
 
 .knop {
   display: inline-flex;
@@ -324,9 +344,9 @@ button {
   gap: 8px;
   min-height: 38px;
   padding: 0 14px;
-  border: 2px solid var(--inkt);
+  border: var(--lijn-knop);
   border-radius: 8px;
-  background: var(--vlak);
+  background: var(--wit);
   color: var(--tekst);
   font-family: var(--kop);
   font-size: 15px;
@@ -345,9 +365,8 @@ button {
   outline-offset: 4px;
 }
 
-/* Een knop met een slagschaduw: de ring staat buiten de schaduw. */
-.knop-hoofd:focus-visible,
-.knop-tweede:focus-visible {
+/* Een knop met een slagschaduw (de hoofdknop): de ring staat buiten de schaduw. */
+.knop-hoofd:focus-visible {
   outline-offset: 7px;
 }
 
@@ -367,15 +386,16 @@ button {
   background: var(--knop-donker);
 }
 
-/* Tweede knop: de kaartkleur met de inktlijn en de slagschaduw van de
-   hoofdknop. Door de schaduw lijkt hij niet op een invulvak (K27). */
+/* Tweede knop: een gewone knop, alleen groter. Wit met de dunne inktlijn,
+   zonder schaduw: de dikke lijn met slagschaduw is voor de hoofdknop en de
+   kaart die de blikvanger is (beslissingen 60). Tot 8 december 2026 had hij de
+   lijn en de schaduw van de hoofdknop. */
 .knop-tweede {
-  background: var(--vlak);
+  background: var(--wit);
   color: var(--tekst);
   border-radius: 10px;
   font-weight: 600;
-  box-shadow: var(--slag);
-  border: var(--lijn) solid var(--inkt);
+  border: var(--lijn-knop);
 }
 
 .knop-tweede:hover {
@@ -414,6 +434,7 @@ button {
   padding: 0;
 }
 
+/* Voorlezen staat aan: klein geel ("het geluid is hier"), zoals het tabblad waar je bent. */
 .knop-voorlezen[aria-pressed="true"] {
   border-color: var(--inkt);
   background: var(--kader);
@@ -767,10 +788,18 @@ button {
   cursor: pointer;
 }
 
+/* Het gekozen deel: een ring, geen geel (beslissingen 60). De andere delen
+   hebben geen lijn: zo is er naast de lijst maar een ring te zien. */
 .tab[aria-selected="true"] {
-  border: 2px solid var(--inkt);
-  background: var(--kader);
+  background: var(--wit);
+  box-shadow: var(--ring);
   color: var(--tekst);
+}
+
+/* De focusring is blauw en ligt buiten het vak: niet te verwarren met de ring van "gekozen". */
+.tab:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
 }
 
 .tab:disabled {
@@ -840,16 +869,12 @@ button {
   transform: translateX(-50%);
 }
 
-/* Het gele etiket op de prent: "Les 4". */
+/* Het etiket op de prent, in typemachineletters (.etiket): "LES 4", "RUSTPUNT 1".
+   Tot 8 december 2026 een geel etiket. */
 .verder-etiket {
   position: absolute;
   left: 14px;
   top: 14px;
-  padding: 3px 12px 1px;
-  font-family: var(--kop);
-  font-weight: 600;
-  font-size: 17px;
-  line-height: 1.4;
 }
 
 .verder-links {
@@ -868,11 +893,21 @@ button {
   font-weight: 800;
 }
 
-.verder-toetsen {
+/* De regel onder de titel is op elke kaart even hoog (38 px, zo hoog als een
+   toetsje), ook zonder toetsjes (les 16) en bij een rustpunt: zo staan de
+   knoppen en "Terug naar les 4" altijd op dezelfde plaats. */
+.verder-toetsen,
+.verder-regel {
+  min-height: 38px;
   display: flex;
   align-items: center;
   flex-wrap: wrap;
   gap: 8px;
+}
+
+/* De zin van een rustpunt mag twee regels zijn: dicht op elkaar, zodat ze samen 38 px blijven. */
+.verder-regel {
+  line-height: 1.15;
 }
 
 .verder-uitleg,
@@ -888,6 +923,7 @@ button {
 .verder-knoppen {
   display: flex;
   flex-wrap: wrap;
+  align-items: center;
   gap: 10px;
   margin-top: clamp(0px, calc(0.8 * var(--vh)), 6px);
 }
@@ -901,18 +937,23 @@ button {
   display: contents;
 }
 
-/* "Na les 4", met het slotje ervoor, op de kaart van een les op slot. */
+/* "Na les 4", met het slotje ervoor, op de kaart van een les op slot: op de
+   plaats van de knoppen, en even hoog. */
 .verder-slot {
+  min-height: clamp(44px, calc(7.3 * var(--vh)), 56px);
   display: flex;
   align-items: center;
   gap: 8px;
 }
 
-/* "Terug naar les 4" onder de knoppen: een tekstknop met een pijltje, met de
-   tekst gelijk met de linkerrand van de knoppen. */
+/* "Terug naar les 4" onder de knoppen: een echte tweede knop met een pijl naar
+   links, op een vaste plaats (Nick, 5 en 8 december 2026; beslissingen 62).
+   Tot dan een tekstknop zonder lijn. */
 .knop-terug-kaart {
-  margin: 0 0 0 -10px;
-  gap: 6px;
+  min-height: 44px;
+  padding: 0 16px 0 12px;
+  gap: 8px;
+  font-size: 16px;
 }
 
 .knop-start {
@@ -952,10 +993,12 @@ button {
   overflow: hidden;
 }
 
+/* Een binnenmarge: de ring van de gekozen rij en de focusring liggen zo niet
+   tegen de lijn van de lijstkaart (kader over kader; projectdocument 90, punt 5). */
 .les-rijen {
   list-style: none;
   margin: 0;
-  padding: 0;
+  padding: 6px;
 }
 
 /* Een rij per les: het nummer, de titel, en rechts de stempels, "Hier ben je"
@@ -971,12 +1014,12 @@ button {
   height: 100%;
   box-sizing: border-box;
   margin: 0;
-  padding: 0 16px;
+  padding: 0 12px;
   display: flex;
   align-items: center;
   gap: 14px;
   border: 0;
-  border-radius: 0;
+  border-radius: 8px;
   background: transparent;
   color: inherit;
   font: inherit;
@@ -984,40 +1027,29 @@ button {
   cursor: pointer;
 }
 
-/* Klikbaar: het handje en bij hover een lichte achtergrond. Geen pijltje.
-   Op de gele rij blijft het geel. */
-.les-rij:not(.is-hier) .rij-knop:hover {
+/* Klikbaar: het handje en bij hover een lichte achtergrond. Geen pijltje. */
+.rij-knop:hover {
   background: #f3ebd8;
 }
 
-/* De gekozen rij ("dit bekijk je"): een inktlijn binnen de rij, zodat de rij
-   niet hoger of breder wordt. Geel blijft "hier ben je" (stijlgids, deel 19). */
+/* De gekozen rij ("dit bekijk je"): een ring van 3 px binnen de rij, zodat de
+   rij niet hoger of breder wordt (beslissingen 60; stijlgids, deel 19). */
 .rij-knop.is-gekozen {
-  box-shadow: inset 0 0 0 var(--lijn) var(--inkt);
+  box-shadow: var(--ring);
 }
 
-/* De focusring voor wie met het toetsenbord werkt: 3 px in de tekstkleur,
-   binnen de rij, met afgeronde hoeken, een tussenruimte tot de rand en de
-   lichte achtergrond van hover. Het kader van de gekozen rij is recht, staat
-   tegen de rand en heeft geen achtergrond: zo zijn de twee te onderscheiden,
-   ook op dezelfde rij (deel 3). */
+/* De focusring voor wie met het toetsenbord werkt: blauw, 2 px, buiten de rij
+   (in de binnenmarge van de lijst en over de stippellijn), met de lichte
+   achtergrond van hover. De ring van "gekozen" is donker en ligt binnen de
+   rij: zo zijn de twee te onderscheiden, ook op dezelfde rij. */
 .rij-knop:focus-visible {
-  outline: 3px solid var(--tekst);
-  outline-offset: -7px;
-  border-radius: 14px;
-}
-
-.les-rij:not(.is-hier) .rij-knop:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 1px;
   background: #f3ebd8;
 }
 
 .les-rij + .les-rij {
   border-top: 2px dashed var(--stippel);
-}
-
-/* De les (of het rustpunt) van nu: het geel van het vertelkader. */
-.les-rij.is-hier {
-  background: var(--kader);
 }
 
 /* Start, Les 1, Rustpunt 1: vet, zodat een kind de rij snel vindt (Nick,
@@ -1049,7 +1081,9 @@ button {
   color: var(--dicht);
 }
 
-/* Op het geel van "hier ben je" blijft de titel donker, ook als de les nog op een woord wacht. */
+/* De les (of het rustpunt) van nu: de titel vet en donker, ook als de les nog
+   op een woord wacht. De rij zelf is niet meer geel: "Hier ben je" is een klein
+   geel etiket rechts (.rij-hier; Nick, 5 december 2026, keuze 23). */
 .les-rij.is-hier .rij-titel {
   color: var(--tekst);
   font-weight: 700;
@@ -1062,11 +1096,17 @@ button {
   gap: 5px;
 }
 
+/* "Hier ben je": klein geel, zonder lijn. Geel betekent alleen nog "hier ben je". */
 .rij-hier {
   flex: none;
+  padding: 3px 10px 1px;
+  border-radius: 4px;
+  background: var(--kader);
+  color: var(--tekst);
   font-family: var(--kop);
   font-weight: 600;
-  font-size: 17px;
+  font-size: 15px;
+  line-height: 1.4;
   white-space: nowrap;
 }
 
@@ -1089,13 +1129,16 @@ button {
 /* De nieuwe toetsen van een les als kleine toetsjes (projectdocument 87, deel 2):
    in de zachte vingerkleur met de streep van de vinger, klein, zodat ze niet
    roepen. Een kolom met een vaste breedte, zodat ze in alle rijen onder elkaar
-   staan, ook als een rij er geen heeft (les 16, een rustpunt). */
+   staan, ook als een rij er geen heeft (les 16, een rustpunt).
+   De toetsjes staan links in een kolom van 92 px, met lucht tot de stempels
+   (Nick, 5 december 2026, keuze 33): ongeveer 70 px tussen het laatste toetsje
+   en de eerste stempel. Tot dan: 58 px, de toetsjes tegen de stempels. */
 .rij-toetsen {
   flex: none;
-  width: 58px;
+  width: 92px;
   display: flex;
   align-items: center;
-  gap: 4px;
+  gap: 5px;
 }
 
 .chip-klein {
@@ -1115,17 +1158,17 @@ button {
 }
 
 /* Bij een les op slot (of die nog niet bestaat) zijn de toetsjes er ook, vager,
-   zoals de grijze titel. Niet op de gele rij: de les die op het woord wacht. */
+   zoals de grijze titel. Niet op de rij van de les van nu: de les die op het woord wacht. */
 .les-rij-slot:not(.is-hier) .rij-toetsen,
 .les-rij-binnenkort .rij-toetsen {
   opacity: 0.5;
 }
 
-/* Helemaal rechts, in een kolom zo breed als drie stempels: de stempels,
-   "Hier ben je", het vinkje van een rustpunt of het slotje met "Na les 4". */
+/* Helemaal rechts, in een kolom van 124 px (iets breder dan drie stempels): de
+   stempels, "Hier ben je", het vinkje van een rustpunt of het slotje met "Na les 4". */
 .rij-rechts {
   flex: none;
-  width: 106px;
+  width: 124px;
   display: flex;
   align-items: center;
   justify-content: flex-end;
@@ -1134,15 +1177,38 @@ button {
 /* Op een smal venster (een laptop van 1366 x 768 met de schaal op 125 % geeft
    1093 px) staat de rij iets dichter: minder ruimte tussen de kolommen, kleinere
    stempels en toetsjes, de titel op 16 px (op het scherm nog 20 px). Zo past
-   elke titel zonder afgekapt te worden (projectdocument 87, deel 2). */
-@media (max-width: 1200px) {
+   elke titel zonder afgekapt te worden (projectdocument 87, deel 2).
+   De titel gaat voor: wordt het krap, dan krimpt de lucht tussen de toetsjes en
+   de stempels eerst (keuze 33). De kolom van de toetsjes is 60 px in een
+   venster van 1093 px en groeit met het venster mee tot 92 px. De grens ligt op
+   1280 px (was 1200): met de bredere kolommen past de langste titel in het vet
+   ("Fien en Jef wonen op de thuisrij", 275 px) pas vanaf 1262 px in de ruime rij.
+   tests/startscherm-rij.test.ts rekent dit na. */
+@media (max-width: 1280px) {
+  .scherm-lessen .start-inhoud {
+    gap: clamp(20px, calc(2.2 * var(--vw)), 48px);
+  }
+
+  .les-rijen {
+    padding: 4px;
+  }
+
+  /* De vier delen op een regel, ook op 1093 px: minder ruimte in en tussen de tabbladen. */
+  .scherm-lessen .tabs {
+    gap: 2px;
+  }
+
+  .scherm-lessen .tab {
+    padding: 0 9px;
+  }
+
   .rij-knop {
-    padding: 0 10px;
+    padding: 0 8px;
     gap: 8px;
   }
 
   .rij-nummer {
-    min-width: 48px;
+    min-width: 46px;
     font-size: 16px;
   }
 
@@ -1155,7 +1221,7 @@ button {
   }
 
   .rij-toetsen {
-    width: 50px;
+    width: clamp(60px, calc(60px + (100 * var(--vw) - 1093px) * 0.3), 92px);
     gap: 3px;
   }
 
@@ -1184,33 +1250,9 @@ button {
   }
 
   .rij-hier {
-    font-size: 15px;
+    padding: 2px 8px 0;
+    font-size: 13px;
   }
-}
-
-/* Een rustige tekstknop zonder inktlijn en zonder vulling (projectdocument 86,
-   deel 3): sinds projectdocument 87 alleen nog "Terug naar les 4" op de
-   grote kaart. In de lijst staan geen knoppen meer. Bij hover en focus een
-   lichte achtergrond, en voor wie met het toetsenbord werkt de focusring. */
-.knop-rij {
-  min-height: 40px;
-  padding: 0 10px;
-  border-color: transparent;
-  background: transparent;
-  color: var(--tekst);
-  font-size: 15px;
-  font-weight: 500;
-  white-space: nowrap;
-}
-
-.knop-rij:hover,
-.knop-rij:focus-visible {
-  background: #f3ebd8;
-}
-
-.knop-rij:focus-visible {
-  outline: 3px solid var(--tekst);
-  outline-offset: 2px;
 }
 
 /* De rij van een rustpunt, tussen twee lessen: de naam in de tekstkleur, de titel lichter. */

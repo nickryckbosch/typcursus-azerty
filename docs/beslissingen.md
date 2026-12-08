@@ -2071,3 +2071,26 @@ Beslist door Nick op 5 december 2026 (projectdocument 93, keuze 18) en op 8 dece
 - **Waarom een derde lettertype:** het etiket komt uit de wereld van het verhaal (de reispas, de typemachine op zolder) en mag eruitzien als getypt. Het vervangt het gele etiket op de prent: geel betekent alleen nog "hier ben je" (punt 60, deel 3). De stijlgids (deel 13) gebruikte al een typemachineletter voor een opschrift in de strip, toen nog de Courier van het toestel; die verschilt per toestel.
 - **Nagekeken, de l, de I en de 1:** in Courier Prime zijn ze uit elkaar te houden. De kleine l heeft een haakje links bovenaan en een brede voet, de grote I heeft boven en onder een dwarsstreep, de 1 heeft een vlag en een voet. In een etiket staan alleen hoofdletters en cijfers, dus alleen de I en de 1 komen samen voor. De grote O en de nul lijken wel op elkaar (de nul is smaller); dat speelt alleen in "LES 10", waar het cijfer na "LES" komt. Een letter die het kind moet lezen of typen, staat nooit in dit lettertype.
 - **Steunt op:** eigen keuze (Nick, 5 en 8 december 2026).
+
+## 62. De schermen na 5 en 8 december: het startscherm, de oefenpagina, het leerkrachtscherm, de hoofdknop en het tabblad Verhaal (8 december 2026)
+
+Beslist door Nick op 5 en 8 december 2026 (projectdocument 93, keuze 16, 17, 19, 20, 23, 24, 25, 31, 33, 36, 38 en 39; projectdocument 98, deel 3). De regels staan in punt 60; hier staat wat er per scherm veranderde. Aan de opbouw van de schermen is niets veranderd, behalve op het tabblad Verhaal. Niets in `src/logica/`, niets aan wat bewaard wordt.
+
+### 3a. Het startscherm
+
+- **De lijstkaart "De weg naar de stad"** heeft de lichte lijn, zonder schaduw (`.kaart-licht`). De grote kaart links en haar hoofdknop zijn de enige twee dikke lijnen met slagschaduw.
+- **De gekozen rij** heeft een ring van 3 px binnen de rij, met hoeken van 8 px. De lijst heeft een binnenmarge van 6 px, zodat de ring niet tegen de lijn van de lijstkaart ligt (projectdocument 90, punt 5: kader over kader).
+- **De les van nu** is niet meer geel: rechts in de rij staat het kleine gele etiket "Hier ben je", en haar titel blijft vet (Andika 700).
+- **De tabbladen per deel:** het gekozen deel heeft de ring; de andere delen hebben geen lijn (zo staat er naast de lijst maar een ring; projectdocument 97, oordeel, punt 3).
+- **De toetsjes** staan links in een kolom van 92 px, dan 14 px, dan een kolom van 124 px met de stempels rechts: ongeveer 70 px lucht tussen het laatste toetsje en de eerste stempel (keuze 33).
+- **De titel wordt niet afgekapt.** De langste titel is "Fien en Jef wonen op de thuisrij": vet (als ze de les van nu is) 275 px breed op 18 px en 244 px op 16 px. Daarom:
+  - de dichte rij geldt nu tot een venster van 1280 px (was 1200): met de bredere kolommen past die titel pas vanaf 1262 px in de ruime rij;
+  - in de dichte rij is de kolom van de toetsjes 60 px op 1093 px en groeit ze met het venster mee tot 92 px op 1200 px: de lucht krimpt eerst, de titel niet;
+  - op 1093 px (een laptop op 125 %) blijft er ongeveer 25 px lucht tussen de toetsjes en de stempels, en houdt de krapste rij 4 px over. Meer lucht kan daar alleen als de grote kaart smaller wordt; dat is niet gedaan (dan passen haar twee knoppen niet meer naast elkaar).
+  - ook in de dichte rij: 24 px tussen de kaart en de lijst (was 38), en de vier delen staan nu op een regel (ze braken op 1093 px over twee regels, ook voor deze opdracht).
+- **"Terug naar les 4"** is een echte tweede knop met een pijl naar links (wit, de dunne inktlijn), onder de knoppen van de kaart. Wijkt af van projectdocument 87 (K1: een tekstknop); Nick vond dat ze te weinig op een knop leek (projectdocument 90, punt 6). De stijl van de tekstknop (`.knop-rij`) is weg: ze werd nergens anders gebruikt.
+- **De knop Terug staat op een vaste plaats:** de regel onder de titel is op elke kaart 38 px hoog (ook zonder toetsjes en bij een rustpunt), en bij een les op slot staat "Na les 4" met het slotje op de plaats van de knoppen. Nagemeten in Chrome voor alle 21 rijen (les en rustpunt), op 1366 x 768 en op 1093 x 614: de titel, de knoppen en de knop Terug staan telkens op dezelfde hoogte, en de lijst verschuift niet.
+- **Het etiket op de prent** ("LES 4", "RUSTPUNT 1") staat in typemachineletters, zonder nul voor het nummer (keuze 39).
+- **"Oefenbord" en het luidsprekertje** in de bovenbalk zijn gewone knoppen: de dunne inktlijn (1,5 px, was 2 px). De bovenbalk oogt daardoor iets lichter, niet drukker.
+- **De focusring** van een rij en van een deel is blauw (2 px) en ligt buiten het vak; de ring van "gekozen" is donker en ligt erbinnen. Ze zijn uit elkaar te houden, ook op dezelfde rij.
+- **Tests:** `tests/startscherm-rij.test.ts` (nieuw; leest ook `src/stijl.css`, via `tests/stijl.ts`): precies een rij is gekozen en heeft de ring; de les van nu heeft het etiket en geen gele achtergrond; een etiket toont het nummer zonder nul; de knop Terug; en een rekenmodel van de rij dat nagaat dat geen titel afgekapt is op 1093, 1100, 1200, 1280, 1281 en 1366 px. Het model is nagekeken in Chrome: voor elke breedte en met elke les een keer als les van nu was geen titel afgekapt. `vite.config.ts` kreeg `css: true` voor de tests, anders leest een test een leeg stijlbestand.

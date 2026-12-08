@@ -5,5 +5,7 @@ import { defineConfig } from "vitest/config";
 export default defineConfig({
   base: "./",
   build: { target: "es2022" },
-  test: { include: ["tests/**/*.test.ts"] },
+  // css: true: een test mag src/stijl.css als tekst lezen (tests/stijl.ts), om een
+  // regel na te kijken of ermee te rekenen. Zonder krijgt een test een leeg bestand.
+  test: { include: ["tests/**/*.test.ts"], css: true },
 });

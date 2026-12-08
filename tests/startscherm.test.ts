@@ -49,7 +49,8 @@ describe("de grote kaart: de les van nu", () => {
     expect(kaart.querySelector(".verder-prent")!.classList.contains("is-leeg")).toBe(false);
     const etiket = kaart.querySelector(".verder-etiket")!;
     expect(etiket.textContent).toBe("Les 4");
-    expect(etiket.classList.contains("vertelkader")).toBe(true);
+    // sinds 8 december 2026 in typemachineletters, niet meer geel (tests/startscherm-rij.test.ts)
+    expect(etiket.classList.contains("etiket")).toBe(true);
     expect(kaart.querySelector("h2.verder-titel")!.textContent).toBe("De ringvingers worden wakker");
     expect([...kaart.querySelectorAll(".verder-toetsen .chip")].map((c) => c.textContent)).toEqual(["s", "l"]);
     const knop = kaart.querySelector<HTMLButtonElement>(".knop-hoofd.knop-start")!;
@@ -119,7 +120,7 @@ describe("de lijst: de weg naar de stad", () => {
     expect(rij(w, 0).querySelectorAll(".stempel-gezet")).toHaveLength(3);
   });
 
-  it("de les van nu: een gele rij met \"Hier ben je\", zonder knop", () => {
+  it("de les van nu: het etiket \"Hier ben je\", zonder knop", () => {
     const { w } = start(gedaanTot(3));
     const r = rij(w, 4);
     expect(r.classList.contains("is-hier")).toBe(true);
@@ -223,7 +224,7 @@ describe("de rij kiest wat de grote kaart toont (projectdocument 87, deel 1)", (
   const terug = (w: HTMLElement) => w.querySelector<HTMLButtonElement>(".verder-kaart .knop-terug-kaart");
   const kies = (w: HTMLElement, id: number) => rij(w, id).querySelector<HTMLButtonElement>(".rij-knop")!.click();
 
-  it("bij het openen toont de kaart de les van nu; die rij is geel en gekozen. Ook als het startscherm opnieuw opent", () => {
+  it("bij het openen toont de kaart de les van nu; die rij heeft \"Hier ben je\" en is gekozen. Ook als het startscherm opnieuw opent", () => {
     const v = gedaanTot(3);
     let { w } = start(v);
     expect(titel(w)).toBe(les(4).titel);
