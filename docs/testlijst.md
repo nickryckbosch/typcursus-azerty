@@ -280,6 +280,17 @@ Zie docs/beslissingen.md, punt 47. Rustpunt 1 komt na les 6, rustpunt 2 na les 9
 - [ ] Ga terug naar het startscherm: de stempels en het slot van les 2 zijn niet veranderd.
 - [ ] Leerkrachtscherm: is het aantal bij "Toetsen" gestegen na extra oefenen?
 - [ ] "Extra" staat alleen bij een les die je tot het einde gedaan hebt.
+- [ ] **"Extra" bij les 3 tot 13 (nieuw, 8 december 2026; beslissingen, punt 65):** staat er na de tien kaarten eerst een regel reeksjes van die les (bij les 7 bijvoorbeeld "jnj jnj fbf fbf"), met rechtsonder "1 van 5"? Komen daarna de 4 gewone regels? Is het bij een tweede beurt soms een andere regel reeksjes? Bij les 1, 2 en 14 tot 16 blijven het 4 regels.
+
+## Reeksjes en de eindoefening (nieuw, 8 december 2026)
+
+Zie `docs/beslissingen.md`, punt 65 (projectdocument 100).
+
+- [ ] **Oefenregels 1, les 3 tot 13:** staan er vier regels reeksjes voor de eerste woorden ("1 van 5")? Komt meteen na "jnj fbf jnj fbf" de regel "jnj jnj fbf fbf" (les 7)?
+- [ ] **Oefenregels 2, les 3 tot 13:** begint het blok na het spel met de regel reeksjes ("jnj fbf jnj fbf" in les 7), en komen daarna de woorden? Past de tekst erboven ("Echte woorden met de N en de B, en een zin.") nog bij die eerste regel?
+- [ ] **Met een kind:** blijft het steken bij de eerste regel met woorden van Oefenregels 1 (nu de vijfde regel)? Vindt het vier regels reeksjes na elkaar te veel?
+- [ ] **De eindoefening van les 10:** staat er "typt pyjama baby trein" als eerste regel? Kent een kind "pyjama" en "typt"? In les 13: "taxi extra mixen luxe"?
+- [ ] **De eindoefening van les 15:** vier regels, de eerste "Een, twee, drie." en de laatste "Kom, Jef. Het kaartje is klaar."? Past die laatste regel op een regel, met kleinere letters zoals de andere lange zinnen?
 
 ## De oefenpagina (nieuw, 30 november 2026)
 

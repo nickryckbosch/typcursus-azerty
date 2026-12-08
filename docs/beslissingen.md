@@ -2299,3 +2299,95 @@ Wat de titelprent toont, de torens aan de horizon (elke les een beetje groter, v
 **Tests:** `tests/lestitels.test.ts` (de acht nieuwe titels, de drie die blijven, geen dubbele titel, de begroetingen onveranderd); `tests/startscherm-rij.test.ts` rekent voor elke les na dat de titel in de rij past.
 
 **Buiten de repository** (projectchat): de fiches van les 6, 8, 9, 10, 11, 12, 14 en 15 in de bewerkbare handleiding, het overzicht van de fiches in het pdf-script en het jaarplan.
+
+## 65. Elke nieuwe letter vijf keer in de eindoefening, en reeksjes ook na het spel en in extra oefenen (8 december 2026)
+
+Beslist door Nick op 8 december 2026, stap voor stap in de chat (projectdocument 99, hoofdstuk 9; de opdracht staat in projectdocument 100). Drie kleine wijzigingen, elk een eigen commit.
+
+**Het waarom in een zin.** Een letter die een of drie keer in de eindoefening staat, wordt niet gemeten; en reeksjes slijpen de beweging in, maar kwamen na de eerste oefenregels nergens meer terug.
+
+### 1. Elke nieuwe letter minstens 5 keer in de eindoefening
+
+- **De regel:** in les 3 tot 13 staat elke nieuwe letter (`nieuweToetsen`) minstens **5 keer** in de volledige eindoefening (`regels`) en minstens **3 keer** in de korte versie (`regelsKort`). In les 15 geldt hetzelfde voor de komma en de punt (Nick, 11.40 uur: "Ik wil ze ook op 5.").
+- **Buiten de regel:** les 14 (Shift is geen teken dat in een regel staat) en les 16 (geen nieuwe toets). Les 1 en 2 voldeden al ruim en zitten mee in de test.
+- **De slaagregel verandert niet:** 90%, de stempels zoals voordien.
+- **Waarom:** een kind mag in de eindoefening ongeveer 8 fouten maken. Stond de y er een keer in (les 10), dan kon het slagen zonder de y te kennen, en de klastest kon niet meten of kinderen de letter kennen. Dit is juister meten, niet moeilijker maken. "Minstens een derde nieuwe letters" (projectdocumenten 29 en 99) is in gewone Nederlandse zinnen niet haalbaar; daarom een regel per letter. De getallen 5 en 3 zijn gekozen, niet bewezen.
+- **Woordkeuze (Nick, 11.02 uur):** "Minder alledaags is niet erg. Er mag woordenschat inzitten die ze niet kennen. Dat helpt bij de woordenschatverrijking." Daarom mogen typt, pyjama, mixen en luxe. "heg" blijft in les 5.
+- **Steunt op:** de telling in projectdocument 99 (hoofdstuk 9); eigen keuze, te toetsen in de klastest.
+
+Wat veranderde in `src/content/nl-BE/` (een schuine streep scheidt regels). In les 5 tot 13 kwam er geen woord en geen zin bij: alles stond al in de woordenbank en in de lijst `zinnen`.
+
+| Les | Eindoefening nu | Korte versie nu |
+|---|---|---|
+| 5 | hij heg gids geel egel / hij is heel lief / de fles is leeg / jef is de held | hij geel egel gids / hij is heel lief |
+| 6 | qm mq qsq mlm qm / melk helm film lijm / slim hemel meisje / mee meel geel egel | (ongewijzigd) |
+| 7 | (ongewijzigd) | bed bel eend kind / fien is blij |
+| 9 | (ongewijzigd) | muur deur brug / de uil is bruin |
+| 10 | typt pyjama baby trein / fien en jef typen / de baby is klein / het is feest in de stad | typt baby trein / fien en jef typen |
+| 11 | zon zomer zus hond / de zomer is mooi / de zee is groot en zout / ons huis is oud en mooi | zon zee hond / de zomer is mooi |
+| 12 | vos vogel licht school / de vis is in de vijver / de cavia is zacht / de school is dicht | vos licht school nacht / de vis is in de vijver |
+| 13 | taxi extra mixen luxe / wij zwaaien naar de zwaan / het water is warm / de taxi is zwart | taxi extra mixen / wij zwaaien naar de zwaan |
+| 15 | Een, twee, drie. / Fien typt, Jef kijkt. / Een appel, een peer en een banaan. / Kom, Jef. Het kaartje is klaar. | Ja, ja, ja. / Kom, Jef. Het kaartje is klaar. |
+
+De telling van de nieuwe toetsen, voor en na (volledig, en kort):
+
+| Les | Volledig | Kort | Tekens volledig | Tekens kort |
+|---|---|---|---|---|
+| 5 | g 3 naar 5, h 6 naar 5 | g 3 naar 3, h 1 naar 3 | 61 naar 67 | 28 naar 34 |
+| 6 | q 4 naar 5, m 13 naar 14 | q 4, m 7 (ongewijzigd) | 67 naar 70 | 27 |
+| 7 | n 10, b 6 (ongewijzigd) | n 3 naar 3, b 2 naar 3 | 72 | 25 naar 29 |
+| 9 | r 10, u 8 (ongewijzigd) | r 2 naar 4, u 5 naar 6 | 78 | 28 naar 29 |
+| 10 | t 11 naar 7, y 1 naar 5 | t 4 naar 4, y 2 naar 3 | 81 naar 78 | 32 |
+| 11 | o 16 naar 13, z 3 naar 6 | o 7 naar 5, z 2 naar 3 | 83 naar 80 | 29 naar 28 |
+| 12 | v 7 naar 6, c 4 naar 6 | v 4 naar 4, c 2 naar 3 | 83 naar 79 | 38 naar 44 |
+| 13 | w 8 naar 6, x 3 naar 5 | w 5 naar 3, x 1 naar 3 | 79 | 39 naar 41 |
+| 15 | komma 2 naar 5, punt 4 naar 5 | komma 2 naar 3, punt 2 naar 3 | 97 naar 102 | 32 naar 42 |
+
+- **Les 15:** de zin "Kom, Jef. Het kaartje is klaar." is nieuw (een komma en twee punten; ze sluit aan bij het spel "Het kaartje" en bij hoofdstuk 6 van het verhaal). Ze staat ook achteraan in de lijst `zinnen` van les 15. Met 31 tekens is ze te lang voor een samengestelde regel van "Extra" of van de oefenpagina (hoogstens 25 tekens): daar komt ze niet. "Wij zijn Fien en Jef." verdween uit de eindoefening, maar blijft in het spel en in de lijst `zinnen`.
+- **Nagekeken:** geen tip en geen tekst van een eindoefening noemt een woord dat verdween (de tips zijn algemeen: "Lees de zin eerst. Typ hem dan rustig."). In de klassikale start van les 5 schrijft de leerkracht "jef is de held" op het bord: die zin staat nog in de volledige eindoefening, niet meer in de korte. `docs/11-lessen-data.md` toont nog de oude eindoefening van les 5; dat document is een verouderde kopie en zegt dat zelf bovenaan. Of de handleiding een eindoefening citeert, is hier niet na te kijken: ze staat buiten de repository.
+- **Tests:** `tests/eindoefening-nieuwe-letters.test.ts` (de regel 5 en 3 voor les 1 tot 13 en les 15; de regels van de tabel letterlijk; geen nieuw woord in les 5 tot 13). De bestaande tests die alleen keken of de letter voorkomt, blijven staan.
+
+### 2. Een beurt "Extra" bij een les begint met een regel reeksjes
+
+- **Wat:** in **les 3 tot 13** begint het blok met de regels van een beurt "Extra" met **een regel reeksjes van die les**; daarna komen de 4 samengestelde regels zoals voordien. Samen 5 regels ("1 van 5").
+- **Welke regel:** een van de regels van het eerste blok "reeks" van de les (Oefenregels 1), behalve de laatste, want die heeft woorden. In les 7: "jnj fbf jnj fbf", "jnj jnj fbf fbf", "jn fb nj bf jn fb" of "nb bn nbn bnb nb bn". Gekozen met dezelfde toevalsfunctie als de rest van de beurt.
+- **Niet in les 1 en 2** (daar bestaat een beurt al helemaal uit groepjes) **en niet in les 14 tot 16.** Daar blijven het 4 regels.
+- **Alleen "Extra" bij een les.** De oefenpagina ("Mijn oefening van vandaag", "Een les", "Mijn moeilijke letters") verandert niet.
+- **In de code:** `reeksjesRegels` en `regelsVanExtraBeurt` in `src/logica/extraoefenen.ts`, naast `maakExtraBeurt` en `maakOefenRegels`. Die twee zijn niet veranderd: de bestaande tests steunen erop (drie kwart uit de les, nooit twee keer hetzelfde item na elkaar), en de oefenpagina gebruikt `maakOefenRegels`. `extraBlokken` in `src/schermen/les.ts` roept `regelsVanExtraBeurt` aan.
+- **De metingen** van de regel tellen mee zoals die van de andere regels: ze staat in hetzelfde blok, dus in dezelfde poging "extra". De duur van het blok (3 minuten) bleef; de regel is ongeveer een halve minuut werk.
+- **Waarom:** andere cursussen komen terug op de beweging van een nieuw letterpaar (TypingClub "Review", TypeTastic "Warm-up", KTouch). Bij ons kwamen de woorden terug, maar de beweging (thuis, nieuw, thuis) niet. Een regel per beurt spreidt de oefening over de dagen, laat het mengen met oude letters staan en vraagt geen uitzonderingen in de code. De sterkere variant (een herhalingsbeurt na elke nieuwe les) is niet gekozen.
+- **Steunt op:** andere cursussen, en onderzoek over gespreid oefenen (projectdocument 99, hoofdstuk 3, 4 en 9); bij kinderen is het bewijs dun.
+- **Tests:** `tests/extra-reeksjes.test.ts`: "Extra" bij les 7 heeft 5 regels en de eerste is een regel reeksjes van Oefenregels 1; bij les 1, 2 en 14 tot 16 blijven het er 4, dezelfde als voordien; elke regel voldoet aan de regelcontrole; over veel beurten komt elke regel reeksjes aan bod; op het scherm telt de poging "extra" de vijf regels.
+
+### 3. Twee regels reeksjes meer in les 3 tot 13
+
+- **Regel A, in Oefenregels 1:** meteen na de regel "thuis, nieuw, thuis" komt dezelfde beweging twee keer na elkaar. In les 7: na "jnj fbf jnj fbf" komt "jnj jnj fbf fbf". Oefenregels 1 heeft zo 5 regels: vier met reeksjes, dan de regel met woorden.
+- **Regel B, in Oefenregels 2:** het blok na het spel begint met de regel "thuis, nieuw, thuis" van Oefenregels 1, voor de woorden. Zo komt de beweging na het spel nog een keer terug. Oefenregels 2 heeft een regel meer.
+
+| Les | De regel die er al stond (nu ook regel B) | Regel A (nieuw, er meteen na) |
+|---|---|---|
+| 3 | ded kik ded kik | ded ded kik kik |
+| 4 | sds lkl sds lkl | sds sds lkl lkl |
+| 5 | fgf jhj fgf jhj | fgf fgf jhj jhj |
+| 6 | qsq mlm qsq mlm | qsq qsq mlm mlm |
+| 7 | jnj fbf jnj fbf | jnj jnj fbf fbf |
+| 8 | qaq mpm qaq mpm | qaq qaq mpm mpm |
+| 9 | frf juj frf juj | frf frf juj juj |
+| 10 | ftf jyj ftf jyj | ftf ftf jyj jyj |
+| 11 | lol szs lol szs | lol lol szs szs |
+| 12 | fvf dcd fvf dcd | fvf fvf dcd dcd |
+| 13 | qwq sxs qwq sxs | qwq qwq sxs sxs |
+
+- In les 4 en 6 is de bestaande regel de derde regel van Oefenregels 1, in de andere lessen de eerste. In die twee lessen ligt de nieuwe letter zelf op de thuisrij: het groepje is "nieuw, buur, nieuw" ("sds", "qsq").
+- Er komt geen nieuw groepje bij. Regel A blijft in de vorm "jnj jnj fbf fbf" (elk groepje eindigt op de toets waar het begon); de dichtere vorm ("jnjn fbfb") is bekeken en niet gekozen (Nick, 11.30 uur).
+- **Les 1, 2 en 14 tot 16 veranderen niet.** De duur van de blokken bleef: samen ongeveer een minuut meer per les.
+- **Waarom:** reeksjes oefenen de beweging zelf, zonder lezen. Nick (11.13 uur): "Ik vraag me af of de mini reeksjes zinvol zijn voor de automatisatie van de beweging van de handen." En om 11.17 uur: "Ik wil B doen, het mag steviger." Onderzoek over bewegingsleren steunt een schema dat begint in blokken (telkens hetzelfde) en daarna stap voor stap meer mengt (Porter en Magill, 2010; bij kinderen van de lagere school: Saemi e.a., 2012). Het gaat over sportvaardigheden, niet over typen, en goed onderzoek bij kinderen is schaars.
+- **Steunt op:** onderzoek (bewegingsleren, niet typen) en andere cursussen (TypingClub, Typewriter); projectdocument 99, hoofdstuk 9. Vervangt de keuze van die ochtend ("behouden, maar nagaan").
+- **Niet gekozen, bewaard:** een eigen blok met alleen reeksjes voor de woorden; een brugregel met herhaalde woorden ("bed bed bij bij"); de eigen foutwoorden opnieuw typen (na de klastest).
+- **Tests:** `tests/reeksjes-in-de-les.test.ts`: Oefenregels 1 heeft vier regels reeksjes voor de eerste woorden; regel A staat meteen na de bestaande regel en heeft dezelfde groepjes; Oefenregels 2 begint met een regel reeksjes en heeft daarna alleen woorden en zinnen; les 1, 2 en 14 tot 16 zijn onveranderd. De teller in `tests/inhoud.test.ts` ("gebruikt alleen geleerde toetsen") ging van 1593 naar 1616: 22 regels reeksjes en de nieuwe zin van les 15.
+
+**Nagekeken, en een open punt voor Nick: de tekst boven Oefenregels 2.** Geen tip en geen tekst van de twee blokken noemt een aantal regels of "de laatste regel" (een test bewaakt dat). De tekst van Oefenregels 1 blijft kloppen ("Naar de kelder en terug. Typ wat je ziet."). **De tekst van Oefenregels 2 beschrijft de eerste regel niet meer:** in les 3 staat "Allemaal echte woorden. Lees ze eerst, typ ze dan.", in les 4 tot 6 "Echte woorden met de S en de L." en in les 7 tot 13 "Echte woorden met de N en de B, en een zin.", terwijl het blok nu begint met een regel reeksjes. In les 3 klopt "Allemaal" niet meer. De teksten zijn niet aangepast: projectdocument 100 vroeg het niet, en een zin voor kinderen kiest Nick. Het beeld staat in `docs/beelden/schermafbeeldingen/2026-12-08-document-100/03-les-7-oefenregels-2-1366x768.webp`.
+
+**Schermafbeeldingen:** `docs/beelden/schermafbeeldingen/2026-12-08-document-100/` (een beurt "Extra" bij les 7 met de regel reeksjes bovenaan, en Oefenregels 1 en 2 van les 7; de lijst staat in `LEESMIJ.md`).
+
+**Voor de klastest** (projectchat, plan in projectdocument 16 en 78): fouten op nieuwe tegenover oude letters meten, in de eindoefening en in extra oefenen; en kijken of kinderen blijven steken bij de eerste regel met woorden van Oefenregels 1 (nu de vijfde regel).
