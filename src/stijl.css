@@ -1,7 +1,8 @@
 /*
   Opmaak van de typcursus. De ontwerpregels staan in docs/stijlgids.md.
   - Alle kleuren staan hier bovenaan, als variabelen: een kleur aanpassen is een regel.
-  - Lettertypes zitten in de repository (src/lettertypes), geen CDN.
+  - Lettertypes zitten in de repository (src/lettertypes), geen CDN: Andika, Baloo 2
+    en, alleen voor korte etiketten, Courier Prime.
   - Er zijn geen animaties: tijdens het typen beweegt er niets (stijlgids, deel 1).
   - Stijl B, "Stripalbum" (stijlgids, deel 17; beslissingen 55): inktlijnen en
     gele vertelkaders op een rustige havermoutkleur. Geen zachte schaduwen en geen kleurverlopen:
@@ -54,6 +55,18 @@
   src: url("./lettertypes/baloo-2-latin-800-normal.woff2") format("woff2");
 }
 
+/* Courier Prime 700 (typemachineletters): alleen voor korte etiketten in
+   hoofdletters, zoals "LES 4" op een prent en "REISPAS · LES 4" bij de stempels
+   (stijlgids, deel 17; beslissingen 61). Nooit voor wat een kind moet lezen om
+   verder te kunnen: daar blijft Andika. */
+@font-face {
+  font-family: "Courier Prime";
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+  src: url("./lettertypes/courier-prime-latin-700-normal.woff2") format("woff2");
+}
+
 :root {
   /* Vingerkleuren, palet C (stijlgids, deel 2): vol en licht. */
   --blauw: #1f5fc8; /* wijsvinger */
@@ -96,6 +109,7 @@
 
   --lees: "Andika", system-ui, sans-serif; /* wat kinderen lezen en typen */
   --kop: "Baloo 2", system-ui, "Segoe UI", Roboto, Arial, sans-serif; /* koppen en knoppen */
+  --etiket: "Courier Prime", "Courier New", Courier, monospace; /* typemachineletters: alleen korte etiketten (.etiket) */
 
   /* De korte zin in een tekstballon (doelzin, tip, wat Fien en Jef zeggen):
      overal even groot. Andika in gewone dikte is kleiner te fijn om vlot te
@@ -275,6 +289,27 @@ button {
   border: var(--lijn) solid var(--inkt);
   border-radius: 0;
   color: var(--tekst);
+}
+
+/* Een etiket in typemachineletters (stijlgids, deel 17): "LES 4" op een prent,
+   "REISPAS · LES 4" bij de stempels, "HOOFDSTUK 3" in het verhaal en "FIEN EN
+   JEF KIEZEN VOOR JOU" op de oefenpagina. In de pagina staat gewone tekst
+   ("Les 4"); de hoofdletters zet de stijl, zodat een schermlezer een woord
+   leest en geen losse letters. Nooit kleiner dan 13 px. */
+.etiket {
+  display: inline-block;
+  padding: 3px 9px 2px;
+  border: 1.5px solid var(--inkt);
+  border-radius: 3px;
+  background: var(--vlak);
+  color: var(--tekst);
+  font-family: var(--etiket);
+  font-weight: 700;
+  font-size: 14px;
+  line-height: 1.3;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  white-space: nowrap;
 }
 
 /* ---------- knoppen ----------

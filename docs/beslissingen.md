@@ -2060,3 +2060,14 @@ Beslist door Nick op 5 december 2026 (projectdocument 93, keuze 10, 16 tot 27 en
 **Niet in deze opdracht** (blijft zoals het is): de achtergrond blijft havermout (keuze 37); de stem in het dictee als voorlezen uitstaat (keuze 40, om over na te denken); de oefenregel (keuze 4).
 
 - **Steunt op:** eigen keuze (Nick, 5 en 8 december 2026); de uitwerking is een voorstel van Claude (projectdocumenten 91, 97 en 98).
+
+## 61. Courier Prime: typemachineletters voor korte etiketten (8 december 2026)
+
+Beslist door Nick op 5 december 2026 (projectdocument 93, keuze 18) en op 8 december 2026 (keuze 39: het nummer zonder nul). De regel staat in punt 60, deel 5, en in de stijlgids (deel 3 en deel 17).
+
+- **Wat:** een derde lettertype in de repository: Courier Prime 700 (`src/lettertypes/courier-prime-latin-700-normal.woff2`), alleen de Latijnse tekens, woff2, met de licentietekst ernaast (`LICENTIE-CourierPrime-OFL.txt`, SIL Open Font License 1.1), zoals Andika en Baloo 2. Geen CDN, geen Google Fonts. Het bestand komt uit het pakket `@fontsource/courier-prime` (versie 5.3.1) en is 19 348 bytes groot (ongeveer 19 kB; Andika 700 is 22,9 kB, Baloo 2 600 is 19,5 kB).
+- **In de code:** de variabele `--etiket` en de klasse `.etiket` in `src/stijl.css`: hoofdletters, een lichte letterspatiering (0,08 em), kaartkleur, een inktlijn van 1,5 px, hoeken 3 px, 14 px groot (nooit kleiner dan 13 px). De hoofdletters zet de stijl (`text-transform`); in de pagina staat "Les 4", zodat een schermlezer een woord leest.
+- **Alleen het vette gewicht (700):** een etiket is altijd vet; een tweede bestand voor 400 is niet nodig.
+- **Waarom een derde lettertype:** het etiket komt uit de wereld van het verhaal (de reispas, de typemachine op zolder) en mag eruitzien als getypt. Het vervangt het gele etiket op de prent: geel betekent alleen nog "hier ben je" (punt 60, deel 3). De stijlgids (deel 13) gebruikte al een typemachineletter voor een opschrift in de strip, toen nog de Courier van het toestel; die verschilt per toestel.
+- **Nagekeken, de l, de I en de 1:** in Courier Prime zijn ze uit elkaar te houden. De kleine l heeft een haakje links bovenaan en een brede voet, de grote I heeft boven en onder een dwarsstreep, de 1 heeft een vlag en een voet. In een etiket staan alleen hoofdletters en cijfers, dus alleen de I en de 1 komen samen voor. De grote O en de nul lijken wel op elkaar (de nul is smaller); dat speelt alleen in "LES 10", waar het cijfer na "LES" komt. Een letter die het kind moet lezen of typen, staat nooit in dit lettertype.
+- **Steunt op:** eigen keuze (Nick, 5 en 8 december 2026).
