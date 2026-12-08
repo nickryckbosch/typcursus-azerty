@@ -107,6 +107,29 @@ describe("het verhaaloverzicht, variant 4: de kaart links en de omslagen rechts 
   const gekozen = () => omslagen().filter((k) => k.getAttribute("aria-pressed") === "true");
   const kaart = () => wortel.querySelector<HTMLElement>(".verhaal-kaart")!;
 
+  it("bovenaan dezelfde bovenbalk als Lessen en Oefenen: het logo, de tabbladen met Verhaal geel, het streepje, Oefenbord en het luidsprekertje (projectdocument 104, deel 5)", () => {
+    const v = bijLes9();
+    v.instellingen.verhaalProef = true;
+    const app = maakApp(v);
+    verhaalScherm(app as never, wortel);
+    const balk = wortel.querySelector(".scherm-verhaal > .start-kop")!;
+    expect(balk).not.toBeNull();
+    expect(wortel.querySelector(".scherm-verhaal")!.classList.contains("scherm-start")).toBe(true);
+    // geen losse knop terug naar Lessen meer
+    expect(wortel.querySelector(".kop, .knop-terug")).toBeNull();
+    expect(balk.querySelector(".logo-naam")!.textContent).toBe(t("app.titel"));
+    const tabs = [...balk.querySelectorAll<HTMLButtonElement>(".modus-tab")];
+    expect(tabs.map((k) => k.firstChild!.textContent)).toEqual([t("start.tabLessen"), t("start.tabOefenen"), t("start.tabVerhaal")]);
+    // Verhaal is waar je bent: het gele tabblad
+    expect(tabs.filter((k) => k.getAttribute("aria-current") === "page")).toEqual([tabs[2]]);
+    expect(balk.querySelector(".kop-streep")).not.toBeNull();
+    expect(balk.querySelector(".start-knoppen .knop")!.textContent).toBe(t("knop.oefenbord"));
+    expect(balk.querySelector(".knop-voorlezen")).not.toBeNull();
+    // Lessen brengt je terug naar het startscherm
+    tabs[0].click();
+    expect(app.naarStart).toHaveBeenCalled();
+  });
+
   it("twee kolommen zonder buitenste kaart: links de grote kaart, rechts de kop, de zeven omslagen en het lied", () => {
     verhaalScherm(maakApp(bijLes9()) as never, wortel);
     const inhoud = wortel.querySelector(".verhaal-inhoud")!;

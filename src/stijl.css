@@ -702,6 +702,17 @@ button {
   gap: clamp(14px, calc(2 * var(--vw)), 24px);
 }
 
+/* Een zacht verticaal streepje tussen de tabbladen en Oefenbord, zoals in de
+   mock-up "B + rust" (een streepje van 1 px, 28 px hoog, in de lichte lijn).
+   Het scheidt waar je naartoe gaat (de tabbladen) van de knoppen (Nick,
+   8 december 2026; projectdocument 103, O8). Alleen als er tabbladen zijn. */
+.kop-streep {
+  flex: none;
+  width: 1px;
+  height: 28px;
+  background: var(--lijn-licht);
+}
+
 .start-knoppen {
   flex: none;
   display: flex;
@@ -4161,15 +4172,12 @@ html.als-dia #app {
   color: var(--tekst);
 }
 
+/* Het tabblad Verhaal heeft dezelfde bovenbalk als Lessen en Oefenen, en
+   dezelfde kader (.scherm-start): precies zo hoog als het venster, er schuift
+   niets (Nick, 8 december 2026; projectdocument 103, O1). Tot dan stond er
+   alleen een knop terug naar Lessen, met de titel "Het verhaal". */
 .scherm-verhaal {
-  height: calc(100 * var(--vh));
   overflow: hidden;
-  max-width: 1366px;
-  margin: 0 auto;
-  padding: clamp(8px, calc(2 * var(--vh)), 18px) clamp(14px, calc(3.5 * var(--vw)), 48px) clamp(8px, calc(2 * var(--vh)), 16px);
-  display: flex;
-  flex-direction: column;
-  gap: clamp(6px, calc(1.6 * var(--vh)), 14px);
 }
 
 /* Variant 4 (Nick, 8 december 2026; beslissingen 62): twee kolommen op de

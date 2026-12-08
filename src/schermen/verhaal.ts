@@ -15,6 +15,9 @@
 //   +----------------------+
 //
 // Regels:
+// - Bovenaan dezelfde bovenbalk als Lessen en Oefenen (het logo, de tabbladen
+//   met Verhaal geel, Oefenbord en het luidsprekertje), sinds 8 december 2026
+//   (projectdocument 103, O1). Tot dan alleen een knop terug naar Lessen.
 // - Geen buitenste kaart meer (kader in kader in kader; projectdocument 90, punt
 //   2): twee kolommen op de achtergrond, zoals het startscherm. De grote kaart
 //   en haar hoofdknop zijn de enige twee dikke lijnen; een omslag heeft een
@@ -42,10 +45,10 @@ import type { Hoofdstuk } from "../content/types";
 import { aantalStukjes, blokkenVan, hoofdstukAanDeBeurt, machineVan, NOTEN_PER_STUKJE, NOTEN_VOORAF, staatVan, STUKJES, wakkerOp, type HoofdstukStaat } from "../logica/verhaal";
 import { el } from "../weergave/dom";
 import { slotje, vinkje } from "../weergave/figuren";
-import { kop, voorleesKnop } from "../weergave/kop";
 import { machineprent, omslagprent } from "../weergave/prenten";
 import { spreek } from "../weergave/spraak";
 import { notenbalk, tandwiel } from "../weergave/verhaal";
+import { startKop } from "./start";
 
 export function verhaalScherm(app: App, wortel: HTMLElement, gekozenId?: number): Scherm {
   const v = app.voortgang;
@@ -227,8 +230,9 @@ export function verhaalScherm(app: App, wortel: HTMLElement, gekozenId?: number)
   wortel.append(
     el(
       "div",
-      { class: "scherm scherm-verhaal" },
-      kop(app, t("verhaal.titel"), voorleesKnop(app)),
+      { class: "scherm scherm-start scherm-verhaal" },
+      // Dezelfde bovenbalk als Lessen en Oefenen, met Verhaal geel (Nick, 8 december 2026; projectdocument 103, O1).
+      startKop(app, "verhaal"),
       el(
         "main",
         { class: "verhaal-inhoud" },

@@ -209,11 +209,23 @@ describe("de bovenbalk", () => {
     expect(w.querySelector(".start-kolom .modus-tabs")).toBeNull();
   });
 
+  it("het streepje tussen de tabbladen en Oefenbord: 1 px, 28 px hoog, in de lichte lijn; zonder tabbladen geen streepje (projectdocument 104, deel 5)", () => {
+    expect(waarde(".kop-streep", "width")).toBe("1px");
+    expect(waarde(".kop-streep", "height")).toBe("28px");
+    expect(waarde(".kop-streep", "background")).toBe("var(--lijn-licht)");
+    // zonder les met extra oefenen en zonder de proef van het verhaal staan er geen tabbladen, en dus ook geen streepje
+    const { w } = start(nieuweVoortgang());
+    expect(w.querySelector(".modus-tabs")).toBeNull();
+    expect(w.querySelector(".kop-streep")).toBeNull();
+  });
+
   it("links het logo, rechts samen de tabbladen en de knoppen; geen ondertitel en geen startzin meer (projectdocument 86; Nick, 4 december)", () => {
     const { w } = start(gedaanTot(3));
     const kop = w.querySelector(".start-kop")!;
     expect([...kop.children].map((c) => c.className)).toEqual(["start-merk", "start-rechts"]);
-    expect([...kop.querySelector(".start-rechts")!.children].map((c) => c.className)).toEqual(["modus-tabs", "start-knoppen"]);
+    // tussen de tabbladen en de knoppen een zacht streepje, versiering (projectdocument 104, deel 5)
+    expect([...kop.querySelector(".start-rechts")!.children].map((c) => c.className)).toEqual(["modus-tabs", "kop-streep", "start-knoppen"]);
+    expect(kop.querySelector(".kop-streep")!.getAttribute("aria-hidden")).toBe("true");
     // Oefenbord eerst, het luidsprekertje helemaal rechts
     const knoppen = [...kop.querySelectorAll(".start-knoppen .knop")];
     expect(knoppen[0].textContent).toBe(t("knop.oefenbord"));

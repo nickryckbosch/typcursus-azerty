@@ -521,7 +521,8 @@ export function startScherm(app: App, wortel: HTMLElement): Scherm {
 }
 
 /**
- * De bovenbalk van het startscherm en van de oefenpagina, over de hele breedte
+ * De bovenbalk van het startscherm, de oefenpagina en het verhaal (sinds
+ * 8 december 2026; projectdocument 103, O1), over de hele breedte
  * met een inktlijn eronder: links het logo van Fien en Jef, rechts samen de
  * tabbladen Lessen, Oefenen en Verhaal, de knop Oefenbord en helemaal rechts
  * het luidsprekertje voor voorlezen (Nick, 4 december 2026). Niets meer
@@ -531,7 +532,8 @@ export function startScherm(app: App, wortel: HTMLElement): Scherm {
  * startzin hoort bij het begin van een les (Start, het houdingsblok). Het logo
  * is HTML: twee toetsen F en J met de naam (projectdocument 37, T12).
  */
-export function startKop(app: App, actief: "lessen" | "oefenen"): HTMLElement {
+export function startKop(app: App, actief: ModusTab): HTMLElement {
+  const tabs = modusTabs(app, actief);
   return el(
     "header",
     { class: "start-kop" },
@@ -539,7 +541,9 @@ export function startKop(app: App, actief: "lessen" | "oefenen"): HTMLElement {
     el(
       "div",
       { class: "start-rechts" },
-      modusTabs(app, actief),
+      tabs,
+      // Een zacht streepje tussen de tabbladen en de knoppen (projectdocument 103, O8; mock-up "B + rust").
+      tabs ? el("span", { class: "kop-streep", "aria-hidden": "true" }) : null,
       el(
         "div",
         { class: "start-knoppen" },
@@ -559,28 +563,23 @@ export function startKop(app: App, actief: "lessen" | "oefenen"): HTMLElement {
  * - Verhaal staat er alleen als de leerkracht de proef aanzette (projectdocument 39, V6).
  * - Is er alleen Lessen, dan staan er geen tabbladen: er valt niets te kiezen.
  */
-export function modusTabs(app: App, actief: "lessen" | "oefenen"): HTMLElement | null {
+export type ModusTab = "lessen" | "oefenen" | "verhaal";
+
+export function modusTabs(app: App, actief: ModusTab): HTMLElement | null {
   const metOefenen = oefenLessen(app.voortgang, app.lessen).length > 0;
   const metVerhaal = app.voortgang.instellingen.verhaalProef;
   if (!metOefenen && !metVerhaal) return null;
   const nieuw = metVerhaal && VERHAAL.hoofdstukken.some((h) => staatVan(h, app.voortgang) === "nieuw");
-  const tab = (naam: "lessen" | "oefenen", tekst: string, actie: () => void) =>
+  const tab = (naam: ModusTab, tekst: string, actie: () => void, ...extra: (Node | null)[]) =>
     naam === actief
-      ? el("button", { class: "modus-tab", type: "button", "aria-current": "page" }, tekst)
-      : el("button", { class: "modus-tab", type: "button", onclick: actie }, tekst);
+      ? el("button", { class: "modus-tab", type: "button", "aria-current": "page" }, tekst, ...extra)
+      : el("button", { class: "modus-tab", type: "button", onclick: actie }, tekst, ...extra);
   return el(
     "nav",
     { class: "modus-tabs", "aria-label": t("start.tabs") },
     tab("lessen", t("start.tabLessen"), () => app.naarStart()),
     metOefenen ? tab("oefenen", t("start.tabOefenen"), () => app.naarOefenen()) : null,
-    metVerhaal
-      ? el(
-          "button",
-          { class: "modus-tab", type: "button", onclick: () => app.naarVerhaal() },
-          t("start.tabVerhaal"),
-          nieuw ? el("span", { class: "merkje-nieuw" }, t("verhaal.nieuw")) : null,
-        )
-      : null,
+    metVerhaal ? tab("verhaal", t("start.tabVerhaal"), () => app.naarVerhaal(), nieuw ? el("span", { class: "merkje-nieuw" }, t("verhaal.nieuw")) : null) : null,
   );
 }
 
