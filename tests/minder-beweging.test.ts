@@ -18,7 +18,7 @@ import "../src/blokken";
 import { afsluiter } from "../src/blokken/afsluiter";
 import { lesVoortgang, nieuweVoortgang } from "../src/logica/voortgang";
 import { minderBeweging } from "../src/weergave/dom";
-import { KLANK, rustigToestel, speelStempelklank } from "../src/weergave/klank";
+import { KLANK, rustigToestel, speelStempelklank, STEMPELKLANK } from "../src/weergave/klank";
 import { maakSleutel, maakSpoor, SPOOR } from "../src/weergave/spoor";
 import { alleRegels, beweegt, STIJL } from "./stijl";
 
@@ -142,14 +142,17 @@ describe("de code: beweging die niet uit de stijl komt, vraagt het zelf na", () 
 describe("het stempelen met minder beweging: de stempels staan er meteen, zonder klank", () => {
   const klanken: number[] = [];
   const echteSpeel = KLANK.speel;
+  // De klank is voorlopig uit (docs/beslissingen.md, 74); hier staat ze aan, om na te lopen dat ze ook dan zwijgt op een rustig toestel.
   beforeEach(() => {
     vi.useFakeTimers();
     klanken.length = 0;
+    KLANK.aan = true;
     KLANK.speel = () => void klanken.push(Date.now());
   });
   afterEach(() => {
     vi.useRealTimers();
     KLANK.speel = echteSpeel;
+    KLANK.aan = STEMPELKLANK;
   });
 
   function slot(sterren: number, voorlezen: boolean) {

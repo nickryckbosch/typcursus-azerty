@@ -11,7 +11,7 @@ import "../src/blokken";
 import { afsluiter, STEMPELEN, stempelStaat } from "../src/blokken/afsluiter";
 import { lesVoortgang, nieuweVoortgang } from "../src/logica/voortgang";
 import { stempelIcoon, stempels } from "../src/weergave/figuren";
-import { KLANK } from "../src/weergave/klank";
+import { KLANK, STEMPELKLANK } from "../src/weergave/klank";
 import { reispasKaart } from "../src/weergave/reispas";
 import teksten from "../src/content/nl-BE/teksten.json";
 import { regels, STIJL, waarde } from "./stijl";
@@ -131,7 +131,9 @@ describe("het slotscherm toont stempels", () => {
   });
 });
 
-describe("het stempelen: de stempels komen een voor een neer, met een zachte klank (docs/beslissingen.md, 63)", () => {
+// De klank is voorlopig uit (Nick, 8 december 2026; docs/beslissingen.md, 74). Het bestand en de code blijven
+// bewaard; deze tests zetten de klank aan (KLANK.aan), zodat de code klaar blijft om terug te zetten.
+describe("het stempelen: de stempels komen een voor een neer, met een zachte klank als die aan staat (docs/beslissingen.md, 63 en 74)", () => {
   const klanken: number[] = [];
   let begin = 0;
   const echteSpeel = KLANK.speel;
@@ -140,12 +142,14 @@ describe("het stempelen: de stempels komen een voor een neer, met een zachte kla
     klanken.length = 0;
     begin = Date.now();
     KLANK.minderBeweging = false;
+    KLANK.aan = true;
     KLANK.speel = () => void klanken.push(Date.now() - begin);
   });
   afterEach(() => {
     vi.useRealTimers();
     KLANK.speel = echteSpeel;
     KLANK.minderBeweging = null;
+    KLANK.aan = STEMPELKLANK;
     document.body.replaceChildren();
   });
 
@@ -202,6 +206,18 @@ describe("het stempelen: de stempels komen een voor een neer, met een zachte kla
     const derde = podium.querySelectorAll(".stempel-plek")[2];
     expect(derde.classList.contains("is-gezet")).toBe(false);
     expect(derde.children).toHaveLength(1);
+  });
+
+  it("voorlopig uit: de klank speelt niet, ook met het luidsprekertje aan; de stempels komen wel neer en de stem leest meteen (projectdocument 104, deel 7)", () => {
+    expect(STEMPELKLANK).toBe(false);
+    KLANK.aan = STEMPELKLANK;
+    const { podium, gezegd } = open(3, { voorlezen: true });
+    // de beweging van het stempelen blijft
+    expect(podium.querySelector(".stempels")!.classList.contains("komt-neer")).toBe(true);
+    // de stem wacht niet meer op de stempels
+    expect(gezegd).toEqual([0]);
+    vi.advanceTimersByTime(3000);
+    expect(klanken).toEqual([]);
   });
 
   it("het luidsprekertje uit (standaard): geen klank, en niemand leest voor", () => {
