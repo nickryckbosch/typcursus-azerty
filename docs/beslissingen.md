@@ -2251,3 +2251,48 @@ Beslist door Nick op 5 december 2026 (keuze 22: de app volgt altijd de instellin
 - **Geen klank met "minder beweging"** (voorstel uit projectdocument 98, zo gebouwd): wie zijn toestel rustig zet, krijgt ook geen tok. De voorleesstem blijft werken: dat is geen beweging, en het kind zette ze zelf aan.
 - **Nagekeken in Chrome** (1366 x 768, het startscherm, de intro en twee oefenblokken van les 2, het tabblad Verhaal): met "minder beweging" heeft geen enkel element nog een overgang of een animatie (411 tot 678 elementen per scherm, ook de `::before` en `::after`); zonder zijn het alleen de Enter-regel en de voortgangsbalk. Op het slotscherm: geen lopende animatie en geen klank (deel 5).
 - **Tests:** `tests/minder-beweging.test.ts` (14 tests): het vangnet staat als laatste regel; de lijst van wat beweegt is precies de lijst hierboven (komt er iets bij, dan faalt de test tot het in de stijlgids staat); geen oneindige animatie; de code heeft geen andere bron van beweging of klank; het stempelen staat er meteen en zwijgt; het spoor vliegt niet.
+
+## 64. De lestitels van les 6 tot 16: een titel betekent twee dingen (8 december 2026)
+
+Beslist door Nick op 5 december 2026, na een brainstorm (projectdocument 95; gebouwd met projectdocument 98, deel 5). De titels zijn beslist en worden niet opnieuw geopend.
+
+**Het probleem.** In les 1 tot 5 betekent elke titel twee dingen tegelijk: "Fien en Jef krijgen buren" zegt wat de vingers doen (er komen letters naast de f en de j) en wat Fien en Jef doen. Daardoor kan de titelprent de titel gewoon tonen. Vanaf les 6 zeiden de titels alleen nog wat de vingers doen. Vier titels na elkaar met "naar de zolder" (les 8 tot 11) geven vier bijna dezelfde prenten, het verhaal trekt intussen naar buiten, en een titel over een vinger is moeilijk te tekenen zonder een hand of een toetsenbord.
+
+**De regel.**
+
+1. **Een titel betekent twee dingen:** wat de vingers doen, wordt iets wat Fien en Jef doen op de plek van het spel van die les.
+2. **De titelprent toont de plek, nooit wat het volgende hoofdstuk onthult.**
+3. **De uitleg over de vingers blijft waar hij al stond:** in de begroeting ("Vandaag gaan je pinken naar de zolder: naar de a en de p.") en in de toetsjes van de nieuwe letters in de lijst. De begroetingen en de doelen zijn niet veranderd.
+
+Waarom: de titel is het eerste wat een kind van een les ziet. Een beeld bij de beweging (wijzen, schuin als de wieken) helpt de beweging onthouden, en de titelprent kan hetzelfde tonen als de titel zegt. Label: eigen keuze, niet onderzocht (de regel volgt uit wat in les 1 tot 5 werkt).
+
+**De titels** (het veld `titel` in `src/content/nl-BE/les-N.json`):
+
+| Les | Letters | Plek (spel) | Titel tot 8 december | Titel nu |
+|---|---|---|---|---|
+| 6 | q m | zolder | De pinken doen mee | **Iedereen is thuis** |
+| 7 | n b | boomgaard | Samen naar de kelder | Samen naar de kelder (blijft; de prent verhuist naar de boomgaard) |
+| 8 | a p | markt | De pinken naar de zolder | **Een appel en een peer** |
+| 9 | r u | zandweg | De wijsvingers naar de zolder | **De wijsvingers wijzen omhoog** |
+| 10 | t y | molen | Schuin naar de zolder | **Schuin als de wieken** |
+| 11 | o z | vijver | De ringvingers naar de zolder | **Ringen in de vijver** |
+| 12 | v c | boerderij | Links naar de kelder | **Linksaf naar de boerderij** |
+| 13 | w x | wegwijzer | De laatste twee letters | De laatste twee letters (blijft) |
+| 14 | Shift | borden | Hoofdletters met Shift | **Een hand houdt vast** |
+| 15 | , . | kaartje | De komma en de punt | **Een kaartje schrijven** |
+| 16 | alles | brug | Alles door elkaar | Alles door elkaar (blijft) |
+
+Wat de titelprent toont, de torens aan de horizon (elke les een beetje groter, vanaf les 7; in les 15 door het raam) en de regel voor de hond (sporadisch, en zeker waar hij iets betekent) staan in `docs/prentenlijst.md` (T6 tot T16). De prenten zelf zijn voor de tekenronde; tot dan staat er een plaatshouder. De voorstellen die Nick niet koos, staan in projectdocument 95.
+
+**Wat niet veranderd is, bewust:**
+
+- **De stappen van de klassikale start** in les 8 tot 12 en 15 heten nog zoals de oude titel ("De pinken naar de zolder", "De komma en de punt"). Dat zijn de namen van een activiteit voor de leerkracht, en ze zeggen daar juist wat de vingers doen. Projectdocument 95 vroeg alleen het veld `titel` van de les. Te beslissen door Nick, samen met de fiches in de handleiding.
+- **Het eerste stapje van les 15 en 16** (de intro) heet nog "De komma en de punt" en "Alles door elkaar": de naam van het stapje, niet van de les.
+- **Les 14, de klassikale start:** de leerkracht zegt er "De hand die niet typt, houdt Shift vast." en "Vasthouden, tikken, loslaten". De zin "Een hand houdt vast, de andere typt" staat er niet letterlijk. Gemeld aan Nick, niet toegevoegd (projectdocument 98, deel 5, punt 4).
+- Oudere punten in dit document noemen de titels van toen: die blijven als geschiedenis.
+
+**Nagekeken op het scherm:** de langste titel vanaf les 6, "De wijsvingers wijzen omhoog", is een teken korter dan de oude titel van les 9. In Chrome nagemeten op negen breedtes van 1093 tot 1366 px, met elke les als de les van nu: geen titel is afgekapt; de krapste rij houdt 3,9 px over op 1093 px (zoals voor de nieuwe titels: de krapste rij is die van les 1).
+
+**Tests:** `tests/lestitels.test.ts` (de acht nieuwe titels, de drie die blijven, geen dubbele titel, de begroetingen onveranderd); `tests/startscherm-rij.test.ts` rekent voor elke les na dat de titel in de rij past.
+
+**Buiten de repository** (projectchat): de fiches van les 6, 8, 9, 10, 11, 12, 14 en 15 in de bewerkbare handleiding, het overzicht van de fiches in het pdf-script en het jaarplan.
