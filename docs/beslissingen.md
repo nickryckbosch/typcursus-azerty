@@ -2386,7 +2386,19 @@ De telling van de nieuwe toetsen, voor en na (volledig, en kort):
 - **Niet gekozen, bewaard:** een eigen blok met alleen reeksjes voor de woorden; een brugregel met herhaalde woorden ("bed bed bij bij"); de eigen foutwoorden opnieuw typen (na de klastest).
 - **Tests:** `tests/reeksjes-in-de-les.test.ts`: Oefenregels 1 heeft vier regels reeksjes voor de eerste woorden; regel A staat meteen na de bestaande regel en heeft dezelfde groepjes; Oefenregels 2 begint met een regel reeksjes en heeft daarna alleen woorden en zinnen; les 1, 2 en 14 tot 16 zijn onveranderd. De teller in `tests/inhoud.test.ts` ("gebruikt alleen geleerde toetsen") ging van 1593 naar 1616: 22 regels reeksjes en de nieuwe zin van les 15.
 
-**Nagekeken, en een open punt voor Nick: de tekst boven Oefenregels 2.** Geen tip en geen tekst van de twee blokken noemt een aantal regels of "de laatste regel" (een test bewaakt dat). De tekst van Oefenregels 1 blijft kloppen ("Naar de kelder en terug. Typ wat je ziet."). **De tekst van Oefenregels 2 beschrijft de eerste regel niet meer:** in les 3 staat "Allemaal echte woorden. Lees ze eerst, typ ze dan.", in les 4 tot 6 "Echte woorden met de S en de L." en in les 7 tot 13 "Echte woorden met de N en de B, en een zin.", terwijl het blok nu begint met een regel reeksjes. In les 3 klopt "Allemaal" niet meer. De teksten zijn niet aangepast: projectdocument 100 vroeg het niet, en een zin voor kinderen kiest Nick. Het beeld staat in `docs/beelden/schermafbeeldingen/2026-12-08-document-100/03-les-7-oefenregels-2-1366x768.webp`.
+**Nagekeken, en de tekst boven Oefenregels 2 (beslist door Nick, 8 december 2026, 17.46 uur).** Geen tip en geen tekst van de twee blokken noemt een aantal regels of "de laatste regel" (een test bewaakt dat). De tekst van Oefenregels 1 blijft kloppen ("Naar de kelder en terug. Typ wat je ziet."). De tekst van Oefenregels 2 beschreef de eerste regel niet meer: er stond "Echte woorden met de N en de B, en een zin." (in les 3 "Allemaal echte woorden. Lees ze eerst, typ ze dan."), terwijl het blok nu begint met een regel reeksjes. De bouwchat van 100 liet dat open, want een zin voor kinderen kiest Nick. Nick koos het voorstel: de tekst zegt eerst wat de eerste regel is, en dan wat volgt.
+
+| Les | De tekst boven Oefenregels 2 |
+|---|---|
+| 3 | Eerst nog een keer de E en de I. Dan echte woorden. Lees ze eerst, typ ze dan. |
+| 4 en 5 | Eerst nog een keer de S en de L. Dan echte woorden. (in les 5: de G en de H) |
+| 6 | Eerst nog een keer de Q en de M. Dan echte woorden met de M. |
+| 7 tot 13 | Eerst nog een keer de N en de B. Dan echte woorden en een zin. (in elke les de eigen twee letters) |
+
+- De woorden van de oude tekst blijven waar het kan: "Lees ze eerst, typ ze dan" in les 3, "met de M" in les 6 (er zijn geen woorden met de q), "en een zin" vanaf les 7.
+- **Gemeten in de browser** (les 3, 6 en 7, op 1366 x 768 en op 125 %): de tekst staat op een regel en er hoeft niet geschoven te worden. De langste is die van les 3 (78 tekens).
+- **Niet aangepast:** de tip van Fien of Jef naast het blok. In les 3 zegt die "Lees eerst het woord. Typ het dan letter per letter.", en de eerste regel ("ded kik ded kik") heeft geen woorden. Dat is een keuze voor Nick.
+- **Test:** `tests/reeksjes-in-de-les.test.ts` (de tekst per les, letterlijk). Het beeld van voor de aanpassing staat in `docs/beelden/schermafbeeldingen/2026-12-08-document-100/03-les-7-oefenregels-2-1366x768.webp`.
 
 **Schermafbeeldingen:** `docs/beelden/schermafbeeldingen/2026-12-08-document-100/` (een beurt "Extra" bij les 7 met de regel reeksjes bovenaan, en Oefenregels 1 en 2 van les 7; de lijst staat in `LEESMIJ.md`).
 

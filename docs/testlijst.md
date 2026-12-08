@@ -287,7 +287,7 @@ Zie docs/beslissingen.md, punt 47. Rustpunt 1 komt na les 6, rustpunt 2 na les 9
 Zie `docs/beslissingen.md`, punt 65 (projectdocument 100).
 
 - [ ] **Oefenregels 1, les 3 tot 13:** staan er vier regels reeksjes voor de eerste woorden ("1 van 5")? Komt meteen na "jnj fbf jnj fbf" de regel "jnj jnj fbf fbf" (les 7)?
-- [ ] **Oefenregels 2, les 3 tot 13:** begint het blok na het spel met de regel reeksjes ("jnj fbf jnj fbf" in les 7), en komen daarna de woorden? Past de tekst erboven ("Echte woorden met de N en de B, en een zin.") nog bij die eerste regel?
+- [ ] **Oefenregels 2, les 3 tot 13:** begint het blok na het spel met de regel reeksjes ("jnj fbf jnj fbf" in les 7), en komen daarna de woorden? Staat erboven "Eerst nog een keer de N en de B. Dan echte woorden en een zin.", op een regel?
 - [ ] **Met een kind:** blijft het steken bij de eerste regel met woorden van Oefenregels 1 (nu de vijfde regel)? Vindt het vier regels reeksjes na elkaar te veel?
 - [ ] **De eindoefening van les 10:** staat er "typt pyjama baby trein" als eerste regel? Kent een kind "pyjama" en "typt"? In les 13: "taxi extra mixen luxe"?
 - [ ] **De eindoefening van les 15:** vier regels, de eerste "Een, twee, drie." en de laatste "Kom, Jef. Het kaartje is klaar."? Past die laatste regel op een regel, met kleinere letters zoals de andere lange zinnen?

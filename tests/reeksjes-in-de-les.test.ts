@@ -119,6 +119,26 @@ describe("twee regels reeksjes meer in les 3 tot 13 (projectdocument 100)", () =
     }
   });
 
+  // De tekst boven Oefenregels 2 zei "Echte woorden met de N en de B, en een zin.", maar het blok begint nu met een regel
+  // reeksjes. Nick, 8 december 2026 (17.46 uur): de tekst zegt eerst wat de eerste regel is, en dan wat volgt.
+  it("de tekst boven Oefenregels 2 zegt eerst dat de nieuwe letters nog een keer komen, en dan wat volgt", () => {
+    for (const id of MET_REEKSJES) {
+      const [a, b] = les(id).nieuweToetsen.map((letter) => letter.toUpperCase());
+      const eerst = `Eerst nog een keer de ${a} en de ${b}.`;
+      const dan = id === 3 ? "Dan echte woorden. Lees ze eerst, typ ze dan." : id <= 5 ? "Dan echte woorden." : id === 6 ? "Dan echte woorden met de M." : "Dan echte woorden en een zin.";
+      const blok = oefenregels(id)[1];
+      expect(blok.tekst, `les ${id}`).toBe(`${eerst} ${dan}`);
+      // de twee letters uit de tekst staan in de eerste regel, en vanaf les 7 is de laatste regel een zin van de les
+      for (const letter of les(id).nieuweToetsen) expect(blok.regels[0], `les ${id}`).toContain(letter);
+      if (id >= 7) expect(les(id).zinnen, `les ${id}`).toContain(blok.regels.at(-1));
+      // de tekst past op een regel van de kaart: niet langer dan de langste tekst van een eindoefening (les 5)
+      expect(blok.tekst!.length, `les ${id}`).toBeLessThanOrEqual(80);
+    }
+    // de tekst van Oefenregels 1 en van de lessen zonder regel reeksjes is niet veranderd
+    expect(oefenregels(7)[0].tekst).toBe("Naar de kelder en terug. Typ wat je ziet.");
+    expect(oefenregels(14)[1].tekst).not.toMatch(/Eerst nog een keer/);
+  });
+
   it("geen tip en geen tekst van de twee blokken noemt een aantal regels of \"de laatste regel\"", () => {
     for (const id of MET_REEKSJES) {
       for (const blok of oefenregels(id)) {
