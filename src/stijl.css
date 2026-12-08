@@ -446,22 +446,12 @@ button {
   color: #8b0000;
 }
 
-/* Op een scherm met het toetsenbord erop is de hoofdknop donker (de inktkleur),
-   niet terracotta: terracotta ligt dicht bij het oranje van de middelvinger,
-   en bij het toetsenbord mag kleur alleen een vinger betekenen (document 84). */
-.scherm-les:not(.zonder-toetsenbord) .knop-hoofd,
-.scherm-les:not(.zonder-toetsenbord) .knop-in-tekst {
-  background: var(--inkt);
-}
-
-/* De slagschaduw heeft de kleur van de donkere knop: daar valt ze weg. */
-.scherm-les:not(.zonder-toetsenbord) .knop-hoofd {
-  box-shadow: none;
-}
-
-.scherm-les:not(.zonder-toetsenbord) .knop-hoofd:hover {
-  background: #2c3f66;
-}
+/* De hoofdknop is overal terracotta, ook op een scherm met het toetsenbord
+   erop en op de intro ("Tokkelen maar!"), ook het knopje in een zin (Nick,
+   5 december 2026, keuze 19; beslissingen 60 en 62). Van 4 tot 8 december was
+   hij daar donker (de inktkleur, zonder schaduw), uit vrees dat terracotta op
+   het oranje van de middelvinger zou lijken. De knop draagt "Verder" en het
+   Enter-tekentje en verschijnt pas als het kind klaar is met typen. */
 
 .knoppen {
   display: flex;
