@@ -2022,6 +2022,8 @@ Ter vergelijking: de molen 0,34; les 4 in variant C 0,41. **De prenten worden mi
 
 Beslist door Nick op 5 december 2026 (projectdocument 93, keuze 10, 16 tot 27 en 33) en op 8 december 2026 (keuze 34 tot 40), in de chat, na de mock-up "B + rust" (projectdocument 91) en de bladen van 8 december (projectdocument 97). De opdracht staat in projectdocument 98. Dit punt legt de regels vast; de stijlgids (deel 1, 3, 4, 13, 14, 16, 17, 18 en 19) is ermee bijgewerkt voor er gebouwd werd. Wat er per scherm veranderde, staat in punt 61 tot 64.
 
+**Voor en na** van elk scherm, op 1366 x 768 en op een laptop met de schaal op 125 % (1093 x 614): `docs/beelden/schermafbeeldingen/2026-12-08-keuzes-december/` (de lijst staat in `LEESMIJ.md` in die map).
+
 **1. Beweging hangt af van wat het kind doet** (5 december; keuze 10, 21, 22, 26 en 27). Vervangt "er beweegt niets" (K16, punt 12c en stijlgids deel 1).
 
 - **Tijdens het oefenen** (het kind typt: oefenregels, "Zoek de toets", extra oefenen, het dictee): er beweegt niets, behalve de toets en de vinger die oplichten.
@@ -2225,6 +2227,7 @@ Beslist door Nick op 5 december 2026 (keuze 21: "de stempels mogen er een voor e
 - **Nooit over de voorleesstem heen:** met de klank wacht de stem tot 0,3 seconde na de laatste stempel (hoogstens 1,7 seconde na het openen) en leest dan wat Fien en Jef zeggen. Zonder klank (luidsprekertje uit, "minder beweging", terugkeren) leest de stem meteen, zoals vroeger. `slotscherm()` kreeg daarvoor de keuze `zegNaMs`.
 - **Minder beweging** (keuze 22): vraagt het toestel om minder beweging, dan staan de stempels er meteen en klinkt er niets. De code zet dan de klasse `.komt-neer` niet en plant geen klank; de stijl schakelt de beweging bovendien zelf uit (`prefers-reduced-motion`).
 - **Een klank is een extraatje:** weigert de browser het afspelen of is er geen geluid, dan gaat het slotscherm gewoon door.
+- **Om te zien en te horen:** `docs/beelden/schermafbeeldingen/2026-12-08-keuzes-december/stempelen-klikbare-proef.html` (een bestand, alles erin; met knoppen voor het aantal stempels, het luidsprekertje, "minder beweging" en de sterkte). In dezelfde map: het stempelen in de app, beeld per beeld.
 - **Nagekeken in Chrome** (les 4, twee stempels, 1366 x 768): de eerste stempel is zichtbaar vanaf 0,4 seconde en staat er op 0,6 seconde, de tweede op 1,0 seconde; de klanken vallen op 0,57 en 0,97 seconde; de derde plek blijft een stippelcirkel. Met "minder beweging": de stempels staan er vanaf het eerste beeld, geen klank, geen animatie.
 - **Tests:** `tests/stempels.test.ts` (zes nieuwe: de tijden in de code en in de stijl, alles staat er bij het openen, geen klank met het luidsprekertje uit, een klank per stempel en de stem erna, een keer, de lijst van de lessen staat stil).
 - **Label:** eigen keuze, niet onderzocht. De vorm van de beweging en de klank zijn een voorstel; de regel "kort, een keer, er hangt niets van af" volgt uit punt 60.

@@ -581,6 +581,17 @@ Zie deel 6 en deel 19. De rij van een les is 58 px hoog: het nummer ("Les 3", Ba
 - **Afdrukken:** de reispas (liggend A5) drukt af op wit, met dezelfde lijnen; alleen de kopletter is Baloo 2. De handleiding staat niet in de repository en verandert niet mee.
 - **Niet nagekeken:** een echt Chromebookscherm. De kaarten zijn iets warmer geworden; de kleuren op een dof scherm moeten opnieuw bekeken worden.
 
+**Nagekeken op 8 december 2026** (de trap in de lijnen, de ring, de etiketten; beslissingen 60 tot 64). In Chrome, op 1366 x 768 en op 1093 x 614 (een laptop met de schaal op 125 %); de beelden staan in `docs/beelden/schermafbeeldingen/2026-12-08-keuzes-december/`.
+
+- **De kleine typemachineletters:** inkt op wit 14,2 op 1, op een kaart 14,0 op 1, op havermout 12,7 op 1. Ze zijn klein (13 en 14 px) en vet; l, I en 1 zijn te onderscheiden, de O en de 0 lijken op elkaar (daarom alleen korte etiketten, nooit iets om over te typen; beslissingen 61).
+- **De lichte lijn** (de inktkleur op 18 %) haalt 1,4 op 1 tegen havermout en 1,6 op 1 tegen een kaart. Dat is bewust weinig: ze omlijnt een vlak, ze draagt geen betekenis. **Let op:** ze staat ook rond drie dingen waar je wel op klikt: de kaarten "Een les" en "Alle letters door elkaar" en de keuzeknoppen op de oefenpagina, en de omslagen op het tabblad Verhaal. Voor de rand van iets klikbaars vraagt de richtlijn 3 op 1. Wat je er kiest, is te herkennen aan de inhoud (een titel, een omslag) en krijgt de ring; toch is dit een punt voor Nick (beslissingen 62, 3b). De dunne inktlijn haalt 12,7 op 1.
+- **De focusring** (wie met Tab werkt) is blauw, 2 px, **buiten** het vak; de ring van wat gekozen is, is inkt, 3 px, **binnen** het vak; de dunne inktlijn is 1,5 px op de rand. Het blauw haalt 5,4 op 1 tegen havermout en 6,0 op 1 tegen een kaart. Blauw tegen inkt is 2,3 op 1: het verschil zit vooral in de plaats (buiten, met een spleet) en de kleur. Een gekozen rij met de focus toont beide: de ring binnen en het blauw erbuiten.
+- **Niets verspringt** bij het kiezen van een rij (de inhoud van de kaart en de knop "Terug naar les ..." staan voor alle 21 rijen op dezelfde hoogte) en bij het kiezen van een omslag (zeven hoofdstukken, drie standen, beide maten). Geen scherm schuift.
+- **De knop "Nog eens horen" en de ballon van Jef raken elkaar niet:** er blijft 221 tot 295 px tussen.
+- **Terracotta naast de middelvinger:** wit op terracotta 5,1 op 1; terracotta en het oranje van de middelvinger zijn goed uit elkaar te houden, ook voor wie rood en groen moeilijk onderscheidt (nagerekend voor twee vormen van kleurenblindheid).
+- **Geen titel is afgekapt** in de lijst, van 1093 tot 1366 px, met elke les als de les van nu (de krapste rij houdt 3,9 px over op 1093 px).
+- **Niet nagekeken:** een echt Chromebookscherm, en de stempelklank op de luidsprekers van een Chromebook in een klas.
+
 Waarop steunt dit? **Eigen keuze** (Nick, uit drie voorstellen van Claude; projectdocumenten 82 tot 85).
 
 ## 18. Een rustiger bovenbalk en minder vet (4 december 2026)
