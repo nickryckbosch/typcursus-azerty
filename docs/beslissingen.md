@@ -2017,3 +2017,46 @@ Ter vergelijking: de molen 0,34; les 4 in variant C 0,41. **De prenten worden mi
 - **Fien en Jef naast de prenten:** de knipsels zijn nog warm getint (de trui van Fien beige, de broek van Jef kaki); na elkaar bekeken (startscherm bij les 1 en bij les 2) ogen ze iets geler dan de lichte prenten. Op de nagekeken schermen staan ze niet samen met een lichte prent. De behandeling van de knipsels is een volgende stap (Nick beslist).
 
 **Tests:** geen nieuwe. Aan de code veranderde alleen de achtergrondkleur van het wek-vak in `src/stijl.css`. Alle tests slagen ongewijzigd.
+
+## 60. De regels van 5 en 8 december: beweging, de trap in de lijnen, de ring, het geel, de hoofdknop en de typemachineletters (8 december 2026)
+
+Beslist door Nick op 5 december 2026 (projectdocument 93, keuze 10, 16 tot 27 en 33) en op 8 december 2026 (keuze 34 tot 40), in de chat, na de mock-up "B + rust" (projectdocument 91) en de bladen van 8 december (projectdocument 97). De opdracht staat in projectdocument 98. Dit punt legt de regels vast; de stijlgids (deel 1, 3, 4, 13, 14, 16, 17, 18 en 19) is ermee bijgewerkt voor er gebouwd werd. Wat er per scherm veranderde, staat in punt 61 tot 64.
+
+**1. Beweging hangt af van wat het kind doet** (5 december; keuze 10, 21, 22, 26 en 27). Vervangt "er beweegt niets" (K16, punt 12c en stijlgids deel 1).
+
+- **Tijdens het oefenen** (het kind typt: oefenregels, "Zoek de toets", extra oefenen, het dictee): er beweegt niets, behalve de toets en de vinger die oplichten.
+- **In een les, buiten het typen** (intro, uitleg, slotscherm): weinig beweging mag. Een beweging tegelijk, kort (een paar seconden), ze stopt vanzelf, het kind kan ze opnieuw starten, en nooit terwijl het kind nog leest (K28). Nick: "niet teveel".
+- **In een spel tijdens een les** (de stroken): de prent of de strook mag bewegen; de letters die het kind typt en het toetsenbord staan stil.
+- **Op het tabblad Spelletjes** (later): alles mag bewegen.
+- **De instelling "minder beweging" van het toestel geldt altijd** (`prefers-reduced-motion`): dan beweegt er niets, ook niet in spelletjes. Geen knop in de app.
+- **Waarom:** de oude regel kwam uit onderzoek over leren uit tekst en uitleg (het "seductive details"-effect; stijlgids, deel 1), en hij blijft gelden waar het kind typt. Maar een kind dat thuis zonder leerkracht werkt, heeft soms meer aan een getoonde beweging dan aan een ballon van veertig woorden (projectdocument 92), en een beloning die even beweegt, stoort het typen niet als ze voorbij is voor het kind verder gaat. Label: eigen keuze (Nick); voor beweging buiten het typen is geen onderzoek gezocht.
+- **Wat er vandaag beweegt:** de overgang van 180 ms, het toverspoor en de opwindsleutel op het wekscherm, en sinds deze opdracht het stempelen op het slotscherm (punt 63). De stroken staan nog stil; een bewegende hand voor het typen (projectdocument 92) is niet gebouwd.
+
+**2. Een trap in de lijnen, drie treden** (5 december, keuze 16; 8 december, keuze 38).
+
+1. De dikke inktlijn (2,5 px) met slagschaduw staat hoogstens twee keer per scherm, op wat telt: de kaart die de blikvanger is, de hoofdknop, een prent van de strip.
+2. Een gewone knop en een tweede knop hebben een dunne inktlijn: 1,5 px in de volle inktkleur, een witte vulling, geen schaduw.
+3. Een grote kaart waar niets op te klikken valt, heeft een lichte lijn (1 px, de inktkleur op 18 %, `--lijn-licht`) en geen slagschaduw.
+
+- **Onthouden (keuze 38):** Nick, na de twee voorstellen naast elkaar: "Onthoud keuze twee, maar we beginnen met 1 Als het niet goed oogt kom ik er later op terug." Keuze 1 is de dunne inktlijn; keuze twee is de lichte lijn van de mock-up van 4 december (1 px, de inktkleur op 30 %). De lijn van de gewone knop staat op een plaats (`--lijn-knop` in `src/stijl.css`); wisselen is een regel.
+- **Waarom:** kader in kader in kader (projectdocument 90, punt 2 en 5); als alles een dikke lijn heeft, valt niets op. De knop kreeg niet de lichte lijn omdat wit op havermout nauwelijks verschilt en een kind op een dof scherm dan geen knop meer ziet (projectdocument 97).
+- **Niet gewijzigd:** de kaart van een oefenscherm in een les of een rustpunt (inktlijn van 2,5 px zonder schaduw; goedgekeurd in projectdocument 84), de tekstballon en het vertelkader.
+
+**3. Gekozen is een ring; geel betekent alleen nog "hier ben je"** (5 december, keuze 17, 23, 24 en 25).
+
+- Wat het kind kiest, krijgt een ring van 3 px in de inktkleur, binnen het vak, zonder dat het vak van maat verandert. Geen geel vlak.
+- Geel is altijd klein en betekent "hier ben je": het tabblad in de bovenbalk waar je bent, het etiket "Hier ben je", "nieuw".
+- "Hier ben je" in de lijst is een klein geel etiket rechts in een gewone rij; Nick koos versie 1 van de twee bladen "Hier ben je · twee versies".
+- Het leerkrachtscherm volgt dezelfde regel; geen eigen, zakelijker stijl.
+- Vervangt "Wat gekozen is, is geel met een inktlijn" (punt 55) en de uitzondering voor de lijst (punt 58).
+- **Waarom:** Nick, 4 december: op de oefenpagina geeft geel voor wat gekozen is veel geel en oogt het minder rustig (projectdocument 88). Een kleur betekent nu een ding.
+
+**4. De hoofdknop is overal terracotta** (5 december, keuze 19), ook op een scherm met het toetsenbord en op de intro ("Tokkelen maar!"). Vervalt: "Op een scherm met het toetsenbord erop is de hoofdknop donker" (punt 55; dat was een eigen keuze van Claude). Waarom: de knop draagt "Verder" en het Enter-tekentje en verschijnt pas als het kind klaar is met typen.
+
+**5. Typemachineletters voor korte etiketten** (5 december, keuze 18; 8 december, keuze 39): Courier Prime 700 in hoofdletters, alleen op een prent, bij de stempels, in het verhaal en op de oefenpagina. Het nummer zonder nul: "LES 4". Niet in de lijst, nooit voor wat een kind moet lezen om verder te kunnen. Het lettertype zelf: punt 61.
+
+**6. De toetsjes in de lijst met lucht naast de stempels** (5 december, keuze 33). Nick: "Dat moet ook zeker zo gedaan worden, het oogt netter en luchtiger." De titel mag niet afgekapt worden; wordt het krap, dan krimpt de lucht eerst.
+
+**Niet in deze opdracht** (blijft zoals het is): de achtergrond blijft havermout (keuze 37); de stem in het dictee als voorlezen uitstaat (keuze 40, om over na te denken); de oefenregel (keuze 4).
+
+- **Steunt op:** eigen keuze (Nick, 5 en 8 december 2026); de uitwerking is een voorstel van Claude (projectdocumenten 91, 97 en 98).
