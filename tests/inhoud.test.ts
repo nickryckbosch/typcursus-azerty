@@ -30,7 +30,7 @@ describe("lesinhoud", () => {
         for (const teken of item === SHIFT ? [] : item) expect(isGeleerd(teken, geleerd), `les ${les.id}: "${item}"`).toBe(true);
       }
     }
-    expect(aantal).toBe(1593);
+    expect(aantal).toBe(1616);
   });
 
   it("voldoet aan de regelcontrole: hoogstens 4 keer dezelfde vinger en 7 letters dezelfde hand na elkaar", () => {

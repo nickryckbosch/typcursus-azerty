@@ -172,14 +172,14 @@
       "doelNauwkeurigheid": 0.9,
       "tekst": "De eindoefening, met echte zinnen. Rustig en juist.",
       "regels": [
+        "Een, twee, drie.",
         "Fien typt, Jef kijkt.",
         "Een appel, een peer en een banaan.",
-        "Het kaartje is klaar.",
-        "Wij zijn Fien en Jef."
+        "Kom, Jef. Het kaartje is klaar."
       ],
       "regelsKort": [
         "Ja, ja, ja.",
-        "Het kaartje is klaar."
+        "Kom, Jef. Het kaartje is klaar."
       ],
       "tip": "Na een komma en na een punt komt een spatie."
     },
@@ -203,7 +203,8 @@
     "Fien typt een kaartje.",
     "Een appel, een peer en een banaan.",
     "Het kaartje is klaar.",
-    "Wij zijn Fien en Jef."
+    "Wij zijn Fien en Jef.",
+    "Kom, Jef. Het kaartje is klaar."
   ],
   "tipLeerkracht": "Typische fout: de puntkomma (Shift vergeten) of het vraagteken (Shift te lang vast). De komma en de n zijn buren: de wijsvinger gaat voor de n schuin naar links, voor de komma recht naar onder. Let op de spatie na de komma en na de punt."
 }

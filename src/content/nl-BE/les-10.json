@@ -120,6 +120,7 @@
       "tekst": "Naar de zolder en terug. Typ wat je ziet.",
       "regels": [
         "ftf jyj ftf jyj",
+        "ftf ftf jyj jyj",
         "ft jy tf yj ft jy",
         "ty yt tyt yty ty yt",
         "het met dat type"
@@ -159,8 +160,9 @@
       "type": "reeks",
       "titel": "Oefenregels 2",
       "duurMinuten": 3,
-      "tekst": "Echte woorden met de T en de Y, en een zin.",
+      "tekst": "Eerst nog een keer de T en de Y. Dan echte woorden en een zin.",
       "regels": [
+        "ftf jyj ftf jyj",
         "het met dat dit niet",
         "kat tent ster stad",
         "trein taart fiets typen",
@@ -175,13 +177,13 @@
       "doelNauwkeurigheid": 0.9,
       "tekst": "De eindoefening, met zinnen. Rustig en juist.",
       "regels": [
-        "ster stad trein fiets",
+        "typt pyjama baby trein",
         "fien en jef typen",
-        "de kat is in de tent",
+        "de baby is klein",
         "het is feest in de stad"
       ],
       "regelsKort": [
-        "kat trein typen",
+        "typt baby trein",
         "fien en jef typen"
       ],
       "tip": "Lees de zin eerst. Typ hem dan rustig."

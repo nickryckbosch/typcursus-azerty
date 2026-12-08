@@ -127,6 +127,7 @@
       "tekst": "Naar de kelder en terug. Typ wat je ziet.",
       "regels": [
         "qwq sxs qwq sxs",
+        "qwq qwq sxs sxs",
         "qw sx wq xs qw sx",
         "wx xw wxw xwx wx xw",
         "we wat wie taxi"
@@ -166,8 +167,9 @@
       "type": "reeks",
       "titel": "Oefenregels 2",
       "duurMinuten": 3,
-      "tekst": "Echte woorden met de W en de X, en een zin.",
+      "tekst": "Eerst nog een keer de W en de X. Dan echte woorden en een zin.",
       "regels": [
+        "qwq sxs qwq sxs",
         "we wij wat wie wel waar",
         "water wolk wind wei",
         "taxi extra luxe mixen",
@@ -182,13 +184,13 @@
       "doelNauwkeurigheid": 0.9,
       "tekst": "De eindoefening, met zinnen. Rustig en juist.",
       "regels": [
-        "water wolk taxi extra",
+        "taxi extra mixen luxe",
         "wij zwaaien naar de zwaan",
         "het water is warm",
         "de taxi is zwart"
       ],
       "regelsKort": [
-        "wolk taxi twee",
+        "taxi extra mixen",
         "wij zwaaien naar de zwaan"
       ],
       "tip": "Lees de zin eerst. Typ hem dan rustig."

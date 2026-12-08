@@ -114,6 +114,7 @@
       "tekst": "Naar de kelder en terug. Typ wat je ziet.",
       "regels": [
         "jnj fbf jnj fbf",
+        "jnj jnj fbf fbf",
         "jn fb nj bf jn fb",
         "nb bn nbn bnb nb bn",
         "een bij bed bel"
@@ -153,8 +154,9 @@
       "type": "reeks",
       "titel": "Oefenregels 2",
       "duurMinuten": 3,
-      "tekst": "Echte woorden met de N en de B, en een zin.",
+      "tekst": "Eerst nog een keer de N en de B. Dan echte woorden en een zin.",
       "regels": [
+        "jnj fbf jnj fbf",
         "een en in bij nee",
         "bed bel beek blij",
         "binnen midden geen",
@@ -175,7 +177,7 @@
         "de biggen liggen binnen"
       ],
       "regelsKort": [
-        "bed eend kind",
+        "bed bel eend kind",
         "fien is blij"
       ],
       "tip": "Lees de zin eerst. Typ hem dan rustig."

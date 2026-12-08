@@ -111,6 +111,7 @@
       "tekst": "Opzij en terug. Typ wat je ziet.",
       "regels": [
         "fgf jhj fgf jhj",
+        "fgf fgf jhj jhj",
         "fg jh gf hj fg jh",
         "gh hg ghg hgh gh hg",
         "hij heg hek geel"
@@ -148,8 +149,9 @@
       "type": "reeks",
       "titel": "Oefenregels 2",
       "duurMinuten": 3,
-      "tekst": "Echte woorden met de G en de H.",
+      "tekst": "Eerst nog een keer de G en de H. Dan echte woorden.",
       "regels": [
+        "fgf jhj fgf jhj",
         "heel held hiel hik",
         "leeg geld deeg gids",
         "hij hield hesje"
@@ -163,14 +165,14 @@
       "doelNauwkeurigheid": 0.9,
       "tekst": "De eindoefening. Rustig en juist, en na elke toets terug naar je plek.",
       "regels": [
-        "hij heg hek gids",
+        "hij heg gids geel egel",
         "hij is heel lief",
         "de fles is leeg",
         "jef is de held"
       ],
       "regelsKort": [
-        "geel leeg egel",
-        "jef is de held"
+        "hij geel egel gids",
+        "hij is heel lief"
       ],
       "tip": "Je kent al tien letters. Toon wat je kan!"
     },

@@ -99,6 +99,7 @@
         "qq mm qm mq qm mq",
         "qs ml qs ml qf mj",
         "qsq mlm qsq mlm",
+        "qsq qsq mlm mlm",
         "mee mes mei melk"
       ],
       "tip": "Je pinken zijn klein. Tik rustig, de andere vingers blijven liggen."
@@ -136,8 +137,9 @@
       "type": "reeks",
       "titel": "Oefenregels 2",
       "duurMinuten": 3,
-      "tekst": "Echte woorden met de M.",
+      "tekst": "Eerst nog een keer de Q en de M. Dan echte woorden met de M.",
       "regels": [
+        "qsq mlm qsq mlm",
         "mee mes mei meel",
         "melk helm film slim",
         "lijm hemel meisje"
@@ -151,7 +153,7 @@
       "doelNauwkeurigheid": 0.9,
       "tekst": "De eindoefening. Rustig en juist.",
       "regels": [
-        "qm mq qsq mlm",
+        "qm mq qsq mlm qm",
         "melk helm film lijm",
         "slim hemel meisje",
         "mee meel geel egel"

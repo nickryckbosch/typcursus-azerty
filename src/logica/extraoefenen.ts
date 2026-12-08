@@ -1,5 +1,6 @@
 // Extra oefenen bij een les (K15): een beurt van 4 nieuw samengestelde
-// oefenregels van ongeveer 15 tot 25 tekens.
+// oefenregels van ongeveer 15 tot 25 tekens. In les 3 tot 13 staat er een regel
+// reeksjes van de les voor (regelsVanExtraBeurt; projectdocument 100).
 //
 // - De regels komen uit de lijsten van de les: groepjes (les 1 en 2), woorden
 //   (les 3 tot 5) en zinnen (vanaf les 4).
@@ -19,7 +20,7 @@
 // Zelf geschreven, geen code van Keybr of een ander project. De toevalsfunctie
 // wordt meegegeven, zodat de tests voorspelbaar zijn.
 
-import type { Les } from "../content/types";
+import type { Les, ReeksBlok } from "../content/types";
 import { controleerRegel } from "./regelcheck";
 import type { Toeval } from "./reeksen";
 
@@ -35,6 +36,11 @@ export const EXTRA = {
   pogingen: 50,
   /** aandeel van de items dat een moeilijke letter bevat, als de beurt daarop gericht is (projectdocument 30, regel 2) */
   aandeelGericht: 1 / 3,
+  /**
+   * In deze lessen begint een beurt "Extra" met een regel reeksjes van de les (projectdocument 100).
+   * Les 1 en 2 niet: daar bestaat een beurt al helemaal uit groepjes. Les 14 tot 16 niet: geen nieuwe letters.
+   */
+  reeksjesLessen: { van: 3, tot: 13 },
 } as const;
 
 export type Herkomst = "huidig" | "vroeger";
@@ -204,4 +210,35 @@ export function maakExtraBeurt(les: Les, vroegere: Les[], rnd: Toeval = Math.ran
 
 export function maakExtraRegels(les: Les, vroegere: Les[], rnd: Toeval = Math.random): string[] {
   return maakExtraBeurt(les, vroegere, rnd).regels;
+}
+
+/**
+ * De regels reeksjes van een les: alle regels van het eerste blok "reeks"
+ * (Oefenregels 1) behalve de laatste, want die heeft woorden. In les 7:
+ * "jnj fbf jnj fbf", "jnj jnj fbf fbf", "jn fb nj bf jn fb" en "nb bn nbn bnb nb bn".
+ * Leeg voor een les buiten EXTRA.reeksjesLessen.
+ */
+export function reeksjesRegels(les: Les): string[] {
+  if (les.id < EXTRA.reeksjesLessen.van || les.id > EXTRA.reeksjesLessen.tot) return [];
+  const eerste = les.online.find((blok): blok is ReeksBlok => blok.type === "reeks");
+  return eerste ? eerste.regels.slice(0, -1) : [];
+}
+
+/**
+ * De regels van een beurt "Extra" bij een les (projectdocument 100, wijziging 2):
+ * in les 3 tot 13 eerst een regel reeksjes van die les, bij toeval gekozen, en
+ * daarna de 4 samengestelde regels van maakExtraRegels. Samen 5. In de andere
+ * lessen alleen de 4 samengestelde regels.
+ *
+ * Waarom: de woorden van een les kwamen in "Extra" terug, maar de beweging van
+ * de nieuwe letters (thuis, nieuw, thuis: "jnj fbf") kwam na de les nergens
+ * meer terug. Een regel per beurt spreidt die oefening over de dagen.
+ *
+ * maakExtraBeurt en maakOefenRegels zijn niet veranderd: de oefenpagina krijgt
+ * geen regel reeksjes.
+ */
+export function regelsVanExtraBeurt(les: Les, vroegere: Les[], rnd: Toeval = Math.random): string[] {
+  const reeksjes = reeksjesRegels(les);
+  const eerst = reeksjes.length > 0 ? [kies(reeksjes, rnd)] : [];
+  return [...eerst, ...maakExtraRegels(les, vroegere, rnd)];
 }

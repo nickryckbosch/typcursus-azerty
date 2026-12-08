@@ -80,7 +80,7 @@ export class App {
     this.toon("les", (w) => lesScherm(this, les, w, { startBlok: blok }));
   }
 
-  /** Extra oefenen bij een les (K15): 4 nieuwe oefenregels, telt niet mee voor de voortgang. */
+  /** Extra oefenen bij een les (K15): 4 nieuwe oefenregels (in les 3 tot 13 met een regel reeksjes ervoor), telt niet mee voor de voortgang. */
   naarExtra(les: Les): void {
     this.toon("les", (w) => lesScherm(this, les, w, { extra: true }));
   }

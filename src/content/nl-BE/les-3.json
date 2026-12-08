@@ -107,6 +107,7 @@
       "tekst": "Naar boven en terug. Typ wat je ziet.",
       "regels": [
         "ded kik ded kik",
+        "ded ded kik kik",
         "de ik de ik ei ie",
         "ei ie ij ei ie ij",
         "die dik fee kei"
@@ -144,8 +145,9 @@
       "type": "reeks",
       "titel": "Oefenregels 2",
       "duurMinuten": 2,
-      "tekst": "Allemaal echte woorden. Lees ze eerst, typ ze dan.",
+      "tekst": "Eerst nog een keer de E en de I. Dan echte woorden. Lees ze eerst, typ ze dan.",
       "regels": [
+        "ded kik ded kik",
         "ik je jij die",
         "kei eik dek dijk",
         "kijk fee jef"

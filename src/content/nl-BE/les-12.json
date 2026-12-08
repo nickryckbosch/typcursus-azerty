@@ -124,6 +124,7 @@
       "tekst": "Naar de kelder en terug. Typ wat je ziet.",
       "regels": [
         "fvf dcd fvf dcd",
+        "fvf fvf dcd dcd",
         "fv dc vf cd fv dc",
         "vc cv vcv cvc vc cv",
         "van vis acht dicht"
@@ -163,8 +164,9 @@
       "type": "reeks",
       "titel": "Oefenregels 2",
       "duurMinuten": 3,
-      "tekst": "Echte woorden met de V en de C, en een zin.",
+      "tekst": "Eerst nog een keer de V en de C. Dan echte woorden en een zin.",
       "regels": [
+        "fvf dcd fvf dcd",
         "van voor veel vol over",
         "vis vos vogel veld",
         "acht licht lucht school",
@@ -179,13 +181,13 @@
       "doelNauwkeurigheid": 0.9,
       "tekst": "De eindoefening, met zinnen. Rustig en juist.",
       "regels": [
-        "vis vogel licht school",
+        "vos vogel licht school",
         "de vis is in de vijver",
-        "de vos is in het veld",
+        "de cavia is zacht",
         "de school is dicht"
       ],
       "regelsKort": [
-        "vos licht school",
+        "vos licht school nacht",
         "de vis is in de vijver"
       ],
       "tip": "Lees de zin eerst. Typ hem dan rustig."

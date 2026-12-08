@@ -122,6 +122,7 @@
       "tekst": "Naar de zolder en terug. Typ wat je ziet.",
       "regels": [
         "lol szs lol szs",
+        "lol lol szs szs",
         "lo sz ol zs lo sz",
         "oz zo oe oo ou zo",
         "zo om zon zee"
@@ -161,8 +162,9 @@
       "type": "reeks",
       "titel": "Oefenregels 2",
       "duurMinuten": 3,
-      "tekst": "Echte woorden met de O en de Z, en een zin.",
+      "tekst": "Eerst nog een keer de O en de Z. Dan echte woorden en een zin.",
       "regels": [
+        "lol szs lol szs",
         "zo om ook op of hoe",
         "zon zee zus zand zout",
         "hond boom brood molen",
@@ -177,13 +179,13 @@
       "doelNauwkeurigheid": 0.9,
       "tekst": "De eindoefening, met zinnen. Rustig en juist.",
       "regels": [
-        "zon zomer hond toren",
+        "zon zomer zus hond",
         "de zomer is mooi",
-        "de hond is groot en mooi",
+        "de zee is groot en zout",
         "ons huis is oud en mooi"
       ],
       "regelsKort": [
-        "zon hond boom",
+        "zon zee hond",
         "de zomer is mooi"
       ],
       "tip": "Lees de zin eerst. Typ hem dan rustig."
