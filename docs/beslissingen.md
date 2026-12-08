@@ -2122,3 +2122,32 @@ Dezelfde regel als de rest van de app, geen eigen, zakelijker stijl (keuze 25).
 - **Nagekeken naast de toets van de middelvinger** (de intro van les 2: de d en de k lichten op in oranje, met "Tokkelen maar!" ernaast): de knop en de toets zijn niet te verwarren. De knop is baksteenrood met witte letters, een donkere lijn en een schaduw; de toets is licht met een oranje ring. Nagemeten zoals de vingerkleuren (stijlgids, deel 2; het verschil in CIELAB, met de nabootsing van Machado e.a. voor een rood-groenzwakte): terracotta `#B94A2F` tegenover het volle oranje `#F0A030` geeft 44 (deuteranopie 35, protanopie 46), tegenover het lichte oranje van de toets 65 (49 en 53). Ter vergelijking: het kleinste verschil tussen twee vingerkleuren is 25. Wit op terracotta haalt 5,1 op 1.
 - **Wanneer staan ze samen in beeld?** Alleen op een intro (de toetsen van de les lichten op naast "Tokkelen maar!") en in Start. Tijdens het typen staat de knop er niet; als "Verder" verschijnt, licht alleen de Enter-toets op (blauw).
 - **Tests:** `tests/keuzes-december.test.ts` (nieuw): geen regel maakt de hoofdknop nog donker; de drie treden in de lijnen staan elk op een plaats; geel is nergens meer de kleur van wat gekozen is.
+
+### 3e. Het tabblad Verhaal: variant 4, de kaart links en de omslagen rechts
+
+Gekozen door Nick op 8 december 2026, na vier bladen (projectdocument 97, deel 4): variant 4 is de combinatie van variant 1 (de omslagen) en variant 2 (zoals het startscherm). Nick over variant 2: "Het oogt wel minder aangenaam of 'leuk' dan A. Is een combi mogelijk of niet?" Over variant 4: "Ik kies ook variant 4. Dat oogt meer als een stripreeks." (keuze 36; keuze 31: zonder schuiven).
+
+- **Geen buitenste kaart meer** (projectdocument 90, punt 2: kader in kader in kader). Twee kolommen op de achtergrond, zoals het startscherm.
+- **Links de grote kaart** (hoogstens 500 px, de dikke lijn en de slagschaduw): de omslag van het gekozen hoofdstuk met het etiket "HOOFDSTUK 3" in typemachineletters, de titel, de zin, de hoofdknop "Lees de strip", en onder een stippellijn de regel van de machine (haar prent in een rondje, haar naam, haar drie tandwielen).
+- **Rechts:** de kop "De weg naar de stad" met "2 van de 7 hoofdstukken gelezen" (een nieuwe tekst, `verhaal.gelezenVan`); de zeven hoofdstukken als omslagen in een rooster van vier naast elkaar (vier en drie); daaronder, na een stippellijn en zonder kader, "Het lied van de stad" met de notenbalk.
+- **Een omslag:** de prent, het nummer en de titel, en de staat ("gelezen" met een vinkje, het etiket "nieuw", of een slotje met "na les 9"). Een lichte lijn; de gekozen omslag een ring van 3 px en een vette titel. Een hoofdstuk op slot toont een grijs vak met een slotje en de titel in de gedempte kleur.
+- **De omslag kiest wat de kaart toont**, zoals de rij op het startscherm (punt 58). Een klik start niets; alleen "Lees de strip" opent de strip.
+- **Bij openen** staat de kaart op het eerste hoofdstuk dat nieuw is, anders op het laatste dat open is. Dat is de regel die de app al had (`hoofdstukAanDeBeurt` in `src/logica/verhaal.ts`, niet gewijzigd); het voorstel in projectdocument 98 ("het nieuwste hoofdstuk dat open is") geeft hetzelfde zolang een kind de hoofdstukken in volgorde leest.
+- **Een klik op een hoofdstuk op slot** doet wat hij deed: de kaart toont het hoofdstuk, met het slotje, "Dit hoofdstuk gaat open na les 9." en zonder knop.
+- **Het merkje "nieuw"** is klein geel zonder lijn, zoals "Hier ben je" (het had een inktlijn van 2 px).
+
+**Anders dan het blad "Verhaal 4", omdat de opbouw van de app voorgaat:**
+
+- **De bovenbalk** blijft die van de app: links de knop "Lessen", in het midden "Het verhaal", rechts het luidsprekertje. Op het blad staat de bovenbalk van het startscherm met de drie tabbladen.
+- **Het lied** houdt de notenbalk van de app (negentien plaatsen op vijf lijnen), zonder kader; op het blad staan losse noten. De zin "Drie noten ken je al. Elke machine die je wekt, geeft een stukje erbij." blijft eronder staan, behalve op een laag venster.
+- **De zin bij de machine** ("Lees eerst de strip. Dan wek jij de machine met je vingers.") staat niet meer op de kaart: het blad toont alleen de naam en de tandwielen. Hij blijft in de pagina voor wie een schermlezer gebruikt. Het tandwiel op de kleine omslag is ook weg; de machine staat een keer, op de grote kaart.
+
+**Nagekeken in Chrome, op 1366 x 768 en op 1093 x 614 (een laptop op 125 %):**
+
+- **Zonder schuiven**, in drie toestanden (een nieuw kind, les 9 gedaan, alles open) en met elk van de zeven hoofdstukken gekozen. Op 1093 x 614 blijven het vier kolommen; de omslagen zijn 71 px hoog in plaats van 88, de prent van de kaart 200 px in plaats van 250, en de zin onder het lied valt weg. De kaart eindigt op 526 van de 614 px.
+- **Niets verspringt bij het kiezen:** de titel, de zin, de rij van de knop, de regel van de machine, het rooster en het lied staan bij elk hoofdstuk op exact dezelfde plaats (nagemeten per hoofdstuk). De titel staat altijd op een regel, de zin is altijd twee regels hoog.
+- **Hoofdstuk 4 tot 7 hebben nog geen omslag** (`verhaal.json`): op slot tonen ze het grijze vak met het slotje; eens open is het vak leeg en rustig grijs, klein en groot, tot de prent er is. Een kind vooraan in de cursus ziet dus vier tot zes grijze vakken.
+- **De machine van een hoofdstuk zonder machine** (1, 2 en 6) laat haar regel leeg: de stippellijn en de hoogte blijven, de kaart verspringt niet.
+- **De gekozen prent staat twee keer in beeld** (klein en groot): zo bedoeld.
+
+- **Tests:** `tests/verhaal-scherm.test.ts` (vijf nieuwe tests): precies een omslag is gekozen en de kaart toont dat hoofdstuk; het etiket zonder nul; de vaste rijen van de kaart; de stijl (de lichte lijn, de ring, geen kader rond het lied, het scherm schuift niet).

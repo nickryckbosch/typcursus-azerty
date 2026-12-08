@@ -267,6 +267,7 @@
 
   "verhaal.titel": "Het verhaal",
   "verhaal.weg": "De weg naar de stad",
+  "verhaal.gelezenVan": "{aantal} van de {totaal} hoofdstukken gelezen",
   "verhaal.kop": "Hoofdstuk {nummer} \u00b7 {titel}",
   "verhaal.hoofdstuk": "Hoofdstuk {nummer}",
   "verhaal.nummerTitel": "{nummer}. {titel}",

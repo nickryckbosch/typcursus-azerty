@@ -3883,10 +3883,11 @@ html.als-dia #app {
 }
 
 /* ---------- Het verhaal (proef; projectdocument 39, V6 tot V9) ----------
-   Een scherm naast de lessen: de weg naar de stad met een omslag per hoofdstuk,
-   het gekozen hoofdstuk en het lied van de stad. Rustig: er beweegt niets, en
-   de kleuren van het verhaal (albumpapier, zwarte kaders) blijven binnen de
-   prenten en het paneel. De knoppen zijn de gewone knoppen van de app. */
+   Een scherm naast de lessen: links de grote kaart van het gekozen hoofdstuk,
+   rechts de weg naar de stad met een omslag per hoofdstuk en het lied van de
+   stad (variant 4; beslissingen 62). Rustig: op dit scherm beweegt niets, en
+   de kleuren van het verhaal blijven binnen de prenten. De knoppen zijn de
+   gewone knoppen van de app. */
 
 /* De tabbladen Lessen, Oefenen en Verhaal in de bovenbalk van het startscherm. */
 .modus-tabs {
@@ -3923,11 +3924,12 @@ html.als-dia #app {
   outline-offset: 3px;
 }
 
+/* "nieuw": klein geel, zonder lijn, zoals "Hier ben je" (beslissingen 60). */
 .merkje-nieuw {
   display: inline-block;
-  padding: 1px 9px;
-  border: 2px solid var(--inkt);
-  border-radius: 0;
+  padding: 2px 9px 0;
+  border: 0;
+  border-radius: 4px;
   background: var(--kader);
   color: var(--tekst);
   font-family: var(--kop);
@@ -3961,236 +3963,150 @@ html.als-dia #app {
   gap: clamp(6px, calc(1.6 * var(--vh)), 14px);
 }
 
-.verhaal-kaart {
+/* Variant 4 (Nick, 8 december 2026; beslissingen 62): twee kolommen op de
+   achtergrond, zoals het startscherm. Links de grote kaart van het gekozen
+   hoofdstuk (de blikvanger: de dikke lijn en de slagschaduw); rechts de zeven
+   omslagen in een rooster van vier naast elkaar, en onder een stippellijn het
+   lied. Geen buitenste kaart meer (kader in kader in kader). Alles past op
+   1366 x 768 en op 1093 x 614 zonder schuiven: op een lager venster geeft
+   alleen de prent van de kaart hoogte af, en de omslagen krimpen mee. */
+.verhaal-inhoud {
   flex: 1;
   min-height: 0;
-  overflow: auto;
-  padding: clamp(12px, calc(3.4 * var(--vh)), 28px) clamp(18px, calc(2.8 * var(--vw)), 38px);
+  display: grid;
+  grid-template-columns: minmax(340px, 500px) minmax(0, 1fr);
+  grid-template-rows: minmax(0, 1fr);
+  align-items: start;
+  gap: clamp(20px, calc(3.5 * var(--vw)), 48px);
+  padding-top: clamp(4px, calc(2.2 * var(--vh)), 18px);
+}
+
+/* De grote kaart: de omslag met het etiket, de titel, de zin, de hoofdknop en
+   de regel van de machine. Elk stuk heeft een vaste hoogte, ook leeg: kiezen
+   verspringt niets. */
+.verhaal-kaart {
+  min-width: 0;
+  max-height: calc(100% - 5px);
+  margin: 0 5px 5px 0;
   display: flex;
   flex-direction: column;
-  gap: clamp(8px, calc(2.2 * var(--vh)), 18px);
+  overflow: hidden;
+  box-shadow: 5px 5px 0 var(--inkt);
 }
 
-.verhaal-weg-titel {
-  font-size: 20px;
-}
-
-.weg {
-  list-style: none;
-  margin: 0;
-  padding: 0;
+.verhaal-prent {
+  position: relative;
+  flex: 0 1 auto;
+  height: clamp(110px, calc(32.5 * var(--vh)), 250px);
+  min-height: 100px;
+  overflow: hidden;
   display: grid;
-  grid-template-columns: repeat(7, minmax(0, 1fr));
-  gap: clamp(12px, calc(1.6 * var(--vw)), 22px);
+  place-items: center;
+  background: #ece3cc;
+  border-bottom: var(--lijn) solid var(--inkt);
+  color: var(--dicht);
 }
 
-.weg-knop {
-  width: 100%;
-  padding: 0;
-  border: 0;
-  background: none;
+/* Op slot of nog niet getekend: een grijs vak (met een slotje als het op slot is). */
+.verhaal-prent.is-leeg {
+  background: #efeae0;
+}
+
+.verhaal-prent .omslag-beeld {
+  /* wordt het vak lager, dan valt er eerder van onder weg dan van de hoofden */
+  object-position: 50% 30%;
+}
+
+/* "HOOFDSTUK 3", in typemachineletters (.etiket), linksboven op de prent. */
+.verhaal-etiket {
+  position: absolute;
+  left: 14px;
+  top: 14px;
+}
+
+.verhaal-tekst {
+  flex: none;
+  min-width: 0;
+  padding: clamp(10px, calc(2.6 * var(--vh)), 20px) 26px clamp(10px, calc(2.6 * var(--vh)), 20px);
   display: flex;
   flex-direction: column;
   align-items: flex-start;
-  gap: 5px;
-  color: var(--tekst);
-  font-family: var(--kop);
-  text-align: left;
-  cursor: pointer;
+  gap: clamp(6px, calc(1.5 * var(--vh)), 12px);
 }
 
-.weg-omslag {
-  position: relative;
-  display: block;
-  width: 100%;
-  aspect-ratio: 3 / 2;
-  box-sizing: border-box;
-  border: var(--lijn) solid var(--inkt);
-  border-radius: 3px;
-  background: #ece3cc;
-  margin-bottom: 4px;
-}
-
-.weg-omslag.is-leeg {
-  background: #eee9df;
-  border-color: #b9b1a2;
-}
-
-.omslag-beeld {
-  display: block;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-}
-
-/* de stippellijn van de weg, tussen twee omslagen */
-.weg-stap + .weg-stap .weg-omslag::before {
-  content: "";
-  position: absolute;
-  right: calc(100% + 4px);
-  top: 50%;
-  width: clamp(6px, calc(1.6 * var(--vw) - 6px), 16px);
-  border-top: 3px dotted #cbbf9f;
-}
-
-.weg-knop[aria-pressed="true"] .weg-omslag {
-  outline: 3px solid var(--accent);
-  outline-offset: 3px;
-}
-
-.weg-knop:focus-visible {
-  outline: none;
-}
-
-.weg-knop:focus-visible .weg-omslag {
-  outline: 3px solid var(--accent-donker);
-  outline-offset: 3px;
-}
-
-/* het tandwiel: in dit hoofdstuk staat een machine */
-.weg-machine {
-  position: absolute;
-  right: -9px;
-  bottom: -9px;
-  width: 34px;
-  height: 34px;
-  border: var(--lijn) solid var(--inkt);
-  border-radius: 50%;
-  background: var(--vlak);
-  display: grid;
-  place-items: center;
-  color: #8b8b8b;
-}
-
-.weg-machine.is-wakker {
-  color: var(--tekst);
-}
-
-.weg-omslag.is-leeg .weg-machine {
-  border-color: #b9b1a2;
-  color: #b9b1a2;
-}
-
-.weg-titel {
-  font-size: 14px;
-  font-weight: 600;
-  line-height: 1.25;
-  min-height: 2.5em;
-}
-
-.weg-staat {
-  display: inline-flex;
-  align-items: center;
-  gap: 5px;
-  min-height: 22px;
-  color: var(--zacht);
-  font-size: 13px;
-  font-weight: 500;
-}
-
-.weg-staat.is-gelezen {
-  color: #1e7a4a;
-}
-
-.weg-staat .vinkje {
-  stroke: currentColor;
-}
-
-/* het gekozen hoofdstuk, op albumpapier */
-.hoofdstuk-paneel {
-  flex: none;
-  display: grid;
-  grid-template-columns: auto minmax(0, 1fr) auto;
-  align-items: center;
-  gap: clamp(16px, calc(2 * var(--vw)), 28px);
-  padding: clamp(12px, calc(2.8 * var(--vh)), 22px) clamp(14px, calc(1.8 * var(--vw)), 24px);
-  border: var(--lijn) solid var(--inkt);
-  border-radius: 12px;
-  background: var(--vlak);
-}
-
-.paneel-prent {
-  width: clamp(200px, calc(21 * var(--vw)), 288px);
-  aspect-ratio: 3 / 2;
-  box-sizing: border-box;
-  border: var(--lijn) solid var(--inkt);
-  border-radius: 3px;
-  overflow: hidden;
-  background: #ece3cc;
-  display: grid;
-  place-items: center;
-  color: #a39b8c;
-}
-
-.paneel-prent.is-leeg {
-  background: #eee9df;
-  border-color: #b9b1a2;
-}
-
-.paneel-label {
-  margin: 0 0 4px;
-  color: var(--zacht);
-  font-family: var(--kop);
-  font-size: 12.5px;
-  font-weight: 500;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
-}
-
-.paneel-tekst h2 {
-  font-size: clamp(24px, calc(4.4 * var(--vh)), 34px);
+/* De titel: extra vet, een keer per scherm (stijlgids, deel 18). Altijd een regel. */
+.verhaal-titel {
+  max-width: 100%;
+  font-size: clamp(21px, calc(3.9 * var(--vh)), 30px);
   line-height: 1.15;
+  font-weight: 800;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
 
+/* De zin: altijd twee regels hoog, ook als hij korter is. */
 .paneel-zin {
-  max-width: 26em;
-  margin: 8px 0 0;
+  margin: 0;
   font-family: var(--lees);
   font-weight: 400;
-  font-size: clamp(16px, calc(2.5 * var(--vh)), 19px);
-  line-height: 1.4;
-  min-height: 2.8em;
+  font-size: clamp(15px, calc(2.25 * var(--vh)), 17px);
+  line-height: 1.45;
+  min-height: 2.9em;
   text-wrap: pretty;
 }
 
+/* De rij van de hoofdknop: ze houdt haar hoogte, ook bij een hoofdstuk op slot (geen knop). */
+.verhaal-knop-rij {
+  min-height: calc(clamp(44px, calc(7.3 * var(--vh)), 56px) + 4px);
+  display: flex;
+  align-items: flex-start;
+}
+
 .knop-lees {
-  margin-top: clamp(8px, calc(1.8 * var(--vh)), 14px);
+  min-height: clamp(44px, calc(7.3 * var(--vh)), 56px);
+  padding: 0 22px;
+  font-size: 20px;
 }
 
-.machine-kaart {
-  width: clamp(230px, calc(22 * var(--vw)), 300px);
+/* De regel van de machine, onder een stippellijn: haar prent in een rondje,
+   haar naam en haar drie tandwielen. Zonder machine (hoofdstuk 1, 2 en 6, of
+   een hoofdstuk op slot) is de regel leeg; haar hoogte en de stippellijn blijven. */
+.verhaal-machine {
+  width: 100%;
   box-sizing: border-box;
-  padding: 16px 18px 12px;
-  border: var(--lijn) solid var(--inkt);
-  border-radius: 12px;
-  background: var(--vlak);
-}
-
-.machine-kaart-boven {
+  min-height: calc(52px + clamp(8px, calc(1.6 * var(--vh)), 12px) + 2px);
+  padding-top: clamp(8px, calc(1.6 * var(--vh)), 12px);
+  border-top: 2px dotted var(--stippel);
   display: flex;
   align-items: center;
   gap: 14px;
 }
 
-.machine-kaart h3 {
-  font-size: 17px;
+.verhaal-machine h3 {
+  margin: 0;
+  font-size: 16px;
+  font-weight: 600;
   line-height: 1.25;
 }
 
-.machine-kaart p {
-  margin: 4px 0 0;
-  color: var(--zacht);
-  font-family: var(--lees);
-  font-weight: 400;
-  font-size: 14.5px;
-  line-height: 1.35;
+.verhaal-machine-tekst {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.verhaal-machine-wielen {
+  display: inline-flex;
+  gap: 4px;
 }
 
 .machine-rond {
   flex: none;
-  width: 76px;
-  height: 76px;
-  border: var(--lijn) solid var(--inkt);
+  width: 52px;
+  height: 52px;
+  box-sizing: border-box;
+  border: 1px solid var(--lijn-licht);
   border-radius: 50%;
   overflow: hidden;
   background: #ece3cc;
@@ -4204,17 +4120,9 @@ html.als-dia #app {
 }
 
 /* Een machine die slaapt, is grijs. De prent zelf is altijd in kleur. */
-.machine-kaart.is-slaapt .machine-beeld,
+.verhaal-machine.is-slaapt .machine-beeld,
 .wek-vak.is-slaapt .machine-beeld {
   filter: grayscale(1);
-}
-
-.machine-kaart-onder {
-  display: flex;
-  gap: 6px;
-  margin-top: 12px;
-  padding-top: 10px;
-  border-top: 1px solid var(--rand);
 }
 
 .tandwiel.is-vol {
@@ -4225,27 +4133,168 @@ html.als-dia #app {
   color: #d3ccbe;
 }
 
-/* het lied van de stad: een stukje per machine */
+/* Rechts: de kop met hoeveel hoofdstukken gelezen zijn, de omslagen en het lied. */
+.verhaal-kolom {
+  min-width: 0;
+  min-height: 0;
+  max-height: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: clamp(8px, calc(1.8 * var(--vh)), 14px);
+}
+
+.verhaal-weg-titel {
+  font-size: clamp(22px, calc(4.1 * var(--vh)), 30px);
+  line-height: 1.1;
+  white-space: nowrap;
+}
+
+/* De zeven hoofdstukken: vier naast elkaar (vier en drie), ook op een smal venster. */
+.weg {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: clamp(8px, calc(0.9 * var(--vw)), 12px);
+}
+
+.weg-stap {
+  min-width: 0;
+  display: flex;
+}
+
+/* Een omslag: de prent, het nummer met de titel, en de staat. Een lichte lijn;
+   de gekozen omslag heeft de ring van 3 px binnen het vak (het vak houdt zijn
+   maat). De omslag kiest wat de grote kaart toont. */
+.weg-knop {
+  width: 100%;
+  min-width: 0;
+  box-sizing: border-box;
+  padding: 6px;
+  border: 1px solid var(--lijn-licht);
+  border-radius: 10px;
+  background: var(--vlak);
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 5px;
+  color: var(--tekst);
+  font-family: var(--lees);
+  text-align: left;
+  cursor: pointer;
+}
+
+.weg-knop:hover {
+  background: #f3ebd8;
+}
+
+.weg-knop[aria-pressed="true"] {
+  border-color: transparent;
+  box-shadow: var(--ring);
+}
+
+/* De focusring is blauw en ligt buiten het vak: niet te verwarren met de ring van "gekozen". */
+.weg-knop:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.weg-omslag {
+  display: block;
+  width: 100%;
+  height: clamp(48px, calc(11.5 * var(--vh)), 88px);
+  border-radius: 6px;
+  overflow: hidden;
+  background: #ece3cc;
+}
+
+/* Op slot of nog niet getekend: een grijs vak, met een slotje als het op slot is. */
+.weg-omslag.is-leeg {
+  display: grid;
+  place-items: center;
+  background: #efeae0;
+}
+
+.omslag-beeld {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.weg-titel {
+  font-size: 14px;
+  font-weight: 400;
+  line-height: 1.25;
+  min-height: 2.5em;
+}
+
+.weg-knop[aria-pressed="true"] .weg-titel {
+  font-weight: 700;
+}
+
+/* Op slot of komt later: de titel in de gedempte kleur. */
+.weg-knop.is-dicht .weg-titel,
+.weg-knop.is-later .weg-titel {
+  color: var(--dicht);
+}
+
+.weg-staat {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  min-height: 22px;
+  color: var(--zacht);
+  font-size: 13px;
+  font-weight: 400;
+}
+
+.weg-knop.is-dicht .weg-staat,
+.weg-knop.is-later .weg-staat {
+  color: var(--dicht);
+}
+
+.weg-staat.is-gelezen {
+  color: #1e7a4a;
+}
+
+.weg-staat .vinkje {
+  stroke: currentColor;
+}
+
+/* Het lied van de stad: een stukje per machine. Onder een stippellijn, zonder kader. */
 .lied {
   flex: none;
+  margin-top: clamp(0px, calc(0.8 * var(--vh)), 6px);
+  padding-top: clamp(8px, calc(1.8 * var(--vh)), 14px);
+  border-top: 2px dotted var(--stippel);
   display: grid;
-  grid-template-columns: clamp(150px, calc(15 * var(--vw)), 200px) minmax(0, 1fr) clamp(160px, calc(16 * var(--vw)), 220px);
+  grid-template-columns: auto minmax(0, 1fr);
   align-items: center;
-  gap: clamp(14px, calc(1.8 * var(--vw)), 24px);
+  column-gap: clamp(14px, calc(1.9 * var(--vw)), 26px);
+  row-gap: 4px;
 }
 
 .lied-titel h2 {
-  font-size: 18px;
+  font-size: 20px;
 }
 
 .lied-titel p {
   margin: 2px 0 0;
   color: var(--zacht);
-  font-size: 13px;
-  font-weight: 500;
+  font-family: var(--lees);
+  font-size: 14px;
+  font-weight: 400;
 }
 
-.lied-balk,
+.lied-balk {
+  height: clamp(40px, calc(7.4 * var(--vh)), 56px);
+  display: flex;
+  align-items: center;
+}
+
+/* De meter van een stukje en van het papier, op het wekscherm. */
 .meter-vak {
   box-sizing: border-box;
   border: 1px solid var(--rand);
@@ -4254,10 +4303,6 @@ html.als-dia #app {
   padding: 4px 10px;
   display: flex;
   align-items: center;
-}
-
-.lied-balk {
-  height: clamp(48px, calc(9 * var(--vh)), 72px);
 }
 
 .notenbalk {
@@ -4285,12 +4330,48 @@ html.als-dia #app {
 }
 
 .lied-uitleg {
+  grid-column: 1 / -1;
   margin: 0;
   color: var(--zacht);
   font-family: var(--lees);
   font-weight: 400;
   font-size: 15px;
   line-height: 1.4;
+}
+
+/* Op een laag venster (een laptop met de schaal op 125 %) valt de uitleg onder
+   het lied weg en staan de omslagen wat dichter. */
+@media (max-height: 680px) {
+  .lied-uitleg {
+    display: none;
+  }
+}
+
+@media (max-width: 1280px) {
+  .verhaal-inhoud {
+    gap: clamp(20px, calc(2.2 * var(--vw)), 48px);
+  }
+
+  /* de kop en "2 van de 7 hoofdstukken gelezen" op een regel, ook op 1093 px */
+  .verhaal-weg-titel {
+    font-size: clamp(22px, calc(3.9 * var(--vh)), 30px);
+  }
+
+  .verhaal-kolom .lessen-totaal {
+    font-size: 14px;
+  }
+
+  .weg-knop {
+    padding: 5px;
+  }
+
+  .weg-titel {
+    font-size: 13px;
+  }
+
+  .weg-staat {
+    font-size: 12px;
+  }
 }
 
 /* ---------- Het wek-vak in een strook (V9) ---------- */
