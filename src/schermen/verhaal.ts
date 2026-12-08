@@ -1,19 +1,32 @@
 // Het verhaal (proef; projectdocument 39, V7): een scherm naast de lessen.
+// Sinds 8 december 2026: variant 4, de kaart links en de omslagen rechts
+// (gekozen door Nick: "Dat oogt meer als een stripreeks."; projectdocument 93,
+// keuze 31 en 36; projectdocument 97, deel 4; docs/beslissingen.md, 62).
 //
-//   +---------------------------------------------------------------+
-//   |  De weg naar de stad                                          |
-//   |  [1]....[2]....[3]....[4]....[5]....[6]....[7]                |  een omslag per hoofdstuk
-//   |  +-----------------------------------------+---------------+  |
-//   |  | prent | HOOFDSTUK 3 · NIEUW             | de machine    |  |  het gekozen hoofdstuk
-//   |  |       | Iets op de weg  [Lees de strip] | van dit stuk  |  |
-//   |  +-----------------------------------------+---------------+  |
-//   |  Het lied van de stad   [ notenbalk ]                         |  een stukje per machine
-//   +---------------------------------------------------------------+
+//   +----------------------+   De weg naar de stad      2 van de 7 gelezen
+//   | prent                |   +------+ +------+ +------+ +------+
+//   | [HOOFDSTUK 3]        |   |  1   | |  2   | |((3)) | |  4   |   een omslag per hoofdstuk,
+//   +----------------------+   +------+ +------+ +------+ +------+   vier naast elkaar
+//   | Iets op de weg       |   +------+ +------+ +------+
+//   | In de boomgaard ...  |   |  5   | |  6   | |  7   |
+//   | [Lees de strip]      |   +------+ +------+ +------+
+//   | . . . . . . . . . .  |   . . . . . . . . . . . . . . . . . .
+//   | (o) De speurhond ... |   Het lied van de stad   [ notenbalk ]
+//   +----------------------+
 //
-// Regels: het verhaal staat rond de lessen, nooit erin (V1). Er beweegt niets
-// en er start niets vanzelf (K16, K28): het kind kiest een hoofdstuk en drukt
-// zelf op "Lees de strip". Een hoofdstuk gaat open na een les; een hoofdstuk
-// zonder prenten staat er als "komt later".
+// Regels:
+// - Geen buitenste kaart meer (kader in kader in kader; projectdocument 90, punt
+//   2): twee kolommen op de achtergrond, zoals het startscherm. De grote kaart
+//   en haar hoofdknop zijn de enige twee dikke lijnen; een omslag heeft een
+//   lichte lijn, de gekozen omslag een ring van 3 px.
+// - De omslag kiest wat de kaart toont, zoals de rij op het startscherm
+//   (projectdocument 87). Een klik start nooit iets: alleen "Lees de strip"
+//   opent de strip (K28). Het verhaal staat rond de lessen, nooit erin (V1).
+// - Niets verspringt bij het kiezen: de prent, de titel, de zin, de knop en de
+//   regel van de machine hebben elk hun vaste plaats en hoogte, ook leeg. Er
+//   beweegt hier niets (docs/stijlgids.md, deel 1 en 13).
+// - Een hoofdstuk gaat open na een les; een hoofdstuk zonder prenten staat er
+//   als "komt later".
 
 import type { App, Scherm } from "../app";
 import { VERHAAL, t } from "../content";
@@ -30,9 +43,11 @@ export function verhaalScherm(app: App, wortel: HTMLElement, gekozenId?: number)
   const v = app.voortgang;
   const hoofdstukken = VERHAAL.hoofdstukken;
   const staat = (h: Hoofdstuk): HoofdstukStaat => staatVan(h, v);
+  // Bij openen: het eerste hoofdstuk dat nieuw is, anders het laatste dat open is (logica/verhaal.ts).
   let gekozen = hoofdstukken.find((h) => h.id === gekozenId) ?? hoofdstukAanDeBeurt(VERHAAL, v) ?? hoofdstukken[0];
+  const isOpen = (h: Hoofdstuk) => staat(h) === "gelezen" || staat(h) === "nieuw";
 
-  // ---------- de weg: een omslag per hoofdstuk ----------
+  // ---------- rechts: een omslag per hoofdstuk ----------
 
   function etiket(h: Hoofdstuk): HTMLElement {
     switch (staat(h)) {
@@ -47,104 +62,113 @@ export function verhaalScherm(app: App, wortel: HTMLElement, gekozenId?: number)
     }
   }
 
-  const weg = el("ol", { class: "weg" });
-  const paneel = el("section", { class: "hoofdstuk-paneel", "aria-live": "polite" });
+  // De omslagen worden een keer getekend; kiezen verandert alleen aria-pressed (de ring). Zo verspringt er niets.
+  const omslagKnoppen = new Map<Hoofdstuk, HTMLButtonElement>();
+  const weg = el(
+    "ol",
+    { class: "weg" },
+    ...hoofdstukken.map((h) => {
+      // Een hoofdstuk dat dicht is of later komt, toont geen prent: een grijs vak, met een slotje als het op slot is.
+      const prent = isOpen(h) ? omslagprent(h.omslag, "") : undefined;
+      const knop = el(
+        "button",
+        {
+          class: `weg-knop is-${staat(h)}`,
+          type: "button",
+          "aria-pressed": "false",
+          onclick: () => kies(h, true),
+        },
+        el("span", { class: prent ? "weg-omslag" : "weg-omslag is-leeg", "aria-hidden": "true" }, prent ?? (staat(h) === "dicht" ? slotje(18) : null)),
+        el("span", { class: "weg-titel" }, t("verhaal.nummerTitel", { nummer: h.id, titel: h.titel })),
+        etiket(h),
+      );
+      omslagKnoppen.set(h, knop);
+      return el("li", { class: "weg-stap" }, knop);
+    }),
+  );
 
-  function tekenWeg(): void {
-    weg.replaceChildren(
-      ...hoofdstukken.map((h) => {
-        const prent = staat(h) === "later" || staat(h) === "dicht" ? undefined : omslagprent(h.omslag, "");
-        return el(
-          "li",
-          { class: "weg-stap" },
-          el(
-            "button",
-            {
-              class: `weg-knop is-${staat(h)}`,
-              type: "button",
-              "aria-pressed": String(h === gekozen),
-              onclick: () => kies(h, true),
-            },
-            el(
-              "span",
-              { class: prent ? "weg-omslag" : "weg-omslag is-leeg" },
-              prent ?? null,
-              // Het tandwiel: in dit hoofdstuk staat een machine. Vol als ze wakker is.
-              h.machine ? el("span", { class: `weg-machine ${wakkerOp(v, h.machine) > 0 ? "is-wakker" : ""}` }, tandwiel(22)) : null,
-            ),
-            el("span", { class: "weg-titel" }, t("verhaal.nummerTitel", { nummer: h.id, titel: h.titel })),
-            etiket(h),
-          ),
-        );
-      }),
-    );
-  }
+  // ---------- links: de grote kaart van het gekozen hoofdstuk ----------
+  //
+  // De kaart bestaat een keer; bij een andere keuze wisselt haar inhoud. De
+  // titel blijft hetzelfde element, zodat een schermlezer het nieuwe hoofdstuk
+  // meldt (aria-live alleen op de titel, zoals op het startscherm).
 
-  // ---------- het gekozen hoofdstuk ----------
+  const kaartEtiket = el("span", { class: "etiket verhaal-etiket" });
+  let kaartPrent: HTMLElement = el("div", { class: "verhaal-prent" });
+  const kaartTitel = el("h2", { class: "verhaal-titel", "aria-live": "polite" });
+  const kaartZin = el("p", { class: "paneel-zin" });
+  const knopRij = el("div", { class: "verhaal-knop-rij" });
+  const machineRegel = el("div", { class: "verhaal-machine" });
+  const kaart = el("section", { class: "kaart verhaal-kaart" }, kaartPrent, el("div", { class: "verhaal-tekst" }, kaartTitel, kaartZin, knopRij, machineRegel));
 
-  function machineKaart(h: Hoofdstuk): HTMLElement | null {
-    const machine = machineVan(VERHAAL, h.machine);
-    if (!machine) return null;
+  /** De regel van de machine: haar prent in een rondje, haar naam en haar drie tandwielen. Zonder machine blijft de regel leeg; haar hoogte blijft. */
+  function tekenMachine(h: Hoofdstuk): void {
+    const machine = isOpen(h) ? machineVan(VERHAAL, h.machine) : undefined;
+    if (!machine) {
+      machineRegel.className = "verhaal-machine is-leeg";
+      machineRegel.replaceChildren();
+      return;
+    }
     const niveau = wakkerOp(v, machine.id);
-    const prent = machineprent(machine.prent, "");
-    return el(
-      "aside",
-      { class: `machine-kaart ${niveau > 0 ? "is-wakker" : "is-slaapt"}` },
-      el("div", { class: "machine-kaart-boven" }, el("span", { class: "machine-rond" }, prent ?? null), el(
-        "div",
-        {},
-        el("h3", {}, niveau > 0 ? machine.wakker : machine.slaapt),
-        el("p", {}, t(niveau > 0 ? "verhaal.machineWakkerUitleg" : "verhaal.machineUitleg")),
-      )),
-      // Drie tandwielen: zo moeilijk wekte je ze al (zoals de stempels bij een les).
+    machineRegel.className = `verhaal-machine ${niveau > 0 ? "is-wakker" : "is-slaapt"}`;
+    machineRegel.replaceChildren(
+      el("span", { class: "machine-rond", "aria-hidden": "true" }, machineprent(machine.prent, "") ?? null),
       el(
         "div",
-        { class: "machine-kaart-onder", role: "img", "aria-label": `${niveau} / 3` },
-        ...[1, 2, 3].map((n) => tandwiel(20, n <= niveau ? "is-vol" : "is-leeg")),
+        { class: "verhaal-machine-tekst" },
+        el("h3", {}, niveau > 0 ? machine.wakker : machine.slaapt),
+        // Drie tandwielen: zo moeilijk wekte je ze al (zoals de stempels bij een les).
+        el("span", { class: "verhaal-machine-wielen", role: "img", "aria-label": `${niveau} / 3` }, ...[1, 2, 3].map((n) => tandwiel(22, n <= niveau ? "is-vol" : "is-leeg"))),
+        // De uitleg blijft voor wie een schermlezer gebruikt; op de kaart staat ze niet meer (minder vakjes en tekst).
+        el("p", { class: "verborgen" }, t(niveau > 0 ? "verhaal.machineWakkerUitleg" : "verhaal.machineUitleg")),
       ),
     );
   }
 
-  function tekenPaneel(): void {
+  function tekenKaart(): void {
     const h = gekozen;
     const s = staat(h);
-    const open = s === "gelezen" || s === "nieuw";
+    const open = isOpen(h);
     const prent = open ? omslagprent(h.omslag, "") : undefined;
-    const label = s === "nieuw" ? `${t("verhaal.hoofdstuk", { nummer: h.id })} · ${t("verhaal.nieuw")}` : t("verhaal.hoofdstuk", { nummer: h.id });
-    const zin = open ? (h.zin ?? "") : s === "dicht" ? t("verhaal.dichtUitleg", { nummer: h.naLes }) : t("verhaal.laterUitleg");
-    const kaart = open ? machineKaart(h) : null;
-    paneel.replaceChildren(
-      el("div", { class: prent ? "paneel-prent" : "paneel-prent is-leeg" }, prent ?? (s === "dicht" ? slotje(34) : null)),
-      el(
-        "div",
-        { class: "paneel-tekst" },
-        el("p", { class: "paneel-label" }, label),
-        el("h2", {}, h.titel),
-        el("p", { class: "paneel-zin" }, zin),
-        open
-          ? el(
+    const nieuwePrent = el(
+      "div",
+      { class: prent ? "verhaal-prent" : "verhaal-prent is-leeg" },
+      prent ?? (s === "dicht" ? slotje(34) : null),
+      // Het etiket in typemachineletters, zonder nul voor het nummer: "HOOFDSTUK 3".
+      kaartEtiket,
+    );
+    kaartEtiket.textContent = t("verhaal.hoofdstuk", { nummer: h.id });
+    kaartPrent.replaceWith(nieuwePrent);
+    kaartPrent = nieuwePrent;
+    kaartTitel.textContent = h.titel;
+    kaartZin.textContent = open ? (h.zin ?? "") : s === "dicht" ? t("verhaal.dichtUitleg", { nummer: h.naLes }) : t("verhaal.laterUitleg");
+    // De knop staat er alleen bij een open hoofdstuk; haar rij houdt haar hoogte.
+    knopRij.replaceChildren(
+      ...(open
+        ? [
+            el(
               "button",
               { class: "knop knop-hoofd knop-verder knop-lees", type: "button", onclick: () => app.naarHoofdstuk(h) },
               el("span", {}, t(s === "gelezen" ? "verhaal.leesOpnieuw" : "verhaal.lees")),
               el("span", { class: "toets-in-tekst", "aria-hidden": "true" }, t("toets.enter")),
-            )
-          : null,
-      ),
-      ...(kaart ? [kaart] : []),
+            ),
+          ]
+        : []),
     );
+    tekenMachine(h);
+    for (const [hoofdstuk, knop] of omslagKnoppen) knop.setAttribute("aria-pressed", String(hoofdstuk === h));
   }
 
   /** De focus gaat naar "Lees de strip": Enter leest het gekozen hoofdstuk. Is het dicht, dan naar zijn omslag. */
   function zetFocus(): void {
-    (paneel.querySelector<HTMLButtonElement>(".knop-lees") ?? weg.querySelector<HTMLButtonElement>('[aria-pressed="true"]'))?.focus();
+    (kaart.querySelector<HTMLButtonElement>(".knop-lees") ?? omslagKnoppen.get(gekozen))?.focus();
   }
 
   function kies(h: Hoofdstuk, zelfGekozen: boolean): void {
     gekozen = h;
-    tekenWeg();
-    tekenPaneel();
+    tekenKaart();
     if (!zelfGekozen) return;
-    spreek(t("verhaal.voorlees", { titel: h.titel, zin: paneel.querySelector(".paneel-zin")?.textContent ?? "" }));
+    spreek(t("verhaal.voorlees", { titel: h.titel, zin: kaartZin.textContent ?? "" }));
     zetFocus();
   }
 
@@ -152,6 +176,7 @@ export function verhaalScherm(app: App, wortel: HTMLElement, gekozenId?: number)
 
   const stukjes = aantalStukjes(v);
   const lied = notenbalk(NOTEN_VOORAF + STUKJES * NOTEN_PER_STUKJE, NOTEN_VOORAF + stukjes * NOTEN_PER_STUKJE);
+  const gelezen = hoofdstukken.filter((h) => staat(h) === "gelezen").length;
 
   wortel.append(
     el(
@@ -160,16 +185,26 @@ export function verhaalScherm(app: App, wortel: HTMLElement, gekozenId?: number)
       kop(app, t("verhaal.titel"), voorleesKnop(app)),
       el(
         "main",
-        { class: "kaart verhaal-kaart" },
-        el("h2", { class: "verhaal-weg-titel" }, t("verhaal.weg")),
-        weg,
-        paneel,
+        { class: "verhaal-inhoud" },
+        kaart,
         el(
-          "section",
-          { class: "lied" },
-          el("div", { class: "lied-titel" }, el("h2", {}, t("verhaal.lied")), el("p", {}, t("verhaal.stukjes", { aantal: stukjes, totaal: STUKJES }))),
-          el("div", { class: "lied-balk" }, lied.element),
-          el("p", { class: "lied-uitleg" }, t("verhaal.liedUitleg")),
+          "div",
+          { class: "verhaal-kolom" },
+          el(
+            "div",
+            { class: "lessen-kop" },
+            el("h2", { class: "verhaal-weg-titel" }, t("verhaal.weg")),
+            el("span", { class: "lessen-totaal" }, t("verhaal.gelezenVan", { aantal: gelezen, totaal: hoofdstukken.length })),
+          ),
+          weg,
+          // Onder een stippellijn, zonder kader.
+          el(
+            "section",
+            { class: "lied" },
+            el("div", { class: "lied-titel" }, el("h2", {}, t("verhaal.lied")), el("p", {}, t("verhaal.stukjes", { aantal: stukjes, totaal: STUKJES }))),
+            el("div", { class: "lied-balk" }, lied.element),
+            el("p", { class: "lied-uitleg" }, t("verhaal.liedUitleg")),
+          ),
         ),
       ),
     ),

@@ -17,6 +17,7 @@ import { lesScherm } from "../src/schermen/les";
 import { keuzeTitel, oefenScherm } from "../src/schermen/oefenen";
 import { startScherm } from "../src/schermen/start";
 import { klik } from "./klik";
+import { regels, waarde } from "./stijl";
 
 function maakApp(voortgang: Voortgang) {
   return {
@@ -197,6 +198,32 @@ describe("de oefenpagina", () => {
       knop(selector).click();
       expect(aantal(), selector).toBe(voor);
     }
+  });
+
+  it("wat gekozen is, heeft een ring en geen geel; 'Mijn oefening van vandaag' is de blikvanger met het etiket in typemachineletters (docs/beslissingen.md, 62)", () => {
+    oefenScherm(maakApp(metMoeilijkeS(gedaanTot(6))) as never, wortel);
+    // het etiket "FIEN EN JEF KIEZEN VOOR JOU": gewone tekst in de pagina, de hoofdletters zet de stijl
+    const etiket = knop(".kies-vandaag").querySelector(".etiket")!;
+    expect(etiket.textContent).toBe("Fien en Jef kiezen voor jou");
+    expect(wortel.querySelector(".verder-label")).toBeNull();
+    // de blikvanger houdt de dikke lijn; de andere kaarten en de balk hebben de lichte lijn
+    expect(knop(".kies-vandaag").classList.contains("kaart-licht")).toBe(false);
+    for (const selector of [".kies-les", ".kies-alles", ".kies-moeilijk", ".oefen-balk"]) expect(wortel.querySelector(selector)!.classList.contains("kaart-licht"), selector).toBe(true);
+    // van elke soort is er precies een gekozen: een kaart, een duur, en (als het kind zelf kiest) wat het typt
+    const gekozen = (selector: string) => wortel.querySelectorAll(`${selector}.is-gekozen`).length;
+    expect(gekozen(".kies-kaart")).toBe(1);
+    expect(gekozen("[data-minuten]")).toBe(1);
+    knop(".kies-alles").click();
+    expect(gekozen(".kies-kaart")).toBe(1);
+    expect(knop(".kies-alles").classList.contains("is-gekozen")).toBe(true);
+    expect(gekozen("[data-soort]")).toBe(1);
+    // de stijl: een ring binnen het vak, nergens het geel van "hier ben je"
+    for (const selector of [".kies-kaart.is-gekozen", ".keuze-knop.is-gekozen", ".kies-vandaag.is-gekozen"]) {
+      expect(waarde(selector, "box-shadow"), selector).toContain("var(--ring)");
+      expect(regels(selector).join(""), selector).not.toContain("--kader");
+    }
+    expect(regels(".kies-vandaag").join("")).not.toContain("--kader");
+    expect(waarde(".kies-vandaag", "box-shadow")).toContain("var(--inkt)");
   });
 
   it("de knop Start volgt de gekozen tijd en start de beurt met de keuze; er start niets vanzelf", () => {

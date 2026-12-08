@@ -20,6 +20,7 @@ import { startScherm } from "../src/schermen/start";
 import { verhaalScherm } from "../src/schermen/verhaal";
 import { maakSpoor, SPOOR } from "../src/weergave/spoor";
 import { klik } from "./klik";
+import { regels, waarde } from "./stijl";
 
 function maakApp(voortgang: Voortgang) {
   return {
@@ -91,6 +92,109 @@ describe("het verhaaloverzicht", () => {
     expect(wortel.querySelector(".lied-titel p")?.textContent).toBe("1 van de 4 stukjes");
     // drie noten vooraf, en vier per stukje
     expect(wortel.querySelectorAll(".lied .noot.is-gevuld").length).toBe(7);
+  });
+});
+
+describe("het verhaaloverzicht, variant 4: de kaart links en de omslagen rechts (docs/beslissingen.md, 62)", () => {
+  /** Les 0 tot 8 tot het einde gedaan, hoofdstuk 1 en 2 gelezen: hoofdstuk 3 is nieuw, hoofdstuk 4 tot 7 zijn dicht. */
+  function bijLes9(): Voortgang {
+    const v = nieuweVoortgang();
+    for (let id = 0; id <= 8; id++) v.lessen[String(id)] = { afgewerkt: true, pogingen: 1, mislukt: 0, besteNauwkeurigheid: 0.96, sterren: 2, snelheden: [], bezigBij: null, eindeBereikt: true, eersteDag: null, geopend: true };
+    v.verhaal.gelezen = [1, 2];
+    return v;
+  }
+  const omslagen = () => [...wortel.querySelectorAll<HTMLButtonElement>(".weg .weg-knop")];
+  const gekozen = () => omslagen().filter((k) => k.getAttribute("aria-pressed") === "true");
+  const kaart = () => wortel.querySelector<HTMLElement>(".verhaal-kaart")!;
+
+  it("twee kolommen zonder buitenste kaart: links de grote kaart, rechts de kop, de zeven omslagen en het lied", () => {
+    verhaalScherm(maakApp(bijLes9()) as never, wortel);
+    const inhoud = wortel.querySelector(".verhaal-inhoud")!;
+    expect([...inhoud.children].map((c) => c.className)).toEqual(["kaart verhaal-kaart", "verhaal-kolom"]);
+    // geen kader in een kader: de inhoud zelf is geen kaart, en in de grote kaart staat geen tweede kaart
+    expect(inhoud.classList.contains("kaart")).toBe(false);
+    expect(kaart().querySelector(".kaart, .machine-kaart")).toBeNull();
+    expect([...wortel.querySelector(".verhaal-kolom")!.children].map((c) => c.className)).toEqual(["lessen-kop", "weg", "lied"]);
+    expect(wortel.querySelector(".verhaal-kolom .lessen-totaal")!.textContent).toBe("2 van de 7 hoofdstukken gelezen");
+    expect(omslagen()).toHaveLength(7);
+  });
+
+  it("bij openen staat de kaart op het eerste nieuwe hoofdstuk; precies een omslag is gekozen en de kaart toont dat hoofdstuk", () => {
+    verhaalScherm(maakApp(bijLes9()) as never, wortel);
+    const h = (id: number) => VERHAAL.hoofdstukken.find((x) => x.id === id)!;
+    const toont = (id: number) => {
+      expect(gekozen()).toHaveLength(1);
+      expect(gekozen()[0]).toBe(omslagen()[id - 1]);
+      expect(kaart().querySelector(".verhaal-titel")!.textContent).toBe(h(id).titel);
+      expect(kaart().querySelector(".verhaal-etiket")!.textContent).toBe(`Hoofdstuk ${id}`);
+    };
+    toont(3);
+    expect(kaart().querySelector(".paneel-zin")!.textContent).toBe(h(3).zin);
+    expect(kaart().querySelector(".knop-lees")!.textContent).toContain("Lees de strip");
+    // een klik op een omslag kiest; er start niets
+    const app = maakApp(bijLes9());
+    wortel.replaceChildren();
+    verhaalScherm(app as never, wortel);
+    for (const id of [1, 2, 5, 7, 3]) {
+      omslagen()[id - 1].click();
+      toont(id);
+      expect(app.naarHoofdstuk).not.toHaveBeenCalled();
+    }
+    // de pijltjes kiezen het hoofdstuk ernaast
+    const scherm = verhaalScherm(app as never, (wortel.replaceChildren(), wortel));
+    scherm.opToets!(toets("ArrowLeft"));
+    toont(2);
+    scherm.opToets!(toets("ArrowRight"));
+    scherm.opToets!(toets("ArrowRight"));
+    toont(4);
+  });
+
+  it("het etiket toont het nummer zonder nul, in typemachineletters", () => {
+    verhaalScherm(maakApp(bijLes9()) as never, wortel);
+    const etiket = kaart().querySelector<HTMLElement>(".verhaal-prent .verhaal-etiket")!;
+    expect(etiket.classList.contains("etiket")).toBe(true);
+    for (const knop of omslagen()) {
+      knop.click();
+      expect(kaart().querySelector(".verhaal-etiket")!.textContent).toMatch(/^Hoofdstuk [1-7]$/);
+    }
+  });
+
+  it("niets verspringt bij het kiezen: de titel, de zin, de rij van de knop en de regel van de machine staan er altijd, ook leeg", () => {
+    verhaalScherm(maakApp(bijLes9()) as never, wortel);
+    const stukken = () => [...kaart().querySelector(".verhaal-tekst")!.children].map((c) => c.className.split(" ")[0]);
+    const vast = ["verhaal-titel", "paneel-zin", "verhaal-knop-rij", "verhaal-machine"];
+    // hoofdstuk 3: een machine die nog slaapt, met haar drie lege tandwielen
+    expect(stukken()).toEqual(vast);
+    expect(kaart().querySelector(".verhaal-machine")!.classList.contains("is-slaapt")).toBe(true);
+    expect(kaart().querySelectorAll(".verhaal-machine .tandwiel.is-leeg")).toHaveLength(3);
+    // hoofdstuk 1: open, zonder machine: de regel is leeg maar staat er
+    omslagen()[0].click();
+    expect(stukken()).toEqual(vast);
+    expect(kaart().querySelector(".knop-lees")!.textContent).toContain("Lees nog eens");
+    expect(kaart().querySelector(".verhaal-machine")!.classList.contains("is-leeg")).toBe(true);
+    expect(kaart().querySelector(".verhaal-machine")!.children).toHaveLength(0);
+    // hoofdstuk 4: op slot: geen prent, geen knop, geen machine; de rijen staan er
+    omslagen()[3].click();
+    expect(stukken()).toEqual(vast);
+    expect(kaart().querySelector(".verhaal-prent")!.classList.contains("is-leeg")).toBe(true);
+    expect(kaart().querySelector(".verhaal-prent img")).toBeNull();
+    expect(kaart().querySelector(".verhaal-knop-rij")!.children).toHaveLength(0);
+    expect(kaart().querySelector(".paneel-zin")!.textContent).toBe("Dit hoofdstuk gaat open na les 9.");
+    expect(omslagen()[3].classList.contains("is-dicht")).toBe(true);
+    expect(omslagen()[3].querySelector(".weg-omslag.is-leeg .slot-icoon")).not.toBeNull();
+  });
+
+  it("de stijl: een omslag heeft de lichte lijn, de gekozen omslag de ring; de grote kaart is de blikvanger; het lied heeft geen kader", () => {
+    expect(waarde(".weg-knop", "border")).toBe("1px solid var(--lijn-licht)");
+    expect(waarde('.weg-knop[aria-pressed="true"]', "box-shadow")).toBe("var(--ring)");
+    expect(regels('.weg-knop[aria-pressed="true"]').join("")).not.toMatch(/--kader|--accent/);
+    expect(waarde(".weg-knop:focus-visible", "outline")).toBe("2px solid var(--accent)");
+    expect(waarde(".weg", "grid-template-columns")).toBe("repeat(4, minmax(0, 1fr))");
+    expect(waarde(".verhaal-kaart", "box-shadow")).toContain("var(--inkt)");
+    expect(regels(".lied-balk").join("")).not.toMatch(/border|background/);
+    // het scherm schuift niet: het is precies zo hoog als het venster
+    expect(waarde(".scherm-verhaal", "overflow")).toBe("hidden");
+    expect(regels(".verhaal-kaart").join("")).not.toMatch(/overflow:\s*auto/);
   });
 });
 

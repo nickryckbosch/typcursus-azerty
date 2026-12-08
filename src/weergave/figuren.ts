@@ -117,3 +117,24 @@ export function stempelIcoon(gezet: boolean, plaats = 0, grootte = 56): SVGSVGEl
 export function stempels(aantal: number, grootte = 56): SVGSVGElement[] {
   return [0, 1, 2].map((i) => stempelIcoon(i < aantal, i, grootte));
 }
+
+/**
+ * De drie plekken van het slotscherm (docs/beslissingen.md, punt 63): elke plek
+ * is een lege stippelcirkel, met de stempel erbovenop als hij gezet is. Zo kan
+ * de stempel neerkomen op zijn cirkel (stijl.css, "Het stempelen") en blijft
+ * een plek zonder stempel een stippelcirkel. Zonder beweging staat de stempel
+ * er meteen en is zijn cirkel niet te zien.
+ */
+export function stempelPlekken(aantal: number, grootte = 56): HTMLElement[] {
+  return [0, 1, 2].map((i) => {
+    const plek = document.createElement("span");
+    plek.className = i < aantal ? "stempel-plek is-gezet" : "stempel-plek";
+    const onder = stempelIcoon(false, i, grootte);
+    plek.append(onder);
+    if (i < aantal) {
+      onder.classList.add("stempel-onder");
+      plek.append(stempelIcoon(true, i, grootte));
+    }
+    return plek;
+  });
+}

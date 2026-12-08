@@ -10,6 +10,10 @@
 //   |  ____________________________________    3 van 12   |
 //   +-----------------------------------------------------+
 //
+// De kolommen van Fien en Jef zijn alleen van hen: wat bij het werk hoort (ook
+// de knop "Nog eens horen" van het dictee), staat in het midden. Zo raakt een
+// knop nooit een tekstballon (docs/beslissingen.md, 63).
+//
 // - Er is geen schermtoetsenbord en er zijn geen handen: een rustpunt kijkt wat
 //   de vingers al kennen. De hulpzin heeft wel zijn vaste plek in de kaart, en
 //   verschijnt pas na enkele missers (de thuisregel: een kind loopt nooit vast).

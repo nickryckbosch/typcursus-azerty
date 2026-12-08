@@ -14,10 +14,16 @@
 //   |           |  +---------------------------------------------+  |
 //   +-----------+---------------------------------------------------+
 //
-// Regels: er beweegt niets en er start niets vanzelf (K16, K28). Elke kaart en
-// elke knop staat er van bij het begin en houdt zijn plaats en maat: kiezen
-// verandert alleen een rand, een kleur of een woord. Is er geen kaart "Mijn
-// moeilijke letters", dan staat op haar plaats een leeg vak.
+// Regels: op deze pagina kiest het kind, het typt er niet. Toch beweegt er niets
+// en start er niets vanzelf (K16, K28; docs/stijlgids.md, deel 1): kiezen moet
+// rustig blijven. Elke kaart en elke knop staat er van bij het begin en houdt
+// zijn plaats en maat: kiezen verandert alleen een ring of een woord. Is er
+// geen kaart "Mijn moeilijke letters", dan staat op haar plaats een leeg vak.
+//
+// Sinds 8 december 2026 (docs/beslissingen.md, 62): "Mijn oefening van vandaag"
+// is de blikvanger (de dikke lijn en de slagschaduw, het etiket in
+// typemachineletters, geen geel vlak); de drie kaarten "Of kies zelf", de
+// keuzes en de balk hebben een lichte lijn; wat gekozen is, heeft een ring.
 
 import type { App, Scherm } from "../app";
 import { t, type TekstSleutel } from "../content";
@@ -62,7 +68,7 @@ export function oefenScherm(app: App, wortel: HTMLElement): Scherm {
   const vandaag = el(
     "button",
     { class: "kaart kies-kaart kies-vandaag", type: "button", onclick: () => kies({ bron: "vandaag" }) },
-    el("span", { class: "verder-label" }, t("oefenen.vandaagLabel")),
+    el("span", { class: "etiket" }, t("oefenen.vandaagLabel")),
     el("span", { class: "kies-titel kies-titel-groot" }, t("oefenen.vandaagTitel")),
     el("span", { class: "kies-zin" }, moeilijk.length > 0 ? t("oefenen.vandaagZinLetters", { letters: opsomming(moeilijk) }) : t("oefenen.vandaagZin")),
   );
@@ -99,7 +105,7 @@ export function oefenScherm(app: App, wortel: HTMLElement): Scherm {
   // Geen knop maar een vak met knoppen erin: een klik op het vak kiest de les die het laatst gekozen was.
   const lesKaart = el(
     "div",
-    { class: "kaart kies-kaart kies-les", onclick: () => kies({ bron: "les", les: lesNummer }) },
+    { class: "kaart kaart-licht kies-kaart kies-les", onclick: () => kies({ bron: "les", les: lesNummer }) },
     el("span", { class: "kies-titel" }, t("oefenen.lesTitel")),
     el("span", { class: "kies-zin" }, t("oefenen.lesZin")),
     el("span", { class: "les-knoppen" }, ...lesKolommen),
@@ -107,7 +113,7 @@ export function oefenScherm(app: App, wortel: HTMLElement): Scherm {
 
   const allesKaart = el(
     "button",
-    { class: "kaart kies-kaart kies-alles", type: "button", onclick: () => kies({ bron: "alles" }) },
+    { class: "kaart kaart-licht kies-kaart kies-alles", type: "button", onclick: () => kies({ bron: "alles" }) },
     el("span", { class: "kies-titel" }, t("oefenen.allesTitel")),
     el("span", { class: "kies-letters" }, ...letters.map((x) => toetsChip(x))),
   );
@@ -118,7 +124,7 @@ export function oefenScherm(app: App, wortel: HTMLElement): Scherm {
     moeilijk.length > 0
       ? el(
           "button",
-          { class: "kaart kies-kaart kies-moeilijk", type: "button", onclick: () => kies({ bron: "moeilijk" }) },
+          { class: "kaart kaart-licht kies-kaart kies-moeilijk", type: "button", onclick: () => kies({ bron: "moeilijk" }) },
           el("span", { class: "kies-titel" }, t("oefenen.moeilijkTitel")),
           el("span", { class: "kies-zin" }, t("oefenen.moeilijkZin")),
           el("span", { class: "kies-letters" }, ...moeilijk.map((x) => toetsChip(x, "chip-groot"))),
@@ -203,7 +209,7 @@ export function oefenScherm(app: App, wortel: HTMLElement): Scherm {
           el("div", { class: "kies-raster" }, lesKaart, allesKaart, moeilijkKaart),
           el(
             "section",
-            { class: "kaart oefen-balk", "aria-label": t("oefenen.titel") },
+            { class: "kaart kaart-licht oefen-balk", "aria-label": t("oefenen.titel") },
             el("div", { class: "balk-groep" }, el("p", { class: "balk-label" }, t("oefenen.wat")), el("div", { class: "keuze-stapel" }, soortRij, vanAlles)),
             el("div", { class: "balk-groep" }, el("p", { class: "balk-label" }, t("oefenen.hoeLang")), el("div", { class: "keuze-rij" }, ...minutenKnoppen)),
             startKnop,

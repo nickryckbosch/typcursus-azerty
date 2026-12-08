@@ -1,6 +1,9 @@
 // Afsluiter: "Goed gedaan!" met stempels (in de code en de bewaarde gegevens heten ze nog "sterren"). Is het doel niet gehaald, dan kan
 // het kind de eindoefening meteen opnieuw doen. Het is een slotscherm: Fien en
 // Jef groot in het midden, hun zin in een tekstballon, de knoppen eronder.
+// De kaart en de hoofdknop zijn de twee dikke lijnen van het scherm; de stempels
+// staan in een eigen vak met een lichte lijn, de andere knoppen hebben de dunne
+// inktlijn (docs/beslissingen.md, 60 en 63).
 //
 // De knoppen (projectdocument 71, N2; docs/beslissingen.md, 50): hoogstens drie,
 // de eerste is de hoofdknop en zegt wat Fien en Jef zeggen. "Naar de lessen"
@@ -10,16 +13,41 @@
 //   niet gehaald:                     Probeer de eindoefening opnieuw · Extra oefenen
 //   stand "woord":                    zonder "Naar les X", met een noot eronder
 // Kiezen is klikken: Enter of spatie kiest geen knop (slotscherm(), projectdocument 70).
+//
+// Het stempelen (docs/beslissingen.md, 63; projectdocument 93, keuze 21 en 35):
+// het scherm opent met alles op zijn plaats en drie lege stippelcirkels; na 0,4
+// seconde komt de eerste stempel neer (0,2 seconde), elke volgende 0,4 seconde
+// later. Een keer, alleen als het slotscherm opent na een oefening. Met een
+// zachte klank als het luidsprekertje aan staat; de voorleesstem wacht dan tot
+// de stempels er staan. Met "minder beweging" op het toestel staan de stempels
+// er meteen, zonder klank.
 
 import { t, lesNaam } from "../content";
 import type { AfsluiterBlok } from "../content/types";
 import { heeftExtraOefenen } from "../logica/extraoefenen";
 import { isLesOpen, markeerAfgewerkt, markeerEindeBereikt, vraagtLescode } from "../logica/voortgang";
 import { el } from "../weergave/dom";
-import { stempels } from "../weergave/figuren";
+import { stempelPlekken } from "../weergave/figuren";
+import { rustigToestel, speelStempelklank } from "../weergave/klank";
 import { slotscherm } from "./oefenscherm";
 import { isBeschikbaar } from ".";
 import type { BlokFunctie } from "./context";
+
+/** Het stempelen in de tijd (ms). De beweging zelf staat in stijl.css ("Het stempelen"), met dezelfde getallen. */
+export const STEMPELEN = {
+  /** zo lang na het openen begint de eerste stempel */
+  eerste: 400,
+  /** zo lang na de vorige begint de volgende */
+  tussen: 400,
+  /** zo lang doet een stempel erover om neer te komen */
+  duur: 200,
+} as const;
+
+/** Wanneer stempel nummer i (0, 1, 2) op zijn plaats staat. Drie stempels zijn klaar na 1,4 seconde. */
+export const stempelStaat = (i: number): number => STEMPELEN.eerste + i * STEMPELEN.tussen + STEMPELEN.duur;
+
+/** De resultaten die al gestempeld zijn: wie terugkeert naar hetzelfde slotscherm, ziet de stempels meteen. */
+const gestempeld = new WeakSet<object>();
 
 export const afsluiter: BlokFunctie<AfsluiterBlok> = (blok, ctx) => {
   const { app, les } = ctx;
@@ -77,14 +105,29 @@ export const afsluiter: BlokFunctie<AfsluiterBlok> = (blok, ctx) => {
   let woordNodig: string | null = null;
   const boven: Node[] = [];
 
+  // Het stempelen: een keer per resultaat, en niet als het toestel om minder beweging vraagt.
+  const beweeg = resultaat !== null && resultaat !== undefined && resultaat.sterren > 0 && !gestempeld.has(resultaat) && !rustigToestel();
+  // De klank volgt het luidsprekertje (voorlezen aan). Dan wacht de stem tot de laatste stempel er staat:
+  // de klank gaat nooit over de voorleesstem heen.
+  const metKlank = beweeg && app.voortgang.instellingen.voorlezen;
+  if (resultaat) gestempeld.add(resultaat);
+
   if (resultaat) {
+    // De stempels staan in een eigen vak (wit, een lichte lijn), met erboven het etiket
+    // "REISPAS · LES 4" in typemachineletters en eronder "2 van de 3 stempels"
+    // (Nick, 5 december 2026, keuze 30; docs/beslissingen.md, 63).
     boven.push(
       el(
         "div",
-        { class: "stempels", role: "img", "aria-label": t("les.sterren", { aantal: resultaat.sterren }) },
-        ...stempels(resultaat.sterren, 72),
+        { class: "stempel-vak" },
+        el("span", { class: "etiket" }, t("eind.reispas", { les: lesNaam(les.id) })),
+        el(
+          "div",
+          { class: beweeg ? "stempels komt-neer" : "stempels", role: "img", "aria-label": t("les.sterren", { aantal: resultaat.sterren }) },
+          ...stempelPlekken(resultaat.sterren, 72),
+        ),
+        el("p", { class: "stempels-tekst" }, t("les.sterren", { aantal: resultaat.sterren })),
       ),
-      el("p", { class: "stempels-tekst" }, t("les.sterren", { aantal: resultaat.sterren })),
     );
     if (resultaat.gehaald) {
       // Minder dan drie sterren: Fien en Jef nodigen uit om het nog eens te proberen,
@@ -110,11 +153,19 @@ export const afsluiter: BlokFunctie<AfsluiterBlok> = (blok, ctx) => {
   }
 
   // Fien en Jef groot in het midden, hun zin erboven, de knoppen even breed eronder.
+  if (metKlank && resultaat) {
+    // De klank valt samen met het neerkomen: iets voor de stempel helemaal stilstaat.
+    for (let i = 0; i < resultaat.sterren; i++) ctx.later(speelStempelklank, stempelStaat(i) - 30);
+  }
+
   const voet = slotscherm(ctx, {
     figuren: nietGehaald ? "aanmoedigend" : "duim",
     zin,
+    // Met de klank: de stem begint 0,3 seconde na de laatste stempel.
+    zegNaMs: metKlank && resultaat ? stempelStaat(resultaat.sterren - 1) + 300 : undefined,
     boven,
-    klasse: "blok-afsluiter",
+    // met-stempels: Fien en Jef staan iets kleiner, zodat het vak van de stempels erboven past
+    klasse: resultaat ? "blok-afsluiter met-stempels" : "blok-afsluiter",
     knoppen: keuzes,
   }).voet;
   if (woordNodig) {

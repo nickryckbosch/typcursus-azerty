@@ -396,18 +396,31 @@ describe("een rustpunt doorlopen", () => {
     // nog eens horen
     d.wortel.querySelector<HTMLButtonElement>(".dictee-horen")!.click();
     expect(gezegd).toHaveLength(2);
-    // een lege Enter slaat niets over
+    // De knop "Nog eens horen" staat onder het vak, in een vaste strook samen met de zin van na Enter
+    // (Nick, 8 december 2026, variant A): tijdens het typen is alleen de knop te zien.
+    const strook = d.wortel.querySelector(".dictee-strook")!;
+    const horen = d.wortel.querySelector(".dictee-horen")!;
+    const zichtbaar = (e: Element) => !e.classList.contains("onzichtbaar");
+    expect(strook.previousElementSibling!.classList.contains("dictee-vak")).toBe(true);
+    expect([...strook.children]).toEqual([horen, na()]);
+    expect(d.wortel.querySelector(".rustpunt-jef .dictee-horen, .dictee-rij")).toBeNull();
+    expect([zichtbaar(horen), zichtbaar(na())]).toEqual([true, false]);
+    // een lege Enter slaat niets over: de zin komt op de vaste regel onder het werk, de knop blijft staan
     d.druk("Enter");
-    expect(na().textContent).toBe("Typ eerst wat je hoort.");
+    expect(d.hulp()).toBe("Typ eerst wat je hoort.");
+    expect([zichtbaar(horen), zichtbaar(na())]).toEqual([true, false]);
     expect(d.wortel.querySelector(".dictee-teller")!.textContent).toBe("Letter 1 van 8");
-    // typen, wissen met Backspace, Enter: juist
+    // typen, wissen met Backspace, Enter: juist. De zin neemt de plaats van de knop in: nooit samen.
     d.typ("n");
+    expect(d.hulp()).toBe("");
     d.druk("Backspace");
     d.typ("m");
     expect(vak()).toBe("m");
     d.druk("Enter");
     expect(na().textContent).toBe("Juist!");
+    expect([zichtbaar(horen), zichtbaar(na())]).toEqual([false, true]);
     d.druk("Enter");
+    expect([zichtbaar(horen), zichtbaar(na())]).toEqual([true, false]);
     expect(gezegd.at(-1)).toBe("Typ de letter k. De k van kei.");
     // fout: het juiste staat eronder, zonder rood
     d.typ("d");

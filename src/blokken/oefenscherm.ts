@@ -339,6 +339,12 @@ export interface SlotschermOpties {
   /** blijft het schermtoetsenbord staan? Standaard niet: de kaart vult het scherm. */
   toetsenbord?: boolean;
   klasse?: string;
+  /**
+   * Wacht zoveel milliseconden met voorlezen van de zin (standaard: meteen).
+   * Voor het slotscherm van een les: de stem begint pas als de stempels er
+   * staan, zodat de stempelklank nooit over de stem heen gaat.
+   */
+  zegNaMs?: number;
 }
 
 /**
@@ -369,7 +375,8 @@ export function slotscherm(ctx: BlokContext, opties: SlotschermOpties): Oefensch
     figuren.before(rij);
     rij.append(figuren, el("div", { class: "slot-naast" }, opties.naast));
   }
-  ctx.zeg(opties.zin);
+  if (opties.zegNaMs) ctx.later(() => ctx.zeg(opties.zin), opties.zegNaMs);
+  else ctx.zeg(opties.zin);
   // Kiezen is klikken: een knop zonder Enter-toets erin reageert alleen op de muis of een tik.
   const knoppen = (opties.knoppen ?? []).map((k, i) =>
     el(

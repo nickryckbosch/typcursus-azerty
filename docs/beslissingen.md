@@ -2017,3 +2017,285 @@ Ter vergelijking: de molen 0,34; les 4 in variant C 0,41. **De prenten worden mi
 - **Fien en Jef naast de prenten:** de knipsels zijn nog warm getint (de trui van Fien beige, de broek van Jef kaki); na elkaar bekeken (startscherm bij les 1 en bij les 2) ogen ze iets geler dan de lichte prenten. Op de nagekeken schermen staan ze niet samen met een lichte prent. De behandeling van de knipsels is een volgende stap (Nick beslist).
 
 **Tests:** geen nieuwe. Aan de code veranderde alleen de achtergrondkleur van het wek-vak in `src/stijl.css`. Alle tests slagen ongewijzigd.
+
+## 60. De regels van 5 en 8 december: beweging, de trap in de lijnen, de ring, het geel, de hoofdknop en de typemachineletters (8 december 2026)
+
+Beslist door Nick op 5 december 2026 (projectdocument 93, keuze 10, 16 tot 27 en 33) en op 8 december 2026 (keuze 34 tot 40), in de chat, na de mock-up "B + rust" (projectdocument 91) en de bladen van 8 december (projectdocument 97). De opdracht staat in projectdocument 98. Dit punt legt de regels vast; de stijlgids (deel 1, 3, 4, 13, 14, 16, 17, 18 en 19) is ermee bijgewerkt voor er gebouwd werd. Wat er per scherm veranderde, staat in punt 61 tot 64.
+
+**Voor en na** van elk scherm, op 1366 x 768 en op een laptop met de schaal op 125 % (1093 x 614): `docs/beelden/schermafbeeldingen/2026-12-08-keuzes-december/` (de lijst staat in `LEESMIJ.md` in die map).
+
+**1. Beweging hangt af van wat het kind doet** (5 december; keuze 10, 21, 22, 26 en 27). Vervangt "er beweegt niets" (K16, punt 12c en stijlgids deel 1).
+
+- **Tijdens het oefenen** (het kind typt: oefenregels, "Zoek de toets", extra oefenen, het dictee): er beweegt niets, behalve de toets en de vinger die oplichten.
+- **In een les, buiten het typen** (intro, uitleg, slotscherm): weinig beweging mag. Een beweging tegelijk, kort (een paar seconden), ze stopt vanzelf, het kind kan ze opnieuw starten, en nooit terwijl het kind nog leest (K28). Nick: "niet teveel".
+- **In een spel tijdens een les** (de stroken): de prent of de strook mag bewegen; de letters die het kind typt en het toetsenbord staan stil.
+- **Op het tabblad Spelletjes** (later): alles mag bewegen.
+- **De instelling "minder beweging" van het toestel geldt altijd** (`prefers-reduced-motion`): dan beweegt er niets, ook niet in spelletjes. Geen knop in de app.
+- **Waarom:** de oude regel kwam uit onderzoek over leren uit tekst en uitleg (het "seductive details"-effect; stijlgids, deel 1), en hij blijft gelden waar het kind typt. Maar een kind dat thuis zonder leerkracht werkt, heeft soms meer aan een getoonde beweging dan aan een ballon van veertig woorden (projectdocument 92), en een beloning die even beweegt, stoort het typen niet als ze voorbij is voor het kind verder gaat. Label: eigen keuze (Nick); voor beweging buiten het typen is geen onderzoek gezocht.
+- **Wat er vandaag beweegt:** de overgang van 180 ms, het toverspoor en de opwindsleutel op het wekscherm, en sinds deze opdracht het stempelen op het slotscherm (punt 63). De stroken staan nog stil; een bewegende hand voor het typen (projectdocument 92) is niet gebouwd.
+
+**2. Een trap in de lijnen, drie treden** (5 december, keuze 16; 8 december, keuze 38).
+
+1. De dikke inktlijn (2,5 px) met slagschaduw staat hoogstens twee keer per scherm, op wat telt: de kaart die de blikvanger is, de hoofdknop, een prent van de strip.
+2. Een gewone knop en een tweede knop hebben een dunne inktlijn: 1,5 px in de volle inktkleur, een witte vulling, geen schaduw.
+3. Een grote kaart waar niets op te klikken valt, heeft een lichte lijn (1 px, de inktkleur op 18 %, `--lijn-licht`) en geen slagschaduw.
+
+- **Onthouden (keuze 38):** Nick, na de twee voorstellen naast elkaar: "Onthoud keuze twee, maar we beginnen met 1 Als het niet goed oogt kom ik er later op terug." Keuze 1 is de dunne inktlijn; keuze twee is de lichte lijn van de mock-up van 4 december (1 px, de inktkleur op 30 %). De lijn van de gewone knop staat op een plaats (`--lijn-knop` in `src/stijl.css`); wisselen is een regel.
+- **Waarom:** kader in kader in kader (projectdocument 90, punt 2 en 5); als alles een dikke lijn heeft, valt niets op. De knop kreeg niet de lichte lijn omdat wit op havermout nauwelijks verschilt en een kind op een dof scherm dan geen knop meer ziet (projectdocument 97).
+- **Niet gewijzigd:** de kaart van een oefenscherm in een les of een rustpunt (inktlijn van 2,5 px zonder schaduw; goedgekeurd in projectdocument 84), de tekstballon en het vertelkader.
+
+**3. Gekozen is een ring; geel betekent alleen nog "hier ben je"** (5 december, keuze 17, 23, 24 en 25).
+
+- Wat het kind kiest, krijgt een ring van 3 px in de inktkleur, binnen het vak, zonder dat het vak van maat verandert. Geen geel vlak.
+- Geel is altijd klein en betekent "hier ben je": het tabblad in de bovenbalk waar je bent, het etiket "Hier ben je", "nieuw".
+- "Hier ben je" in de lijst is een klein geel etiket rechts in een gewone rij; Nick koos versie 1 van de twee bladen "Hier ben je · twee versies".
+- Het leerkrachtscherm volgt dezelfde regel; geen eigen, zakelijker stijl.
+- Vervangt "Wat gekozen is, is geel met een inktlijn" (punt 55) en de uitzondering voor de lijst (punt 58).
+- **Waarom:** Nick, 4 december: op de oefenpagina geeft geel voor wat gekozen is veel geel en oogt het minder rustig (projectdocument 88). Een kleur betekent nu een ding.
+
+**4. De hoofdknop is overal terracotta** (5 december, keuze 19), ook op een scherm met het toetsenbord en op de intro ("Tokkelen maar!"). Vervalt: "Op een scherm met het toetsenbord erop is de hoofdknop donker" (punt 55; dat was een eigen keuze van Claude). Waarom: de knop draagt "Verder" en het Enter-tekentje en verschijnt pas als het kind klaar is met typen.
+
+**5. Typemachineletters voor korte etiketten** (5 december, keuze 18; 8 december, keuze 39): Courier Prime 700 in hoofdletters, alleen op een prent, bij de stempels, in het verhaal en op de oefenpagina. Het nummer zonder nul: "LES 4". Niet in de lijst, nooit voor wat een kind moet lezen om verder te kunnen. Het lettertype zelf: punt 61.
+
+**6. De toetsjes in de lijst met lucht naast de stempels** (5 december, keuze 33). Nick: "Dat moet ook zeker zo gedaan worden, het oogt netter en luchtiger." De titel mag niet afgekapt worden; wordt het krap, dan krimpt de lucht eerst.
+
+**Niet in deze opdracht** (blijft zoals het is): de achtergrond blijft havermout (keuze 37); de stem in het dictee als voorlezen uitstaat (keuze 40, om over na te denken); de oefenregel (keuze 4).
+
+- **Steunt op:** eigen keuze (Nick, 5 en 8 december 2026); de uitwerking is een voorstel van Claude (projectdocumenten 91, 97 en 98).
+
+## 61. Courier Prime: typemachineletters voor korte etiketten (8 december 2026)
+
+Beslist door Nick op 5 december 2026 (projectdocument 93, keuze 18) en op 8 december 2026 (keuze 39: het nummer zonder nul). De regel staat in punt 60, deel 5, en in de stijlgids (deel 3 en deel 17).
+
+- **Wat:** een derde lettertype in de repository: Courier Prime 700 (`src/lettertypes/courier-prime-latin-700-normal.woff2`), alleen de Latijnse tekens, woff2, met de licentietekst ernaast (`LICENTIE-CourierPrime-OFL.txt`, SIL Open Font License 1.1), zoals Andika en Baloo 2. Geen CDN, geen Google Fonts. Het bestand komt uit het pakket `@fontsource/courier-prime` (versie 5.3.1) en is 19 348 bytes groot (ongeveer 19 kB; Andika 700 is 22,9 kB, Baloo 2 600 is 19,5 kB).
+- **In de code:** de variabele `--etiket` en de klasse `.etiket` in `src/stijl.css`: hoofdletters, een lichte letterspatiering (0,08 em), kaartkleur, een inktlijn van 1,5 px, hoeken 3 px, 14 px groot (nooit kleiner dan 13 px). De hoofdletters zet de stijl (`text-transform`); in de pagina staat "Les 4", zodat een schermlezer een woord leest.
+- **Alleen het vette gewicht (700):** een etiket is altijd vet; een tweede bestand voor 400 is niet nodig.
+- **Waarom een derde lettertype:** het etiket komt uit de wereld van het verhaal (de reispas, de typemachine op zolder) en mag eruitzien als getypt. Het vervangt het gele etiket op de prent: geel betekent alleen nog "hier ben je" (punt 60, deel 3). De stijlgids (deel 13) gebruikte al een typemachineletter voor een opschrift in de strip, toen nog de Courier van het toestel; die verschilt per toestel.
+- **Nagekeken, de l, de I en de 1:** in Courier Prime zijn ze uit elkaar te houden. De kleine l heeft een haakje links bovenaan en een brede voet, de grote I heeft boven en onder een dwarsstreep, de 1 heeft een vlag en een voet. In een etiket staan alleen hoofdletters en cijfers, dus alleen de I en de 1 komen samen voor. De grote O en de nul lijken wel op elkaar (de nul is smaller); dat speelt alleen in "LES 10", waar het cijfer na "LES" komt. Een letter die het kind moet lezen of typen, staat nooit in dit lettertype.
+- **Steunt op:** eigen keuze (Nick, 5 en 8 december 2026).
+
+## 62. De schermen na 5 en 8 december: het startscherm, de oefenpagina, het leerkrachtscherm, de hoofdknop en het tabblad Verhaal (8 december 2026)
+
+Beslist door Nick op 5 en 8 december 2026 (projectdocument 93, keuze 16, 17, 19, 20, 23, 24, 25, 31, 33, 36, 38 en 39; projectdocument 98, deel 3). De regels staan in punt 60; hier staat wat er per scherm veranderde. Aan de opbouw van de schermen is niets veranderd, behalve op het tabblad Verhaal. Niets in `src/logica/`, niets aan wat bewaard wordt.
+
+### 3a. Het startscherm
+
+- **De lijstkaart "De weg naar de stad"** heeft de lichte lijn, zonder schaduw (`.kaart-licht`). De grote kaart links en haar hoofdknop zijn de enige twee dikke lijnen met slagschaduw.
+- **De gekozen rij** heeft een ring van 3 px binnen de rij, met hoeken van 8 px. De lijst heeft een binnenmarge van 6 px, zodat de ring niet tegen de lijn van de lijstkaart ligt (projectdocument 90, punt 5: kader over kader).
+- **De les van nu** is niet meer geel: rechts in de rij staat het kleine gele etiket "Hier ben je", en haar titel blijft vet (Andika 700).
+- **De tabbladen per deel:** het gekozen deel heeft de ring; de andere delen hebben geen lijn (zo staat er naast de lijst maar een ring; projectdocument 97, oordeel, punt 3).
+- **De toetsjes** staan links in een kolom van 92 px, dan 14 px, dan een kolom van 124 px met de stempels rechts: ongeveer 70 px lucht tussen het laatste toetsje en de eerste stempel (keuze 33).
+- **De titel wordt niet afgekapt.** De langste titel is "Fien en Jef wonen op de thuisrij": vet (als ze de les van nu is) 275 px breed op 18 px en 244 px op 16 px. Daarom:
+  - de dichte rij geldt nu tot een venster van 1280 px (was 1200): met de bredere kolommen past die titel pas vanaf 1262 px in de ruime rij;
+  - in de dichte rij is de kolom van de toetsjes 60 px op 1093 px en groeit ze met het venster mee tot 92 px op 1200 px: de lucht krimpt eerst, de titel niet;
+  - op 1093 px (een laptop op 125 %) blijft er ongeveer 25 px lucht tussen de toetsjes en de stempels, en houdt de krapste rij 4 px over. Meer lucht kan daar alleen als de grote kaart smaller wordt; dat is niet gedaan (dan passen haar twee knoppen niet meer naast elkaar).
+  - ook in de dichte rij: 24 px tussen de kaart en de lijst (was 38), en de vier delen staan nu op een regel (ze braken op 1093 px over twee regels, ook voor deze opdracht).
+- **"Terug naar les 4"** is een echte tweede knop met een pijl naar links (wit, de dunne inktlijn), onder de knoppen van de kaart. Wijkt af van projectdocument 87 (K1: een tekstknop); Nick vond dat ze te weinig op een knop leek (projectdocument 90, punt 6). De stijl van de tekstknop (`.knop-rij`) is weg: ze werd nergens anders gebruikt.
+- **De knop Terug staat op een vaste plaats:** de regel onder de titel is op elke kaart 38 px hoog (ook zonder toetsjes en bij een rustpunt), en bij een les op slot staat "Na les 4" met het slotje op de plaats van de knoppen. Nagemeten in Chrome voor alle 21 rijen (les en rustpunt), op 1366 x 768 en op 1093 x 614: de titel, de knoppen en de knop Terug staan telkens op dezelfde hoogte, en de lijst verschuift niet.
+- **Het etiket op de prent** ("LES 4", "RUSTPUNT 1") staat in typemachineletters, zonder nul voor het nummer (keuze 39).
+- **"Oefenbord" en het luidsprekertje** in de bovenbalk zijn gewone knoppen: de dunne inktlijn (1,5 px, was 2 px). De bovenbalk oogt daardoor iets lichter, niet drukker.
+- **De focusring** van een rij en van een deel is blauw (2 px) en ligt buiten het vak; de ring van "gekozen" is donker en ligt erbinnen. Ze zijn uit elkaar te houden, ook op dezelfde rij.
+- **Tests:** `tests/startscherm-rij.test.ts` (nieuw; leest ook `src/stijl.css`, via `tests/stijl.ts`): precies een rij is gekozen en heeft de ring; de les van nu heeft het etiket en geen gele achtergrond; een etiket toont het nummer zonder nul; de knop Terug; en een rekenmodel van de rij dat nagaat dat geen titel afgekapt is op 1093, 1100, 1200, 1280, 1281 en 1366 px. Het model is nagekeken in Chrome: voor elke breedte en met elke les een keer als les van nu was geen titel afgekapt. `vite.config.ts` kreeg `css: true` voor de tests, anders leest een test een leeg stijlbestand.
+
+### 3b. De oefenpagina
+
+- **"Mijn oefening van vandaag"** is een gewone kaart in de kaartkleur, met de dikke lijn en de slagschaduw (ze is de blikvanger), en bovenaan het etiket "FIEN EN JEF KIEZEN VOOR JOU" in typemachineletters. Geen geel vlak meer (keuze 24).
+- **De drie kaarten "Of kies zelf", de keuzes "Wat typ je?" en "Hoe lang?" en de balk onderaan** hebben een lichte lijn. Wat gekozen is, heeft de ring van 3 px. Geen geel. Start blijft de hoofdknop (terracotta).
+- **Is "Mijn oefening van vandaag" gekozen, dan staat de ring binnen haar dikke lijn** (samen een lijn van 5,5 px); kiest het kind een andere kaart, dan houdt ze haar gewone dikke lijn. Zo is op elk moment te zien welke kaart gekozen is. *Eigen keuze van Claude bij het bouwen: het document zei niet hoe de blikvanger toont dat ze gekozen is.*
+- **De keuzes "Wat typ je?" en "Hoe lang?" met een lichte lijn:** de lijn staat op een plaats (`--lijn-keuze` bij `.keuze-knop`). Nick krijgt beide te zien (de lichte lijn en de dunne inktlijn) en kiest; tot dan geldt de lichte lijn, zoals in het document. Voorkeur van Claude, na de twee naast elkaar: de dunne inktlijn. De lichte lijn haalt tegenover het wit van de knop maar 1,4 op 1 (de dunne inktlijn 12,6 op 1), wat op een dof Chromebookscherm weinig is om een knop te herkennen; het is ook de lijn die een gewone knop overal elders heeft (keuze 38), en de ring van 3 px blijft er duidelijk dikker dan. De grote keuzekaarten houden in beide gevallen de lichte lijn: hun titel zegt wat ze zijn.
+- **Niets verspringt:** kiezen verandert alleen een ring of een woord, zoals voordien een kleur.
+- **Tests:** `tests/oefenpagina.test.ts` (een nieuwe test: de ring, geen geel, het etiket, de lichte lijn).
+
+### 3c. Het leerkrachtscherm
+
+Dezelfde regel als de rest van de app, geen eigen, zakelijker stijl (keuze 25).
+
+- **De tabbladen** (Dit toestel, Lessen, Instellingen) zijn gewone knoppen: wit met de dunne inktlijn. Het gekozen tabblad heeft de ring van 3 px. Geen geel.
+- **De gekozen groep lessen en de gekozen stand in Instellingen** hebben de ring. Ze zijn geen hoofdknop meer (terracotta is voor de knop die iets doet), en dus even groot als de knoppen ernaast: de gekozen knop had als hoofdknop grotere letters.
+- **De kaarten** (het paneel van een tabblad, het vak "Toetsenbord") hebben een lichte lijn. Het vak "Opgelet" houdt zijn rode rand: het kind ziet dit scherm niet.
+- **De gewone knoppen** ("Fiche", "Bekijk resultaten", "Alle lessen openzetten") hebben de dunne inktlijn.
+- **Anders dan in het document, te bevestigen door Nick:** projectdocument 98 noemt het vakje "Nu bezig" (`.lk-stand.is-nu`) "de gekozen stand" en geeft het een ring. Dat vakje is geen keuze en geen knop: het zegt bij welke les het kind is. Volgens keuze 17 en 23 is dat net wat klein geel betekent ("hier ben je"). Het vakje blijft dus klein geel, en de ring ging naar wat de leerkracht echt kiest: het tabblad, de groep en de stand in Instellingen. Wil Nick toch een ring rond "Nu bezig", dan is dat een regel in `src/stijl.css`.
+- **De groene achtergrond van "Klaar"** blijft (ze betekent "klaar", niet "gekozen"). Naast het gele "Nu bezig" en het grijze "Dicht" oogt de kolom rustig; in die kolom staat geen ring.
+- **Tests:** `tests/leerkracht-tabbladen.test.ts` (twee nieuwe tests).
+
+### 3d. De hoofdknop bij het toetsenbord en op de intro
+
+- **De hoofdknop is overal terracotta met witte tekst**, met de dikke inktlijn en de slagschaduw: ook "Verder" en "Start" op een scherm met het toetsenbord, "Tokkelen maar!" op de intro, en het knopje in een zin ("Druk dan op Verder"). De regel die de knop daar donker maakte (de inktkleur, zonder schaduw; punt 55) is weg (keuze 19).
+- **Nagekeken naast de toets van de middelvinger** (de intro van les 2: de d en de k lichten op in oranje, met "Tokkelen maar!" ernaast): de knop en de toets zijn niet te verwarren. De knop is baksteenrood met witte letters, een donkere lijn en een schaduw; de toets is licht met een oranje ring. Nagemeten zoals de vingerkleuren (stijlgids, deel 2; het verschil in CIELAB, met de nabootsing van Machado e.a. voor een rood-groenzwakte): terracotta `#B94A2F` tegenover het volle oranje `#F0A030` geeft 44 (deuteranopie 35, protanopie 46), tegenover het lichte oranje van de toets 65 (49 en 53). Ter vergelijking: het kleinste verschil tussen twee vingerkleuren is 25. Wit op terracotta haalt 5,1 op 1.
+- **Wanneer staan ze samen in beeld?** Alleen op een intro (de toetsen van de les lichten op naast "Tokkelen maar!") en in Start. Tijdens het typen staat de knop er niet; als "Verder" verschijnt, licht alleen de Enter-toets op (blauw).
+- **Tests:** `tests/keuzes-december.test.ts` (nieuw): geen regel maakt de hoofdknop nog donker; de drie treden in de lijnen staan elk op een plaats; geel is nergens meer de kleur van wat gekozen is.
+
+### 3e. Het tabblad Verhaal: variant 4, de kaart links en de omslagen rechts
+
+Gekozen door Nick op 8 december 2026, na vier bladen (projectdocument 97, deel 4): variant 4 is de combinatie van variant 1 (de omslagen) en variant 2 (zoals het startscherm). Nick over variant 2: "Het oogt wel minder aangenaam of 'leuk' dan A. Is een combi mogelijk of niet?" Over variant 4: "Ik kies ook variant 4. Dat oogt meer als een stripreeks." (keuze 36; keuze 31: zonder schuiven).
+
+- **Geen buitenste kaart meer** (projectdocument 90, punt 2: kader in kader in kader). Twee kolommen op de achtergrond, zoals het startscherm.
+- **Links de grote kaart** (hoogstens 500 px, de dikke lijn en de slagschaduw): de omslag van het gekozen hoofdstuk met het etiket "HOOFDSTUK 3" in typemachineletters, de titel, de zin, de hoofdknop "Lees de strip", en onder een stippellijn de regel van de machine (haar prent in een rondje, haar naam, haar drie tandwielen).
+- **Rechts:** de kop "De weg naar de stad" met "2 van de 7 hoofdstukken gelezen" (een nieuwe tekst, `verhaal.gelezenVan`); de zeven hoofdstukken als omslagen in een rooster van vier naast elkaar (vier en drie); daaronder, na een stippellijn en zonder kader, "Het lied van de stad" met de notenbalk.
+- **Een omslag:** de prent, het nummer en de titel, en de staat ("gelezen" met een vinkje, het etiket "nieuw", of een slotje met "na les 9"). Een lichte lijn; de gekozen omslag een ring van 3 px en een vette titel. Een hoofdstuk op slot toont een grijs vak met een slotje en de titel in de gedempte kleur.
+- **De omslag kiest wat de kaart toont**, zoals de rij op het startscherm (punt 58). Een klik start niets; alleen "Lees de strip" opent de strip.
+- **Bij openen** staat de kaart op het eerste hoofdstuk dat nieuw is, anders op het laatste dat open is. Dat is de regel die de app al had (`hoofdstukAanDeBeurt` in `src/logica/verhaal.ts`, niet gewijzigd); het voorstel in projectdocument 98 ("het nieuwste hoofdstuk dat open is") geeft hetzelfde zolang een kind de hoofdstukken in volgorde leest.
+- **Een klik op een hoofdstuk op slot** doet wat hij deed: de kaart toont het hoofdstuk, met het slotje, "Dit hoofdstuk gaat open na les 9." en zonder knop.
+- **Het merkje "nieuw"** is klein geel zonder lijn, zoals "Hier ben je" (het had een inktlijn van 2 px).
+
+**Anders dan het blad "Verhaal 4", omdat de opbouw van de app voorgaat:**
+
+- **De bovenbalk** blijft die van de app: links de knop "Lessen", in het midden "Het verhaal", rechts het luidsprekertje. Op het blad staat de bovenbalk van het startscherm met de drie tabbladen.
+- **Het lied** houdt de notenbalk van de app (negentien plaatsen op vijf lijnen), zonder kader; op het blad staan losse noten. De zin "Drie noten ken je al. Elke machine die je wekt, geeft een stukje erbij." blijft eronder staan, behalve op een laag venster.
+- **De zin bij de machine** ("Lees eerst de strip. Dan wek jij de machine met je vingers.") staat niet meer op de kaart: het blad toont alleen de naam en de tandwielen. Hij blijft in de pagina voor wie een schermlezer gebruikt. Het tandwiel op de kleine omslag is ook weg; de machine staat een keer, op de grote kaart.
+
+**Nagekeken in Chrome, op 1366 x 768 en op 1093 x 614 (een laptop op 125 %):**
+
+- **Zonder schuiven**, in drie toestanden (een nieuw kind, les 9 gedaan, alles open) en met elk van de zeven hoofdstukken gekozen. Op 1093 x 614 blijven het vier kolommen; de omslagen zijn 71 px hoog in plaats van 88, de prent van de kaart 200 px in plaats van 250, en de zin onder het lied valt weg. De kaart eindigt op 526 van de 614 px.
+- **Niets verspringt bij het kiezen:** de titel, de zin, de rij van de knop, de regel van de machine, het rooster en het lied staan bij elk hoofdstuk op exact dezelfde plaats (nagemeten per hoofdstuk). De titel staat altijd op een regel, de zin is altijd twee regels hoog.
+- **Hoofdstuk 4 tot 7 hebben nog geen omslag** (`verhaal.json`): op slot tonen ze het grijze vak met het slotje; eens open is het vak leeg en rustig grijs, klein en groot, tot de prent er is. Een kind vooraan in de cursus ziet dus vier tot zes grijze vakken.
+- **De machine van een hoofdstuk zonder machine** (1, 2 en 6) laat haar regel leeg: de stippellijn en de hoogte blijven, de kaart verspringt niet.
+- **De gekozen prent staat twee keer in beeld** (klein en groot): zo bedoeld.
+
+- **Tests:** `tests/verhaal-scherm.test.ts` (vijf nieuwe tests): precies een omslag is gekozen en de kaart toont dat hoofdstuk; het etiket zonder nul; de vaste rijen van de kaart; de stijl (de lichte lijn, de ring, geen kader rond het lied, het scherm schuift niet).
+
+## 63. De kleine bijsturingen van 5 en 8 december: het dictee, de band, het slotscherm, het stempelen en "minder beweging" (8 december 2026)
+
+Beslist door Nick op 5 december 2026 (projectdocument 93, keuze 21, 22, 28, 29 en 30) en op 8 december 2026 (keuze 34 en 35); projectdocument 98, deel 4. Een commit per punt.
+
+### 1. Het vak van het dictee: een rand rondom in een kleur en een dikte
+
+- **Wat:** het typvak van het dictee (`.dictee-vak`) heeft rondom dezelfde rand: de dunne inktlijn van een gewone knop (1,5 px, `--lijn-knop`). Weg: de dikkere onderrand van 5 px, en de grijsbeige onderrand voor de start (`.is-wachtend`) en na Enter (`.is-af`).
+- **Het streepje** waar de volgende letter komt, toont dat het kind mag typen; voor de start en na Enter is het er niet. Een fout krijgt geen eigen kleur (zoals voordien: geen rood).
+- **Waarom:** de dikke onderrand maakte van het vak een toets, en de rand die van kleur wisselde, leek iets te betekenen (juist of fout) wat hij niet betekende (projectdocument 91, O1 en O3).
+- **De dikte is een voorstel van Claude** (het document: "toon het"): dun genoeg om geen derde dikke lijn te zijn naast de kaart en de knop Verder, en dezelfde lijn als de knop eronder. In het blad "Dictee A" is de rand 2,5 px; wil Nick die, dan is het een regel.
+
+### 2. De knop "Nog eens horen" onder het vak (variant A)
+
+Gekozen door Nick op 8 december 2026 uit twee varianten (projectdocument 97, deel 2; keuze 34). Hij liet de plaats eerst aan Fable ("Fable kiest de beste plek"), en koos dan A.
+
+- **Wat was er mis:** de knop stond in een derde kolom rechts naast het vak. Die kolom loopt door tot onder de tekstballon van Jef, die van onder naar boven groeit: bij een ballon van twee of drie regels lagen de knop en de ballon over elkaar (op een laptop op 125 % altijd; zie de schermafbeelding "voor").
+- **Wat nu:** de knop staat gecentreerd onder het typvak, in een vaste strook (`.dictee-strook`). Na Enter komt in dezelfde strook de zin ("Juist!" of "Zo schrijf je het: slim"), en daaronder de knop Verder op haar vaste plaats. Knop en zin zijn nooit tegelijk te zien: er komt geen hoogte bij en er verspringt niets (K20). De kolom van Jef is vrij voor zijn ballon.
+- **Het typvak is breder:** hoogstens 520 px (was ongeveer 400 naast de knop).
+- **"Typ eerst wat je hoort."** (na een lege Enter) staat nu op de vaste regel onder het werk, waar ook "Een zin begint met een hoofdletter en eindigt met een punt." staat; in de strook staat op dat moment de knop. Bij de volgende toets staat de herinnering er weer.
+- **De knop is een gewone knop:** wit, de dunne inktlijn, geen schaduw (punt 60). Op een laag venster is hij 36 px hoog, zoals voordien.
+- **Waarom A en niet B** (de knop rechts aan het vak): A haalt de knop uit de kolom van Jef in plaats van hem op te schuiven, de knop staat waar het kind kijkt en waar de ballon van Jef naar verwijst ("Klik op Nog eens horen"), en het vak mag breed blijven voor de zinnen van rustpunt 3 en 4.
+- **Nagemeten in Chrome** (rustpunt 1 en 4; 1366 x 768, 1093 x 614 en 1366 x 600; voor de start, tijdens het typen en na Enter): het vak, de strook, de regel eronder en de knop Verder staan in de drie toestanden op exact dezelfde plaats. Tussen de knop en de ballon van Jef blijft 221 tot 295 px; tussen het vak en de ballonnen 71 tot 108 px. De ballon van Jef is drie regels hoog.
+- **De stem in het dictee is niet gewijzigd** (keuze 40): ze spreekt ook als voorlezen uitstaat. Dat blijft om over na te denken.
+- **Tests:** `tests/rustpunt.test.ts` (de bestaande test van het dictee, uitgebreid): de strook staat onder het vak; de knop en de zin zijn nooit samen te zien; de zin na een lege Enter staat op de regel onder het werk.
+
+### 3. Lucht onder de band op een spelscherm
+
+Beslist door Nick op 5 december 2026 (keuze 29): eerst meer lucht tussen de lichtblauwe band van de oefenregel en de rand van de strook; pas daarna bekijken of de kleur van de band nog stoort. De band zelf blijft (keuze 4).
+
+- **Eerst gemeten** (Chrome, het spel van elke les, de band van onder tot de lijn boven de strook):
+
+| Venster | Lucht onder de band, voor | Lucht onder de band, na | Tussen de opdracht en de band, voor | na |
+|---|---|---|---|---|
+| 1366 x 768 | 3,8 px | 17,9 px | 22,8 px | 15,9 px |
+| 1366 x 650 | -0,7 px | 11,3 px | 16,4 px | 10,3 px |
+| 1093 x 614 (een laptop op 125 %) | -1,3 px | 10,0 px | 15,4 px | 9,7 px |
+| 1366 x 600 | -1,5 px | 9,5 px | 14,9 px | 9,4 px |
+
+  Op elk venster lager dan 768 px raakte de band de lijn van de strook (een negatief getal: de band stak eroverheen). Dat is wat Nick zag.
+- **Voorstel van Claude, zo gebouwd:** de zone van de opdracht gaat van 20% naar 16,5% van het podium, en wat vrijkomt, gaat onder de band (`.spel-veld`: 4,2% van het podium, van 8 tot 18 px). De opdracht, de band en de strook staan zo ongeveer even ver van elkaar.
+- **De strook hoeft er niet lager voor te worden** (ze blijft hoogstens 56% van het podium), en de band zelf is niet veranderd: dezelfde letters, dezelfde kleur, dezelfde maat. De opdracht staat 7 px hoger op 1366 x 768 en 6 px hoger op 125 %; ze is even groot.
+- **De spelletjes met een lange regel** (les 15 en 16) hebben een lagere band; daar was er al lucht (25 px), en dat is nu 34 tot 38 px.
+- **Meer lucht dan dit** kan alleen als de strook lager wordt (bijvoorbeeld 54% in plaats van 56%: ongeveer 8 px erbij op 1366 x 768). Niet gedaan; Nick beslist of het nodig is, en of de kleur van de band nu nog stoort.
+- **Tests:** geen nieuwe (jsdom meet geen lay-out); de bestaande tests van de spelstroken slagen ongewijzigd. De tabel hierboven is de controle.
+
+### 4. Het slotscherm: de stempels in een eigen vak
+
+Beslist door Nick op 5 december 2026 (keuze 30, "zoals de mock-up B + rust"; het nummer zonder nul: keuze 39).
+
+- **De stempels staan in een eigen vak** (`.stempel-vak`): wit, een lichte lijn, met bovenaan het etiket "REISPAS · LES 4" in typemachineletters (een nieuwe tekst, `eind.reispas`), lucht boven de stempels, en eronder "2 van de 3 stempels" in Andika 700 (was klein en in de zachte kleur).
+- **De kaart en de hoofdknop zijn de twee dikke lijnen.** De andere knoppen ("Extra oefenen", "Naar les 5") hebben de dunne inktlijn, zonder schaduw (punt 60).
+- **De opbouw van het slotscherm is die van de app gebleven:** de stempels bovenaan, wat Fien en Jef zeggen in hun tekstballon, Fien en Jef eronder, de knoppen onderaan. In de mock-up staan Fien en Jef links met een vertelkader en de stempels rechts; bij een verschil gaat de opbouw van de app voor (projectdocument 98).
+- **Fien en Jef staan iets kleiner** als er stempels zijn (30% van het podium in plaats van 38%): zo past het vak erboven in de kaart, ook bij twee stempels, als de tekstballon vier regels telt. Nagemeten in Chrome met nul tot drie stempels, op 1366 x 768 en op 1093 x 614: alles blijft binnen de kaart (boven het vak blijft 9 tot 48 px).
+- **Tests:** `tests/stempels.test.ts` (een nieuwe test: het vak, het etiket zonder nul, de zin, een hoofdknop).
+
+### 5. Het stempelen beweegt, met een zacht geluidje
+
+Beslist door Nick op 5 december 2026 (keuze 21: "de stempels mogen er een voor een op komen"; keuze 35: een keer, niet opnieuw te starten) en op 8 december 2026 ("met een zacht geluidje"). De uitwerking is een voorstel van Claude: Nick ziet en hoort ze voor de pull request. Vervangt de regel van punt 55 ("de stempels staan er meteen, geen klap").
+
+- **De beweging** (docs/stijlgids.md, deel 17, "Het stempelen"): het slotscherm opent met alles op zijn plaats en drie lege stippelcirkels. Na 0,4 seconde komt de eerste stempel neer: hij begint 20 % groter en doorzichtig en zakt in 0,2 seconde op zijn plaats. Elke volgende begint 0,4 seconde later; drie stempels zijn klaar na 1,4 seconde. Alleen grootte en dekking: geen draaiing, geen stuiter, geen flits, geen confetti.
+  - Waarom zo: de beweging toont dat de stempel verdiend is op het moment dat het kind kijkt, en ze is voorbij voor het kind verder klikt. Er hangt niets van af: de zin "2 van de 3 stempels" en de knoppen staan er van bij het begin en werken meteen. Wie de beweging mist, mist geen informatie.
+- **Een keer:** alleen als het slotscherm opent na een oefening. Wordt hetzelfde slotscherm opnieuw getekend (hetzelfde resultaat), dan staan de stempels er meteen. In de lijst van de lessen en op de reispas staan ze er altijd meteen.
+- **Hoe het gebouwd is:** elke plek is een lege stippelcirkel met de stempel erbovenop (`stempelPlekken()` in `src/weergave/figuren.ts`). De beweging staat in `src/stijl.css` ("Het stempelen"), met de eigenschap `scale`: de vaste schuine stand van een stempel (-9, 6 en -4 graden) blijft zoals hij is. De tijden staan een keer in de code (`STEMPELEN` in `src/blokken/afsluiter.ts`) en een keer in de stijl; een test houdt ze gelijk.
+- **De klank:** een korte, doffe "tok" van 0,18 seconde (`src/geluid/stempel.wav`, 7 982 bytes, mono, 22 050 Hz): een lage toon die in 20 ms zakt van ongeveer 320 Hz naar 170 Hz en in een twintigste van een seconde uitsterft, met een heel kort gedempt ruisje aan het begin.
+  - **Berekend, niet opgenomen** (`scripts/maak-stempelklank.py`): er zit geen geluid van iemand anders in, er is dus geen licentie van derden, en wie een andere klank wil, past de getallen aan. Geen CDN: het bestand zit in de repository, zoals de lettertypes. Het is altijd een eigen bestand (`?no-inline`), omdat de pagina alleen geluid van de eigen site toelaat (de regel in `index.html`).
+  - **Rond 200 Hz, niet lager:** de kleine luidsprekers van een laptop geven onder 150 Hz bijna niets. Nagemeten: alle energie zit tussen 150 en 400 Hz.
+  - **Zacht:** de piek van het bestand is 60 % van het maximum, en de app speelt het op halve sterkte (`KLANK.sterkte` in `src/weergave/klank.ts`). Een klank per stempel die neerkomt, 30 ms voor de stempel stilstaat; nooit bij een plek zonder stempel.
+- **Welke instelling volgt de klank? Voorstel: het luidsprekertje in de bovenbalk.** Staat voorlezen uit (de standaard), dan is het stempelen stil; staat het aan, dan klinkt de klank.
+  - Waarom: het luidsprekertje is de knop waarmee een kind of een leerkracht zegt "deze app maakt geluid". Een klank terwijl het luidsprekertje doorstreept is, zou dezelfde verwarring geven als de stem van het dictee die bij een doorstreept luidsprekertje toch spreekt (projectdocument 97, B8). En deze opdracht bewaart niets nieuws (projectdocument 98, "Wat niet verandert"): een eigen stand voor de klank kon hier niet.
+  - **Nick kiest na de proef.** De andere mogelijkheden: (a) de klank altijd, behalve met "minder beweging": dan klinkt het stempelen in elke klas, ook als voorlezen uit staat; (b) een eigen stand "Klank bij de stempels" op het leerkrachtscherm: dat is een nieuwe bewaarde instelling en dus een eigen opdracht.
+- **Nooit over de voorleesstem heen:** met de klank wacht de stem tot 0,3 seconde na de laatste stempel (hoogstens 1,7 seconde na het openen) en leest dan wat Fien en Jef zeggen. Zonder klank (luidsprekertje uit, "minder beweging", terugkeren) leest de stem meteen, zoals vroeger. `slotscherm()` kreeg daarvoor de keuze `zegNaMs`.
+- **Minder beweging** (keuze 22): vraagt het toestel om minder beweging, dan staan de stempels er meteen en klinkt er niets. De code zet dan de klasse `.komt-neer` niet en plant geen klank; de stijl schakelt de beweging bovendien zelf uit (`prefers-reduced-motion`).
+- **Een klank is een extraatje:** weigert de browser het afspelen of is er geen geluid, dan gaat het slotscherm gewoon door.
+- **Om te zien en te horen:** `docs/beelden/schermafbeeldingen/2026-12-08-keuzes-december/stempelen-klikbare-proef.html` (een bestand, alles erin; met knoppen voor het aantal stempels, het luidsprekertje, "minder beweging" en de sterkte). In dezelfde map: het stempelen in de app, beeld per beeld.
+- **Nagekeken in Chrome** (les 4, twee stempels, 1366 x 768): de eerste stempel is zichtbaar vanaf 0,4 seconde en staat er op 0,6 seconde, de tweede op 1,0 seconde; de klanken vallen op 0,57 en 0,97 seconde; de derde plek blijft een stippelcirkel. Met "minder beweging": de stempels staan er vanaf het eerste beeld, geen klank, geen animatie.
+- **Tests:** `tests/stempels.test.ts` (zes nieuwe: de tijden in de code en in de stijl, alles staat er bij het openen, geen klank met het luidsprekertje uit, een klank per stempel en de stem erna, een keer, de lijst van de lessen staat stil).
+- **Label:** eigen keuze, niet onderzocht. De vorm van de beweging en de klank zijn een voorstel; de regel "kort, een keer, er hangt niets van af" volgt uit punt 60.
+
+### 6. "Minder beweging": elke beweging in de app valt eronder
+
+Beslist door Nick op 5 december 2026 (keuze 22: de app volgt altijd de instelling van het toestel, geen knop in de app). Projectdocument 98 vroeg: kijk na dat elke beweging eronder valt, en schrijf een test.
+
+- **Wat er vandaag beweegt** (nagelopen in `src/stijl.css` en in de code):
+
+| Wat | Waar | Viel het al onder "minder beweging"? |
+|---|---|---|
+| Verschijnen en aangaan in 180 ms (`.zacht`, de lamp, een raam, de voortgangsbalk, een nieuwe letter op de kaart) | de oefenschermen | ja |
+| Het toverspoor | het wekscherm (verhaal) | ja, in de code (`weergave/spoor.ts`) |
+| De opwindsleutel die draait | het wekscherm | ja, met een klasse uit de code |
+| **De gloed van de opwindsleutel** (dooft uit in 0,4 seconde) | het wekscherm | **nee: die doofde ook met "minder beweging" zacht uit** |
+| Het stempelen en de stempelklank (nieuw, deel 5 hierboven) | het slotscherm van een les | ja |
+
+- **Een vangnet als laatste regel van de stijl:** met `prefers-reduced-motion` staat voor alles `animation: none`, `transition: none` en `scroll-behavior: auto`. Zo valt ook de gloed van de sleutel eronder (ze gaat dan aan en uit zonder overgang, zoals de lamp), en alles wat later gebouwd wordt.
+  - Waarom een vangnet en geen lijst: een lijst van uitzonderingen vergeet je bij te werken, en dat is hier ook gebeurd (de gloed). De regel van Nick is "dan beweegt er niets", zonder uitzondering; een regel voor alles zegt hetzelfde.
+  - Het kan omdat elke beweging in de app begint en eindigt in een stand die ook zonder beweging klopt: de stempels staan er, de lamp is aan, de sleutel staat een tandje verder. Er wacht nergens code op het einde van een overgang.
+  - De bestaande regels per onderdeel blijven staan: ze zeggen bij het onderdeel zelf wat er gebeurt.
+- **Beweging uit de code vraagt het zelf na** (`minderBeweging()` in `src/weergave/dom.ts`): het toverspoor vliegt niet, het stempelen krijgt de klasse `.komt-neer` niet en plant geen klank.
+- **Geen klank met "minder beweging"** (voorstel uit projectdocument 98, zo gebouwd): wie zijn toestel rustig zet, krijgt ook geen tok. De voorleesstem blijft werken: dat is geen beweging, en het kind zette ze zelf aan.
+- **Nagekeken in Chrome** (1366 x 768, het startscherm, de intro en twee oefenblokken van les 2, het tabblad Verhaal): met "minder beweging" heeft geen enkel element nog een overgang of een animatie (411 tot 678 elementen per scherm, ook de `::before` en `::after`); zonder zijn het alleen de Enter-regel en de voortgangsbalk. Op het slotscherm: geen lopende animatie en geen klank (deel 5).
+- **Tests:** `tests/minder-beweging.test.ts` (14 tests): het vangnet staat als laatste regel; de lijst van wat beweegt is precies de lijst hierboven (komt er iets bij, dan faalt de test tot het in de stijlgids staat); geen oneindige animatie; de code heeft geen andere bron van beweging of klank; het stempelen staat er meteen en zwijgt; het spoor vliegt niet.
+
+## 64. De lestitels van les 6 tot 16: een titel betekent twee dingen (8 december 2026)
+
+Beslist door Nick op 5 december 2026, na een brainstorm (projectdocument 95; gebouwd met projectdocument 98, deel 5). De titels zijn beslist en worden niet opnieuw geopend.
+
+**Het probleem.** In les 1 tot 5 betekent elke titel twee dingen tegelijk: "Fien en Jef krijgen buren" zegt wat de vingers doen (er komen letters naast de f en de j) en wat Fien en Jef doen. Daardoor kan de titelprent de titel gewoon tonen. Vanaf les 6 zeiden de titels alleen nog wat de vingers doen. Vier titels na elkaar met "naar de zolder" (les 8 tot 11) geven vier bijna dezelfde prenten, het verhaal trekt intussen naar buiten, en een titel over een vinger is moeilijk te tekenen zonder een hand of een toetsenbord.
+
+**De regel.**
+
+1. **Een titel betekent twee dingen:** wat de vingers doen, wordt iets wat Fien en Jef doen op de plek van het spel van die les.
+2. **De titelprent toont de plek, nooit wat het volgende hoofdstuk onthult.**
+3. **De uitleg over de vingers blijft waar hij al stond:** in de begroeting ("Vandaag gaan je pinken naar de zolder: naar de a en de p.") en in de toetsjes van de nieuwe letters in de lijst. De begroetingen en de doelen zijn niet veranderd.
+
+Waarom: de titel is het eerste wat een kind van een les ziet. Een beeld bij de beweging (wijzen, schuin als de wieken) helpt de beweging onthouden, en de titelprent kan hetzelfde tonen als de titel zegt. Label: eigen keuze, niet onderzocht (de regel volgt uit wat in les 1 tot 5 werkt).
+
+**De titels** (het veld `titel` in `src/content/nl-BE/les-N.json`):
+
+| Les | Letters | Plek (spel) | Titel tot 8 december | Titel nu |
+|---|---|---|---|---|
+| 6 | q m | zolder | De pinken doen mee | **Iedereen is thuis** |
+| 7 | n b | boomgaard | Samen naar de kelder | Samen naar de kelder (blijft; de prent verhuist naar de boomgaard) |
+| 8 | a p | markt | De pinken naar de zolder | **Een appel en een peer** |
+| 9 | r u | zandweg | De wijsvingers naar de zolder | **De wijsvingers wijzen omhoog** |
+| 10 | t y | molen | Schuin naar de zolder | **Schuin als de wieken** |
+| 11 | o z | vijver | De ringvingers naar de zolder | **Ringen in de vijver** |
+| 12 | v c | boerderij | Links naar de kelder | **Linksaf naar de boerderij** |
+| 13 | w x | wegwijzer | De laatste twee letters | De laatste twee letters (blijft) |
+| 14 | Shift | borden | Hoofdletters met Shift | **Een hand houdt vast** |
+| 15 | , . | kaartje | De komma en de punt | **Een kaartje schrijven** |
+| 16 | alles | brug | Alles door elkaar | Alles door elkaar (blijft) |
+
+Wat de titelprent toont, de torens aan de horizon (elke les een beetje groter, vanaf les 7; in les 15 door het raam) en de regel voor de hond (sporadisch, en zeker waar hij iets betekent) staan in `docs/prentenlijst.md` (T6 tot T16). De prenten zelf zijn voor de tekenronde; tot dan staat er een plaatshouder. De voorstellen die Nick niet koos, staan in projectdocument 95.
+
+**Wat niet veranderd is, bewust:**
+
+- **De stappen van de klassikale start** in les 8 tot 12 en 15 heten nog zoals de oude titel ("De pinken naar de zolder", "De komma en de punt"). Dat zijn de namen van een activiteit voor de leerkracht, en ze zeggen daar juist wat de vingers doen. Projectdocument 95 vroeg alleen het veld `titel` van de les. Te beslissen door Nick, samen met de fiches in de handleiding.
+- **Het eerste stapje van les 15 en 16** (de intro) heet nog "De komma en de punt" en "Alles door elkaar": de naam van het stapje, niet van de les.
+- **Les 14, de klassikale start:** de leerkracht zegt er "De hand die niet typt, houdt Shift vast." en "Vasthouden, tikken, loslaten". De zin "Een hand houdt vast, de andere typt" staat er niet letterlijk. Gemeld aan Nick, niet toegevoegd (projectdocument 98, deel 5, punt 4).
+- Oudere punten in dit document noemen de titels van toen: die blijven als geschiedenis.
+
+**Nagekeken op het scherm:** de langste titel vanaf les 6, "De wijsvingers wijzen omhoog", is een teken korter dan de oude titel van les 9. In Chrome nagemeten op negen breedtes van 1093 tot 1366 px, met elke les als de les van nu: geen titel is afgekapt; de krapste rij houdt 3,9 px over op 1093 px (zoals voor de nieuwe titels: de krapste rij is die van les 1).
+
+**Tests:** `tests/lestitels.test.ts` (de acht nieuwe titels, de drie die blijven, geen dubbele titel, de begroetingen onveranderd); `tests/startscherm-rij.test.ts` rekent voor elke les na dat de titel in de rij past.
+
+**Buiten de repository** (projectchat): de fiches van les 6, 8, 9, 10, 11, 12, 14 en 15 in de bewerkbare handleiding, het overzicht van de fiches in het pdf-script en het jaarplan.

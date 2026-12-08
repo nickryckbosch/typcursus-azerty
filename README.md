@@ -50,7 +50,8 @@ Andere commando's:
 docs/                  ontwerp, beslissingen, stijlgids, testlijst
 src/
   content/nl-BE/       ALLE tekst: les-0.json ... les-5.json, delen.json en teksten.json
-  lettertypes/         Andika en Baloo 2 (met hun licenties)
+  lettertypes/         Andika, Baloo 2 en Courier Prime (met hun licenties)
+  geluid/              de stempelklank van het slotscherm (berekend met scripts/maak-stempelklank.py)
   beelden/             de prenten van Fien en Jef en de beekprent
   logica/              de typ-logica, zonder scherm (met tests)
   weergave/            schermtoetsenbord, handen, Fien en Jef, voorlezen
@@ -78,7 +79,7 @@ Fien en Jef komen uit twaalf losse prenten in `docs/beelden/figuren/` (gemaakt m
 
 ## Lettertypes
 
-De cursus gebruikt [Andika](https://software.sil.org/andika/) (SIL International) voor alles wat kinderen lezen en typen, en [Baloo 2](https://github.com/EkType/Baloo2) (The Baloo 2 Project Authors) voor koppen en knoppen. Beide vallen onder de SIL Open Font License 1.1. De bestanden en de licentieteksten staan in `src/lettertypes/`.
+De cursus gebruikt [Andika](https://software.sil.org/andika/) (SIL International) voor alles wat kinderen lezen en typen, en [Baloo 2](https://github.com/EkType/Baloo2) (The Baloo 2 Project Authors) voor koppen en knoppen, en [Courier Prime](https://github.com/quoteunquoteapps/CourierPrime) (The Courier Prime Project Authors) voor korte etiketten in typemachineletters. Alle drie vallen onder de SIL Open Font License 1.1. De bestanden en de licentieteksten staan in `src/lettertypes/`.
 
 ## Licentie
 

@@ -3,7 +3,11 @@
 // Links een grote kaart met de titelprent van de les van nu, haar titel en de
 // hoofdknop; rechts "De weg naar de stad": een tabblad per deel van het
 // toetsenbordhuis en een rij per les, met haar stempels. Een klik op een rij
-// toont die les op de kaart; alleen op de kaart start je iets (document 87). De delen komen uit
+// toont die les op de kaart; alleen op de kaart start je iets (document 87).
+// Sinds 8 december 2026 (docs/beslissingen.md, 60 en 62): de grote kaart en de
+// hoofdknop zijn de enige twee dikke lijnen; de lijst heeft een lichte lijn; de
+// gekozen rij en het gekozen deel hebben een ring; "Hier ben je" is een klein
+// geel etiket; het etiket op de prent staat in typemachineletters. De delen komen uit
 // src/content/nl-BE/delen.json: een deel toevoegen is daar een stukje tekst,
 // geen code.
 
@@ -94,7 +98,9 @@ export function startScherm(app: App, wortel: HTMLElement): Scherm {
       : t("rustpunt.naamKlein", { nummer: thuis.rustpunt.nummer });
 
   /**
-   * Het vak met de prent, 3 op 2, met linksboven een geel etiket ("Les 4").
+   * Het vak met de prent, 3 op 2, met linksboven een etiket in typemachineletters
+   * ("LES 4", "RUSTPUNT 1"; zonder nul voor het nummer). In de pagina staat
+   * "Les 4": de hoofdletters zet de stijl (.etiket).
    * Heeft de les geen titelprent, of is er geen les (een rustpunt, alles klaar),
    * dan staan Fien en Jef in lucht en gras, zoals op de intro zonder prent.
    */
@@ -104,14 +110,17 @@ export function startScherm(app: App, wortel: HTMLElement): Scherm {
       "div",
       { class: prent ? "verder-prent" : "verder-prent is-leeg" },
       prent ?? samen(pose, 236),
-      etiket ? el("span", { class: "verder-etiket vertelkader" }, etiket) : null,
+      etiket ? el("span", { class: "verder-etiket etiket" }, etiket) : null,
     );
   }
 
   const hoofdKnop = (tekst: string, actie: () => void, metPijl = false) =>
     el("button", { class: "knop knop-hoofd knop-start", type: "button", onclick: actie }, tekst, metPijl ? pijl() : null);
   const tweedeKnop = (tekst: string, actie: () => void) => el("button", { class: "knop knop-tweede", type: "button", onclick: actie }, tekst);
-  /** De zin onder de toetsen, met het slotje ervoor: "Na les 4". */
+  /**
+   * "Na les 4", met het slotje ervoor: op de plaats van de knoppen van een les
+   * op slot. Zo staat "Terug naar les 4" op elke kaart op dezelfde hoogte.
+   */
   const slotZin = (tekst: string) => el("p", { class: "verder-bezig verder-slot" }, el("span", { "aria-hidden": "true" }, slotje(18)), tekst);
   /** De titel en de toetsen van een les, met de zin eronder. */
   const lesToetsen = (les: Les) =>
@@ -208,7 +217,7 @@ export function startScherm(app: App, wortel: HTMLElement): Scherm {
       knoppen.push(hoofdKnop(t("lescode.knop"), () => app.naarLescode(les)));
     } else if (staat === "slot") {
       // K5: een les op slot mag je bekijken, maar niet starten.
-      if (vorige) rest.push(slotZin(t("les.na", { les: lesNaam(vorige.id, true) })));
+      if (vorige) knoppen.push(slotZin(t("les.na", { les: lesNaam(vorige.id, true) })));
     }
     return { prent: prentVak(les, lesNaam(les.id), "wijzen"), titel: les.titel, etiket: lesNaam(les.id), rest, knoppen };
   }
@@ -219,7 +228,7 @@ export function startScherm(app: App, wortel: HTMLElement): Scherm {
     const open = isRustpuntOpen(app.voortgang, rustpunt);
     const naam = t("rustpunt.naam", { nummer: rustpunt.nummer });
     const knoppen: HTMLElement[] = [];
-    const rest: (Node | null)[] = [el("p", { class: "verder-uitleg" }, t("rustpunt.kaartUitleg"))];
+    const rest: (Node | null)[] = [el("p", { class: "verder-uitleg verder-regel" }, t("rustpunt.kaartUitleg"))];
     if (gedaan) {
       knoppen.push(hoofdKnop(t("knop.lesOpnieuw"), () => app.naarRustpunt(rustpunt)));
       // Het rustpunt met de reispas: de reispas is van hieruit opnieuw te bekijken.
@@ -227,7 +236,7 @@ export function startScherm(app: App, wortel: HTMLElement): Scherm {
     } else if (open) {
       knoppen.push(hoofdKnop(t("rustpunt.start"), () => app.naarRustpunt(rustpunt), true));
     } else {
-      rest.push(slotZin(t("les.na", { les: lesNaam(naLes.id, true) })));
+      knoppen.push(slotZin(t("les.na", { les: lesNaam(naLes.id, true) })));
     }
     return { prent: prentVak(undefined, naam, gedaan ? "trots" : "wijzen"), titel: t("rustpunt.rijTitel"), etiket: naam, rest, knoppen };
   }
@@ -252,11 +261,13 @@ export function startScherm(app: App, wortel: HTMLElement): Scherm {
     kaart.setAttribute("aria-label", k.etiket);
     // "Terug naar les 4" (K1): op elke kaart behalve die van thuis. Zijn alle
     // lessen klaar, dan is er geen les van nu: dan heet de knop gewoon "Terug".
+    // Een echte tweede knop met een pijl naar links, op een vaste plaats onder
+    // de knoppen (Nick, 5 en 8 december 2026; docs/beslissingen.md, 62).
     const terug = zelfde(gekozen, thuis)
       ? null
       : el(
           "button",
-          { class: "knop knop-rij knop-terug-kaart", type: "button", onclick: naarThuis },
+          { class: "knop knop-tweede knop-terug-kaart", type: "button", onclick: naarThuis },
           el("span", { "aria-hidden": "true" }, terugPijl()),
           thuisNaam ? t("start.terugNaar", { les: thuisNaam }) : t("start.terug"),
         );
@@ -472,7 +483,8 @@ export function startScherm(app: App, wortel: HTMLElement): Scherm {
           ),
           // Zolang er maar een deel is, staat er geen tabblad: er valt niets te kiezen.
           DELEN.length > 1 ? tabs : null,
-          el("section", { class: "kaart lessen-kaart", "aria-label": t("start.weg") }, lijst),
+          // Een lichte lijn: op de lijst valt niets te starten; de grote kaart is de blikvanger.
+          el("section", { class: "kaart kaart-licht lessen-kaart", "aria-label": t("start.weg") }, lijst),
         ),
       ),
     ),
@@ -515,8 +527,8 @@ export function startKop(app: App, actief: "lessen" | "oefenen"): HTMLElement {
 
 /**
  * De tabbladen Lessen · Oefenen · Verhaal, in die volgorde, in de bovenbalk
- * (later komt Spelletjes rechts ernaast; Nick, 30 november 2026). Het gekozen
- * tabblad is geel met een inktlijn.
+ * (later komt Spelletjes rechts ernaast; Nick, 30 november 2026). Het tabblad
+ * waar je bent, is klein geel met een inktlijn: geel betekent "hier ben je".
  * - Oefenen staat er zodra extra oefenen bij minstens een les open is (K15).
  *   Oefenen hoort bij de kern: daarom staat het naast Lessen, voor Verhaal.
  * - Verhaal staat er alleen als de leerkracht de proef aanzette (projectdocument 39, V6).
