@@ -2228,3 +2228,26 @@ Beslist door Nick op 5 december 2026 (keuze 21: "de stempels mogen er een voor e
 - **Nagekeken in Chrome** (les 4, twee stempels, 1366 x 768): de eerste stempel is zichtbaar vanaf 0,4 seconde en staat er op 0,6 seconde, de tweede op 1,0 seconde; de klanken vallen op 0,57 en 0,97 seconde; de derde plek blijft een stippelcirkel. Met "minder beweging": de stempels staan er vanaf het eerste beeld, geen klank, geen animatie.
 - **Tests:** `tests/stempels.test.ts` (zes nieuwe: de tijden in de code en in de stijl, alles staat er bij het openen, geen klank met het luidsprekertje uit, een klank per stempel en de stem erna, een keer, de lijst van de lessen staat stil).
 - **Label:** eigen keuze, niet onderzocht. De vorm van de beweging en de klank zijn een voorstel; de regel "kort, een keer, er hangt niets van af" volgt uit punt 60.
+
+### 6. "Minder beweging": elke beweging in de app valt eronder
+
+Beslist door Nick op 5 december 2026 (keuze 22: de app volgt altijd de instelling van het toestel, geen knop in de app). Projectdocument 98 vroeg: kijk na dat elke beweging eronder valt, en schrijf een test.
+
+- **Wat er vandaag beweegt** (nagelopen in `src/stijl.css` en in de code):
+
+| Wat | Waar | Viel het al onder "minder beweging"? |
+|---|---|---|
+| Verschijnen en aangaan in 180 ms (`.zacht`, de lamp, een raam, de voortgangsbalk, een nieuwe letter op de kaart) | de oefenschermen | ja |
+| Het toverspoor | het wekscherm (verhaal) | ja, in de code (`weergave/spoor.ts`) |
+| De opwindsleutel die draait | het wekscherm | ja, met een klasse uit de code |
+| **De gloed van de opwindsleutel** (dooft uit in 0,4 seconde) | het wekscherm | **nee: die doofde ook met "minder beweging" zacht uit** |
+| Het stempelen en de stempelklank (nieuw, deel 5 hierboven) | het slotscherm van een les | ja |
+
+- **Een vangnet als laatste regel van de stijl:** met `prefers-reduced-motion` staat voor alles `animation: none`, `transition: none` en `scroll-behavior: auto`. Zo valt ook de gloed van de sleutel eronder (ze gaat dan aan en uit zonder overgang, zoals de lamp), en alles wat later gebouwd wordt.
+  - Waarom een vangnet en geen lijst: een lijst van uitzonderingen vergeet je bij te werken, en dat is hier ook gebeurd (de gloed). De regel van Nick is "dan beweegt er niets", zonder uitzondering; een regel voor alles zegt hetzelfde.
+  - Het kan omdat elke beweging in de app begint en eindigt in een stand die ook zonder beweging klopt: de stempels staan er, de lamp is aan, de sleutel staat een tandje verder. Er wacht nergens code op het einde van een overgang.
+  - De bestaande regels per onderdeel blijven staan: ze zeggen bij het onderdeel zelf wat er gebeurt.
+- **Beweging uit de code vraagt het zelf na** (`minderBeweging()` in `src/weergave/dom.ts`): het toverspoor vliegt niet, het stempelen krijgt de klasse `.komt-neer` niet en plant geen klank.
+- **Geen klank met "minder beweging"** (voorstel uit projectdocument 98, zo gebouwd): wie zijn toestel rustig zet, krijgt ook geen tok. De voorleesstem blijft werken: dat is geen beweging, en het kind zette ze zelf aan.
+- **Nagekeken in Chrome** (1366 x 768, het startscherm, de intro en twee oefenblokken van les 2, het tabblad Verhaal): met "minder beweging" heeft geen enkel element nog een overgang of een animatie (411 tot 678 elementen per scherm, ook de `::before` en `::after`); zonder zijn het alleen de Enter-regel en de voortgangsbalk. Op het slotscherm: geen lopende animatie en geen klank (deel 5).
+- **Tests:** `tests/minder-beweging.test.ts` (14 tests): het vangnet staat als laatste regel; de lijst van wat beweegt is precies de lijst hierboven (komt er iets bij, dan faalt de test tot het in de stijlgids staat); geen oneindige animatie; de code heeft geen andere bron van beweging of klank; het stempelen staat er meteen en zwijgt; het spoor vliegt niet.

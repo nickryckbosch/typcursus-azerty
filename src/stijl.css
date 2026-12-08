@@ -6444,3 +6444,24 @@ html.als-dia #app {
   border-color: transparent;
   box-shadow: var(--ring);
 }
+
+/* ---------- Minder beweging: het vangnet ----------
+   Vraagt het toestel om minder beweging (prefers-reduced-motion), dan beweegt
+   er niets: geen animatie en geen overgang, nergens in de app, ook niet in een
+   spel (Nick, 5 december 2026; projectdocument 93, keuze 22; beslissingen 60 en
+   63). Geen knop in de app: het toestel beslist.
+   Deze regel staat als laatste en geldt voor alles, ook voor wat later gebouwd
+   wordt. Wat verschijnt of aangaat, staat er dan meteen: elke beweging in dit
+   bestand begint en eindigt in een stand die ook zonder beweging klopt (de
+   stempels staan er, de lamp is aan, de sleutel staat een tandje verder).
+   Beweging uit de code (het toverspoor) vraagt het zelf na: minderBeweging() in
+   weergave/dom.ts. tests/minder-beweging.test.ts houdt beide bij. */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+}
