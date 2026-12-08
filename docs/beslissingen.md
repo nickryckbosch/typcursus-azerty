@@ -2151,3 +2151,14 @@ Gekozen door Nick op 8 december 2026, na vier bladen (projectdocument 97, deel 4
 - **De gekozen prent staat twee keer in beeld** (klein en groot): zo bedoeld.
 
 - **Tests:** `tests/verhaal-scherm.test.ts` (vijf nieuwe tests): precies een omslag is gekozen en de kaart toont dat hoofdstuk; het etiket zonder nul; de vaste rijen van de kaart; de stijl (de lichte lijn, de ring, geen kader rond het lied, het scherm schuift niet).
+
+## 63. De kleine bijsturingen van 5 en 8 december: het dictee, de band, het slotscherm, het stempelen en "minder beweging" (8 december 2026)
+
+Beslist door Nick op 5 december 2026 (projectdocument 93, keuze 21, 22, 28, 29 en 30) en op 8 december 2026 (keuze 34 en 35); projectdocument 98, deel 4. Een commit per punt.
+
+### 1. Het vak van het dictee: een rand rondom in een kleur en een dikte
+
+- **Wat:** het typvak van het dictee (`.dictee-vak`) heeft rondom dezelfde rand: de dunne inktlijn van een gewone knop (1,5 px, `--lijn-knop`). Weg: de dikkere onderrand van 5 px, en de grijsbeige onderrand voor de start (`.is-wachtend`) en na Enter (`.is-af`).
+- **Het streepje** waar de volgende letter komt, toont dat het kind mag typen; voor de start en na Enter is het er niet. Een fout krijgt geen eigen kleur (zoals voordien: geen rood).
+- **Waarom:** de dikke onderrand maakte van het vak een toets, en de rand die van kleur wisselde, leek iets te betekenen (juist of fout) wat hij niet betekende (projectdocument 91, O1 en O3).
+- **De dikte is een voorstel van Claude** (het document: "toon het"): dun genoeg om geen derde dikke lijn te zijn naast de kaart en de knop Verder, en dezelfde lijn als de knop eronder. In het blad "Dictee A" is de rand 2,5 px; wil Nick die, dan is het een regel.

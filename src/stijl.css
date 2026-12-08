@@ -5667,8 +5667,10 @@ html.als-dia #app {
   gap: 4px;
   height: clamp(48px, 13cqh, 84px);
   padding: 0 18px clamp(4px, 2cqh, 12px);
-  border: var(--lijn) solid var(--inkt);
-  border-bottom: 5px solid var(--inkt);
+  /* Een rand rondom in een kleur en een dikte: de dunne inktlijn van een gewone
+     knop (Nick, 5 december 2026, keuze 28; beslissingen 63). Tot dan: een
+     dikkere onderrand, grijsbeige voor de start en na Enter. */
+  border: var(--lijn-knop);
   border-radius: 16px;
   background: var(--wit);
   font-family: var(--lees);
@@ -5690,12 +5692,8 @@ html.als-dia #app {
   background: var(--tekst);
 }
 
-/* voor de start en na Enter typt het kind niet: geen streepje, een rustige rand */
-.dictee-vak.is-wachtend,
-.dictee-vak.is-af {
-  border-bottom-color: var(--rand-knop);
-}
-
+/* Voor de start en na Enter typt het kind niet: geen streepje. De rand blijft
+   dezelfde; het streepje toont dat het kind mag typen. Een fout krijgt geen eigen kleur. */
 .dictee-vak.is-wachtend .dictee-streep,
 .dictee-vak.is-af .dictee-streep {
   visibility: hidden;
