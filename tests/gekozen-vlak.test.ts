@@ -80,3 +80,53 @@ describe("de regel van \"gekozen\" (projectdocument 104)", () => {
     expect(waarde(".tab:focus-visible", "outline-offset")).toBe("3px");
   });
 });
+
+describe("de gekozen rij in de lessenlijst: een beige band van rand tot rand (projectdocument 104, deel 2)", () => {
+  it("de lijst heeft geen binnenmarge meer en de rijen geen ronde hoeken; de kaart knipt ze af in haar eigen hoek", () => {
+    expect(waarde(".les-rijen", "padding")).toBe("0");
+    expect(regels(".les-rijen", "(max-width: 1280px)").join("")).not.toContain("padding");
+    expect(waarde(".rij-knop", "border-radius")).toBe("0");
+    expect(waarde(".lessen-kaart", "overflow")).toBe("hidden");
+    expect(waarde(".kaart", "border-radius")).toBe("12px");
+    // de eerste en de laatste rij zijn even hoog als de andere: geen eigen hoogte of marge
+    expect(regels(".les-rij:first-child")).toHaveLength(0);
+    expect(regels(".les-rij:last-child")).toHaveLength(0);
+  });
+
+  it("gekozen: een beige band, zonder lijn eromheen en zonder donker vlak, met een donker streepje van 6 px links", () => {
+    expect(waarde(":root", "--band")).toBe("#ece3cf");
+    expect(waarde(".rij-knop.is-gekozen", "background")).toBe("var(--band)");
+    // onder de muis en met de focus blijft de band
+    expect(regels(".rij-knop.is-gekozen:hover").join("")).toContain("var(--band)");
+    expect(regels(".rij-knop.is-gekozen:focus-visible").join("")).toContain("var(--band)");
+    const gezet = eigenschappen(".rij-knop.is-gekozen");
+    for (const verboden of ["border", "outline", "box-shadow", "color", "height", "padding"]) expect(gezet, verboden).not.toContain(verboden);
+    const streepje = ".rij-knop.is-gekozen::before";
+    expect(waarde(streepje, "width")).toBe("6px");
+    expect(waarde(streepje, "background")).toBe("var(--inkt)");
+    expect(waarde(streepje, "left")).toBe("0");
+    expect(waarde(streepje, "position")).toBe("absolute");
+    // boven en onder wat lucht: zo blijft het streepje recht in de ronde hoek van de eerste en de laatste rij
+    expect(parseFloat(waarde(streepje, "top")!)).toBeGreaterThanOrEqual(9);
+    expect(waarde(streepje, "bottom")).toBe(waarde(streepje, "top"));
+    expect(waarde(".rij-knop", "position")).toBe("relative");
+  });
+
+  it("onder de muis is de rij duidelijk lichter dan de band van gekozen", () => {
+    expect(waarde(".rij-knop:hover", "background")).toBe("var(--rij-hover)");
+    const helderheid = (hex: string) => {
+      const [r, g, b] = [1, 3, 5].map((i) => parseInt(hex.slice(i, i + 2), 16) / 255);
+      return 0.2126 * r + 0.7152 * g + 0.0722 * b;
+    };
+    const hover = helderheid(waarde(":root", "--rij-hover")!);
+    const band = helderheid(waarde(":root", "--band")!);
+    const kaart = helderheid(waarde(":root", "--vlak")!);
+    expect(hover).toBeGreaterThan(band + 0.04);
+    expect(hover).toBeLessThan(kaart);
+  });
+
+  it("de focusring ligt binnen de rij (2 px blauw), zodat de kaart hem niet wegknipt", () => {
+    expect(waarde(".rij-knop:focus-visible", "outline")).toBe("2px solid var(--accent)");
+    expect(waarde(".rij-knop:focus-visible", "outline-offset")).toBe("-2px");
+  });
+});

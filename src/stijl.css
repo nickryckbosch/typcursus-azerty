@@ -97,6 +97,10 @@
   /* Wat je kunt kiezen binnen een kaart (een keuzeknop, een knop van het leerkrachtscherm):
      een iets donkerder beige, zodat het afsteekt van de kaart (Nick, 8 december 2026; beslissingen 68). */
   --vlak-knop: #f4eee1;
+  /* De gekozen rij in de lessenlijst: een beige band, met een donker streepje links (beslissingen 68). */
+  --band: #ece3cf;
+  /* Een rij onder de muis: een heel licht vlak, duidelijk lichter dan de band. */
+  --rij-hover: #f7f2e6;
   --wit: #ffffff; /* een tekstballon, de letterkaart, een toets */
   --tekst: #1b2a4a;
   --inkt: var(--tekst); /* de inktlijn rond kaarten, knoppen, kaders en prenten */
@@ -298,7 +302,6 @@ button {
   position: relative;
 }
 
-.rij-knop.is-gekozen,
 .weg-knop[aria-pressed="true"],
 .kies-kaart.is-gekozen,
 .keuze-knop.is-gekozen {
@@ -306,7 +309,6 @@ button {
   background-clip: padding-box;
 }
 
-.rij-knop.is-gekozen::after,
 .weg-knop[aria-pressed="true"]::after,
 .kies-kaart.is-gekozen::after,
 .keuze-knop.is-gekozen::after {
@@ -1034,12 +1036,16 @@ button {
   overflow: hidden;
 }
 
-/* Een binnenmarge: de ring van de gekozen rij en de focusring liggen zo niet
-   tegen de lijn van de lijstkaart (kader over kader; projectdocument 90, punt 5). */
+/* Geen binnenmarge: de gekozen rij loopt van rand tot rand van de kaart. De
+   kaart knipt de eerste en de laatste rij af in haar eigen ronde hoek
+   (.lessen-kaart: overflow hidden); de rijen zelf hebben geen ronde hoeken. Zo
+   zijn de eerste en de laatste rij even hoog als de andere (Nick, 8 december
+   2026; projectdocument 103, O2). Tot dan een binnenmarge van 6 px, zodat de
+   inktlijn van "gekozen" niet tegen de lijn van de kaart lag. */
 .les-rijen {
   list-style: none;
   margin: 0;
-  padding: 6px;
+  padding: 0;
 }
 
 /* Een rij per les: het nummer, de titel, en rechts de stempels, "Hier ben je"
@@ -1055,12 +1061,12 @@ button {
   height: 100%;
   box-sizing: border-box;
   margin: 0;
-  padding: 0 12px;
+  padding: 0 18px;
   display: flex;
   align-items: center;
   gap: 14px;
   border: 0;
-  border-radius: 8px;
+  border-radius: 0;
   background: transparent;
   color: inherit;
   font: inherit;
@@ -1068,26 +1074,46 @@ button {
   cursor: pointer;
 }
 
-/* Klikbaar: het handje en bij hover een lichte achtergrond. Geen pijltje. */
+/* Klikbaar: het handje en bij hover een heel licht vlak, duidelijk lichter dan
+   de band van de gekozen rij. Geen pijltje. */
 .rij-knop:hover {
-  background: #f3ebd8;
+  background: var(--rij-hover);
 }
 
-/* De gekozen rij ("dit bekijk je"): de inktlijn van "gekozen" op de rand van
-   de rij; de rij wordt niet hoger of breder (beslissingen 60 en 66; stijlgids,
-   deel 19). De rij heeft zelf geen rand. */
-.rij-knop.is-gekozen {
-  --eigen-rand: 0px;
-}
-
-/* De focusring voor wie met het toetsenbord werkt: blauw, 2 px, buiten de rij
-   (in de binnenmarge van de lijst en over de stippellijn), met de lichte
-   achtergrond van hover. De lijn van "gekozen" is donker en ligt op de rand
-   van de rij: zo zijn de twee te onderscheiden, ook op dezelfde rij. */
+/* De focusring voor wie met het toetsenbord werkt: blauw, 2 px, binnen de rand
+   van de rij (zonder binnenmarge zou de kaart hem erbuiten wegknippen), met het
+   lichte vlak van hover. Op de gekozen rij blijft de band. */
 .rij-knop:focus-visible {
   outline: 2px solid var(--accent);
-  outline-offset: 1px;
-  background: #f3ebd8;
+  outline-offset: -2px;
+  background: var(--rij-hover);
+}
+
+/* De gekozen rij ("dit bekijk je"): een beige band van rand tot rand, met een
+   donker streepje van 6 px links; geen lijn eromheen en geen donker vlak, zodat
+   de toetsjes en de stempels hun kleur houden (Nick, 8 december 2026, variant 2;
+   projectdocument 103, O2; beslissingen 68). De rij wordt niet hoger of breder.
+   Het streepje staat tegen de linkerrand en houdt boven en onder 9 px vrij: zo
+   blijft het ook in de ronde hoek van de eerste en de laatste rij recht (de
+   hoek van de kaart is 11 px), en het is op elke rij even lang. Getoond naast
+   een streepje van rand tot rand (dat buigt mee in de hoek) en een streepje
+   iets van de rand af: dit oogde het rustigst. */
+.rij-knop.is-gekozen,
+.rij-knop.is-gekozen:hover,
+.rij-knop.is-gekozen:focus-visible {
+  background: var(--band);
+}
+
+.rij-knop.is-gekozen::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 9px;
+  bottom: 9px;
+  width: 6px;
+  border-radius: 0 3px 3px 0;
+  background: var(--inkt);
+  pointer-events: none;
 }
 
 .les-rij + .les-rij {
@@ -1231,10 +1257,6 @@ button {
     gap: clamp(20px, calc(2.2 * var(--vw)), 48px);
   }
 
-  .les-rijen {
-    padding: 4px;
-  }
-
   /* De vier delen op een regel, ook op 1093 px: minder ruimte in en tussen de tabbladen. */
   .scherm-lessen .tabs {
     gap: 2px;
@@ -1245,7 +1267,7 @@ button {
   }
 
   .rij-knop {
-    padding: 0 8px;
+    padding: 0 12px;
     gap: 8px;
   }
 

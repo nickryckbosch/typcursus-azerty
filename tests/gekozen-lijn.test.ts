@@ -15,7 +15,6 @@ import { regels, STIJL, waarde } from "./stijl";
 
 /** Elke plek waar iets "gekozen" is, met de rand die het vak zelf al heeft. */
 const PLEKKEN: { gekozen: string; vak: string; eigenRand: string; watHetIs: string }[] = [
-  { gekozen: ".rij-knop.is-gekozen", vak: ".rij-knop", eigenRand: "0px", watHetIs: "de gekozen rij in de lessenlijst" },
   { gekozen: '.weg-knop[aria-pressed="true"]', vak: ".weg-knop", eigenRand: "1px", watHetIs: "de gekozen omslag op het tabblad Verhaal" },
   { gekozen: ".kies-kaart.is-gekozen", vak: ".kaart-licht", eigenRand: "1px", watHetIs: "de gekozen kaart op de oefenpagina" },
   { gekozen: ".keuze-knop.is-gekozen", vak: ".keuze-knop", eigenRand: "1px", watHetIs: "een gekozen keuze op de oefenpagina" },
@@ -46,7 +45,7 @@ describe("de lijn van \"gekozen\" is de inktlijn, even dik als het kader van een
       for (const verboden of ["box-shadow", "border", "border-width", "padding", "margin", "width", "height", "min-height", "outline"]) expect(eigenschappen, `${watHetIs}: ${verboden}`).not.toContain(verboden);
     }
     // het vak is van bij het begin het ankerpunt van de laag: kiezen verandert dat niet
-    for (const vak of [".rij-knop", ".weg-knop", ".kies-kaart", ".keuze-knop"]) expect(waarde(vak, "position"), vak).toBe("relative");
+    for (const vak of [".weg-knop", ".kies-kaart", ".keuze-knop"]) expect(waarde(vak, "position"), vak).toBe("relative");
   });
 
   it("een rand die het vak al heeft, telt mee en komt er niet bij; er blijft niets buiten de lijn", () => {
@@ -72,7 +71,7 @@ describe("de lijn van \"gekozen\" is de inktlijn, even dik als het kader van een
   });
 
   it("de focusring blijft wat hij was: blauw, 2 px, buiten het vak", () => {
-    for (const selector of [".tab:focus-visible", ".rij-knop:focus-visible", ".weg-knop:focus-visible", ".kies-kaart:focus-visible", ".knop:focus-visible"]) {
+    for (const selector of [".tab:focus-visible", ".weg-knop:focus-visible", ".kies-kaart:focus-visible", ".knop:focus-visible"]) {
       expect(waarde(selector, "outline"), selector).toBe("2px solid var(--accent)");
       expect(parseFloat(waarde(selector, "outline-offset") ?? "0"), selector).toBeGreaterThan(0);
     }
