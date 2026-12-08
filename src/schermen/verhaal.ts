@@ -9,7 +9,7 @@
 //   +----------------------+   +------+ +------+ +------+ +------+   vier naast elkaar
 //   | Iets op de weg       |   +------+ +------+ +------+
 //   | In de boomgaard ...  |   |  5   | |  6   | |  7   |
-//   | [Lees de strip]      |   +------+ +------+ +------+
+//   | [Lees nog eens] [Wek]|   +------+ +------+ +------+
 //   | . . . . . . . . . .  |   . . . . . . . . . . . . . . . . . .
 //   | (o) De speurhond ... |   Het lied van de stad   [ notenbalk ]
 //   +----------------------+
@@ -18,10 +18,18 @@
 // - Geen buitenste kaart meer (kader in kader in kader; projectdocument 90, punt
 //   2): twee kolommen op de achtergrond, zoals het startscherm. De grote kaart
 //   en haar hoofdknop zijn de enige twee dikke lijnen; een omslag heeft een
-//   lichte lijn, de gekozen omslag een ring van 3 px.
+//   lichte lijn, de gekozen omslag de inktlijn van "gekozen".
 // - De omslag kiest wat de kaart toont, zoals de rij op het startscherm
-//   (projectdocument 87). Een klik start nooit iets: alleen "Lees de strip"
-//   opent de strip (K28). Het verhaal staat rond de lessen, nooit erin (V1).
+//   (projectdocument 87). Een klik op een omslag start nooit iets: alleen een
+//   knop op de kaart doet dat (K28). Het verhaal staat rond de lessen, nooit
+//   erin (V1).
+// - Een tandwiel in de hoek van een omslag: in dit hoofdstuk staat een machine
+//   (donker als ze wakker is). Zo ziet een kind waar het tegen een machine kan
+//   typen, nog voor het een hoofdstuk kiest. Het stond er tot pull request 75
+//   en kwam terug op 8 december 2026 (projectdocument 102; beslissingen 67).
+// - Naast "Lees nog eens" staat een tweede knop om de machine meteen te wekken,
+//   zonder de strip opnieuw te lezen. Alleen bij een hoofdstuk met een machine
+//   dat het kind al een keer las: eerst lezen, dan wekken (beslissingen 67).
 // - Niets verspringt bij het kiezen: de prent, de titel, de zin, de knop en de
 //   regel van de machine hebben elk hun vaste plaats en hoogte, ook leeg. Er
 //   beweegt hier niets (docs/stijlgids.md, deel 1 en 13).
@@ -31,7 +39,7 @@
 import type { App, Scherm } from "../app";
 import { VERHAAL, t } from "../content";
 import type { Hoofdstuk } from "../content/types";
-import { aantalStukjes, hoofdstukAanDeBeurt, machineVan, NOTEN_PER_STUKJE, NOTEN_VOORAF, staatVan, STUKJES, wakkerOp, type HoofdstukStaat } from "../logica/verhaal";
+import { aantalStukjes, blokkenVan, hoofdstukAanDeBeurt, machineVan, NOTEN_PER_STUKJE, NOTEN_VOORAF, staatVan, STUKJES, wakkerOp, type HoofdstukStaat } from "../logica/verhaal";
 import { el } from "../weergave/dom";
 import { slotje, vinkje } from "../weergave/figuren";
 import { kop, voorleesKnop } from "../weergave/kop";
@@ -62,7 +70,7 @@ export function verhaalScherm(app: App, wortel: HTMLElement, gekozenId?: number)
     }
   }
 
-  // De omslagen worden een keer getekend; kiezen verandert alleen aria-pressed (de ring). Zo verspringt er niets.
+  // De omslagen worden een keer getekend; kiezen verandert alleen aria-pressed (de lijn van "gekozen"). Zo verspringt er niets.
   const omslagKnoppen = new Map<Hoofdstuk, HTMLButtonElement>();
   const weg = el(
     "ol",
@@ -78,9 +86,17 @@ export function verhaalScherm(app: App, wortel: HTMLElement, gekozenId?: number)
           "aria-pressed": "false",
           onclick: () => kies(h, true),
         },
-        el("span", { class: prent ? "weg-omslag" : "weg-omslag is-leeg", "aria-hidden": "true" }, prent ?? (staat(h) === "dicht" ? slotje(18) : null)),
+        el(
+          "span",
+          { class: prent ? "weg-omslag" : "weg-omslag is-leeg", "aria-hidden": "true" },
+          prent ?? (staat(h) === "dicht" ? slotje(18) : null),
+          // Het tandwiel: in dit hoofdstuk staat een machine. Donker als ze wakker is, grijs als ze nog slaapt.
+          h.machine ? el("span", { class: `weg-machine ${wakkerOp(v, h.machine) > 0 ? "is-wakker" : ""}` }, tandwiel(18)) : null,
+        ),
         el("span", { class: "weg-titel" }, t("verhaal.nummerTitel", { nummer: h.id, titel: h.titel })),
         etiket(h),
+        // De omslag is een prent zonder tekst: wie een schermlezer gebruikt, hoort hier dat er een machine is.
+        h.machine ? el("span", { class: "verborgen" }, t(wakkerOp(v, h.machine) > 0 ? "verhaal.omslagMachineWakker" : "verhaal.omslagMachineSlaapt")) : null,
       );
       omslagKnoppen.set(h, knop);
       return el("li", { class: "weg-stap" }, knop);
@@ -125,6 +141,35 @@ export function verhaalScherm(app: App, wortel: HTMLElement, gekozenId?: number)
     );
   }
 
+  /**
+   * De knop om de machine meteen te wekken, zonder de strip opnieuw te lezen
+   * (Nick, 8 december 2026; projectdocument 102, deel 4). Alleen bij een
+   * hoofdstuk met een machine dat het kind al las: eerst lezen, dan wekken.
+   * Ze opent het hoofdstuk bij het blok van de machine ("Hoe moeilijk wil je
+   * het?"); wat daarna komt (de slotstrook), blijft zoals in de strip.
+   * Een tweede knop: "Lees nog eens" blijft de hoofdknop, met Enter.
+   * Op de knop staan de woorden van het wek-vak in de strip ("Wek de machine",
+   * "Wek nog eens"): met de naam van de machine erbij ("Wek de speurhond nog
+   * eens") past ze op 1366 x 768 niet naast de hoofdknop. De naam staat er voor
+   * wie een schermlezer gebruikt, en in de regel van de machine eronder.
+   */
+  function wekKnop(h: Hoofdstuk): HTMLElement[] {
+    const machine = staat(h) === "gelezen" ? machineVan(VERHAAL, h.machine) : undefined;
+    if (!machine) return [];
+    const blok = blokkenVan(h, VERHAAL, app.lessen).findIndex((b) => b.type === "machine");
+    if (blok < 0) return [];
+    const wakker = wakkerOp(v, machine.id) > 0;
+    return [
+      el(
+        "button",
+        { class: "knop knop-tweede knop-wek", type: "button", onclick: () => app.naarHoofdstuk(h, blok) },
+        tandwiel(16),
+        el("span", {}, t(wakker ? "verhaal.wekOpnieuw" : "verhaal.wek", { machine: machine.naam })),
+        el("span", { class: "verborgen" }, t("verhaal.wekWie", { machine: machine.naam })),
+      ),
+    ];
+  }
+
   function tekenKaart(): void {
     const h = gekozen;
     const s = staat(h);
@@ -154,6 +199,7 @@ export function verhaalScherm(app: App, wortel: HTMLElement, gekozenId?: number)
             ),
           ]
         : []),
+      ...wekKnop(h),
     );
     tekenMachine(h);
     for (const [hoofdstuk, knop] of omslagKnoppen) knop.setAttribute("aria-pressed", String(hoofdstuk === h));

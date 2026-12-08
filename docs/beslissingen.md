@@ -2403,3 +2403,75 @@ De telling van de nieuwe toetsen, voor en na (volledig, en kort):
 **Schermafbeeldingen:** `docs/beelden/schermafbeeldingen/2026-12-08-document-100/` (een beurt "Extra" bij les 7 met de regel reeksjes bovenaan, en Oefenregels 1 en 2 van les 7; de lijst staat in `LEESMIJ.md`).
 
 **Voor de klastest** (projectchat, plan in projectdocument 16 en 78): fouten op nieuwe tegenover oude letters meten, in de eindoefening en in extra oefenen; en kijken of kinderen blijven steken bij de eerste regel met woorden van Oefenregels 1 (nu de vijfde regel).
+
+## 66. De lijn van "gekozen" is even dik als het kader van een kaart, zonder rand erbuiten (8 december 2026)
+
+Beslist door Nick op 8 december 2026 (12.02 tot 12.10 uur), na vier opmerkingen bij de app op main na pull request 75; de opdracht staat in projectdocument 102 (deel 3). **Herziet de dikte van de ring uit punt 60** (deel 3, "Gekozen is een ring") en uit projectdocument 93 (keuze 17): gekozen blijft een lijn in de inktkleur, maar niet meer 3 px binnen het vak.
+
+**Wat Nick zag:**
+
+- "De kaders van eerste letters en meer letters hebben een andere kleur dan de vorige kaders van de strip en de lestitels. Er loopt ook een kleine witte rand rond de zwarte rand." (startscherm, het gekozen deel)
+- "Ik vind ook de lijn rond fien en jef kiezen voor jou te dik. Deze is niet in verhouding met de andere lijnen zoals het kader rond de prent en opdracht links." (tabblad Oefenen)
+- "Hetzelfde met de lijn rond eerste letters enzo. Deze mag even dik als het kader links."
+- "En ook de lijn bij het selecteren van een les. Deze staat ook te dik."
+
+**De oorzaak, een voor alle plekken:** de ring was een schaduw binnen het vak (`--ring: inset 0 0 0 3px var(--inkt)`). Hij kwam bovenop de rand die het vak al had (de inktlijn van "Mijn oefening van vandaag": samen ongeveer 5 px) of binnen een doorzichtige rand (2 px wit rond het gekozen deel, 1 px roomkleur rond een gekozen omslag, 1 px wit rond een gekozen keuze).
+
+**De regel:** wat gekozen is, krijgt een lijn die **even dik is als het kader van een kaart** (de inktlijn `--lijn`, de rand van `.kaart`), in dezelfde inktkleur. Er blijft **niets buiten die lijn**. Een rand die het vak al heeft, telt mee en komt er niet bij. Het vak houdt zijn maat.
+
+1. **Een regel voor elke plek:** het gekozen deel op het startscherm, de gekozen rij in de lessenlijst, de gekozen omslag op het tabblad Verhaal, de gekozen kaart en de gekozen keuzes op de oefenpagina, het gekozen tabblad en een ingedrukte knop op het leerkrachtscherm. Gezocht naar meer plekken: er zijn er geen. Het gele tabblad in de bovenbalk (Lessen, Oefenen, Verhaal) en "Voorlezen aan" zijn geen "gekozen" maar "hier ben je", en blijven geel.
+2. **Een rand, geen schaduw.** De lijn is de rand van een laag boven het vak (`::after` met `border: var(--ring)`; `--ring` is nu `var(--lijn) solid var(--inkt)`). Een rand en een schaduw van 2,5 px ronden niet altijd op dezelfde manier af; een rand rondt af zoals de rand van de kaart ernaast. Omdat de laag geen plaats inneemt, verandert de maat van het vak niet en verspringt er niets bij het kiezen. De eigen rand van het vak wordt doorzichtig, het vlak stopt aan zijn binnenkant en de laag begint aan zijn buitenkant (`--eigen-rand`).
+3. **Het gekozen deel** heeft het vlak van een kaart (`--vlak`) in plaats van wit. Het gekozen tabblad van het leerkrachtscherm blijft wit, zoals de knoppen ernaast: projectdocument 102 vroeg de roomkleur alleen voor de delen.
+4. **"Mijn oefening van vandaag", gekozen:** alleen de inktlijn met de slagschaduw, zonder ring erbij.
+5. **"Mijn oefening van vandaag", niet gekozen** (het kind koos "Een les" of "Alle letters door elkaar"): de lichte lijn zonder slagschaduw, zoals de kaarten eronder (op voorstel van Claude; Nick, 12.10 uur: "Ja dat is prima."). Zonder de extra ring was er anders geen verschil meer tussen gekozen en niet gekozen. Zo betekent de inktlijn op die pagina altijd: dit is gekozen. Rechts en onder blijft 5 px vrij voor de schaduw, zodat de kaart niet verspringt.
+6. **De focusring** (blauw, 2 px, buiten het vak) is niet veranderd. Ook niet: het gele etiket "Hier ben je", de gele tabbladen bovenaan, de hoofdknop en de slagschaduw van de grote kaart.
+
+**Gemeten in Chrome** (hoeveel schermpixels inkt op de rand van het vak, op een schermafbeelding; de volledige tabel staat in de stijlgids, deel 17, "Nagekeken voor de lijn van gekozen"):
+
+| | Het kader links | Gekozen, voor | Gekozen, na |
+|---|---|---|---|
+| 1366 x 768 (100 %) | 2 | 3 (5 op "Mijn oefening van vandaag") | 2 |
+| Een laptop op 125 % (1093 x 614) | 2,5 | 3,4 tot 3,7 (6,2 op "Mijn oefening van vandaag") | 2,4 tot 2,5 |
+
+- Net buiten de lijn ligt nu overal de kleur van de achtergrond; voor de aanpassing lag er wit of roomkleur van het vak zelf.
+- Bij het kiezen van een andere rij, kaart, keuze of omslag blijft elk vak op zijn plaats en even groot (nagemeten, beide maten).
+- "Mijn oefening van vandaag" heeft nu altijd een eigen rand van 1 px in plaats van 2 px: de kaart is 2 px lager en de kaarten eronder staan 2 px hoger dan voordien. Dat is een keer, niet bij het kiezen.
+- **Niet nagekeken:** een echt Chromebookscherm. Op 125 % is gemeten met een venster van 1093 x 614 en 1,25 schermpixels per pixel van de stijl; een echt toestel kan een rand naar hele schermpixels afronden, maar doet dat dan voor de lijn van "gekozen" en voor het kader op dezelfde manier.
+
+**Waarom:** de dikke inktlijn is de blikvanger van een scherm (punt 60: hoogstens twee keer per scherm). Een lijn die dikker is dan die van het kader, trekt meer aandacht dan het kader waar het kind moet kijken. De witte rand was geen keuze, maar een gevolg van hoe de ring getekend was. Een regel in plaats van losse aanpassingen: dezelfde ring zat op zeven plekken; met een regel komt het niet terug.
+
+**Steunt op:** eigen keuze van Nick (8 december 2026); de meting hierboven. Niet onderzocht.
+
+**Een punt dat blijft staan (punt 62, 3b):** de lichte lijn rond de keuzeknoppen, de kaarten "Of kies zelf" en de omslagen is vaag voor iets waar je op klikt (1,4 tot 1,6 op 1). Nu de inktlijn op de oefenpagina alleen nog "gekozen" betekent, is dat verschil duidelijker, maar de vraag van punt 62 is hiermee niet beantwoord.
+
+**Tests:** `tests/gekozen-lijn.test.ts` (de lijn gebruikt `--lijn`, de dikte van de rand van `.kaart`; op elke plek een rand en geen schaduw; de eigen rand telt mee; nergens nog de ring van 3 px; het gekozen deel heeft het vlak van een kaart; de focusring en het geel zijn niet veranderd). De tests die de ring van 3 px verwachtten (`tests/startscherm-rij.test.ts`, `tests/oefenpagina.test.ts`, `tests/leerkracht-tabbladen.test.ts`, `tests/verhaal-scherm.test.ts`), kijken nu naar de nieuwe regel.
+
+**Voor en na:** `docs/beelden/schermafbeeldingen/2026-12-08-document-102/` (de lijst staat in `LEESMIJ.md`), met uitsneden van een hoek van de lijn naast het kader, vier keer vergroot.
+
+## 67. Het tabblad Verhaal: het tandwiel terug op de omslag, en een knop om de machine meteen te wekken (8 december 2026)
+
+Beslist door Nick op 8 december 2026 (12.16 en 12.18 uur), na een proef die hij in de projectchat zag; projectdocument 102 (deel 4). Nick: "Vroeger stond er op het verhaal ook een tandwiel zodat ze zagen dat ze daar tegen een 'machine' konden typen. Kan je dat daar terugplaatsen? En misschien moet er ook een knop om die opdracht direct terug uit te voeren zonder de strip opnieuw te lezen?" En: "Ja dat mag."
+
+**1. Het tandwiel op de omslag.**
+
+- Op de omslag van elk hoofdstuk met een machine (nu hoofdstuk 3, 4, 5 en 7) staat weer een tandwiel: een rondje van 28 px met een tandwiel van 18 px, in de hoek rechts onder, binnen de omslag. Kaartkleur met een dunne lijn van 1 px: het is geen blikvanger.
+- **Grijs** als de machine nog slaapt, **donker** (de inktkleur) als ze wakker is, **lichter grijs** op een omslag zonder prent (op slot of komt later). Zo was het voor pull request 75.
+- Het stond er tot 8 december (34 px, de dikke lijn, half over de rand van de omslag). Bij de nieuwe opbouw van het tabblad (variant 4, punt 62) viel het weg; de stijlgids zei toen "wie iets toevoegt, haalt iets weg". De machine stond alleen nog onderaan de grote kaart, als het hoofdstuk gekozen was.
+- **Een schermlezer** hoort bij de omslag "Hier slaapt een machine." of "Hier is een machine wakker." (de omslag zelf is een prent zonder tekst).
+- **Waarom:** het tandwiel toont waar een kind tegen een machine kan typen, nog voor het een hoofdstuk kiest. Zonder tandwiel zie je dat pas na een klik op de omslag.
+
+**2. De knop om meteen te wekken.**
+
+- Naast "Lees nog eens" op de kaart links staat een tweede knop. Ze staat er **alleen als het hoofdstuk een machine heeft en het kind de strip al een keer las** (het hoofdstuk is "gelezen"). Zo blijft gelden: eerst lezen, dan wekken.
+- **Een klik** opent het hoofdstuk bij het blok van de machine ("Hoe moeilijk wil je het?"), zonder de stroken ervoor (`app.naarHoofdstuk(h, blok)`, met het blok van het type "machine" uit `blokkenVan`). Wat na het wekken komt (de slotstrook), blijft zoals in de strip. De regels van het wekken zelf, de niveaus en het lied zijn niet veranderd.
+- **Een tweede knop** met de dunne inktlijn (`knop-tweede`), even hoog als de hoofdknop, met een klein tandwiel voor de tekst. "Lees de strip" of "Lees nog eens" blijft de hoofdknop; de focus en Enter blijven bij de hoofdknop.
+- **De tekst: "Wek de machine" als ze nog slaapt, "Wek nog eens" als ze wakker is.** Projectdocument 102 vroeg "Wek de speurhond" en "Wek de speurhond nog eens", met de naam van de machine, en liet toe de lange tekst in te korten als ze er niet naast past. Gemeten op 1366 x 768 (en op 125 %, waar de kaart even breed is): de kaart is binnen haar marge 439 px breed en "Lees nog eens" met de Enter-toets 266 px. Daarnaast is er 163 px. "Wek de speurhond" is 171 px en "Wek de verkenner" 167 px: te breed ("Wek de lantaarn", 155 px, en "Wek de ridder", 139 px, zouden wel passen). Met "nog eens" erbij past geen enkele: 202 tot 233 px. "Wek de machine" (155 px) en "Wek nog eens" (139 px) passen bij elke machine, en het zijn de woorden van de knop in het wek-vak van de strip. De naam van de machine staat er voor wie een schermlezer gebruikt, en in de regel van de machine eronder ("De speurhond is wakker").
+- **Voor Nick, als hij de naam toch op de knop wil:** dat kan alleen door de hoofdknop smaller te maken (bijvoorbeeld zonder de getekende Enter-toets op dit scherm) of de kaart breder. De teksten staan in `teksten.json` (`verhaal.wek`, `verhaal.wekOpnieuw`); "{machine}" in de tekst wordt de naam.
+- **De maat:** de twee knoppen staan naast elkaar op een regel, samen 414 px ("Wek nog eens") of 431 px ("Wek de machine") van de 439 px. De kaart houdt haar maat en geen scherm schuift, op 1366 x 768 en op 125 %.
+- **Waarom:** nog eens wekken, moeilijker, is oefenen; daarvoor hoeft de strip niet opnieuw. De knop haalt een drempel weg.
+
+**Steunt op:** eigen keuze van Nick (8 december 2026). Niet onderzocht en niet op een Chromebook bekeken.
+
+**Tests:** `tests/verhaal-scherm.test.ts`, acht nieuwe: alleen de omslagen van hoofdstuk 3, 4, 5 en 7 hebben een tandwiel; het is donker als de machine wakker is; een schermlezer hoort het; de knop staat er alleen bij een gelezen hoofdstuk met een machine; de tekst in de twee standen; "Lees nog eens" blijft de hoofdknop met Enter; een klik opent het hoofdstuk bij het blok van de machine; daar staat meteen "Hoe moeilijk wil je het?", en na het wekken komt de slotstrook.
+
+**Voor en na:** `docs/beelden/schermafbeeldingen/2026-12-08-document-102/` (beeld 05 tot 07).

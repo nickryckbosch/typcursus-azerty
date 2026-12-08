@@ -2,7 +2,7 @@
 //
 // De lijst "De weg naar de stad" na de keuzes van 5 en 8 december 2026
 // (projectdocumenten 93 en 98; docs/beslissingen.md, 60 en 62):
-// - precies een rij is gekozen, en die heeft de ring (geen geel);
+// - precies een rij is gekozen, en die heeft de lijn van "gekozen" (geen geel);
 // - de les van nu heeft het etiket "Hier ben je" en geen gele achtergrond;
 // - het etiket op de prent toont het nummer zonder nul, in typemachineletters;
 // - "Terug naar les 4" is een echte tweede knop;
@@ -44,8 +44,8 @@ const kies = (w: HTMLElement, id: number) => rij(w, id).querySelector<HTMLButton
 
 afterEach(() => document.body.replaceChildren());
 
-describe("gekozen is een ring, geel is \"hier ben je\" (keuze 17 en 23)", () => {
-  it("precies een rij is gekozen, ook na een klik op een andere rij, en ze heeft de ring", () => {
+describe("gekozen is de inktlijn, geel is \"hier ben je\" (keuze 17 en 23; projectdocument 102)", () => {
+  it("precies een rij is gekozen, ook na een klik op een andere rij, en ze heeft de lijn van \"gekozen\"", () => {
     const w = start(gedaanTot(3));
     const gekozen = () => [...w.querySelectorAll<HTMLElement>(".rij-knop.is-gekozen")];
     expect(gekozen()).toHaveLength(1);
@@ -56,10 +56,11 @@ describe("gekozen is een ring, geel is \"hier ben je\" (keuze 17 en 23)", () => 
       expect(gekozen()[0].closest(".les-rij")).toBe(rij(w, id));
       expect(w.querySelectorAll('.rij-knop[aria-pressed="true"]')).toHaveLength(1);
     }
-    // de regel in de stijl: de ring van 3 px binnen de rij, en geen geel vlak
-    expect(waarde(":root", "--ring")).toBe("inset 0 0 0 3px var(--inkt)");
-    expect(waarde(".rij-knop.is-gekozen", "box-shadow")).toBe("var(--ring)");
-    expect(regels(".rij-knop.is-gekozen").join("")).not.toContain("--kader");
+    // de regel in de stijl: de inktlijn van "gekozen", even dik als het kader van een kaart, en geen geel vlak
+    // (projectdocument 102; docs/beslissingen.md, 66; tests/gekozen-lijn.test.ts kijkt de hele regel na)
+    expect(waarde(":root", "--ring")).toBe("var(--lijn) solid var(--inkt)");
+    expect(waarde(".rij-knop.is-gekozen::after", "border")).toBe("var(--ring)");
+    expect(regels(".rij-knop.is-gekozen").join("")).not.toMatch(/--kader|box-shadow/);
   });
 
   it("de les van nu heeft het etiket \"Hier ben je\" en geen gele achtergrond", () => {
@@ -79,11 +80,13 @@ describe("gekozen is een ring, geel is \"hier ben je\" (keuze 17 en 23)", () => 
     expect(waarde(".les-rij.is-hier .rij-titel", "font-weight")).toBe("700");
   });
 
-  it("het gekozen deel heeft de ring, geen geel; de focusring is blauw en ligt buiten het vak", () => {
+  it("het gekozen deel heeft de lijn van \"gekozen\" en het vlak van een kaart, geen geel; de focusring is blauw en ligt buiten het vak", () => {
     const w = start(gedaanTot(10));
     expect(w.querySelectorAll('.start-kolom .tab[aria-selected="true"]')).toHaveLength(1);
-    expect(waarde('.tab[aria-selected="true"]', "box-shadow")).toBe("var(--ring)");
-    expect(regels('.tab[aria-selected="true"]').join("")).not.toContain("--kader");
+    expect(waarde('.tab[aria-selected="true"]::after', "border")).toBe("var(--ring)");
+    expect(regels('.tab[aria-selected="true"]').join("")).not.toMatch(/--kader|box-shadow/);
+    // het vlak van een kaart, niet wit: zo hoort het gekozen deel bij de kaarten ernaast (Nick, 8 december 2026)
+    expect(waarde('.tab[aria-selected="true"]', "background-color")).toBe("var(--vlak)");
     for (const selector of [".tab:focus-visible", ".rij-knop:focus-visible"]) {
       expect(waarde(selector, "outline")).toBe("2px solid var(--accent)");
       expect(px(waarde(selector, "outline-offset")!, 1366)).toBeGreaterThan(0);

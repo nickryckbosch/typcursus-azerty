@@ -327,7 +327,7 @@ export function leerkrachtScherm(app: App, wortel: HTMLElement): Scherm {
     el(
       "button",
       {
-        // De gekozen stand is een gewone knop met de ring (aria-pressed; docs/beslissingen.md, 62), geen hoofdknop.
+        // De gekozen stand is een gewone knop met de lijn van "gekozen" (aria-pressed; docs/beslissingen.md, 62 en 66), geen hoofdknop.
         class: "knop",
         type: "button",
         "aria-pressed": String(v.instellingen.dictee === stand),

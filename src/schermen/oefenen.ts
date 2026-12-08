@@ -17,13 +17,14 @@
 // Regels: op deze pagina kiest het kind, het typt er niet. Toch beweegt er niets
 // en start er niets vanzelf (K16, K28; docs/stijlgids.md, deel 1): kiezen moet
 // rustig blijven. Elke kaart en elke knop staat er van bij het begin en houdt
-// zijn plaats en maat: kiezen verandert alleen een ring of een woord. Is er
+// zijn plaats en maat: kiezen verandert alleen een lijn of een woord. Is er
 // geen kaart "Mijn moeilijke letters", dan staat op haar plaats een leeg vak.
 //
-// Sinds 8 december 2026 (docs/beslissingen.md, 62): "Mijn oefening van vandaag"
-// is de blikvanger (de dikke lijn en de slagschaduw, het etiket in
-// typemachineletters, geen geel vlak); de drie kaarten "Of kies zelf", de
-// keuzes en de balk hebben een lichte lijn; wat gekozen is, heeft een ring.
+// Sinds 8 december 2026 (docs/beslissingen.md, 62 en 66): elke kaart, elke
+// keuze en de balk heeft een lichte lijn; wat gekozen is, heeft de inktlijn,
+// even dik als het kader van een kaart. "Mijn oefening van vandaag" (het etiket
+// in typemachineletters, geen geel vlak) is de blikvanger zolang ze gekozen is:
+// dan heeft ze ook de slagschaduw. Zo opent de pagina.
 
 import type { App, Scherm } from "../app";
 import { t, type TekstSleutel } from "../content";
@@ -67,7 +68,7 @@ export function oefenScherm(app: App, wortel: HTMLElement): Scherm {
 
   const vandaag = el(
     "button",
-    { class: "kaart kies-kaart kies-vandaag", type: "button", onclick: () => kies({ bron: "vandaag" }) },
+    { class: "kaart kaart-licht kies-kaart kies-vandaag", type: "button", onclick: () => kies({ bron: "vandaag" }) },
     el("span", { class: "etiket" }, t("oefenen.vandaagLabel")),
     el("span", { class: "kies-titel kies-titel-groot" }, t("oefenen.vandaagTitel")),
     el("span", { class: "kies-zin" }, moeilijk.length > 0 ? t("oefenen.vandaagZinLetters", { letters: opsomming(moeilijk) }) : t("oefenen.vandaagZin")),

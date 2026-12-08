@@ -368,6 +368,8 @@ Zie `docs/beslissingen.md`, punt 65 (projectdocument 100).
 - [ ] **Schakelaar uit (standaard):** staat er op het startscherm niets van het verhaal?
 - [ ] Zet op het leerkrachtscherm (Ctrl + Shift + L), tabblad Instellingen, de proef aan, en zet ook "Alle lessen openzetten" aan. Staan er op het startscherm twee tabbladen, Lessen en Verhaal?
 - [ ] **Het verhaal:** zie je de weg met zeven omslagen, het gekozen hoofdstuk en het lied? Kies je met de pijltjes een ander hoofdstuk? Leest Enter de strip?
+- [ ] **Het tandwiel op de omslag (nieuw, 8 december 2026; beslissingen 67):** staat er een tandwiel in de hoek rechts onder van de omslag van hoofdstuk 3, 4, 5 en 7, en niet op 1, 2 en 6? Is het grijs zolang de machine slaapt en donker als ze wakker is?
+- [ ] **De knop om meteen te wekken (nieuw, 8 december 2026; beslissingen 67):** lees hoofdstuk 3 tot het einde en kom terug. Staat er naast "Lees nog eens" een tweede knop "Wek nog eens" (of "Wek de machine" als de speurhond nog slaapt)? Opent ze meteen "Hoe moeilijk wil je het?", zonder de strip? Komt na het wekken de slotstrook? Staat de knop er niet bij een hoofdstuk dat je nog niet las, en niet bij hoofdstuk 1, 2 en 6? Doet Enter nog altijd "Lees nog eens"?
 - [ ] **Het script (zeven hoofdstukken):** lees ze na elkaar. Kan je elk hoofdstuk in een zin navertellen? Wil je weten hoe het verdergaat? Staat in elk leeg vak wat er getekend moet worden, met de ballonnen er al bij? Noteer wat te lang, te vaag of te kinderachtig is.
 - [ ] **Opschriften:** staat in hoofdstuk 2 het kaartje "Gevonden aan de beek, na het hoge water." en het afgescheurde blad "Het hart van de stad is" op een stukje papier in het vak? En in hoofdstuk 4 het strookje "zoek het getik"? Zijn ze leesbaar, en bedekken ze geen tekstballon?
 - [ ] **Hoofdstuk 3:** staat de speurhond grijs in het wek-vak (het derde vak, met de knop onder de tekst)? Gaat "Wek de machine" naar "Hoe moeilijk wil je het?", zonder dat er iets vanzelf start?
@@ -392,3 +394,13 @@ Zie `docs/beslissingen.md`, punt 65 (projectdocument 100).
 - [ ] Wat vinden ze van de spelletjes, nu er niets meer beweegt?
 - [ ] Begrijpen ze de tips van Fien en Jef naast de oefenregels?
 - [ ] Hoe lang duurt het online deel van les 0 en les 1 samen? En van les 2 tot 5, elk apart? (Lees het af op het leerkrachtscherm, tabblad Dit toestel, en neem er een foto van; de tijd per stap staat achter "Meer cijfers".)
+
+## De lijn van "gekozen" (nieuw, 8 december 2026)
+
+Zie `docs/beslissingen.md`, punt 66 (projectdocument 102). Kijk dit na op een echt Chromebook: de meting is in Chrome op een gewone computer gedaan.
+
+- [ ] **Startscherm:** is de lijn rond het gekozen deel ("2 · Meer letters") en rond de gekozen rij even dik als het kader rond de prent links? Loopt er geen witte rand meer rond? Heeft het gekozen deel de kleur van de kaarten?
+- [ ] **Tabblad Oefenen:** is de lijn rond "Mijn oefening van vandaag" even dik als het kader links op het startscherm, met de slagschaduw? Kies "Een les": krijgt "Mijn oefening van vandaag" de lichte lijn zonder schaduw, en "Een les" de inktlijn? Verspringt er niets?
+- [ ] **Tabblad Verhaal:** is de lijn rond de gekozen omslag even dik als het kader van de grote kaart links?
+- [ ] **Met Tab:** staat de blauwe focusring nog buiten het vak, ook op een gekozen rij?
+- [ ] **Met de schaal op 125 %:** dezelfde vragen.
