@@ -10,7 +10,7 @@
 //   twee tegelijk, en er gaat geen toets verloren.
 
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
-import { LESSEN, VERHAAL } from "../src/content";
+import { LESSEN, t, VERHAAL } from "../src/content";
 import type { Hoofdstuk, StripBlok } from "../src/content/types";
 import { voorleestekst } from "../src/blokken/strip";
 import { blokkenVan, lesVan, NIVEAUS } from "../src/logica/verhaal";
@@ -195,6 +195,179 @@ describe("het verhaaloverzicht, variant 4: de kaart links en de omslagen rechts 
     // het scherm schuift niet: het is precies zo hoog als het venster
     expect(waarde(".scherm-verhaal", "overflow")).toBe("hidden");
     expect(regels(".verhaal-kaart").join("")).not.toMatch(/overflow:\s*auto/);
+  });
+});
+
+describe("het tandwiel op de omslag en de knop om meteen te wekken (projectdocument 102, deel 4; docs/beslissingen.md, 67)", () => {
+  const h = (id: number) => VERHAAL.hoofdstukken.find((x) => x.id === id)!;
+  /** Les 0 tot 9 gedaan: hoofdstuk 1 tot 3 gelezen, hoofdstuk 4 is nieuw, hoofdstuk 5 tot 7 zijn dicht. */
+  function metGelezen(gelezen: number[], machines: Record<string, number> = {}): Voortgang {
+    const v = nieuweVoortgang();
+    for (let id = 0; id <= 9; id++) v.lessen[String(id)] = { afgewerkt: true, pogingen: 1, mislukt: 0, besteNauwkeurigheid: 0.96, sterren: 2, snelheden: [], bezigBij: null, eindeBereikt: true, eersteDag: null, geopend: true };
+    v.verhaal.gelezen = gelezen;
+    v.verhaal.machines = machines;
+    return v;
+  }
+  const omslagen = () => [...wortel.querySelectorAll<HTMLButtonElement>(".weg .weg-knop")];
+  const kaart = () => wortel.querySelector<HTMLElement>(".verhaal-kaart")!;
+  const wekKnop = () => kaart().querySelector<HTMLButtonElement>(".knop-wek");
+
+  it("alleen de omslagen van hoofdstukken met een machine hebben een tandwiel: hoofdstuk 3, 4, 5 en 7", () => {
+    expect(VERHAAL.hoofdstukken.filter((x) => x.machine).map((x) => x.id)).toEqual([3, 4, 5, 7]);
+    verhaalScherm(maakApp(metGelezen([1, 2, 3])) as never, wortel);
+    expect(omslagen().map((k) => k.querySelectorAll(".weg-omslag .weg-machine").length)).toEqual([0, 0, 1, 1, 1, 0, 1]);
+    // een tandwiel per omslag, in het rondje, binnen de omslag (de prent is versiering voor een schermlezer)
+    for (const k of omslagen()) {
+      const rondje = k.querySelector(".weg-machine");
+      if (!rondje) continue;
+      expect(rondje.querySelectorAll("svg.tandwiel")).toHaveLength(1);
+      expect(rondje.closest(".weg-omslag")!.getAttribute("aria-hidden")).toBe("true");
+    }
+    // ook op een omslag zonder prent (op slot of komt later): daar staat het naast het slotje
+    expect(omslagen()[4].classList.contains("is-dicht")).toBe(true);
+    expect(omslagen()[4].querySelector(".weg-omslag.is-leeg .weg-machine")).not.toBeNull();
+  });
+
+  it("het tandwiel is donker als de machine wakker is, en grijs als ze nog slaapt", () => {
+    verhaalScherm(maakApp(metGelezen([1, 2, 3])) as never, wortel);
+    expect(omslagen()[2].querySelector(".weg-machine")!.classList.contains("is-wakker")).toBe(false);
+    wortel.replaceChildren();
+    verhaalScherm(maakApp(metGelezen([1, 2, 3], { speurhond: 1 })) as never, wortel);
+    expect(omslagen()[2].querySelector(".weg-machine")!.classList.contains("is-wakker")).toBe(true);
+    // de andere machines slapen nog
+    for (const i of [3, 4, 6]) expect(omslagen()[i].querySelector(".weg-machine")!.classList.contains("is-wakker"), `hoofdstuk ${i + 1}`).toBe(false);
+    // de stijl: een rondje van 28 px in de hoek rechts onder, met een dunne lijn; donker als ze wakker is
+    expect(waarde(".weg-machine", "position")).toBe("absolute");
+    expect(waarde(".weg-machine", "right")).toBe("4px");
+    expect(waarde(".weg-machine", "bottom")).toBe("4px");
+    expect(waarde(".weg-machine", "width")).toBe("28px");
+    expect(waarde(".weg-machine", "border")).toBe("1px solid var(--inkt)");
+    expect(waarde(".weg-machine", "border-radius")).toBe("50%");
+    expect(waarde(".weg-machine.is-wakker", "color")).toBe("var(--tekst)");
+    expect(waarde(".weg-machine", "color")).not.toBe("var(--tekst)");
+    expect(waarde(".weg-omslag.is-leeg .weg-machine", "color")).not.toBe(waarde(".weg-machine", "color"));
+    expect(waarde(".weg-omslag", "position")).toBe("relative");
+    // geen geel en geen dikke lijn: het tandwiel is geen blikvanger
+    expect(regels(".weg-machine").join("")).not.toMatch(/--kader|--lijn\)|box-shadow/);
+  });
+
+  it("een schermlezer hoort dat er een machine is, en of ze wakker is", () => {
+    verhaalScherm(maakApp(metGelezen([1, 2, 3], { speurhond: 2 })) as never, wortel);
+    const verborgen = (i: number) => omslagen()[i].querySelector(":scope > .verborgen")?.textContent ?? null;
+    expect(verborgen(2)).toBe("Hier is een machine wakker.");
+    expect(verborgen(3)).toBe("Hier slaapt een machine.");
+    expect(verborgen(0)).toBeNull();
+    expect(verborgen(5)).toBeNull();
+  });
+
+  it("de knop om te wekken staat er alleen bij een gelezen hoofdstuk met een machine", () => {
+    // hoofdstuk 3 is nieuw (nog niet gelezen): eerst lezen, dan wekken
+    verhaalScherm(maakApp(metGelezen([1, 2])) as never, wortel);
+    expect(kaart().querySelector(".verhaal-titel")!.textContent).toBe("Iets op de weg");
+    expect(kaart().querySelector(".knop-lees")!.textContent).toContain("Lees de strip");
+    expect(wekKnop()).toBeNull();
+    wortel.replaceChildren();
+
+    // hoofdstuk 3 is gelezen: de knop staat er, naast "Lees nog eens"
+    verhaalScherm(maakApp(metGelezen([1, 2, 3])) as never, wortel);
+    omslagen()[2].click();
+    expect([...kaart().querySelector(".verhaal-knop-rij")!.children].map((k) => k.className)).toEqual(["knop knop-hoofd knop-verder knop-lees", "knop knop-tweede knop-wek"]);
+    // hoofdstuk 1 en 2: gelezen, zonder machine: geen knop
+    for (const i of [0, 1]) {
+      omslagen()[i].click();
+      expect(kaart().querySelector(".knop-lees")!.textContent, `hoofdstuk ${i + 1}`).toContain("Lees nog eens");
+      expect(wekKnop(), `hoofdstuk ${i + 1}`).toBeNull();
+    }
+    // hoofdstuk 4: een machine, maar nog niet gelezen (nieuw); hoofdstuk 5: een machine, maar op slot
+    omslagen()[3].click();
+    expect(omslagen()[3].classList.contains("is-nieuw")).toBe(true);
+    expect(wekKnop()).toBeNull();
+    omslagen()[4].click();
+    expect(kaart().querySelector(".verhaal-knop-rij")!.children).toHaveLength(0);
+    // terug naar hoofdstuk 3: de knop staat er weer, een keer
+    omslagen()[2].click();
+    expect(kaart().querySelectorAll(".knop-wek")).toHaveLength(1);
+  });
+
+  it("de tekst: \"Wek de machine\" als ze nog slaapt, \"Wek nog eens\" als ze wakker is, met een klein tandwiel ervoor en de naam voor een schermlezer", () => {
+    verhaalScherm(maakApp(metGelezen([1, 2, 3])) as never, wortel);
+    omslagen()[2].click();
+    const zichtbaar = () => wekKnop()!.querySelector(":scope > span:not(.verborgen)")!.textContent;
+    expect(zichtbaar()).toBe("Wek de machine");
+    expect(wekKnop()!.firstElementChild!.matches("svg.tandwiel")).toBe(true);
+    expect(wekKnop()!.querySelector(".verborgen")!.textContent).toBe("De speurhond");
+    wortel.replaceChildren();
+    verhaalScherm(maakApp(metGelezen([1, 2, 3], { speurhond: 1 })) as never, wortel);
+    omslagen()[2].click();
+    expect(zichtbaar()).toBe("Wek nog eens");
+    expect(wekKnop()!.querySelector(".verborgen")!.textContent).toBe("De speurhond");
+    // dezelfde woorden als de knop in het wek-vak van de strip
+    expect(t("verhaal.wek")).toBe(t("machine.wek"));
+    expect(t("verhaal.wekOpnieuw")).toBe(t("machine.wekOpnieuw"));
+  });
+
+  it("\"Lees nog eens\" blijft de hoofdknop, met Enter; de knop om te wekken is een tweede knop met de dunne inktlijn", () => {
+    verhaalScherm(maakApp(metGelezen([1, 2, 3], { speurhond: 1 })) as never, wortel);
+    omslagen()[2].click();
+    expect(kaart().querySelectorAll(".knop-hoofd")).toHaveLength(1);
+    expect(wekKnop()!.classList.contains("knop-hoofd")).toBe(false);
+    expect(wekKnop()!.classList.contains("knop-tweede")).toBe(true);
+    expect(waarde(".knop-tweede", "border")).toBe("var(--lijn-knop)");
+    // de Enter-toets staat alleen in de hoofdknop getekend, en de focus gaat naar de hoofdknop
+    expect(kaart().querySelectorAll(".toets-in-tekst")).toHaveLength(1);
+    expect(kaart().querySelector(".knop-lees .toets-in-tekst")).not.toBeNull();
+    expect(document.activeElement).toBe(kaart().querySelector(".knop-lees"));
+    // naast elkaar, op een regel, even hoog; de kaart houdt haar maat (gemeten in Chrome: docs/beslissingen.md, 67)
+    expect(waarde(".verhaal-knop-rij", "display")).toBe("flex");
+    expect(regels(".verhaal-knop-rij").join("")).not.toMatch(/flex-wrap|flex-direction/);
+    expect(waarde(".knop-wek", "white-space")).toBe("nowrap");
+    expect(waarde(".knop-wek", "min-height")).toBe(waarde(".knop-lees", "min-height"));
+  });
+
+  it("een klik opent het hoofdstuk bij het blok van de machine; \"Lees nog eens\" begint bij de eerste strook", () => {
+    const app = maakApp(metGelezen([1, 2, 3], { speurhond: 1 }));
+    verhaalScherm(app as never, wortel);
+    omslagen()[2].click();
+    // een klik op een omslag start niets
+    expect(app.naarHoofdstuk).not.toHaveBeenCalled();
+    wekKnop()!.click();
+    expect(app.naarHoofdstuk).toHaveBeenCalledTimes(1);
+    const [hoofdstuk, blok] = app.naarHoofdstuk.mock.calls[0];
+    expect(hoofdstuk).toBe(h(3));
+    const blokken = blokkenVan(h(3), VERHAAL, LESSEN);
+    expect(blokken[blok].type).toBe("machine");
+    // er gaan stroken aan vooraf (die slaat de knop over) en er komt een slotstrook na (die blijft)
+    expect(blok).toBeGreaterThan(0);
+    expect(blokken.slice(blok + 1).map((b) => b.type)).toEqual(["strip"]);
+    kaart().querySelector<HTMLButtonElement>(".knop-lees")!.click();
+    expect(app.naarHoofdstuk).toHaveBeenLastCalledWith(h(3));
+  });
+
+  it("het hoofdstuk openen bij dat blok toont meteen \"Hoe moeilijk wil je het?\", zonder de stroken ervoor; na het wekken komt de slotstrook", () => {
+    const blokken = blokkenVan(h(3), VERHAAL, LESSEN);
+    const blok = blokken.findIndex((b) => b.type === "machine");
+    const einde = vi.fn();
+    const v = metGelezen([1, 2, 3]);
+    const scherm = lesScherm(maakApp(v) as never, lesVan(h(3), LESSEN), wortel, { startBlok: blok, verhaal: { hoofdstuk: h(3), blokken, opGelezen: vi.fn(), terug: vi.fn(), einde } });
+    expect(wortel.querySelector(".blok-strip")).toBeNull();
+    expect(wortel.querySelectorAll(".niveau-kaart")).toHaveLength(3);
+    // er start niets vanzelf: het kind kiest zelf hoe moeilijk
+    vi.advanceTimersByTime(5000);
+    expect(wortel.querySelector(".machine-wek")).toBeNull();
+    wortel.querySelector<HTMLButtonElement>('.niveau-kaart[data-niveau="1"]')!.click();
+    for (let i = 0; i < NIVEAUS[1].woorden; i++) {
+      for (const letter of wortel.querySelector(".machine-wek .verborgen")!.textContent!) scherm.opToets!(toets(letter));
+    }
+    vi.advanceTimersByTime(2000);
+    expect(v.verhaal.machines.speurhond).toBe(1);
+    expect(wortel.querySelector(".machine-einde.is-wakker")).not.toBeNull();
+    // verder: de slotstrook van het hoofdstuk, zoals na het lezen van de strip
+    wortel.querySelector<HTMLButtonElement>(".machine-einde .knop-hoofd")!.click();
+    expect(wortel.querySelector(".wek-vak")).toBeNull();
+    expect(wortel.querySelector(".blok-strip .strip-vertel")?.textContent).toBe("Fien typt tot zijn veer vol is. Hij beweegt weer!");
+    expect(einde).not.toHaveBeenCalled();
+    scherm.opToets!(toets("Enter"));
+    expect(einde).toHaveBeenCalled();
   });
 });
 

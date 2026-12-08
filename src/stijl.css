@@ -4229,15 +4229,32 @@ html.als-dia #app {
 
 /* De rij van de hoofdknop: ze houdt haar hoogte, ook bij een hoofdstuk op slot (geen knop). */
 .verhaal-knop-rij {
+  max-width: 100%;
   min-height: calc(clamp(44px, calc(7.3 * var(--vh)), 56px) + 4px);
   display: flex;
   align-items: flex-start;
+  gap: 10px;
 }
 
 .knop-lees {
+  flex: none;
   min-height: clamp(44px, calc(7.3 * var(--vh)), 56px);
   padding: 0 22px;
   font-size: 20px;
+}
+
+/* De knop om de machine meteen te wekken, naast "Lees nog eens" (beslissingen
+   67): een tweede knop met de dunne inktlijn, even hoog als de hoofdknop, met
+   een klein tandwiel voor de tekst. Ze blijft op een regel. Op 1366 x 768 is de
+   kaart 439 px breed binnen haar marge: de hoofdknop (266 px) en deze knop
+   (ongeveer 155 px) passen er naast elkaar in, ook op 125 %. */
+.knop-wek {
+  flex: none;
+  position: relative;
+  min-height: clamp(44px, calc(7.3 * var(--vh)), 56px);
+  padding: 0 12px;
+  gap: 6px;
+  white-space: nowrap;
 }
 
 /* De regel van de machine, onder een stippellijn: haar prent in een rondje,
@@ -4371,12 +4388,41 @@ html.als-dia #app {
 }
 
 .weg-omslag {
+  position: relative;
   display: block;
   width: 100%;
   height: clamp(48px, calc(11.5 * var(--vh)), 88px);
   border-radius: 6px;
   overflow: hidden;
   background: #ece3cc;
+}
+
+/* Het tandwiel: in dit hoofdstuk staat een machine (beslissingen 67). Een
+   rondje in de hoek rechts onder van de omslag, binnen de omslag, met een dunne
+   lijn: het is geen blikvanger. Grijs als de machine nog slaapt, donker als ze
+   wakker is, lichter grijs op een omslag zonder prent (op slot of komt later).
+   Tot pull request 75 stond het er al, groter (34 px) en met de dikke lijn. */
+.weg-machine {
+  position: absolute;
+  right: 4px;
+  bottom: 4px;
+  width: 28px;
+  height: 28px;
+  border: 1px solid var(--inkt);
+  border-radius: 50%;
+  background: var(--vlak);
+  display: grid;
+  place-items: center;
+  color: #8b8b8b;
+}
+
+.weg-machine.is-wakker {
+  color: var(--tekst);
+}
+
+.weg-omslag.is-leeg .weg-machine {
+  border-color: #b9b1a2;
+  color: #b9b1a2;
 }
 
 /* Op slot of nog niet getekend: een grijs vak, met een slotje als het op slot is. */
