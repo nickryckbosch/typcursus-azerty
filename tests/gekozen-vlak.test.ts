@@ -130,3 +130,48 @@ describe("de gekozen rij in de lessenlijst: een beige band van rand tot rand (pr
     expect(waarde(".rij-knop:focus-visible", "outline-offset")).toBe("-2px");
   });
 });
+
+describe("het tabblad Oefenen (projectdocument 104, deel 3, variant C)", () => {
+  it("de keuzeknoppen: het iets donkerdere beige zonder lijn; gekozen het donkere vlak met witte letters", () => {
+    expect(waarde(".keuze-knop", "background")).toBe("var(--vlak-knop)");
+    expect(waarde(".keuze-knop", "border")).toBe("0");
+    expect(waarde(".keuze-knop.is-gekozen", "background")).toBe("var(--inkt)");
+    expect(waarde(".keuze-knop.is-gekozen", "color")).toBe("var(--wit)");
+    // een knop die niet kan, blijft herkenbaar: een vager vlak en grijze letters, en geen handje
+    expect(waarde(".keuze-knop:disabled", "color")).toBe("var(--dicht)");
+    expect(waarde(".keuze-knop:disabled", "cursor")).toBe("default");
+    expect(waarde(".keuze-knop:disabled", "background")).not.toBe(waarde(".keuze-knop", "background"));
+  });
+
+  it("\"Mijn oefening van vandaag\" heeft altijd de inktlijn met de slagschaduw; de andere kaarten de lichte lijn", () => {
+    expect(waarde(".kies-vandaag", "border")).toBe("var(--lijn) solid var(--inkt)");
+    expect(waarde(".kies-vandaag", "box-shadow")).toBe("5px 5px 0 var(--inkt)");
+    expect(regels(".kies-vandaag.is-gekozen")).toHaveLength(0);
+    expect(waarde(".kaart-licht", "border")).toBe("1px solid var(--lijn-licht)");
+    // een gekozen kaart krijgt geen extra lijn
+    expect(regels(".kies-kaart.is-gekozen")).toHaveLength(0);
+    expect(regels(".kies-kaart.is-gekozen::after")).toHaveLength(0);
+  });
+
+  it("de gekozen kaart heeft het etiket GEKOZEN op de bovenrand, rechts, half over de rand: donker met witte typemachineletters", () => {
+    const e = ".gekozen-etiket";
+    expect(waarde(e, "position")).toBe("absolute");
+    expect(waarde(e, "top")).toBe("-12px");
+    expect(waarde(e, "right")).toBe("16px");
+    expect(waarde(e, "background")).toBe("var(--inkt)");
+    expect(waarde(e, "color")).toBe("var(--wit)");
+    expect(waarde(e, "font-family")).toBe("var(--etiket)");
+    expect(waarde(e, "font-size")).toBe("13px");
+    expect(waarde(e, "text-transform")).toBe("uppercase");
+    expect(waarde(e, "letter-spacing")).toBe(waarde(".etiket", "letter-spacing"));
+    // het staat er altijd en verschijnt alleen op de gekozen kaart: er verspringt niets
+    expect(waarde(e, "display")).toBe("none");
+    expect(waarde(".kies-kaart.is-gekozen .gekozen-etiket", "display")).toBe("inline-flex");
+    expect(waarde(".kies-kaart", "position")).toBe("relative");
+  });
+
+  it("de letters rechts boven in \"Een les\" staan lager dan het etiket: ze botsen niet", () => {
+    // het etiket reikt tot ongeveer 11 px onder de bovenrand (13 px x 1,3 + 5 px marge, min 12 px); de letters beginnen 4 px lager dan de titel
+    expect(waarde(".les-boven", "top")).toBe("calc(clamp(8px, calc(2 * var(--vh)), 16px) + 4px)");
+  });
+});

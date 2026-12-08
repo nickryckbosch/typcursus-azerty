@@ -297,21 +297,16 @@ button {
 /* Nog met de inktlijn van "gekozen" tot deel 10 van projectdocument 104. */
 .weg-knop,
 .rij-knop,
-.kies-kaart,
-.keuze-knop {
+.kies-kaart {
   position: relative;
 }
 
-.weg-knop[aria-pressed="true"],
-.kies-kaart.is-gekozen,
-.keuze-knop.is-gekozen {
+.weg-knop[aria-pressed="true"] {
   border-color: transparent;
   background-clip: padding-box;
 }
 
-.weg-knop[aria-pressed="true"]::after,
-.kies-kaart.is-gekozen::after,
-.keuze-knop.is-gekozen::after {
+.weg-knop[aria-pressed="true"]::after {
   content: "";
   position: absolute;
   inset: calc(-1 * var(--eigen-rand));
@@ -4917,15 +4912,15 @@ html.als-dia #app {
    tabbladen, de kaart "Mijn oefening van vandaag", drie kaarten "Of kies zelf"
    en onderaan de balk met wat, hoe lang en Start.
    Rust: elke kaart en knop heeft van bij het begin zijn plaats en maat. Kiezen
-   verandert alleen een ring of een woord; er zijn geen overgangen.
-   Sinds 8 december 2026 (beslissingen 62 en 66): elke kaart, elke keuze en de
-   balk heeft een lichte lijn; wat gekozen is, heeft de inktlijn. Zo betekent
-   de inktlijn op deze pagina altijd: dit is gekozen. "Mijn oefening van
-   vandaag" is de blikvanger zolang ze gekozen is: dan heeft ze ook de
-   slagschaduw. Start is de hoofdknop. */
+   verandert alleen een vlak, een etiket of een woord; er zijn geen overgangen.
+   Sinds 8 december 2026, avond (beslissingen 68; projectdocument 104, deel 3,
+   variant C): "Mijn oefening van vandaag" heeft altijd de inktlijn met de
+   slagschaduw (de blikvanger). De andere kaarten en de balk hebben een lichte
+   lijn. Een gekozen kaart krijgt het donkere etiket "GEKOZEN" op haar
+   bovenrand, geen extra lijn. Een keuzeknop heeft een licht vlak zonder lijn,
+   gekozen een donker vlak met witte letters. Start is de hoofdknop. */
 
-/* Een kaart om te kiezen: een lichte lijn (.kaart-licht). De gekozen kaart
-   krijgt de inktlijn van "gekozen" in de plaats; haar maat verandert niet. */
+/* Een kaart om te kiezen: een lichte lijn (.kaart-licht), ook als ze gekozen is. */
 .kies-kaart {
   min-width: 0;
   display: flex;
@@ -4940,30 +4935,63 @@ html.als-dia #app {
   cursor: pointer;
 }
 
-.kies-kaart.is-gekozen {
-  --eigen-rand: 1px;
-}
-
 .kies-kaart:focus-visible {
   outline: 2px solid var(--accent);
   outline-offset: 3px;
 }
 
+/* Het etiket "✓ GEKOZEN" (weergave/figuren.ts, gekozenEtiket): op de bovenrand,
+   rechts, half over de rand (12 px boven de rand, 16 px van rechts). Donker,
+   met witte typemachineletters, zoals .etiket maar omgekeerd. Het staat er
+   altijd en verschijnt alleen bij wat gekozen is: er verspringt niets. Ook op
+   een gekozen omslag van het tabblad Verhaal (deel 10). */
+.gekozen-etiket {
+  position: absolute;
+  top: -12px;
+  right: 16px;
+  z-index: 1;
+  display: none;
+  align-items: center;
+  gap: 5px;
+  padding: 3px 8px 2px 7px;
+  border-radius: 3px;
+  background: var(--inkt);
+  color: var(--wit);
+  font-family: var(--etiket);
+  font-weight: 700;
+  font-size: 13px;
+  line-height: 1.3;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  pointer-events: none;
+}
+
+.gekozen-vinkje {
+  flex: none;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 3.2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.kies-kaart.is-gekozen .gekozen-etiket {
+  display: inline-flex;
+}
+
 /* "Mijn oefening van vandaag". Bovenaan het etiket "FIEN EN JEF KIEZEN VOOR
    JOU" in typemachineletters. Geen geel vlak (Nick, 5 december 2026, keuze 24).
-   Is ze gekozen (zo opent de pagina), dan is ze de blikvanger: de inktlijn van
-   "gekozen", even dik als het kader van een kaart, met de slagschaduw. Van 5 tot
-   8 december stond daar nog een ring van 3 px binnen: samen ongeveer 5 px.
-   Is ze niet gekozen (het kind koos "Een les" of "Alle letters door elkaar"),
-   dan heeft ze de lichte lijn zonder slagschaduw, zoals de kaarten eronder
-   (Nick, 8 december 2026; beslissingen 66). Rechts en onder blijft altijd 5 px
-   vrij voor de schaduw: de kaart verspringt niet. */
+   Altijd de blikvanger: de inktlijn met de slagschaduw, gekozen of niet (Nick,
+   8 december 2026: "Het oogt wel mooier als het kader er standaard staat";
+   projectdocument 103, O3). Of ze gekozen is, zegt het etiket "GEKOZEN".
+   Van 8 december (pull request 77) tot dezelfde avond had ze de lichte lijn
+   zolang ze niet gekozen was. Rechts en onder blijft altijd 5 px vrij voor de
+   schaduw. */
 .kies-vandaag {
   margin: 0 5px 5px 0;
   padding: clamp(10px, calc(2.4 * var(--vh)), 20px) 26px;
-}
-
-.kies-vandaag.is-gekozen {
+  border: var(--lijn) solid var(--inkt);
   box-shadow: 5px 5px 0 var(--inkt);
 }
 
@@ -5019,19 +5047,17 @@ html.als-dia #app {
   margin-top: auto;
 }
 
-/* Een knop om te kiezen (een les, wat je typt, hoe lang): wit met een lichte
-   lijn (--lijn-keuze). Gekozen: de inktlijn van "gekozen" in de plaats, geen
-   geel. Grijs: kan nu niet, en is niet te kiezen.
-   Te kiezen door Nick (projectdocument 98, deel 3b): is de lichte lijn te vaag
-   om een knop te herkennen, dan is de dunne inktlijn een regel:
-     --lijn-keuze: var(--lijn-knop); */
+/* Een knop om te kiezen (een les, wat je typt, hoe lang): het iets donkerdere
+   beige (de knoppen staan in een kaart), zonder lijn. Gekozen: een donker vlak
+   met witte letters, geen geel (Nick, 8 december 2026, variant C; beslissingen
+   68). Grijs: kan nu niet, en is niet te kiezen: een vager vlak en grijze
+   letters. */
 .keuze-knop {
-  --lijn-keuze: 1px solid var(--lijn-licht);
   min-height: clamp(34px, calc(5.4 * var(--vh)), 42px);
   padding: 0 14px;
-  border: var(--lijn-keuze);
+  border: 0;
   border-radius: 8px;
-  background: var(--wit);
+  background: var(--vlak-knop);
   color: var(--tekst);
   font-family: var(--kop);
   font-size: 15px;
@@ -5042,13 +5068,12 @@ html.als-dia #app {
 }
 
 .keuze-knop.is-gekozen {
-  --eigen-rand: 1px;
-  color: var(--tekst);
+  background: var(--inkt);
+  color: var(--wit);
 }
 
 .keuze-knop:disabled {
-  border-color: var(--rand-knop);
-  background: #efe8d8;
+  background: rgba(244, 238, 225, 0.5);
   color: var(--dicht);
   cursor: default;
 }
@@ -5074,9 +5099,11 @@ html.als-dia #app {
   display: flex;
 }
 
+/* 4 px lager dan de titel: zo blijft er lucht tussen de letters en het etiket
+   "GEKOZEN" op de bovenrand (de letters staan er alleen als de kaart gekozen is). */
 .les-boven {
   position: absolute;
-  top: clamp(8px, calc(2 * var(--vh)), 16px);
+  top: calc(clamp(8px, calc(2 * var(--vh)), 16px) + 4px);
   right: 20px;
   display: flex;
   gap: 4px;
