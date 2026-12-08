@@ -21,7 +21,8 @@
 // - Geen buitenste kaart meer (kader in kader in kader; projectdocument 90, punt
 //   2): twee kolommen op de achtergrond, zoals het startscherm. De grote kaart
 //   en haar hoofdknop zijn de enige twee dikke lijnen; een omslag heeft een
-//   lichte lijn, de gekozen omslag de inktlijn van "gekozen".
+//   lichte lijn, de gekozen omslag ook, met het etiket "GEKOZEN" op haar
+//   bovenrand (beslissingen 77).
 // - De omslag kiest wat de kaart toont, zoals de rij op het startscherm
 //   (projectdocument 87). Een klik op een omslag start nooit iets: alleen een
 //   knop op de kaart doet dat (K28). Het verhaal staat rond de lessen, nooit
@@ -45,7 +46,7 @@ import { VERHAAL, t } from "../content";
 import type { Hoofdstuk } from "../content/types";
 import { aantalStukjes, blokkenVan, hoofdstukAanDeBeurt, machineVan, NOTEN_PER_STUKJE, NOTEN_VOORAF, staatVan, STUKJES, wakkerOp, type HoofdstukStaat } from "../logica/verhaal";
 import { el } from "../weergave/dom";
-import { slotje, vinkje } from "../weergave/figuren";
+import { gekozenEtiket, slotje, vinkje } from "../weergave/figuren";
 import { machineprent, omslagprent } from "../weergave/prenten";
 import { spreek } from "../weergave/spraak";
 import { notenbalk, tandwiel } from "../weergave/verhaal";
@@ -74,7 +75,7 @@ export function verhaalScherm(app: App, wortel: HTMLElement, gekozenId?: number)
     }
   }
 
-  // De omslagen worden een keer getekend; kiezen verandert alleen aria-pressed (de lijn van "gekozen"). Zo verspringt er niets.
+  // De omslagen worden een keer getekend; kiezen verandert alleen aria-pressed (het etiket "GEKOZEN"). Zo verspringt er niets.
   const omslagKnoppen = new Map<Hoofdstuk, HTMLButtonElement>();
   const weg = el(
     "ol",
@@ -101,6 +102,8 @@ export function verhaalScherm(app: App, wortel: HTMLElement, gekozenId?: number)
         etiket(h),
         // De omslag is een prent zonder tekst: wie een schermlezer gebruikt, hoort hier dat er een machine is.
         h.machine ? el("span", { class: "verborgen" }, t(wakkerOp(v, h.machine) > 0 ? "verhaal.omslagMachineWakker" : "verhaal.omslagMachineSlaapt")) : null,
+        // Het etiket "GEKOZEN" op de bovenrand: alleen zichtbaar op de gekozen omslag (aria-pressed; projectdocument 104, deel 10).
+        gekozenEtiket(t("etiket.gekozen")),
       );
       omslagKnoppen.set(h, knop);
       return el("li", { class: "weg-stap" }, knop);

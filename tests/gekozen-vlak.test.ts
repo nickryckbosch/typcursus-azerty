@@ -15,7 +15,7 @@
 // docs/beelden/schermafbeeldingen/2026-12-08-document-104/.
 
 import { describe, expect, it } from "vitest";
-import { regels, waarde } from "./stijl";
+import { alleRegels, regels, STIJL, waarde } from "./stijl";
 
 /** Alle eigenschappen die een regel zet, zonder hun waarde. */
 const eigenschappen = (selector: string): string[] =>
@@ -173,5 +173,39 @@ describe("het tabblad Oefenen (projectdocument 104, deel 3, variant C)", () => {
   it("de letters rechts boven in \"Een les\" staan lager dan het etiket: ze botsen niet", () => {
     // het etiket reikt tot ongeveer 11 px onder de bovenrand (13 px x 1,3 + 5 px marge, min 12 px); de letters beginnen 4 px lager dan de titel
     expect(waarde(".les-boven", "top")).toBe("calc(clamp(8px, calc(2 * var(--vh)), 16px) + 4px)");
+  });
+});
+
+describe("de omslagen op het tabblad Verhaal (projectdocument 104, deel 10)", () => {
+  it("een gekozen omslag krijgt geen inktlijn meer, maar hetzelfde etiket GEKOZEN als een kaart op het tabblad Oefenen", () => {
+    expect(waarde(".weg-knop", "border")).toBe("1px solid var(--lijn-licht)");
+    expect(regels('.weg-knop[aria-pressed="true"]')).toHaveLength(0);
+    expect(waarde('.weg-knop[aria-pressed="true"] .gekozen-etiket', "display")).toBe("inline-flex");
+    expect(waarde(".weg-knop", "position")).toBe("relative");
+  });
+});
+
+describe("wat niet verandert, en wat weg is", () => {
+  it("nergens nog de inktlijn van \"gekozen\": geen --ring, geen laag erboven, geen --eigen-rand", () => {
+    expect(waarde(":root", "--ring")).toBeUndefined();
+    expect(STIJL).not.toMatch(/var\(--ring\)|--eigen-rand|inset 0 0 0 3px/);
+    for (const r of alleRegels()) for (const s of r.selectors) expect(s, s).not.toMatch(/(is-gekozen|aria-pressed="true"\]|aria-selected="true"\])::after/);
+  });
+
+  it("de focusring blijft blauw, 2 px; buiten het vak, behalve in de lessenlijst (daar binnen de rij)", () => {
+    for (const selector of [".tab:focus-visible", ".weg-knop:focus-visible", ".kies-kaart:focus-visible", ".keuze-knop:focus-visible", ".knop:focus-visible"]) {
+      expect(waarde(selector, "outline"), selector).toBe("2px solid var(--accent)");
+      expect(parseFloat(waarde(selector, "outline-offset") ?? "0"), selector).toBeGreaterThan(0);
+    }
+  });
+
+  it("het gele \"Hier ben je\" en \"Nu bezig\", het gele tabblad bovenaan, de hoofdknop en de slagschaduw van de grote kaart", () => {
+    expect(waarde(".rij-hier", "background")).toBe("var(--kader)");
+    expect(waarde(".lk-stand.is-nu", "background")).toBe("var(--kader)");
+    expect(waarde('.modus-tab[aria-current="page"]', "background")).toBe("var(--kader)");
+    expect(waarde('.modus-tab[aria-current="page"]', "border")).toBe("var(--lijn) solid var(--inkt)");
+    expect(waarde(".knop-hoofd", "box-shadow")).toBe("var(--slag)");
+    expect(waarde(".knop-hoofd", "border")).toBe("var(--lijn) solid var(--inkt)");
+    expect(waarde(".verder-kaart", "box-shadow")).toBe("5px 5px 0 var(--inkt)");
   });
 });

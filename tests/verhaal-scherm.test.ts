@@ -207,10 +207,17 @@ describe("het verhaaloverzicht, variant 4: de kaart links en de omslagen rechts 
     expect(omslagen()[3].querySelector(".weg-omslag.is-leeg .slot-icoon")).not.toBeNull();
   });
 
-  it("de stijl: een omslag heeft de lichte lijn, de gekozen omslag de inktlijn van \"gekozen\"; de grote kaart is de blikvanger; het lied heeft geen kader", () => {
+  it("de stijl: een omslag heeft de lichte lijn, ook gekozen, met het etiket GEKOZEN; de grote kaart is de blikvanger; het lied heeft geen kader", () => {
+    verhaalScherm(maakApp(bijLes9()) as never, wortel);
     expect(waarde(".weg-knop", "border")).toBe("1px solid var(--lijn-licht)");
-    expect(waarde('.weg-knop[aria-pressed="true"]::after', "border")).toBe("var(--ring)");
-    expect(regels('.weg-knop[aria-pressed="true"]').join("")).not.toMatch(/--kader|--accent|box-shadow/);
+    // de gekozen omslag: geen inktlijn meer, wel het etiket "GEKOZEN" op de bovenrand (projectdocument 104, deel 10)
+    expect(regels('.weg-knop[aria-pressed="true"]')).toHaveLength(0);
+    expect(regels('.weg-knop[aria-pressed="true"]::after')).toHaveLength(0);
+    expect(waarde('.weg-knop[aria-pressed="true"] .gekozen-etiket', "display")).toBe("inline-flex");
+    expect(waarde(".weg-knop .gekozen-etiket", "right")).toBe("8px");
+    for (const knop of omslagen()) expect(knop.querySelector(".gekozen-etiket")!.textContent).toBe("Gekozen");
+    // het etiket van een omslag in de tweede rij komt niet tegen de rij erboven: tussen de rijen is meer lucht dan het uitsteekt
+    expect(parseFloat(waarde(".weg", "row-gap")!)).toBeGreaterThan(12);
     expect(waarde(".weg-knop:focus-visible", "outline")).toBe("2px solid var(--accent)");
     expect(waarde(".weg", "grid-template-columns")).toBe("repeat(4, minmax(0, 1fr))");
     expect(waarde(".verhaal-kaart", "box-shadow")).toContain("var(--inkt)");

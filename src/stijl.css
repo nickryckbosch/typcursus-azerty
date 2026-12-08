@@ -112,18 +112,13 @@
        --lijn-knop: 1px solid rgba(27, 42, 74, 0.3); */
   --lijn-knop: 1.5px solid var(--inkt);
   --lijn-licht: rgba(27, 42, 74, 0.18); /* de lichte lijn (1 px) rond een grote kaart: de inktkleur op 18 % */
-  /* Wat gekozen is: de inktlijn, even dik als het kader van een kaart (.kaart), met niets erbuiten.
-     Een rand, geen schaduw: zo rondt de browser hem af zoals de rand van de kaart ernaast
-     (2,5 px wordt 2 px op een scherm van 100 % en 3 schermpixels op 125 %). Van 5 tot 8 december
-     2026 was dit een schaduw van 3 px binnen het vak (Nick, 8 december 2026; beslissingen 66). */
-  --ring: var(--lijn) solid var(--inkt);
   --rand: #ddd3bd; /* een zachte scheiding binnen een kaart (een tabel, een lijn) */
   --rand-knop: #cfc5ae; /* de rand van een toets, de lijn onder een figuur */
   --stippel: #c9bfa8; /* de stippellijn tussen de rijen van een lijst */
   --knop: #b94a2f; /* terracotta: de hoofdknop */
   --knop-donker: #9c3b24;
   --stempel: #2f5da8; /* de blauwe inkt van een stempel */
-  --kader: #ffe08a; /* het geel van het vertelkader; klein ook voor "hier ben je" en "nieuw". Niet voor wat gekozen is: dat is de ring */
+  --kader: #ffe08a; /* het geel van het vertelkader; klein ook voor "hier ben je" en "nieuw". Niet voor wat gekozen is (beslissingen 68) */
   --zacht: #4a5a78;
   --dicht: #66728a; /* wat nog dicht is, en kleine bijschriften: leesbaar op het papier (4,5 op 1) */
   --vaag: #8a96aa; /* alleen de letters die al getypt zijn in een oefenregel (keuze van Nick, document 84) */
@@ -294,25 +289,10 @@ button {
    Tot 8 december 2026 (avond) was "gekozen" de inktlijn, even dik als het
    kader van een kaart (beslissingen 66): Nick vond dat te veel inktlijnen. */
 
-/* Nog met de inktlijn van "gekozen" tot deel 10 van projectdocument 104. */
-.weg-knop,
 .rij-knop,
-.kies-kaart {
+.kies-kaart,
+.weg-knop {
   position: relative;
-}
-
-.weg-knop[aria-pressed="true"] {
-  border-color: transparent;
-  background-clip: padding-box;
-}
-
-.weg-knop[aria-pressed="true"]::after {
-  content: "";
-  position: absolute;
-  inset: calc(-1 * var(--eigen-rand));
-  border: var(--ring);
-  border-radius: inherit;
-  pointer-events: none;
 }
 
 /* Wat Fien en Jef zeggen: een witte ballon met een inktlijn en een staartje
@@ -356,7 +336,7 @@ button {
 }
 
 /* Het vertelkader van de strip: geel, met een inktlijn en rechte hoeken. Alleen
-   voor wat de verteller zegt; wat gekozen is, heeft de inktlijn (--ring). */
+   voor wat de verteller zegt; wat gekozen is, heeft een donker vlak (beslissingen 68). */
 .vertelkader {
   background: var(--kader);
   border: var(--lijn) solid var(--inkt);
@@ -2475,7 +2455,7 @@ button {
 }
 
 /* Het vakje zegt waar het kind is; het is geen knop en geen keuze, dus geen
-   ring. "Nu bezig" is klein geel: geel betekent "hier ben je". Groen blijft
+   donker vlak (beslissingen 68). "Nu bezig" is klein geel: geel betekent "hier ben je". Groen blijft
    "klaar". */
 .lk-stand.is-klaar { background: #d3eedf; }
 .lk-stand.is-nu { background: var(--kader); }
@@ -4398,7 +4378,10 @@ html.als-dia #app {
   padding: 0;
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: clamp(8px, calc(0.9 * var(--vw)), 12px);
+  /* Tussen de twee rijen iets meer lucht: het etiket "GEKOZEN" van een omslag in de tweede rij
+     steekt 12 px boven haar rand uit, en komt zo niet tegen de rij erboven (projectdocument 104, deel 10). */
+  column-gap: clamp(8px, calc(0.9 * var(--vw)), 12px);
+  row-gap: 18px;
 }
 
 .weg-stap {
@@ -4406,9 +4389,9 @@ html.als-dia #app {
   display: flex;
 }
 
-/* Een omslag: de prent, het nummer met de titel, en de staat. Een lichte lijn;
-   de gekozen omslag heeft de inktlijn van "gekozen" in de plaats (het vak
-   houdt zijn maat). De omslag kiest wat de grote kaart toont. */
+/* Een omslag: de prent, het nummer met de titel, en de staat. Een lichte lijn,
+   ook als ze gekozen is: dan krijgt ze het etiket "GEKOZEN" (hieronder). De
+   omslag kiest wat de grote kaart toont. */
 .weg-knop {
   width: 100%;
   min-width: 0;
@@ -4431,11 +4414,21 @@ html.als-dia #app {
   background: #f3ebd8;
 }
 
-.weg-knop[aria-pressed="true"] {
-  --eigen-rand: 1px;
+/* De gekozen omslag: geen inktlijn meer, maar het etiket "✓ GEKOZEN" op de
+   bovenrand, rechts, zoals een gekozen kaart op het tabblad Oefenen (Nick,
+   8 december 2026; projectdocument 103, K4; projectdocument 104, deel 10;
+   beslissingen 77). De omslag houdt haar lichte lijn en haar maat; de titel
+   wordt vet, zoals voordien. Het etiket staat 8 px van rechts: een omslag is
+   smaller dan een kaart. */
+.weg-knop .gekozen-etiket {
+  right: 8px;
 }
 
-/* De focusring is blauw en ligt buiten het vak: niet te verwarren met de ring van "gekozen". */
+.weg-knop[aria-pressed="true"] .gekozen-etiket {
+  display: inline-flex;
+}
+
+/* De focusring is blauw en ligt buiten het vak. */
 .weg-knop:focus-visible {
   outline: 2px solid var(--accent);
   outline-offset: 2px;
