@@ -163,14 +163,14 @@
       "doelNauwkeurigheid": 0.9,
       "tekst": "De eindoefening. Rustig en juist, en na elke toets terug naar je plek.",
       "regels": [
-        "hij heg hek gids",
+        "hij heg gids geel egel",
         "hij is heel lief",
         "de fles is leeg",
         "jef is de held"
       ],
       "regelsKort": [
-        "geel leeg egel",
-        "jef is de held"
+        "hij geel egel gids",
+        "hij is heel lief"
       ],
       "tip": "Je kent al tien letters. Toon wat je kan!"
     },
