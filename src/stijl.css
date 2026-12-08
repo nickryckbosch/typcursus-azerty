@@ -1803,8 +1803,11 @@ button {
   grid-template-columns: minmax(0, 1fr) minmax(0, 1.5fr) minmax(0, 1fr);
   /* De opdracht krijgt een lage zone: de strook is hoog (230), en de
      tekstballon links mag naast de opdracht omhoog komen. De opdracht staat in
-     het midden, de ballon links: ze raken elkaar niet. */
-  grid-template-rows: 20cqh minmax(0, 1fr) auto;
+     het midden, de ballon links: ze raken elkaar niet.
+     16,5% van het podium (was 20%): wat vrijkomt, is lucht onder de band van
+     de regel (zie .spel-veld; beslissingen 63). De opdracht, de band en de
+     strook staan zo even ver van elkaar. */
+  grid-template-rows: 16.5cqh minmax(0, 1fr) auto;
   gap: 0;
   padding: 0;
   align-items: stretch;
@@ -1882,12 +1885,17 @@ button {
   transform: rotate(-45deg);
 }
 
-/* Wat het kind typt: groot, in het midden, altijd op dezelfde plek. */
+/* Wat het kind typt: groot, in het midden, altijd op dezelfde plek.
+   Lucht tussen de lichtblauwe band van de regel en de bovenrand van de strook
+   (Nick, 5 december 2026, keuze 29): 4,2% van het podium, van 8 tot 18 px. Op
+   1366 x 768 is dat 18 px (was 4); op een laptop op 125 % 13 px (daar raakte
+   de band de lijn van de strook). De band zelf en de strook zijn niet
+   veranderd: de ruimte komt van de zone van de opdracht. */
 .spel-veld {
   grid-column: 2;
   grid-row: 2;
   min-height: 0;
-  padding-bottom: clamp(4px, 3cqh, 14px);
+  padding-bottom: clamp(8px, 4.2cqh, 18px);
 }
 
 .podium .spel-regel {

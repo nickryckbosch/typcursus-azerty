@@ -2176,3 +2176,23 @@ Gekozen door Nick op 8 december 2026 uit twee varianten (projectdocument 97, dee
 - **Nagemeten in Chrome** (rustpunt 1 en 4; 1366 x 768, 1093 x 614 en 1366 x 600; voor de start, tijdens het typen en na Enter): het vak, de strook, de regel eronder en de knop Verder staan in de drie toestanden op exact dezelfde plaats. Tussen de knop en de ballon van Jef blijft 221 tot 295 px; tussen het vak en de ballonnen 71 tot 108 px. De ballon van Jef is drie regels hoog.
 - **De stem in het dictee is niet gewijzigd** (keuze 40): ze spreekt ook als voorlezen uitstaat. Dat blijft om over na te denken.
 - **Tests:** `tests/rustpunt.test.ts` (de bestaande test van het dictee, uitgebreid): de strook staat onder het vak; de knop en de zin zijn nooit samen te zien; de zin na een lege Enter staat op de regel onder het werk.
+
+### 3. Lucht onder de band op een spelscherm
+
+Beslist door Nick op 5 december 2026 (keuze 29): eerst meer lucht tussen de lichtblauwe band van de oefenregel en de rand van de strook; pas daarna bekijken of de kleur van de band nog stoort. De band zelf blijft (keuze 4).
+
+- **Eerst gemeten** (Chrome, het spel van elke les, de band van onder tot de lijn boven de strook):
+
+| Venster | Lucht onder de band, voor | Lucht onder de band, na | Tussen de opdracht en de band, voor | na |
+|---|---|---|---|---|
+| 1366 x 768 | 3,8 px | 17,9 px | 22,8 px | 15,9 px |
+| 1366 x 650 | -0,7 px | 11,3 px | 16,4 px | 10,3 px |
+| 1093 x 614 (een laptop op 125 %) | -1,3 px | 10,0 px | 15,4 px | 9,7 px |
+| 1366 x 600 | -1,5 px | 9,5 px | 14,9 px | 9,4 px |
+
+  Op elk venster lager dan 768 px raakte de band de lijn van de strook (een negatief getal: de band stak eroverheen). Dat is wat Nick zag.
+- **Voorstel van Claude, zo gebouwd:** de zone van de opdracht gaat van 20% naar 16,5% van het podium, en wat vrijkomt, gaat onder de band (`.spel-veld`: 4,2% van het podium, van 8 tot 18 px). De opdracht, de band en de strook staan zo ongeveer even ver van elkaar.
+- **De strook hoeft er niet lager voor te worden** (ze blijft hoogstens 56% van het podium), en de band zelf is niet veranderd: dezelfde letters, dezelfde kleur, dezelfde maat. De opdracht staat 7 px hoger op 1366 x 768 en 6 px hoger op 125 %; ze is even groot.
+- **De spelletjes met een lange regel** (les 15 en 16) hebben een lagere band; daar was er al lucht (25 px), en dat is nu 34 tot 38 px.
+- **Meer lucht dan dit** kan alleen als de strook lager wordt (bijvoorbeeld 54% in plaats van 56%: ongeveer 8 px erbij op 1366 x 768). Niet gedaan; Nick beslist of het nodig is, en of de kleur van de band nu nog stoort.
+- **Tests:** geen nieuwe (jsdom meet geen lay-out); de bestaande tests van de spelstroken slagen ongewijzigd. De tabel hierboven is de controle.
