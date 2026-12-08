@@ -2103,3 +2103,15 @@ Beslist door Nick op 5 en 8 december 2026 (projectdocument 93, keuze 16, 17, 19,
 - **De keuzes "Wat typ je?" en "Hoe lang?" met een lichte lijn:** de lijn staat op een plaats (`--lijn-keuze` bij `.keuze-knop`). Nick krijgt beide te zien (de lichte lijn en de dunne inktlijn) en kiest; tot dan geldt de lichte lijn, zoals in het document. Voorkeur van Claude: de lichte lijn. Met negen knoppen in een dunne inktlijn valt de ring van wat gekozen is minder op.
 - **Niets verspringt:** kiezen verandert alleen een ring of een woord, zoals voordien een kleur.
 - **Tests:** `tests/oefenpagina.test.ts` (een nieuwe test: de ring, geen geel, het etiket, de lichte lijn).
+
+### 3c. Het leerkrachtscherm
+
+Dezelfde regel als de rest van de app, geen eigen, zakelijker stijl (keuze 25).
+
+- **De tabbladen** (Dit toestel, Lessen, Instellingen) zijn gewone knoppen: wit met de dunne inktlijn. Het gekozen tabblad heeft de ring van 3 px. Geen geel.
+- **De gekozen groep lessen en de gekozen stand in Instellingen** hebben de ring. Ze zijn geen hoofdknop meer (terracotta is voor de knop die iets doet), en dus even groot als de knoppen ernaast: de gekozen knop had als hoofdknop grotere letters.
+- **De kaarten** (het paneel van een tabblad, het vak "Toetsenbord") hebben een lichte lijn. Het vak "Opgelet" houdt zijn rode rand: het kind ziet dit scherm niet.
+- **De gewone knoppen** ("Fiche", "Bekijk resultaten", "Alle lessen openzetten") hebben de dunne inktlijn.
+- **Anders dan in het document, te bevestigen door Nick:** projectdocument 98 noemt het vakje "Nu bezig" (`.lk-stand.is-nu`) "de gekozen stand" en geeft het een ring. Dat vakje is geen keuze en geen knop: het zegt bij welke les het kind is. Volgens keuze 17 en 23 is dat net wat klein geel betekent ("hier ben je"). Het vakje blijft dus klein geel, en de ring ging naar wat de leerkracht echt kiest: het tabblad, de groep en de stand in Instellingen. Wil Nick toch een ring rond "Nu bezig", dan is dat een regel in `src/stijl.css`.
+- **De groene achtergrond van "Klaar"** blijft (ze betekent "klaar", niet "gekozen"). Naast het gele "Nu bezig" en het grijze "Dicht" oogt de kolom rustig; in die kolom staat geen ring.
+- **Tests:** `tests/leerkracht-tabbladen.test.ts` (twee nieuwe tests).

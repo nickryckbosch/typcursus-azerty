@@ -9,6 +9,7 @@ import { LESSEN, RUSTPUNTEN, t } from "../src/content";
 import { leesVoortgang, bewaarVoortgang, type Opslag } from "../src/logica/opslag";
 import { markeerAfgewerkt, markeerEindeBereikt, nieuweVoortgang, registreerEindoefening, type Voortgang } from "../src/logica/voortgang";
 import { leerkrachtScherm, lesGroepen, tekensPerMinuut } from "../src/schermen/leerkracht";
+import { regels, waarde } from "./stijl";
 
 function maakApp(voortgang: Voortgang) {
   return { voortgang, lessen: LESSEN, bewaar: vi.fn(), zetVoorlezen() {}, naarStart: vi.fn(), naarLeerkracht: vi.fn() };
@@ -236,5 +237,40 @@ describe("Instellingen", () => {
     const knop = [...gevaar.querySelectorAll<HTMLButtonElement>("button")].pop()!;
     knop.click();
     expect(v.lessen["3"]?.afgewerkt).toBe(true);
+  });
+});
+
+describe("gekozen is een ring, ook op het leerkrachtscherm (projectdocument 93, keuze 25; docs/beslissingen.md, 62)", () => {
+  it("het gekozen tabblad, de gekozen groep en de gekozen stand: precies een per rij, zonder hoofdknop en zonder geel", () => {
+    const { w } = open(gedaanTot(4));
+    expect(w.querySelectorAll('.lk-tab[aria-selected="true"]')).toHaveLength(1);
+    tabKnop(w, "lessen").click();
+    expect(w.querySelectorAll('.lk-tab[aria-selected="true"]')).toHaveLength(1);
+    const groepen = () => [...w.querySelectorAll<HTMLButtonElement>(".lk-groepen .knop")];
+    expect(groepen().filter((k) => k.getAttribute("aria-pressed") === "true")).toHaveLength(1);
+    groepen()[1].click();
+    expect(groepen().map((k) => k.getAttribute("aria-pressed"))).toEqual(["false", "true", "false", "false"]);
+    // de gekozen groep en de gekozen stand zijn gewone knoppen: terracotta is voor de knop die iets doet
+    expect(w.querySelector(".lk-groepen .knop-hoofd")).toBeNull();
+    tabKnop(w, "instellingen").click();
+    expect(w.querySelector(".lessen-openen .knop-hoofd")).toBeNull();
+    expect(w.querySelectorAll('.lessen-openen .knop[aria-pressed="true"]')).toHaveLength(1);
+    // de stijl: de ring, geen geel
+    for (const selector of ['.tab[aria-selected="true"]', '.scherm-leerkracht .knop[aria-pressed="true"]']) {
+      expect(waarde(selector, "box-shadow"), selector).toBe("var(--ring)");
+      expect(regels(selector).join(""), selector).not.toContain("--kader");
+    }
+    expect(waarde(".lk-paneel", "border")).toBe("1px solid var(--lijn-licht)");
+  });
+
+  it("het vakje \"Nu bezig\" blijft klein geel (hier is het kind), \"Klaar\" groen; het vakje is geen knop", () => {
+    const { w } = open(gedaanTot(3));
+    tabKnop(w, "lessen").click();
+    const nu = w.querySelector<HTMLElement>(".lk-stand.is-nu")!;
+    expect(nu.textContent).toBe(t("leerkracht.stand.nu"));
+    expect(nu.tagName).toBe("SPAN");
+    expect(w.querySelectorAll(".lk-stand.is-nu")).toHaveLength(1);
+    expect(waarde(".lk-stand.is-nu", "background")).toBe("var(--kader)");
+    expect(waarde(".lk-stand.is-klaar", "background")).toBe("#d3eedf");
   });
 });

@@ -327,7 +327,8 @@ export function leerkrachtScherm(app: App, wortel: HTMLElement): Scherm {
     el(
       "button",
       {
-        class: `knop ${v.instellingen.dictee === stand ? "knop-hoofd" : ""}`,
+        // De gekozen stand is een gewone knop met de ring (aria-pressed; docs/beslissingen.md, 62), geen hoofdknop.
+        class: "knop",
         type: "button",
         "aria-pressed": String(v.instellingen.dictee === stand),
         onclick: () => {
@@ -405,7 +406,7 @@ export function leerkrachtScherm(app: App, wortel: HTMLElement): Scherm {
     el(
       "button",
       {
-        class: `knop ${v.instellingen.lessenOpenen === stand ? "knop-hoofd" : ""}`,
+        class: "knop",
         type: "button",
         "aria-pressed": String(v.instellingen.lessenOpenen === stand),
         onclick: () => {
@@ -616,7 +617,7 @@ export function leerkrachtScherm(app: App, wortel: HTMLElement): Scherm {
     el(
       "button",
       {
-        class: `knop ${staat.groep === i ? "knop-hoofd" : ""}`,
+        class: "knop",
         type: "button",
         "aria-pressed": String(staat.groep === i),
         onclick: () => {
