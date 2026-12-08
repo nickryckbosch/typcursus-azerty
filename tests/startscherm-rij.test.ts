@@ -80,13 +80,17 @@ describe("gekozen is de inktlijn, geel is \"hier ben je\" (keuze 17 en 23; proje
     expect(waarde(".les-rij.is-hier .rij-titel", "font-weight")).toBe("700");
   });
 
-  it("het gekozen deel heeft de lijn van \"gekozen\" en het vlak van een kaart, geen geel; de focusring is blauw en ligt buiten het vak", () => {
+  it("een deel heeft het vlak van een kaart zonder lijn, het gekozen deel een donker vlak met witte letters, geen geel; de focusring is blauw en ligt buiten het vak", () => {
     const w = start(gedaanTot(10));
     expect(w.querySelectorAll('.start-kolom .tab[aria-selected="true"]')).toHaveLength(1);
-    expect(waarde('.tab[aria-selected="true"]::after', "border")).toBe("var(--ring)");
-    expect(regels('.tab[aria-selected="true"]').join("")).not.toMatch(/--kader|box-shadow/);
-    // het vlak van een kaart, niet wit: zo hoort het gekozen deel bij de kaarten ernaast (Nick, 8 december 2026)
-    expect(waarde('.tab[aria-selected="true"]', "background-color")).toBe("var(--vlak)");
+    // niet gekozen: het vlak van een kaart, zonder lijn (projectdocument 104, deel 1)
+    expect(waarde(".tab", "background")).toBe("var(--vlak)");
+    expect(waarde(".tab", "border")).toBe("0");
+    expect(waarde(".tab", "color")).toBe("var(--tekst)");
+    // gekozen: het donkere vlak met witte letters
+    expect(waarde('.tab[aria-selected="true"]', "background-color")).toBe("var(--inkt)");
+    expect(waarde('.tab[aria-selected="true"]', "color")).toBe("var(--wit)");
+    expect(regels('.tab[aria-selected="true"]').join("")).not.toMatch(/--kader|box-shadow|border/);
     for (const selector of [".tab:focus-visible", ".rij-knop:focus-visible"]) {
       expect(waarde(selector, "outline")).toBe("2px solid var(--accent)");
       expect(px(waarde(selector, "outline-offset")!, 1366)).toBeGreaterThan(0);

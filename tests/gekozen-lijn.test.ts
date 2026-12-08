@@ -15,12 +15,10 @@ import { regels, STIJL, waarde } from "./stijl";
 
 /** Elke plek waar iets "gekozen" is, met de rand die het vak zelf al heeft. */
 const PLEKKEN: { gekozen: string; vak: string; eigenRand: string; watHetIs: string }[] = [
-  { gekozen: '.tab[aria-selected="true"]', vak: ".tab", eigenRand: "2px", watHetIs: "het gekozen deel op het startscherm" },
   { gekozen: ".rij-knop.is-gekozen", vak: ".rij-knop", eigenRand: "0px", watHetIs: "de gekozen rij in de lessenlijst" },
   { gekozen: '.weg-knop[aria-pressed="true"]', vak: ".weg-knop", eigenRand: "1px", watHetIs: "de gekozen omslag op het tabblad Verhaal" },
   { gekozen: ".kies-kaart.is-gekozen", vak: ".kaart-licht", eigenRand: "1px", watHetIs: "de gekozen kaart op de oefenpagina" },
   { gekozen: ".keuze-knop.is-gekozen", vak: ".keuze-knop", eigenRand: "1px", watHetIs: "een gekozen keuze op de oefenpagina" },
-  { gekozen: '.scherm-leerkracht .knop[aria-pressed="true"]', vak: ".knop", eigenRand: "1px", watHetIs: "een ingedrukte knop op het leerkrachtscherm" },
 ];
 
 describe("de lijn van \"gekozen\" is de inktlijn, even dik als het kader van een kaart (projectdocument 102)", () => {
@@ -48,7 +46,7 @@ describe("de lijn van \"gekozen\" is de inktlijn, even dik als het kader van een
       for (const verboden of ["box-shadow", "border", "border-width", "padding", "margin", "width", "height", "min-height", "outline"]) expect(eigenschappen, `${watHetIs}: ${verboden}`).not.toContain(verboden);
     }
     // het vak is van bij het begin het ankerpunt van de laag: kiezen verandert dat niet
-    for (const vak of [".tab", ".rij-knop", ".weg-knop", ".kies-kaart", ".keuze-knop", ".scherm-leerkracht .knop"]) expect(waarde(vak, "position"), vak).toBe("relative");
+    for (const vak of [".rij-knop", ".weg-knop", ".kies-kaart", ".keuze-knop"]) expect(waarde(vak, "position"), vak).toBe("relative");
   });
 
   it("een rand die het vak al heeft, telt mee en komt er niet bij; er blijft niets buiten de lijn", () => {
@@ -64,11 +62,6 @@ describe("de lijn van \"gekozen\" is de inktlijn, even dik als het kader van een
       else if (rand.startsWith("var(--lijn-keuze)")) expect(waarde(vak, "--lijn-keuze"), watHetIs).toMatch(/^1px solid /);
       else expect(rand.split(" ")[0], watHetIs).toBe(eigenRand);
     }
-    // het gekozen tabblad van het leerkrachtscherm is een knop met de dunne inktlijn
-    expect(waarde(".lk-tab", "border")).toBe("var(--lijn-knop)");
-    expect(waarde('.lk-tab[aria-selected="true"]', "--eigen-rand")).toBe("1px");
-    // een achtergrond zetten mag het vlak niet opnieuw tot onder de rand laten lopen (de korte vorm "background" doet dat)
-    for (const selector of ['.tab[aria-selected="true"]', '.lk-tab[aria-selected="true"]']) expect(regels(selector).join(""), selector).not.toMatch(/background:/);
   });
 
   it("nergens nog de ring van 3 px binnen het vak", () => {
@@ -76,12 +69,6 @@ describe("de lijn van \"gekozen\" is de inktlijn, even dik als het kader van een
     expect(STIJL).not.toMatch(/box-shadow:\s*var\(--ring\)/);
     // --ring is nu een rand: hij staat alleen nog in de laag van "gekozen"
     expect(STIJL.match(/var\(--ring\)/g)).toHaveLength(1);
-  });
-
-  it("het gekozen deel heeft het vlak van een kaart, niet wit", () => {
-    expect(waarde(".kaart", "background")).toBe("var(--vlak)");
-    expect(waarde('.tab[aria-selected="true"]', "background-color")).toBe("var(--vlak)");
-    expect(regels('.tab[aria-selected="true"]').join("")).not.toContain("--wit");
   });
 
   it("de focusring blijft wat hij was: blauw, 2 px, buiten het vak", () => {
