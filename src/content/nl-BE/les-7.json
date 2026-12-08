@@ -154,9 +154,10 @@
       "type": "reeks",
       "titel": "Oefenregels 2",
       "duurMinuten": 3,
-      "tekst": "Eerst nog een keer de N en de B. Dan echte woorden en een zin.",
+      "tekst": "Eerst twee korte regels met de N en de B. Dan echte woorden en een zin.",
       "regels": [
         "jnj fbf jnj fbf",
+        "jnj jnj fbf fbf",
         "een en in bij nee",
         "bed bel beek blij",
         "binnen midden geen",

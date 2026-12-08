@@ -159,9 +159,10 @@
       "type": "reeks",
       "titel": "Oefenregels 2",
       "duurMinuten": 3,
-      "tekst": "Eerst nog een keer de R en de U. Dan echte woorden en een zin.",
+      "tekst": "Eerst twee korte regels met de R en de U. Dan echte woorden en een zin.",
       "regels": [
         "frf juj frf juj",
+        "frf frf juj juj",
         "nu hun maar hier naar",
         "uil muis huis muur",
         "brief bril kar pluim",

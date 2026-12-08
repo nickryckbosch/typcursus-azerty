@@ -156,9 +156,10 @@
       "type": "reeks",
       "titel": "Oefenregels 2",
       "duurMinuten": 3,
-      "tekst": "Eerst nog een keer de A en de P. Dan echte woorden en een zin.",
+      "tekst": "Eerst twee korte regels met de A en de P. Dan echte woorden en een zin.",
       "regels": [
         "qaq mpm qaq mpm",
+        "qaq qaq mpm mpm",
         "aan dag dan als na",
         "kaas maan lamp kip",
         "papegaai laken plein",

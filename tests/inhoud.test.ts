@@ -30,7 +30,8 @@ describe("lesinhoud", () => {
         for (const teken of item === SHIFT ? [] : item) expect(isGeleerd(teken, geleerd), `les ${les.id}: "${item}"`).toBe(true);
       }
     }
-    expect(aantal).toBe(1616);
+    // 1627 sinds projectdocument 104, deel 8: een tweede regel reeksjes in Oefenregels 2 van les 3 tot 13 (11 regels meer)
+    expect(aantal).toBe(1627);
   });
 
   it("voldoet aan de regelcontrole: hoogstens 4 keer dezelfde vinger en 7 letters dezelfde hand na elkaar", () => {

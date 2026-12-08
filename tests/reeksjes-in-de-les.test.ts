@@ -4,6 +4,11 @@
 //   ("jnj fbf jnj fbf") komt dezelfde beweging twee keer na elkaar ("jnj jnj fbf fbf").
 // - Regel B, in Oefenregels 2: het blok na het spel begint met de regel
 //   "thuis, nieuw, thuis", voor de woorden.
+// Projectdocument 104, deel 8 (Nick, 8 december 2026, 19.12 uur: "Zet ze er maar
+// bij."; docs/beslissingen.md, 75): Oefenregels 2 begint met twee regels
+// reeksjes, in dezelfde vorm als in Oefenregels 1: eerst "thuis, nieuw, thuis",
+// dan regel A ("jnj fbf jnj fbf", "jnj jnj fbf fbf"). Geen nieuw groepje. De
+// tekst boven het blok zegt "Eerst twee korte regels met de N en de B."
 // Reeksjes oefenen de beweging zelf, zonder lezen; ze komen nu ook na het spel terug.
 
 import { describe, expect, it } from "vitest";
@@ -78,14 +83,16 @@ describe("twee regels reeksjes meer in les 3 tot 13 (projectdocument 100)", () =
     }
   });
 
-  it("Oefenregels 2 begint met de regel \"thuis, nieuw, thuis\", voor de woorden", () => {
+  it("Oefenregels 2 begint met twee regels reeksjes: \"thuis, nieuw, thuis\" en dan regel A, voor de woorden (projectdocument 104, deel 8)", () => {
     for (const id of MET_REEKSJES) {
       const regels = oefenregels(id)[1].regels;
       expect(regels[0], `les ${id}`).toBe(TABEL[id].thuis);
-      expect(isReeksjes(regels[0], id), `les ${id}`).toBe(true);
-      expect(regels.length, `les ${id}`).toBe(id <= 6 ? 4 : 5);
+      // de tweede regel: dezelfde groepjes in de volgorde 1 1 2 2, zoals in Oefenregels 1; geen nieuw groepje
+      expect(regels[1], `les ${id}`).toBe(TABEL[id].a);
+      for (const regel of regels.slice(0, 2)) expect(isReeksjes(regel, id), `les ${id}: "${regel}"`).toBe(true);
+      expect(regels.length, `les ${id}`).toBe(id <= 6 ? 5 : 6);
       // daarna alleen woorden en zinnen, zoals voordien
-      for (const regel of regels.slice(1)) expect(isReeksjes(regel, id), `les ${id}: "${regel}"`).toBe(false);
+      for (const regel of regels.slice(2)) expect(isReeksjes(regel, id), `les ${id}: "${regel}"`).toBe(false);
     }
   });
 
@@ -119,31 +126,43 @@ describe("twee regels reeksjes meer in les 3 tot 13 (projectdocument 100)", () =
     }
   });
 
-  // De tekst boven Oefenregels 2 zei "Echte woorden met de N en de B, en een zin.", maar het blok begint nu met een regel
-  // reeksjes. Nick, 8 december 2026 (17.46 uur): de tekst zegt eerst wat de eerste regel is, en dan wat volgt.
-  it("de tekst boven Oefenregels 2 zegt eerst dat de nieuwe letters nog een keer komen, en dan wat volgt", () => {
+  // De tekst boven Oefenregels 2. Tot 8 december 2026 (avond): "Eerst nog een keer de R en de U. Dan echte woorden en
+  // een zin." Dat klonk als een lange oefening op de letters (Nick, 19.10 uur: "Het lijkt alsof je de regel eerst veel
+  // gaat oefenen en dan pas woorden en een zin krijgt."). Nu (projectdocument 104, deel 8): "Eerst twee korte regels met
+  // de R en de U." Het woord "kort" is bewust: het zegt dat het niet lang duurt.
+  it("de tekst boven Oefenregels 2 begint met \"Eerst twee korte regels met de X en de Y.\", en zegt dan wat volgt", () => {
     for (const id of MET_REEKSJES) {
       const [a, b] = les(id).nieuweToetsen.map((letter) => letter.toUpperCase());
-      const eerst = `Eerst nog een keer de ${a} en de ${b}.`;
+      const eerst = `Eerst twee korte regels met de ${a} en de ${b}.`;
       const dan = id === 3 ? "Dan echte woorden. Lees ze eerst, typ ze dan." : id <= 5 ? "Dan echte woorden." : id === 6 ? "Dan echte woorden met de M." : "Dan echte woorden en een zin.";
       const blok = oefenregels(id)[1];
       expect(blok.tekst, `les ${id}`).toBe(`${eerst} ${dan}`);
-      // de twee letters uit de tekst staan in de eerste regel, en vanaf les 7 is de laatste regel een zin van de les
-      for (const letter of les(id).nieuweToetsen) expect(blok.regels[0], `les ${id}`).toContain(letter);
+      // de twee letters uit de tekst staan in de twee regels reeksjes, en vanaf les 7 is de laatste regel een zin van de les
+      for (const regel of blok.regels.slice(0, 2)) for (const letter of les(id).nieuweToetsen) expect(regel, `les ${id}`).toContain(letter);
       if (id >= 7) expect(les(id).zinnen, `les ${id}`).toContain(blok.regels.at(-1));
-      // de tekst past op een regel van de kaart: niet langer dan de langste tekst van een eindoefening (les 5)
-      expect(blok.tekst!.length, `les ${id}`).toBeLessThanOrEqual(80);
+      // de tekst blijft kort; de langste (les 3, met "Lees ze eerst, typ ze dan.") is nagekeken op 1366 x 768 en 125 %
+      expect(blok.tekst!.length, `les ${id}`).toBeLessThanOrEqual(id === 3 ? 90 : 80);
     }
-    // de tekst van Oefenregels 1 en van de lessen zonder regel reeksjes is niet veranderd
+    // de tekst van Oefenregels 1 en van de lessen zonder regels reeksjes is niet veranderd
     expect(oefenregels(7)[0].tekst).toBe("Naar de kelder en terug. Typ wat je ziet.");
-    expect(oefenregels(14)[1].tekst).not.toMatch(/Eerst nog een keer/);
+    expect(oefenregels(14)[1].tekst).not.toMatch(/Eerst (nog een keer|twee korte regels)/);
   });
 
-  it("geen tip en geen tekst van de twee blokken noemt een aantal regels of \"de laatste regel\"", () => {
+  it("de tip in les 3 gaat over de beweging, niet meer over het lezen van woorden (projectdocument 104, deel 8)", () => {
+    // De eerste twee regels hebben geen woorden ("ded kik ded kik"). "Terug naar je plek", niet "terug naar huis": het huis is
+    // het hele toetsenbord (tests/inhoud.test.ts).
+    expect(oefenregels(3)[1].tip).toBe("Na de e en de i komt je middelvinger meteen terug naar je plek.");
+    // de tips van les 4 tot 13 gaan al over de beweging of de bultjes: geen enkele vraagt nog om eerst een woord te lezen
+    for (const id of MET_REEKSJES) expect(oefenregels(id)[1].tip, `les ${id}`).not.toMatch(/lees|woord/i);
+  });
+
+  // Behalve "twee korte regels" boven Oefenregels 2 (een keuze van Nick, projectdocument 104, deel 8): dat aantal klopt met
+  // het blok (de test hierboven), en geen ander aantal of "de laatste regel".
+  it("geen tip en geen tekst van de twee blokken noemt een ander aantal regels of \"de laatste regel\"", () => {
     for (const id of MET_REEKSJES) {
       for (const blok of oefenregels(id)) {
-        for (const tekst of [blok.tekst ?? "", blok.tip ?? ""]) {
-          expect(tekst, `les ${id}: ${blok.titel}`).not.toMatch(/laatste regel|eerste regel|\b(een|twee|drie|vier|vijf|\d+) regels?\b/i);
+        for (const tekst of [(blok.tekst ?? "").replace(/^Eerst twee korte regels /, ""), blok.tip ?? ""]) {
+          expect(tekst, `les ${id}: ${blok.titel}`).not.toMatch(/laatste regel|eerste regel|\b(een|twee|drie|vier|vijf|\d+) (korte )?regels?\b/i);
         }
       }
     }

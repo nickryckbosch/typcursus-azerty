@@ -160,9 +160,10 @@
       "type": "reeks",
       "titel": "Oefenregels 2",
       "duurMinuten": 3,
-      "tekst": "Eerst nog een keer de T en de Y. Dan echte woorden en een zin.",
+      "tekst": "Eerst twee korte regels met de T en de Y. Dan echte woorden en een zin.",
       "regels": [
         "ftf jyj ftf jyj",
+        "ftf ftf jyj jyj",
         "het met dat dit niet",
         "kat tent ster stad",
         "trein taart fiets typen",

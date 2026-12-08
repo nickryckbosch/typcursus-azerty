@@ -167,9 +167,10 @@
       "type": "reeks",
       "titel": "Oefenregels 2",
       "duurMinuten": 3,
-      "tekst": "Eerst nog een keer de W en de X. Dan echte woorden en een zin.",
+      "tekst": "Eerst twee korte regels met de W en de X. Dan echte woorden en een zin.",
       "regels": [
         "qwq sxs qwq sxs",
+        "qwq qwq sxs sxs",
         "we wij wat wie wel waar",
         "water wolk wind wei",
         "taxi extra luxe mixen",

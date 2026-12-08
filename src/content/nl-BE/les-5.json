@@ -149,9 +149,10 @@
       "type": "reeks",
       "titel": "Oefenregels 2",
       "duurMinuten": 3,
-      "tekst": "Eerst nog een keer de G en de H. Dan echte woorden.",
+      "tekst": "Eerst twee korte regels met de G en de H. Dan echte woorden.",
       "regels": [
         "fgf jhj fgf jhj",
+        "fgf fgf jhj jhj",
         "heel held hiel hik",
         "leeg geld deeg gids",
         "hij hield hesje"

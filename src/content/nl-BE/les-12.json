@@ -164,9 +164,10 @@
       "type": "reeks",
       "titel": "Oefenregels 2",
       "duurMinuten": 3,
-      "tekst": "Eerst nog een keer de V en de C. Dan echte woorden en een zin.",
+      "tekst": "Eerst twee korte regels met de V en de C. Dan echte woorden en een zin.",
       "regels": [
         "fvf dcd fvf dcd",
+        "fvf fvf dcd dcd",
         "van voor veel vol over",
         "vis vos vogel veld",
         "acht licht lucht school",

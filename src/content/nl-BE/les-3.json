@@ -145,14 +145,15 @@
       "type": "reeks",
       "titel": "Oefenregels 2",
       "duurMinuten": 2,
-      "tekst": "Eerst nog een keer de E en de I. Dan echte woorden. Lees ze eerst, typ ze dan.",
+      "tekst": "Eerst twee korte regels met de E en de I. Dan echte woorden. Lees ze eerst, typ ze dan.",
       "regels": [
         "ded kik ded kik",
+        "ded ded kik kik",
         "ik je jij die",
         "kei eik dek dijk",
         "kijk fee jef"
       ],
-      "tip": "Lees eerst het woord. Typ het dan letter per letter."
+      "tip": "Na de e en de i komt je middelvinger meteen terug naar je plek."
     },
     {
       "type": "eindoefening",
