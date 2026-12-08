@@ -291,10 +291,12 @@ describe("het tandwiel op de omslag en de knop om meteen te wekken (projectdocum
     expect(wekKnop()).toBeNull();
     wortel.replaceChildren();
 
-    // hoofdstuk 3 is gelezen: de knop staat er, naast "Lees nog eens"
+    // hoofdstuk 3 is gelezen: de knop staat er, onderaan in de regel van de machine (projectdocument 104, deel 9);
+    // "Lees nog eens" staat alleen in zijn rij
     verhaalScherm(maakApp(metGelezen([1, 2, 3])) as never, wortel);
     omslagen()[2].click();
-    expect([...kaart().querySelector(".verhaal-knop-rij")!.children].map((k) => k.className)).toEqual(["knop knop-hoofd knop-verder knop-lees", "knop knop-tweede knop-wek"]);
+    expect([...kaart().querySelector(".verhaal-knop-rij")!.children].map((k) => k.className)).toEqual(["knop knop-hoofd knop-verder knop-lees"]);
+    expect([...kaart().querySelector(".verhaal-machine")!.children].map((k) => k.className)).toEqual(["machine-rond", "verhaal-machine-tekst", "knop knop-tweede knop-wek"]);
     // hoofdstuk 1 en 2: gelezen, zonder machine: geen knop
     for (const i of [0, 1]) {
       omslagen()[i].click();
@@ -312,21 +314,37 @@ describe("het tandwiel op de omslag en de knop om meteen te wekken (projectdocum
     expect(kaart().querySelectorAll(".knop-wek")).toHaveLength(1);
   });
 
-  it("de tekst: \"Wek de machine\" als ze nog slaapt, \"Wek nog eens\" als ze wakker is, met een klein tandwiel ervoor en de naam voor een schermlezer", () => {
+  it("de tekst draagt de naam van de machine: \"Wek de speurhond\" als ze nog slaapt, \"Wek de speurhond nog eens\" als ze wakker is, met een klein tandwiel ervoor (projectdocument 104, deel 9)", () => {
     verhaalScherm(maakApp(metGelezen([1, 2, 3])) as never, wortel);
     omslagen()[2].click();
-    const zichtbaar = () => wekKnop()!.querySelector(":scope > span:not(.verborgen)")!.textContent;
-    expect(zichtbaar()).toBe("Wek de machine");
+    expect(wekKnop()!.textContent).toBe("Wek de speurhond");
     expect(wekKnop()!.firstElementChild!.matches("svg.tandwiel")).toBe(true);
-    expect(wekKnop()!.querySelector(".verborgen")!.textContent).toBe("De speurhond");
+    // geen verborgen naam meer: de naam staat op de knop zelf
+    expect(wekKnop()!.querySelector(".verborgen")).toBeNull();
     wortel.replaceChildren();
     verhaalScherm(maakApp(metGelezen([1, 2, 3], { speurhond: 1 })) as never, wortel);
     omslagen()[2].click();
-    expect(zichtbaar()).toBe("Wek nog eens");
-    expect(wekKnop()!.querySelector(".verborgen")!.textContent).toBe("De speurhond");
-    // dezelfde woorden als de knop in het wek-vak van de strip
-    expect(t("verhaal.wek")).toBe(t("machine.wek"));
-    expect(t("verhaal.wekOpnieuw")).toBe(t("machine.wekOpnieuw"));
+    expect(wekKnop()!.textContent).toBe("Wek de speurhond nog eens");
+    // de tekst komt uit teksten.json, met de naam van de machine op haar plaats
+    expect(t("verhaal.wek", { machine: "de lantaarn" })).toBe("Wek de lantaarn");
+    expect(t("verhaal.wekOpnieuw", { machine: "de lantaarn" })).toBe("Wek de lantaarn nog eens");
+  });
+
+  it("elke machine: de knop draagt haar naam en past in de regel (de naam van de machine mag op twee regels)", () => {
+    const v = metGelezen([1, 2, 3, 4, 5, 6, 7]);
+    for (const l of LESSEN) v.lessen[String(l.id)] = { afgewerkt: true, pogingen: 1, mislukt: 0, besteNauwkeurigheid: 0.96, sterren: 2, snelheden: [], bezigBij: null, eindeBereikt: true, eersteDag: null, geopend: true };
+    verhaalScherm(maakApp(v) as never, wortel);
+    const namen: string[] = [];
+    for (const i of [2, 3, 4, 6]) {
+      omslagen()[i].click();
+      namen.push(wekKnop()!.textContent!);
+    }
+    expect(namen).toEqual(["Wek de speurhond", "Wek de lantaarn", "Wek de verkenner", "Wek de ridder"]);
+    // de regel van de machine is even hoog met of zonder knop, en met de naam op een of twee regels (gemeten in Chrome:
+    // 80 px op 1366 x 768, 78 px op 125 %, voor elk hoofdstuk; docs/beslissingen.md, 76)
+    expect(waarde(".verhaal-machine", "min-height")).toBe("calc(66px + clamp(8px, calc(1.6 * var(--vh)), 12px) + 2px)");
+    expect(waarde(".knop-wek", "min-height")).toBe("44px");
+    expect(waarde(".knop-wek", "margin-left")).toBe("auto");
   });
 
   it("\"Lees nog eens\" blijft de hoofdknop, met Enter; de knop om te wekken is een tweede knop met de dunne inktlijn", () => {
@@ -340,11 +358,8 @@ describe("het tandwiel op de omslag en de knop om meteen te wekken (projectdocum
     expect(kaart().querySelectorAll(".toets-in-tekst")).toHaveLength(1);
     expect(kaart().querySelector(".knop-lees .toets-in-tekst")).not.toBeNull();
     expect(document.activeElement).toBe(kaart().querySelector(".knop-lees"));
-    // naast elkaar, op een regel, even hoog; de kaart houdt haar maat (gemeten in Chrome: docs/beslissingen.md, 67)
-    expect(waarde(".verhaal-knop-rij", "display")).toBe("flex");
-    expect(regels(".verhaal-knop-rij").join("")).not.toMatch(/flex-wrap|flex-direction/);
+    // de knop om te wekken blijft op een regel
     expect(waarde(".knop-wek", "white-space")).toBe("nowrap");
-    expect(waarde(".knop-wek", "min-height")).toBe(waarde(".knop-lees", "min-height"));
   });
 
   it("een klik opent het hoofdstuk bij het blok van de machine; \"Lees nog eens\" begint bij de eerste strook", () => {

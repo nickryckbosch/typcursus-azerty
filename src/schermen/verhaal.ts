@@ -9,9 +9,9 @@
 //   +----------------------+   +------+ +------+ +------+ +------+   vier naast elkaar
 //   | Iets op de weg       |   +------+ +------+ +------+
 //   | In de boomgaard ...  |   |  5   | |  6   | |  7   |
-//   | [Lees nog eens] [Wek]|   +------+ +------+ +------+
+//   | [Lees nog eens]      |   +------+ +------+ +------+
 //   | . . . . . . . . . .  |   . . . . . . . . . . . . . . . . . .
-//   | (o) De speurhond ... |   Het lied van de stad   [ notenbalk ]
+//   | (o) De speurhond [Wek de speurhond]   Het lied van de stad
 //   +----------------------+
 //
 // Regels:
@@ -30,9 +30,10 @@
 //   (donker als ze wakker is). Zo ziet een kind waar het tegen een machine kan
 //   typen, nog voor het een hoofdstuk kiest. Het stond er tot pull request 75
 //   en kwam terug op 8 december 2026 (projectdocument 102; beslissingen 67).
-// - Naast "Lees nog eens" staat een tweede knop om de machine meteen te wekken,
-//   zonder de strip opnieuw te lezen. Alleen bij een hoofdstuk met een machine
-//   dat het kind al een keer las: eerst lezen, dan wekken (beslissingen 67).
+// - Onderaan de kaart, in de regel van de machine, staat een knop om de machine
+//   meteen te wekken, met haar naam ("Wek de speurhond"), zonder de strip
+//   opnieuw te lezen. Alleen bij een hoofdstuk met een machine dat het kind al
+//   een keer las: eerst lezen, dan wekken (beslissingen 67 en 76).
 // - Niets verspringt bij het kiezen: de prent, de titel, de zin, de knop en de
 //   regel van de machine hebben elk hun vaste plaats en hoogte, ook leeg. Er
 //   beweegt hier niets (docs/stijlgids.md, deel 1 en 13).
@@ -120,7 +121,11 @@ export function verhaalScherm(app: App, wortel: HTMLElement, gekozenId?: number)
   const machineRegel = el("div", { class: "verhaal-machine" });
   const kaart = el("section", { class: "kaart verhaal-kaart" }, kaartPrent, el("div", { class: "verhaal-tekst" }, kaartTitel, kaartZin, knopRij, machineRegel));
 
-  /** De regel van de machine: haar prent in een rondje, haar naam en haar drie tandwielen. Zonder machine blijft de regel leeg; haar hoogte blijft. */
+  /**
+   * De regel van de machine: haar prent in een rondje, haar naam en haar drie
+   * tandwielen, en rechts de knop om haar meteen te wekken. Zonder machine
+   * blijft de regel leeg; haar hoogte blijft.
+   */
   function tekenMachine(h: Hoofdstuk): void {
     const machine = isOpen(h) ? machineVan(VERHAAL, h.machine) : undefined;
     if (!machine) {
@@ -141,6 +146,7 @@ export function verhaalScherm(app: App, wortel: HTMLElement, gekozenId?: number)
         // De uitleg blijft voor wie een schermlezer gebruikt; op de kaart staat ze niet meer (minder vakjes en tekst).
         el("p", { class: "verborgen" }, t(niveau > 0 ? "verhaal.machineWakkerUitleg" : "verhaal.machineUitleg")),
       ),
+      ...[wekKnop(h)].filter((knop): knop is HTMLElement => knop !== null),
     );
   }
 
@@ -150,27 +156,26 @@ export function verhaalScherm(app: App, wortel: HTMLElement, gekozenId?: number)
    * hoofdstuk met een machine dat het kind al las: eerst lezen, dan wekken.
    * Ze opent het hoofdstuk bij het blok van de machine ("Hoe moeilijk wil je
    * het?"); wat daarna komt (de slotstrook), blijft zoals in de strip.
-   * Een tweede knop: "Lees nog eens" blijft de hoofdknop, met Enter.
-   * Op de knop staan de woorden van het wek-vak in de strip ("Wek de machine",
-   * "Wek nog eens"): met de naam van de machine erbij ("Wek de speurhond nog
-   * eens") past ze op 1366 x 768 niet naast de hoofdknop. De naam staat er voor
-   * wie een schermlezer gebruikt, en in de regel van de machine eronder.
+   * Sinds 8 december 2026, avond (projectdocument 104, deel 9; beslissingen
+   * 76): de knop staat onderaan de kaart, in de regel van de machine (bij haar
+   * naam en haar tandwielen), en draagt haar naam: "Wek de speurhond", "Wek de
+   * speurhond nog eens". "Lees nog eens" staat dan alleen, als hoofdknop. Tot
+   * dan stond de knop naast "Lees nog eens", zonder naam ("Wek de machine").
    */
-  function wekKnop(h: Hoofdstuk): HTMLElement[] {
+  function wekKnop(h: Hoofdstuk): HTMLElement | null {
     const machine = staat(h) === "gelezen" ? machineVan(VERHAAL, h.machine) : undefined;
-    if (!machine) return [];
+    if (!machine) return null;
     const blok = blokkenVan(h, VERHAAL, app.lessen).findIndex((b) => b.type === "machine");
-    if (blok < 0) return [];
+    if (blok < 0) return null;
     const wakker = wakkerOp(v, machine.id) > 0;
-    return [
-      el(
-        "button",
-        { class: "knop knop-tweede knop-wek", type: "button", onclick: () => app.naarHoofdstuk(h, blok) },
-        tandwiel(16),
-        el("span", {}, t(wakker ? "verhaal.wekOpnieuw" : "verhaal.wek", { machine: machine.naam })),
-        el("span", { class: "verborgen" }, t("verhaal.wekWie", { machine: machine.naam })),
-      ),
-    ];
+    // "De speurhond" wordt "de speurhond" midden in de zin.
+    const naam = machine.naam.charAt(0).toLocaleLowerCase("nl-BE") + machine.naam.slice(1);
+    return el(
+      "button",
+      { class: "knop knop-tweede knop-wek", type: "button", onclick: () => app.naarHoofdstuk(h, blok) },
+      tandwiel(16),
+      el("span", {}, t(wakker ? "verhaal.wekOpnieuw" : "verhaal.wek", { machine: naam })),
+    );
   }
 
   function tekenKaart(): void {
@@ -202,7 +207,6 @@ export function verhaalScherm(app: App, wortel: HTMLElement, gekozenId?: number)
             ),
           ]
         : []),
-      ...wekKnop(h),
     );
     tekenMachine(h);
     for (const [hoofdstuk, knop] of omslagKnoppen) knop.setAttribute("aria-pressed", String(hoofdstuk === h));

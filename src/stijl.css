@@ -4289,15 +4289,17 @@ html.als-dia #app {
   font-size: 20px;
 }
 
-/* De knop om de machine meteen te wekken, naast "Lees nog eens" (beslissingen
-   67): een tweede knop met de dunne inktlijn, even hoog als de hoofdknop, met
-   een klein tandwiel voor de tekst. Ze blijft op een regel. Op 1366 x 768 is de
-   kaart 439 px breed binnen haar marge: de hoofdknop (266 px) en deze knop
-   (ongeveer 155 px) passen er naast elkaar in, ook op 125 %. */
+/* De knop om de machine meteen te wekken, met haar naam ("Wek de speurhond"):
+   rechts in de regel van de machine, onderaan de kaart (projectdocument 104,
+   deel 9; beslissingen 67 en 76). Een tweede knop met de dunne inktlijn en een
+   klein tandwiel voor de tekst, op een regel. 44 px hoog: zo blijft de regel
+   van de machine even hoog als het rondje met de prent, met of zonder knop.
+   De naam van de machine mag in de regel op twee regels komen. */
 .knop-wek {
   flex: none;
   position: relative;
-  min-height: clamp(44px, calc(7.3 * var(--vh)), 56px);
+  margin-left: auto;
+  min-height: 44px;
   padding: 0 12px;
   gap: 6px;
   white-space: nowrap;
@@ -4309,7 +4311,11 @@ html.als-dia #app {
 .verhaal-machine {
   width: 100%;
   box-sizing: border-box;
-  min-height: calc(52px + clamp(8px, calc(1.6 * var(--vh)), 12px) + 2px);
+  /* Zo hoog als de naam op twee regels (2 x 20 px) met de tandwielen eronder (4 + 22 px): met de knop
+     om te wekken komt de naam soms op twee regels. Elk hoofdstuk heeft zo dezelfde hoogte, met of
+     zonder machine en met of zonder knop: er verspringt niets bij het kiezen. Tot de knop hier kwam
+     (projectdocument 104, deel 9): zo hoog als het rondje (52 px). */
+  min-height: calc(66px + clamp(8px, calc(1.6 * var(--vh)), 12px) + 2px);
   padding-top: clamp(8px, calc(1.6 * var(--vh)), 12px);
   border-top: 2px dotted var(--stippel);
   display: flex;
@@ -4322,6 +4328,8 @@ html.als-dia #app {
   font-size: 16px;
   font-weight: 600;
   line-height: 1.25;
+  /* op twee regels: twee even lange ("De speurhond / is wakker") */
+  text-wrap: balance;
 }
 
 .verhaal-machine-tekst {
