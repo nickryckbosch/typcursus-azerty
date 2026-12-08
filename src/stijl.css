@@ -723,15 +723,6 @@ button {
   gap: clamp(8px, calc(2 * var(--vh)), 16px);
 }
 
-/* Het etiket boven een kaart van de oefenpagina ("Fien en Jef kiezen voor jou"). */
-.verder-label {
-  font-size: 15px;
-  font-weight: 500;
-  color: var(--zacht);
-  text-transform: uppercase;
-  letter-spacing: 0.06em;
-}
-
 /* een kleine toets met de streep van zijn vinger */
 .chip {
   min-width: 30px;
@@ -4606,10 +4597,14 @@ html.als-dia #app {
    tabbladen, de kaart "Mijn oefening van vandaag", drie kaarten "Of kies zelf"
    en onderaan de balk met wat, hoe lang en Start.
    Rust: elke kaart en knop heeft van bij het begin zijn plaats en maat. Kiezen
-   verandert alleen een rand, een kleur of een woord; er zijn geen overgangen. */
+   verandert alleen een ring of een woord; er zijn geen overgangen.
+   Sinds 8 december 2026 (beslissingen 62): "Mijn oefening van vandaag" is de
+   blikvanger (de dikke lijn en de slagschaduw, geen geel vlak); de andere
+   kaarten, de keuzes en de balk hebben een lichte lijn; wat gekozen is, heeft
+   een ring. Start is de hoofdknop. */
 
-/* Een kaart om te kiezen. De rand is altijd 1 px; de gekozen kaart krijgt
-   daarbinnen 2 px blauw erbij (samen 3 px), zodat haar maat niet verandert. */
+/* Een kaart om te kiezen: een lichte lijn (.kaart-licht). De gekozen kaart
+   krijgt de ring van 3 px binnen het vak, zodat haar maat niet verandert. */
 .kies-kaart {
   min-width: 0;
   display: flex;
@@ -4625,8 +4620,7 @@ html.als-dia #app {
 }
 
 .kies-kaart.is-gekozen {
-  border-color: var(--inkt);
-  background: var(--kader);
+  box-shadow: var(--ring);
 }
 
 .kies-kaart:focus-visible {
@@ -4634,8 +4628,23 @@ html.als-dia #app {
   outline-offset: 3px;
 }
 
+/* "Mijn oefening van vandaag": de blikvanger van de pagina, met de dikke lijn
+   en de slagschaduw (rechts en onder 5 px vrij voor de schaduw). Bovenaan het
+   etiket "FIEN EN JEF KIEZEN VOOR JOU" in typemachineletters. Geen geel vlak
+   meer (Nick, 5 december 2026, keuze 24). Is ze gekozen, dan staat de ring
+   binnen haar lijn. */
 .kies-vandaag {
+  margin: 0 5px 5px 0;
   padding: clamp(10px, calc(2.4 * var(--vh)), 20px) 26px;
+  box-shadow: 5px 5px 0 var(--inkt);
+}
+
+.kies-vandaag.is-gekozen {
+  box-shadow: var(--ring), 5px 5px 0 var(--inkt);
+}
+
+.kies-vandaag .etiket {
+  margin-bottom: 2px;
 }
 
 .kies-titel {
@@ -4686,14 +4695,19 @@ html.als-dia #app {
   margin-top: auto;
 }
 
-/* Een knop om te kiezen (een les, wat je typt, hoe lang). Gekozen: blauwe rand
-   en lichtblauw. Grijs: kan nu niet, en is niet te kiezen. */
+/* Een knop om te kiezen (een les, wat je typt, hoe lang): wit met een lichte
+   lijn (--lijn-keuze). Gekozen: de ring van 3 px, geen geel. Grijs: kan nu niet,
+   en is niet te kiezen.
+   Te kiezen door Nick (projectdocument 98, deel 3b): is de lichte lijn te vaag
+   om een knop te herkennen, dan is de dunne inktlijn een regel:
+     --lijn-keuze: var(--lijn-knop); */
 .keuze-knop {
+  --lijn-keuze: 1px solid var(--lijn-licht);
   min-height: clamp(34px, calc(5.4 * var(--vh)), 42px);
   padding: 0 14px;
-  border: 2px solid var(--inkt);
+  border: var(--lijn-keuze);
   border-radius: 8px;
-  background: var(--vlak);
+  background: var(--wit);
   color: var(--tekst);
   font-family: var(--kop);
   font-size: 15px;
@@ -4704,8 +4718,8 @@ html.als-dia #app {
 }
 
 .keuze-knop.is-gekozen {
-  border-color: var(--inkt);
-  background: var(--kader);
+  border-color: transparent;
+  box-shadow: var(--ring);
   color: var(--tekst);
 }
 
@@ -5272,7 +5286,7 @@ html.als-dia #app {
    De kaarten houden hun inhoud; wat alleen uitleg is, valt weg, en de knoppen
    worden wat smaller. Niets verspringt tijdens het kiezen. */
 @media (max-height: 600px) {
-  .kies-vandaag .verder-label,
+  .kies-vandaag .etiket,
   .kies-raster .kies-zin {
     display: none;
   }

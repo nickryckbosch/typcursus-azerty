@@ -2094,3 +2094,12 @@ Beslist door Nick op 5 en 8 december 2026 (projectdocument 93, keuze 16, 17, 19,
 - **"Oefenbord" en het luidsprekertje** in de bovenbalk zijn gewone knoppen: de dunne inktlijn (1,5 px, was 2 px). De bovenbalk oogt daardoor iets lichter, niet drukker.
 - **De focusring** van een rij en van een deel is blauw (2 px) en ligt buiten het vak; de ring van "gekozen" is donker en ligt erbinnen. Ze zijn uit elkaar te houden, ook op dezelfde rij.
 - **Tests:** `tests/startscherm-rij.test.ts` (nieuw; leest ook `src/stijl.css`, via `tests/stijl.ts`): precies een rij is gekozen en heeft de ring; de les van nu heeft het etiket en geen gele achtergrond; een etiket toont het nummer zonder nul; de knop Terug; en een rekenmodel van de rij dat nagaat dat geen titel afgekapt is op 1093, 1100, 1200, 1280, 1281 en 1366 px. Het model is nagekeken in Chrome: voor elke breedte en met elke les een keer als les van nu was geen titel afgekapt. `vite.config.ts` kreeg `css: true` voor de tests, anders leest een test een leeg stijlbestand.
+
+### 3b. De oefenpagina
+
+- **"Mijn oefening van vandaag"** is een gewone kaart in de kaartkleur, met de dikke lijn en de slagschaduw (ze is de blikvanger), en bovenaan het etiket "FIEN EN JEF KIEZEN VOOR JOU" in typemachineletters. Geen geel vlak meer (keuze 24).
+- **De drie kaarten "Of kies zelf", de keuzes "Wat typ je?" en "Hoe lang?" en de balk onderaan** hebben een lichte lijn. Wat gekozen is, heeft de ring van 3 px. Geen geel. Start blijft de hoofdknop (terracotta).
+- **Is "Mijn oefening van vandaag" gekozen, dan staat de ring binnen haar dikke lijn** (samen een lijn van 5,5 px); kiest het kind een andere kaart, dan houdt ze haar gewone dikke lijn. Zo is op elk moment te zien welke kaart gekozen is. *Eigen keuze van Claude bij het bouwen: het document zei niet hoe de blikvanger toont dat ze gekozen is.*
+- **De keuzes "Wat typ je?" en "Hoe lang?" met een lichte lijn:** de lijn staat op een plaats (`--lijn-keuze` bij `.keuze-knop`). Nick krijgt beide te zien (de lichte lijn en de dunne inktlijn) en kiest; tot dan geldt de lichte lijn, zoals in het document. Voorkeur van Claude: de lichte lijn. Met negen knoppen in een dunne inktlijn valt de ring van wat gekozen is minder op.
+- **Niets verspringt:** kiezen verandert alleen een ring of een woord, zoals voordien een kleur.
+- **Tests:** `tests/oefenpagina.test.ts` (een nieuwe test: de ring, geen geel, het etiket, de lichte lijn).
