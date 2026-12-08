@@ -9,7 +9,7 @@ import { blokFunctie, titelVan } from "../blokken";
 import { slotscherm } from "../blokken/oefenscherm";
 import { oefenSlot } from "../blokken/oefenslot";
 import { beterDanVorige, bolletjesDezeWeek, voegBeurtToe, type Beurt } from "../logica/beurten";
-import { maakExtraRegels } from "../logica/extraoefenen";
+import { regelsVanExtraBeurt } from "../logica/extraoefenen";
 import { OEFENEN } from "../logica/instellingen";
 import { oefenLessen, volgendStuk, type OefenPlan } from "../logica/oefenen";
 import { markeerLesdag, verderBij, zetBezigBij } from "../logica/voortgang";
@@ -86,6 +86,8 @@ const EXTRA_KAARTEN = 10;
  * De blokken van een beurt extra oefenen: een tiental kaarten als opwarming,
  * 4 nieuw samengestelde oefenregels en een korte afsluiter van Fien en Jef. Ze gebruiken dezelfde blokken als
  * een gewone les, maar er telt niets mee voor de voortgang.
+ * In les 3 tot 13 begint het blok met de regels met een regel reeksjes van de les (projectdocument 100):
+ * samen 5 regels. Ze staat in hetzelfde blok, dus haar metingen tellen mee zoals die van de andere regels.
  */
 function extraBlokken(app: App, les: Les): Blok[] {
   const vroegere = app.lessen.filter((l) => l.id < les.id);
@@ -105,7 +107,7 @@ function extraBlokken(app: App, les: Les): Blok[] {
       duurMinuten: 3,
       tekst: t("extra.opdracht"),
       tip: t("extra.tip"),
-      regels: maakExtraRegels(les, vroegere),
+      regels: regelsVanExtraBeurt(les, vroegere),
     },
     { type: "afsluiter", titel: t("extra.eindeTitel"), duurMinuten: 1, tekst: t("extra.klaar") },
   ];
