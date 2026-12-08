@@ -40,12 +40,11 @@ describe("een beurt \"Extra\" begint met een regel reeksjes (projectdocument 100
     for (const id of MET_REEKSJES) {
       const regels = oefenregels1(id);
       expect(reeksjesRegels(les(id)), `les ${id}`).toEqual(regels.slice(0, -1));
-      expect(reeksjesRegels(les(id)).length, `les ${id}`).toBeGreaterThanOrEqual(3);
+      // vier regels reeksjes sinds wijziging 3 (regel A erbij)
+      expect(reeksjesRegels(les(id)), `les ${id}`).toHaveLength(4);
       expect(reeksjesRegels(les(id)), `les ${id}`).not.toContain(regels.at(-1));
     }
-    expect(reeksjesRegels(les(7))).toContain("jnj fbf jnj fbf");
-    expect(reeksjesRegels(les(7))).toContain("jn fb nj bf jn fb");
-    expect(reeksjesRegels(les(7))).toContain("nb bn nbn bnb nb bn");
+    expect(reeksjesRegels(les(7))).toEqual(["jnj fbf jnj fbf", "jnj jnj fbf fbf", "jn fb nj bf jn fb", "nb bn nbn bnb nb bn"]);
     expect(reeksjesRegels(les(7))).not.toContain("een bij bed bel");
   });
 

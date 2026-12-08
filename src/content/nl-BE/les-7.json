@@ -114,6 +114,7 @@
       "tekst": "Naar de kelder en terug. Typ wat je ziet.",
       "regels": [
         "jnj fbf jnj fbf",
+        "jnj jnj fbf fbf",
         "jn fb nj bf jn fb",
         "nb bn nbn bnb nb bn",
         "een bij bed bel"
@@ -155,6 +156,7 @@
       "duurMinuten": 3,
       "tekst": "Echte woorden met de N en de B, en een zin.",
       "regels": [
+        "jnj fbf jnj fbf",
         "een en in bij nee",
         "bed bel beek blij",
         "binnen midden geen",

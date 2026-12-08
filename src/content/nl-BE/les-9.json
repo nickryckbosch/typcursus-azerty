@@ -119,6 +119,7 @@
       "tekst": "Naar de zolder en terug. Typ wat je ziet.",
       "regels": [
         "frf juj frf juj",
+        "frf frf juj juj",
         "fr ju rf uj fr ju",
         "ru ur ui eu uu ur",
         "nu uil jaar deur"
@@ -160,6 +161,7 @@
       "duurMinuten": 3,
       "tekst": "Echte woorden met de R en de U, en een zin.",
       "regels": [
+        "frf juj frf juj",
         "nu hun maar hier naar",
         "uil muis huis muur",
         "brief bril kar pluim",

@@ -107,6 +107,7 @@
       "tekst": "Naar boven en terug. Typ wat je ziet.",
       "regels": [
         "ded kik ded kik",
+        "ded ded kik kik",
         "de ik de ik ei ie",
         "ei ie ij ei ie ij",
         "die dik fee kei"
@@ -146,6 +147,7 @@
       "duurMinuten": 2,
       "tekst": "Allemaal echte woorden. Lees ze eerst, typ ze dan.",
       "regels": [
+        "ded kik ded kik",
         "ik je jij die",
         "kei eik dek dijk",
         "kijk fee jef"

@@ -120,6 +120,7 @@
       "tekst": "Naar de zolder en terug. Typ wat je ziet.",
       "regels": [
         "ftf jyj ftf jyj",
+        "ftf ftf jyj jyj",
         "ft jy tf yj ft jy",
         "ty yt tyt yty ty yt",
         "het met dat type"
@@ -161,6 +162,7 @@
       "duurMinuten": 3,
       "tekst": "Echte woorden met de T en de Y, en een zin.",
       "regels": [
+        "ftf jyj ftf jyj",
         "het met dat dit niet",
         "kat tent ster stad",
         "trein taart fiets typen",

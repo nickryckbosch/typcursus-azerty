@@ -116,6 +116,7 @@
       "tekst": "Naar de zolder en terug. Typ wat je ziet.",
       "regels": [
         "qaq mpm qaq mpm",
+        "qaq qaq mpm mpm",
         "qa mp aq pm qa mp",
         "ap pa apa pap ap pa",
         "aan dag pen map"
@@ -157,6 +158,7 @@
       "duurMinuten": 3,
       "tekst": "Echte woorden met de A en de P, en een zin.",
       "regels": [
+        "qaq mpm qaq mpm",
         "aan dag dan als na",
         "kaas maan lamp kip",
         "papegaai laken plein",

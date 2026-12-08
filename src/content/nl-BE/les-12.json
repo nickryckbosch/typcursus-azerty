@@ -124,6 +124,7 @@
       "tekst": "Naar de kelder en terug. Typ wat je ziet.",
       "regels": [
         "fvf dcd fvf dcd",
+        "fvf fvf dcd dcd",
         "fv dc vf cd fv dc",
         "vc cv vcv cvc vc cv",
         "van vis acht dicht"
@@ -165,6 +166,7 @@
       "duurMinuten": 3,
       "tekst": "Echte woorden met de V en de C, en een zin.",
       "regels": [
+        "fvf dcd fvf dcd",
         "van voor veel vol over",
         "vis vos vogel veld",
         "acht licht lucht school",

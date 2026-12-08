@@ -127,6 +127,7 @@
       "tekst": "Naar de kelder en terug. Typ wat je ziet.",
       "regels": [
         "qwq sxs qwq sxs",
+        "qwq qwq sxs sxs",
         "qw sx wq xs qw sx",
         "wx xw wxw xwx wx xw",
         "we wat wie taxi"
@@ -168,6 +169,7 @@
       "duurMinuten": 3,
       "tekst": "Echte woorden met de W en de X, en een zin.",
       "regels": [
+        "qwq sxs qwq sxs",
         "we wij wat wie wel waar",
         "water wolk wind wei",
         "taxi extra luxe mixen",
