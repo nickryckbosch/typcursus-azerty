@@ -184,10 +184,10 @@ describe("het verhaaloverzicht, variant 4: de kaart links en de omslagen rechts 
     expect(omslagen()[3].querySelector(".weg-omslag.is-leeg .slot-icoon")).not.toBeNull();
   });
 
-  it("de stijl: een omslag heeft de lichte lijn, de gekozen omslag de ring; de grote kaart is de blikvanger; het lied heeft geen kader", () => {
+  it("de stijl: een omslag heeft de lichte lijn, de gekozen omslag de inktlijn van \"gekozen\"; de grote kaart is de blikvanger; het lied heeft geen kader", () => {
     expect(waarde(".weg-knop", "border")).toBe("1px solid var(--lijn-licht)");
-    expect(waarde('.weg-knop[aria-pressed="true"]', "box-shadow")).toBe("var(--ring)");
-    expect(regels('.weg-knop[aria-pressed="true"]').join("")).not.toMatch(/--kader|--accent/);
+    expect(waarde('.weg-knop[aria-pressed="true"]::after', "border")).toBe("var(--ring)");
+    expect(regels('.weg-knop[aria-pressed="true"]').join("")).not.toMatch(/--kader|--accent|box-shadow/);
     expect(waarde(".weg-knop:focus-visible", "outline")).toBe("2px solid var(--accent)");
     expect(waarde(".weg", "grid-template-columns")).toBe("repeat(4, minmax(0, 1fr))");
     expect(waarde(".verhaal-kaart", "box-shadow")).toContain("var(--inkt)");

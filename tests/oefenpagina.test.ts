@@ -200,15 +200,17 @@ describe("de oefenpagina", () => {
     }
   });
 
-  it("wat gekozen is, heeft een ring en geen geel; 'Mijn oefening van vandaag' is de blikvanger met het etiket in typemachineletters (docs/beslissingen.md, 62)", () => {
+  it("wat gekozen is, heeft de inktlijn en geen geel; 'Mijn oefening van vandaag' is de blikvanger zolang ze gekozen is, met het etiket in typemachineletters (docs/beslissingen.md, 62 en 66)", () => {
     oefenScherm(maakApp(metMoeilijkeS(gedaanTot(6))) as never, wortel);
     // het etiket "FIEN EN JEF KIEZEN VOOR JOU": gewone tekst in de pagina, de hoofdletters zet de stijl
     const etiket = knop(".kies-vandaag").querySelector(".etiket")!;
     expect(etiket.textContent).toBe("Fien en Jef kiezen voor jou");
     expect(wortel.querySelector(".verder-label")).toBeNull();
-    // de blikvanger houdt de dikke lijn; de andere kaarten en de balk hebben de lichte lijn
-    expect(knop(".kies-vandaag").classList.contains("kaart-licht")).toBe(false);
-    for (const selector of [".kies-les", ".kies-alles", ".kies-moeilijk", ".oefen-balk"]) expect(wortel.querySelector(selector)!.classList.contains("kaart-licht"), selector).toBe(true);
+    // elke kaart en de balk heeft de lichte lijn, ook "Mijn oefening van vandaag": de inktlijn betekent op deze
+    // pagina altijd "dit is gekozen" (Nick, 8 december 2026; projectdocument 102, deel 3, punt 5)
+    for (const selector of [".kies-vandaag", ".kies-les", ".kies-alles", ".kies-moeilijk", ".oefen-balk"]) expect(wortel.querySelector(selector)!.classList.contains("kaart-licht"), selector).toBe(true);
+    // zo opent de pagina: "Mijn oefening van vandaag" is gekozen
+    expect(knop(".kies-vandaag").classList.contains("is-gekozen")).toBe(true);
     // van elke soort is er precies een gekozen: een kaart, een duur, en (als het kind zelf kiest) wat het typt
     const gekozen = (selector: string) => wortel.querySelectorAll(`${selector}.is-gekozen`).length;
     expect(gekozen(".kies-kaart")).toBe(1);
@@ -217,13 +219,17 @@ describe("de oefenpagina", () => {
     expect(gekozen(".kies-kaart")).toBe(1);
     expect(knop(".kies-alles").classList.contains("is-gekozen")).toBe(true);
     expect(gekozen("[data-soort]")).toBe(1);
-    // de stijl: een ring binnen het vak, nergens het geel van "hier ben je"
-    for (const selector of [".kies-kaart.is-gekozen", ".keuze-knop.is-gekozen", ".kies-vandaag.is-gekozen"]) {
-      expect(waarde(selector, "box-shadow"), selector).toContain("var(--ring)");
-      expect(regels(selector).join(""), selector).not.toContain("--kader");
+    // de stijl: de inktlijn van "gekozen" (tests/gekozen-lijn.test.ts), nergens het geel van "hier ben je"
+    for (const selector of [".kies-kaart.is-gekozen", ".keuze-knop.is-gekozen"]) {
+      expect(waarde(`${selector}::after`, "border"), selector).toBe("var(--ring)");
+      expect(regels(selector).join(""), selector).not.toMatch(/--kader|box-shadow/);
     }
-    expect(regels(".kies-vandaag").join("")).not.toContain("--kader");
-    expect(waarde(".kies-vandaag", "box-shadow")).toContain("var(--inkt)");
+    // "Mijn oefening van vandaag": de slagschaduw alleen als ze gekozen is, en geen ring binnen haar lijn
+    expect(regels(".kies-vandaag").join("")).not.toMatch(/--kader|box-shadow|border/);
+    expect(waarde(".kies-vandaag.is-gekozen", "box-shadow")).toBe("5px 5px 0 var(--inkt)");
+    expect(regels(".kies-vandaag.is-gekozen").join("")).not.toMatch(/--kader|inset|--ring/);
+    // de kaart verspringt niet als de schaduw komt of gaat: rechts en onder is altijd 5 px vrij
+    expect(waarde(".kies-vandaag", "margin")).toBe("0 5px 5px 0");
   });
 
   it("de knop Start volgt de gekozen tijd en start de beurt met de keuze; er start niets vanzelf", () => {

@@ -18,7 +18,7 @@
 // - Geen buitenste kaart meer (kader in kader in kader; projectdocument 90, punt
 //   2): twee kolommen op de achtergrond, zoals het startscherm. De grote kaart
 //   en haar hoofdknop zijn de enige twee dikke lijnen; een omslag heeft een
-//   lichte lijn, de gekozen omslag een ring van 3 px.
+//   lichte lijn, de gekozen omslag de inktlijn van "gekozen".
 // - De omslag kiest wat de kaart toont, zoals de rij op het startscherm
 //   (projectdocument 87). Een klik start nooit iets: alleen "Lees de strip"
 //   opent de strip (K28). Het verhaal staat rond de lessen, nooit erin (V1).
@@ -62,7 +62,7 @@ export function verhaalScherm(app: App, wortel: HTMLElement, gekozenId?: number)
     }
   }
 
-  // De omslagen worden een keer getekend; kiezen verandert alleen aria-pressed (de ring). Zo verspringt er niets.
+  // De omslagen worden een keer getekend; kiezen verandert alleen aria-pressed (de lijn van "gekozen"). Zo verspringt er niets.
   const omslagKnoppen = new Map<Hoofdstuk, HTMLButtonElement>();
   const weg = el(
     "ol",

@@ -13,7 +13,8 @@
   - De trap in de lijnen (beslissingen 60): de dikke inktlijn met slagschaduw
     hoogstens twee keer per scherm; een gewone knop de dunne inktlijn
     (--lijn-knop); een grote kaart de lichte lijn (--lijn-licht). Wat gekozen
-    is, heeft een ring (--ring); geel is klein en betekent "hier ben je".
+    is, heeft de inktlijn, even dik als het kader van een kaart (--ring;
+    beslissingen 66); geel is klein en betekent "hier ben je".
   - Gemaakt voor Chromebooks vanaf 1366 x 768.
 */
 
@@ -103,7 +104,11 @@
        --lijn-knop: 1px solid rgba(27, 42, 74, 0.3); */
   --lijn-knop: 1.5px solid var(--inkt);
   --lijn-licht: rgba(27, 42, 74, 0.18); /* de lichte lijn (1 px) rond een grote kaart: de inktkleur op 18 % */
-  --ring: inset 0 0 0 3px var(--inkt); /* wat gekozen is: een ring binnen het vak; het vak houdt zijn maat */
+  /* Wat gekozen is: de inktlijn, even dik als het kader van een kaart (.kaart), met niets erbuiten.
+     Een rand, geen schaduw: zo rondt de browser hem af zoals de rand van de kaart ernaast
+     (2,5 px wordt 2 px op een scherm van 100 % en 3 schermpixels op 125 %). Van 5 tot 8 december
+     2026 was dit een schaduw van 3 px binnen het vak (Nick, 8 december 2026; beslissingen 66). */
+  --ring: var(--lijn) solid var(--inkt);
   --rand: #ddd3bd; /* een zachte scheiding binnen een kaart (een tabel, een lijn) */
   --rand-knop: #cfc5ae; /* de rand van een toets, de lijn onder een figuur */
   --stippel: #c9bfa8; /* de stippellijn tussen de rijen van een lijst */
@@ -262,6 +267,51 @@ button {
   border: 1px solid var(--lijn-licht);
 }
 
+/* ---------- Wat gekozen is: de inktlijn (beslissingen 66; stijlgids, deel 19) ----------
+   Een regel voor elke plek: het gekozen deel, de gekozen rij, de gekozen omslag,
+   de gekozen kaart en keuze op de oefenpagina, een ingedrukte knop op het
+   leerkrachtscherm. De lijn is even dik als het kader van een kaart (--lijn) en
+   ligt op de buitenkant van het vak: er blijft niets buiten de lijn, geen witte
+   en geen roomkleurige rand.
+   Hoe: de lijn is de rand van een laag boven het vak (::after). Zo verandert de
+   maat van het vak niet en verspringt er niets als je iets kiest. De rand die het
+   vak zelf al heeft, telt mee en komt er niet bij: hij wordt doorzichtig, het
+   vlak stopt aan zijn binnenkant, en de laag begint aan zijn buitenkant
+   (--eigen-rand is de dikte van die eigen rand; 0 als het vak er geen heeft).
+   De focusring (blauw, buiten het vak) blijft wat hij was. */
+.tab,
+.rij-knop,
+.weg-knop,
+.kies-kaart,
+.keuze-knop,
+.scherm-leerkracht .knop {
+  position: relative;
+}
+
+.tab[aria-selected="true"],
+.rij-knop.is-gekozen,
+.weg-knop[aria-pressed="true"],
+.kies-kaart.is-gekozen,
+.keuze-knop.is-gekozen,
+.scherm-leerkracht .knop[aria-pressed="true"] {
+  border-color: transparent;
+  background-clip: padding-box;
+}
+
+.tab[aria-selected="true"]::after,
+.rij-knop.is-gekozen::after,
+.weg-knop[aria-pressed="true"]::after,
+.kies-kaart.is-gekozen::after,
+.keuze-knop.is-gekozen::after,
+.scherm-leerkracht .knop[aria-pressed="true"]::after {
+  content: "";
+  position: absolute;
+  inset: calc(-1 * var(--eigen-rand));
+  border: var(--ring);
+  border-radius: inherit;
+  pointer-events: none;
+}
+
 /* Wat Fien en Jef zeggen: een witte ballon met een inktlijn en een staartje
    naar het figuurtje, zoals in de strip. */
 .ballon {
@@ -303,7 +353,7 @@ button {
 }
 
 /* Het vertelkader van de strip: geel, met een inktlijn en rechte hoeken. Alleen
-   voor wat de verteller zegt; wat gekozen is, heeft een ring (--ring). */
+   voor wat de verteller zegt; wat gekozen is, heeft de inktlijn (--ring). */
 .vertelkader {
   background: var(--kader);
   border: var(--lijn) solid var(--inkt);
@@ -769,11 +819,12 @@ button {
   cursor: pointer;
 }
 
-/* Het gekozen deel: een ring, geen geel (beslissingen 60). De andere delen
-   hebben geen lijn: zo is er naast de lijst maar een ring te zien. */
+/* Het gekozen deel: de inktlijn van "gekozen", geen geel (beslissingen 60 en
+   66). Het vlak heeft de roomkleur van een kaart, niet wit: zo hoort het bij de
+   kaarten ernaast. De andere delen hebben geen lijn. */
 .tab[aria-selected="true"] {
-  background: var(--wit);
-  box-shadow: var(--ring);
+  --eigen-rand: 2px;
+  background-color: var(--vlak);
   color: var(--tekst);
 }
 
@@ -1013,16 +1064,17 @@ button {
   background: #f3ebd8;
 }
 
-/* De gekozen rij ("dit bekijk je"): een ring van 3 px binnen de rij, zodat de
-   rij niet hoger of breder wordt (beslissingen 60; stijlgids, deel 19). */
+/* De gekozen rij ("dit bekijk je"): de inktlijn van "gekozen" op de rand van
+   de rij; de rij wordt niet hoger of breder (beslissingen 60 en 66; stijlgids,
+   deel 19). De rij heeft zelf geen rand. */
 .rij-knop.is-gekozen {
-  box-shadow: var(--ring);
+  --eigen-rand: 0px;
 }
 
 /* De focusring voor wie met het toetsenbord werkt: blauw, 2 px, buiten de rij
    (in de binnenmarge van de lijst en over de stippellijn), met de lichte
-   achtergrond van hover. De ring van "gekozen" is donker en ligt binnen de
-   rij: zo zijn de twee te onderscheiden, ook op dezelfde rij. */
+   achtergrond van hover. De lijn van "gekozen" is donker en ligt op de rand
+   van de rij: zo zijn de twee te onderscheiden, ook op dezelfde rij. */
 .rij-knop:focus-visible {
   outline: 2px solid var(--accent);
   outline-offset: 1px;
@@ -2165,9 +2217,11 @@ button {
 }
 
 /* Een tabblad is een gewone knop: wit met de dunne inktlijn. Het gekozen
-   tabblad heeft de ring van 3 px (.tab[aria-selected="true"]), geen geel: het
-   leerkrachtscherm volgt dezelfde regel als de rest (Nick, 5 december 2026,
-   keuze 25). */
+   tabblad heeft de inktlijn van "gekozen" (.tab[aria-selected="true"]), geen
+   geel: het leerkrachtscherm volgt dezelfde regel als de rest (Nick, 5 december
+   2026, keuze 25). Het blijft wit, zoals de knoppen ernaast. De dunne inktlijn
+   van 1,5 px komt op een scherm van 100 % en van 125 % uit op een schermpixel:
+   daarom telt de eigen rand hier voor 1 px. */
 .lk-tab {
   min-height: 44px;
   padding: 0 22px;
@@ -2180,7 +2234,8 @@ button {
 }
 
 .lk-tab[aria-selected="true"] {
-  border-color: transparent;
+  --eigen-rand: 1px;
+  background-color: var(--wit);
 }
 
 .lk-tab:focus-visible {
@@ -4281,8 +4336,8 @@ html.als-dia #app {
 }
 
 /* Een omslag: de prent, het nummer met de titel, en de staat. Een lichte lijn;
-   de gekozen omslag heeft de ring van 3 px binnen het vak (het vak houdt zijn
-   maat). De omslag kiest wat de grote kaart toont. */
+   de gekozen omslag heeft de inktlijn van "gekozen" in de plaats (het vak
+   houdt zijn maat). De omslag kiest wat de grote kaart toont. */
 .weg-knop {
   width: 100%;
   min-width: 0;
@@ -4306,8 +4361,7 @@ html.als-dia #app {
 }
 
 .weg-knop[aria-pressed="true"] {
-  border-color: transparent;
-  box-shadow: var(--ring);
+  --eigen-rand: 1px;
 }
 
 /* De focusring is blauw en ligt buiten het vak: niet te verwarren met de ring van "gekozen". */
@@ -4799,13 +4853,14 @@ html.als-dia #app {
    en onderaan de balk met wat, hoe lang en Start.
    Rust: elke kaart en knop heeft van bij het begin zijn plaats en maat. Kiezen
    verandert alleen een ring of een woord; er zijn geen overgangen.
-   Sinds 8 december 2026 (beslissingen 62): "Mijn oefening van vandaag" is de
-   blikvanger (de dikke lijn en de slagschaduw, geen geel vlak); de andere
-   kaarten, de keuzes en de balk hebben een lichte lijn; wat gekozen is, heeft
-   een ring. Start is de hoofdknop. */
+   Sinds 8 december 2026 (beslissingen 62 en 66): elke kaart, elke keuze en de
+   balk heeft een lichte lijn; wat gekozen is, heeft de inktlijn. Zo betekent
+   de inktlijn op deze pagina altijd: dit is gekozen. "Mijn oefening van
+   vandaag" is de blikvanger zolang ze gekozen is: dan heeft ze ook de
+   slagschaduw. Start is de hoofdknop. */
 
 /* Een kaart om te kiezen: een lichte lijn (.kaart-licht). De gekozen kaart
-   krijgt de ring van 3 px binnen het vak, zodat haar maat niet verandert. */
+   krijgt de inktlijn van "gekozen" in de plaats; haar maat verandert niet. */
 .kies-kaart {
   min-width: 0;
   display: flex;
@@ -4821,7 +4876,7 @@ html.als-dia #app {
 }
 
 .kies-kaart.is-gekozen {
-  box-shadow: var(--ring);
+  --eigen-rand: 1px;
 }
 
 .kies-kaart:focus-visible {
@@ -4829,19 +4884,22 @@ html.als-dia #app {
   outline-offset: 3px;
 }
 
-/* "Mijn oefening van vandaag": de blikvanger van de pagina, met de dikke lijn
-   en de slagschaduw (rechts en onder 5 px vrij voor de schaduw). Bovenaan het
-   etiket "FIEN EN JEF KIEZEN VOOR JOU" in typemachineletters. Geen geel vlak
-   meer (Nick, 5 december 2026, keuze 24). Is ze gekozen, dan staat de ring
-   binnen haar lijn. */
+/* "Mijn oefening van vandaag". Bovenaan het etiket "FIEN EN JEF KIEZEN VOOR
+   JOU" in typemachineletters. Geen geel vlak (Nick, 5 december 2026, keuze 24).
+   Is ze gekozen (zo opent de pagina), dan is ze de blikvanger: de inktlijn van
+   "gekozen", even dik als het kader van een kaart, met de slagschaduw. Van 5 tot
+   8 december stond daar nog een ring van 3 px binnen: samen ongeveer 5 px.
+   Is ze niet gekozen (het kind koos "Een les" of "Alle letters door elkaar"),
+   dan heeft ze de lichte lijn zonder slagschaduw, zoals de kaarten eronder
+   (Nick, 8 december 2026; beslissingen 66). Rechts en onder blijft altijd 5 px
+   vrij voor de schaduw: de kaart verspringt niet. */
 .kies-vandaag {
   margin: 0 5px 5px 0;
   padding: clamp(10px, calc(2.4 * var(--vh)), 20px) 26px;
-  box-shadow: 5px 5px 0 var(--inkt);
 }
 
 .kies-vandaag.is-gekozen {
-  box-shadow: var(--ring), 5px 5px 0 var(--inkt);
+  box-shadow: 5px 5px 0 var(--inkt);
 }
 
 .kies-vandaag .etiket {
@@ -4897,8 +4955,8 @@ html.als-dia #app {
 }
 
 /* Een knop om te kiezen (een les, wat je typt, hoe lang): wit met een lichte
-   lijn (--lijn-keuze). Gekozen: de ring van 3 px, geen geel. Grijs: kan nu niet,
-   en is niet te kiezen.
+   lijn (--lijn-keuze). Gekozen: de inktlijn van "gekozen" in de plaats, geen
+   geel. Grijs: kan nu niet, en is niet te kiezen.
    Te kiezen door Nick (projectdocument 98, deel 3b): is de lichte lijn te vaag
    om een knop te herkennen, dan is de dunne inktlijn een regel:
      --lijn-keuze: var(--lijn-knop); */
@@ -4919,8 +4977,7 @@ html.als-dia #app {
 }
 
 .keuze-knop.is-gekozen {
-  border-color: transparent;
-  box-shadow: var(--ring);
+  --eigen-rand: 1px;
   color: var(--tekst);
 }
 
@@ -6436,13 +6493,14 @@ html.als-dia #app {
 }
 
 /* ---------- Wat gekozen is op het leerkrachtscherm ----------
-   Een ring van 3 px binnen de knop, zoals overal (beslissingen 60 en 62): een
+   De inktlijn van "gekozen", zoals overal (beslissingen 60, 62 en 66): een
    groep lessen, een stand in Instellingen. Geen geel (van 4 tot 8 december
    2026 was het geel met een inktlijn). Terracotta blijft voor de knop die
-   iets doet. De knop houdt zijn maat. */
+   iets doet. De knop houdt zijn maat. De dunne inktlijn van de knop (1,5 px)
+   komt op een scherm van 100 % en van 125 % uit op een schermpixel: daarom
+   telt de eigen rand hier voor 1 px. */
 .scherm-leerkracht .knop[aria-pressed="true"] {
-  border-color: transparent;
-  box-shadow: var(--ring);
+  --eigen-rand: 1px;
 }
 
 /* ---------- Minder beweging: het vangnet ----------

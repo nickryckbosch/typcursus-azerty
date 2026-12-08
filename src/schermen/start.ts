@@ -4,10 +4,11 @@
 // hoofdknop; rechts "De weg naar de stad": een tabblad per deel van het
 // toetsenbordhuis en een rij per les, met haar stempels. Een klik op een rij
 // toont die les op de kaart; alleen op de kaart start je iets (document 87).
-// Sinds 8 december 2026 (docs/beslissingen.md, 60 en 62): de grote kaart en de
-// hoofdknop zijn de enige twee dikke lijnen; de lijst heeft een lichte lijn; de
-// gekozen rij en het gekozen deel hebben een ring; "Hier ben je" is een klein
-// geel etiket; het etiket op de prent staat in typemachineletters. De delen komen uit
+// Sinds 8 december 2026 (docs/beslissingen.md, 60, 62 en 66): de grote kaart en
+// de hoofdknop hebben de dikke lijn met de slagschaduw; de lijst heeft een lichte
+// lijn; de gekozen rij en het gekozen deel hebben de inktlijn van "gekozen", even
+// dik als het kader van de grote kaart; "Hier ben je" is een klein geel etiket;
+// het etiket op de prent staat in typemachineletters. De delen komen uit
 // src/content/nl-BE/delen.json: een deel toevoegen is daar een stukje tekst,
 // geen code.
 
