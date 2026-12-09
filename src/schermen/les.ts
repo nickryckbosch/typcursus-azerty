@@ -11,7 +11,8 @@ import { oefenSlot } from "../blokken/oefenslot";
 import { beterDanVorige, bolletjesDezeWeek, voegBeurtToe, type Beurt } from "../logica/beurten";
 import { regelsVanExtraBeurt } from "../logica/extraoefenen";
 import { OEFENEN } from "../logica/instellingen";
-import { oefenLessen, volgendStuk, type OefenPlan } from "../logica/oefenen";
+import { geleerdeLetters, oefenLessen, volgendStuk, type OefenPlan } from "../logica/oefenen";
+import { werkKaartBij } from "../logica/moeilijk";
 import { isExtraOpen, markeerLesdag, verderBij, zetBezigBij } from "../logica/voortgang";
 import { ActieveTijd, bewaarTijd, dagVan, Tijdmeter, type LesTijd } from "../logica/tijden";
 import type { BlokContext, BlokInstantie } from "../blokken/context";
@@ -313,6 +314,18 @@ export function lesScherm(app: App, les: Les, wortel: HTMLElement, opties: LesOp
     return { type: "reeks", titel: t("oefenen.regelsTitel"), duurMinuten: 1, tekst: t("oefenen.regels"), tip: t("oefenen.tip"), regels: stuk.regels };
   }
 
+  /**
+   * Het slotscherm van een les, een beurt "Extra", een rustpunt of een machine in het verhaal komt, en
+   * wat het kind typte is bewaard: werk de kaart "Mijn moeilijke letters" bij, met de letters van de open
+   * lessen (zoals de oefenpagina), en bewaar als ze veranderde (docs/beslissingen.md, punt 81). Op het
+   * scherm verandert niets: het kind ziet de kaart pas op de oefenpagina. Een beurt van de oefenpagina
+   * zelf doet dit niet: de oefenpagina werkt de kaart bij als het kind ernaar teruggaat.
+   */
+  function werkKaartBijOpSlot(): void {
+    if (oefenen) return;
+    if (werkKaartBij(app.voortgang, app.lessen, geleerdeLetters(oefenLessen(app.voortgang, app.lessen)))) app.bewaar();
+  }
+
   /** De tijd is om en de regel of kaart is af: het slotscherm. */
   function toonOefenSlot(): void {
     if (!oefenen) return;
@@ -502,6 +515,8 @@ export function lesScherm(app: App, les: Les, wortel: HTMLElement, opties: LesOp
       const poging = vatSamen(regels, { les: lesNummer, meetLes: meetLesVan(les.id, laatste, eersteKeer), blok: rustpunt ? "rustpunt" : extra ? "extra" : (blokken[index]?.type ?? ""), openen: app.voortgang.instellingen.lessenOpenen });
       voegPogingToe(app.voortgang, poging);
       app.bewaar();
+      // In het verhaal bewaart alleen de machine, een keer, net voor haar slot: dan de kaart bijwerken.
+      if (verhaal) werkKaartBijOpSlot();
       return nauwkeurigheidVan(poging);
     },
     toonToetsenbord(aan) {
@@ -602,6 +617,9 @@ export function lesScherm(app: App, les: Les, wortel: HTMLElement, opties: LesOp
       : t("les.kop", { les: lesNaam(les.id), titel: kopTitel(blok) });
     const functie = blokFunctie(blok);
     instantie = functie ? functie(blok, ctx) : null;
+    // Het slotscherm van een les, "Extra" of een rustpunt: pas nu de kaart bijwerken, want het blok zelf
+    // bewaart nog (de afsluiter werkt de les af, het slot van een rustpunt bewaart het rustpunt).
+    if (blok.type === "afsluiter" || blok.type === "rustpunt-slot") werkKaartBijOpSlot();
   }
 
   /**

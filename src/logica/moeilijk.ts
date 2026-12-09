@@ -21,7 +21,8 @@
 // De getallen staan in instellingen.ts (OEFENEN). Het zijn startwaarden.
 //
 // De regel zelf (`moeilijkeLetters`) verandert niets: ze rekent uit. De kaart
-// wordt op een plek bijgewerkt (`werkKaartBij`); wie de letters alleen nodig
+// wordt op een plek bijgewerkt (`werkKaartBij`): op de oefenpagina, bij "Mijn
+// oefening van vandaag" en na elke les (punt 81); wie de letters alleen nodig
 // heeft, leest ze (`kaartLetters`).
 
 import type { Les } from "../content/types";
@@ -157,8 +158,10 @@ export function kaartLetters(v: MoeilijkOpslag): string[] {
 
 /**
  * Werk de kaart bij met de metingen van nu. Dit is de ene plek waar de kaart
- * verandert: bij het openen van de oefenpagina en bij "Mijn oefening van
- * vandaag". Een letter die blijft, houdt haar datum. Staan er andere letters
+ * verandert: bij het openen van de oefenpagina, bij "Mijn oefening van
+ * vandaag", en op het slotscherm van een les, een beurt "Extra", een rustpunt
+ * of een machine in het verhaal (docs/beslissingen.md, punt 81). Een letter
+ * die blijft, houdt haar datum. Staan er andere letters
  * op de kaart dan voordien, dan komt er een regel in het logboek.
  *
  * Twee keer na elkaar met dezelfde metingen geeft dezelfde kaart.
