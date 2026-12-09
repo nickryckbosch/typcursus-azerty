@@ -12,12 +12,12 @@ import { beterDanVorige, bolletjesDezeWeek, voegBeurtToe, type Beurt } from "../
 import { regelsVanExtraBeurt } from "../logica/extraoefenen";
 import { OEFENEN } from "../logica/instellingen";
 import { oefenLessen, volgendStuk, type OefenPlan } from "../logica/oefenen";
-import { markeerLesdag, verderBij, zetBezigBij } from "../logica/voortgang";
+import { isExtraOpen, markeerLesdag, verderBij, zetBezigBij } from "../logica/voortgang";
 import { ActieveTijd, bewaarTijd, dagVan, Tijdmeter, type LesTijd } from "../logica/tijden";
 import type { BlokContext, BlokInstantie } from "../blokken/context";
 import { kleurVanVinger, shiftVoor, toetsVoorTeken } from "../logica/indeling";
 import { isVerkeerdeShift, opShift, shiftBijTeken, shiftNu } from "../logica/shift";
-import { nauwkeurigheidVan, vatSamen, voegPogingToe, type PogingMeting } from "../logica/metingen";
+import { meetLesVan, nauwkeurigheidVan, vatSamen, voegPogingToe, type PogingMeting } from "../logica/metingen";
 import type { TypOefening } from "../logica/typen";
 import { vraagIndelingOp } from "../logica/toetsenbordcheck";
 import { el } from "../weergave/dom";
@@ -119,6 +119,10 @@ export function lesScherm(app: App, les: Les, wortel: HTMLElement, opties: LesOp
   const verhaal = opties.verhaal;
   const oefenen = opties.oefenen;
   const rustpunt = opties.rustpunt;
+  // Doet het kind deze les voor het eerst (nog nooit tot het einde gedaan of afgewerkt)? Bepaald bij het
+  // openen van de les, zodat het voor de hele doorloop geldt, ook na de eindoefening. Dan tellen haar
+  // pogingen voor de moeilijke letters met hun eigen lesnummer (meetLesVan; docs/beslissingen.md, punt 80).
+  const eersteKeer = !extra && !verhaal && !oefenen && !rustpunt && !isExtraOpen(app.voortgang, les.id);
   // Bij een beurt van de oefenpagina komen de blokken er een voor een bij (zie oefenBlok).
   const blokken: Blok[] = rustpunt ? rustpunt.blokken : verhaal ? verhaal.blokken : oefenen ? [] : extra ? extraBlokken(app, les) : les.online;
   /** Telt dit scherm mee voor de les zelf? Niet bij extra oefenen, het verhaal, de oefenpagina of een rustpunt. */
@@ -222,7 +226,9 @@ export function lesScherm(app: App, les: Les, wortel: HTMLElement, opties: LesOp
           bron: oefenen.plan.keuze.bron,
           soort: oefenen.plan.keuze.bron === "vandaag" ? "gemengd" : oefenen.plan.keuze.soort,
           lessen: oefenen.plan.lessen,
-          letters: oefenen.plan.gericht,
+          // Zoals voordien alleen de moeilijke letters (of die van een rustpunt), niet de nieuwste:
+          // die staan bij de poging (plan.gekozen; projectdocument 110).
+          letters: oefenen.plan.gekozen.bron === "nieuwst" ? [] : oefenen.plan.gericht,
           geplandMin: oefenen.plan.keuze.minuten,
           actiefMs: 0,
           af: false,
@@ -258,8 +264,18 @@ export function lesScherm(app: App, les: Les, wortel: HTMLElement, opties: LesOp
     oefenRegels.push(...regels);
     // Een beurt hoort bij de laatste les die het kind deed, niet bij de gekozen les: de regel voor de
     // moeilijke letters telt een letter pas mee vanaf twee lessen na haar eigen les (logica/moeilijk.ts).
+    // Het meetnummer (`meetLes`) is hier hetzelfde nummer. Bij de poging staat ook welke letters
+    // gericht waren en waarom (projectdocument 110).
     const gedaan = oefenLessen(app.voortgang, app.lessen);
-    const poging = vatSamen(oefenRegels, { les: gedaan[gedaan.length - 1]?.id ?? les.id, blok: "oefenen", datum: oefenPoging?.datum, openen: app.voortgang.instellingen.lessenOpenen });
+    const lesNummer = gedaan[gedaan.length - 1]?.id ?? les.id;
+    const poging = vatSamen(oefenRegels, {
+      les: lesNummer,
+      meetLes: meetLesVan(lesNummer, gedaan[gedaan.length - 1]?.id),
+      blok: "oefenen",
+      datum: oefenPoging?.datum,
+      openen: app.voortgang.instellingen.lessenOpenen,
+      gericht: oefenen.plan.gekozen,
+    });
     if (plaats >= 0) app.voortgang.metingen[plaats] = poging;
     else voegPogingToe(app.voortgang, poging);
     oefenPoging = poging;
@@ -476,10 +492,14 @@ export function lesScherm(app: App, les: Les, wortel: HTMLElement, opties: LesOp
       // Een rustpunt bewaart ook (blok "rustpunt"): de lettercheck en het overtypen tellen mee voor de moeilijke letters.
       // "Extra" hoort, net als een beurt op de oefenpagina, bij de laatste les die het kind deed: zo telt
       // "Extra" bij een oudere les mee voor de letters van die les (docs/beslissingen.md, punt 54). Een les
-      // opnieuw doen, een rustpunt en het verhaal houden het nummer van hun eigen les.
-      const gedaan = extra && !rustpunt ? oefenLessen(app.voortgang, app.lessen) : [];
-      const lesNummer = gedaan[gedaan.length - 1]?.id ?? les.id;
-      const poging = vatSamen(regels, { les: lesNummer, blok: rustpunt ? "rustpunt" : extra ? "extra" : (blokken[index]?.type ?? ""), openen: app.voortgang.instellingen.lessenOpenen });
+      // opnieuw doen, een rustpunt en het verhaal houden het nummer van hun eigen les in `les`: het slot,
+      // de stempels en het leerkrachtscherm lezen dat. Voor de moeilijke letters krijgt elke poging een
+      // tweede nummer, `meetLes`: de hoogste van de eigen les en de laatste afgewerkte les. Zo telt een
+      // oude les opnieuw doen (of een machine wekken) mee voor de letters van die les (projectdocument 110).
+      // Een les die het kind voor het eerst doet (bv. een gemiste les inhalen) telt met haar eigen nummer.
+      const laatste = oefenLessen(app.voortgang, app.lessen).at(-1)?.id;
+      const lesNummer = extra && !rustpunt ? (laatste ?? les.id) : les.id;
+      const poging = vatSamen(regels, { les: lesNummer, meetLes: meetLesVan(les.id, laatste, eersteKeer), blok: rustpunt ? "rustpunt" : extra ? "extra" : (blokken[index]?.type ?? ""), openen: app.voortgang.instellingen.lessenOpenen });
       voegPogingToe(app.voortgang, poging);
       app.bewaar();
       return nauwkeurigheidVan(poging);

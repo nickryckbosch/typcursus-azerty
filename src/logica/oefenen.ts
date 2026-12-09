@@ -16,6 +16,7 @@
 import type { Les, ZoekToetsBlok } from "../content/types";
 import { EXTRA, heeftExtraOefenen, maakOefenRegels, type ExtraItem, type RegelBron, type RegelSoort } from "./extraoefenen";
 import { OEFENEN } from "./instellingen";
+import type { GerichtBron, GerichtMeting } from "./metingen";
 import { SHIFT } from "./indeling";
 import { zoekReeks, type Toeval } from "./reeksen";
 import { isExtraOpen, type Voortgang } from "./voortgang";
@@ -46,6 +47,20 @@ export function oefenLessen(v: Voortgang, lessen: Les[]): Les[] {
  */
 export function geleerdeLetters(lessen: Les[]): string[] {
   return [...new Set(lessen.flatMap((les) => les.geleerdeToetsen))].filter((x) => x !== " " && x !== SHIFT);
+}
+
+/**
+ * De nieuwste letters: de nieuwe letters van de laatste afgewerkte les die
+ * nieuwe letters heeft. Alleen a tot z: geen spatie, Shift, komma of punt. Een
+ * kind van les 14, 15 of 16 krijgt dus de letters van les 13 (w en x).
+ * @param open de lessen die het kind afwerkte (oefenLessen), in volgorde
+ */
+export function nieuwsteLetters(open: Les[]): string[] {
+  for (let i = open.length - 1; i >= 0; i--) {
+    const letters = open[i].nieuweToetsen.filter((x) => /^[a-z]$/.test(x));
+    if (letters.length > 0) return letters;
+  }
+  return [];
 }
 
 /** De lessen van een keuze: de lessen die het zwaarst wegen, en de vroegere (alleen bij een les). */
@@ -120,11 +135,21 @@ export interface OefenPlan {
   les: Les;
   /** de nummers van de lessen waaruit de beurt put */
   lessen: number[];
-  /** de moeilijke letters waarop de beurt gericht is; leeg: geen */
+  /** de letters waarop de beurt gericht is (een derde van de items en de kaarten); leeg: geen */
   gericht: string[];
+  /**
+   * Wat het algoritme koos en waarom; dit wordt bij de poging bewaard
+   * (projectdocument 110). Meestal dezelfde letters als `gericht`. Staat het
+   * richten uit (later: de schakelaar per kind), dan is `gericht` leeg en staat
+   * hier toch wat het algoritme gekozen zou hebben.
+   */
+  gekozen: GerichtMeting;
   /** de bron van de oefenregels; null: alleen kaarten ("losse toetsen") */
   regels: RegelBron | null;
-  /** de toetsen op de kaarten, en welke daarvan vaker komen */
+  /**
+   * De toetsen op de kaarten, en welke daarvan vaker komen. Bij een gerichte beurt alleen als de gerichte
+   * letters door elkaar minder dan een derde van de kaarten zouden krijgen; anders undefined (door elkaar).
+   */
   kaartToetsen: string[];
   kaartNadruk: string[] | undefined;
   /** het aandeel van de kaarten uit kaartNadruk */
@@ -135,22 +160,34 @@ export interface OefenPlan {
  * Het plan van een beurt.
  * - "vandaag": alle geleerde letters, kaarten en gemengde regels (woorden, en
  *   zinnen als die er zijn). Heeft het kind moeilijke letters, dan is een
- *   derde daarop gericht. Het adaptieve algoritme (projectdocument 30) komt later.
+ *   derde daarop gericht. Heeft het er geen, dan is een derde gericht op de
+ *   nieuwste letters: de nieuwe letters (a tot z) van de laatste afgewerkte les
+ *   die nieuwe letters heeft (projectdocument 110; zo heeft elk kind een gerichte beurt).
  * - "les": zoals "Extra" bij die les: drie kwart uit de les, de rest uit vroegere lessen.
  * - "alles": alle items van alle open lessen; geen les krijgt voorrang.
  * - "moeilijk": zoals "alles", met een derde van de items en de kaarten gericht op de moeilijke letters.
  *
  * Zodra een van de lessen echte woorden heeft, vallen de groepjes ("fj jf") weg
  * bij "vandaag", "alles" en "moeilijk": dan oefent het kind met woorden.
+ *
+ * @param moeilijk de moeilijke letters van het kind (de kaart), of na een rustpunt de letters van "Dit oefenen we nog even"
+ * @param opties.naRustpunt de letters in `moeilijk` komen van een rustpunt (alleen voor wat bewaard wordt)
+ * @param opties.richten false: de beurt is nergens op gericht, maar het plan onthoudt wat het algoritme
+ *   gekozen zou hebben. Voor de schakelaar per kind, die er nog niet is: nu geeft niemand dit mee.
  */
-export function maakPlan(keuze: OefenKeuze, open: Les[], alle: Les[], moeilijk: string[]): OefenPlan | null {
+export function maakPlan(keuze: OefenKeuze, open: Les[], alle: Les[], moeilijk: string[], opties: { naRustpunt?: boolean; richten?: boolean } = {}): OefenPlan | null {
   const { huidig, vroeger } = lessenVan(keuze, open, alle);
   if (huidig.length === 0) return null;
   const les = huidig[huidig.length - 1];
   const lessen = [...vroeger, ...huidig];
   const geleerd = [...new Set(lessen.flatMap((l) => l.geleerdeToetsen))];
   const letters = geleerdeLetters(lessen);
-  const gericht = keuze.bron === "moeilijk" || keuze.bron === "vandaag" ? moeilijk.filter((l) => letters.includes(l)) : [];
+  // Wat het algoritme kiest: eerst de moeilijke letters, anders (alleen bij "vandaag") de nieuwste.
+  const vanKind = keuze.bron === "moeilijk" || keuze.bron === "vandaag" ? moeilijk.filter((l) => letters.includes(l)) : [];
+  const keus = vanKind.length === 0 && keuze.bron === "vandaag" ? nieuwsteLetters(open) : vanKind;
+  const reden: GerichtBron = keus.length === 0 ? "niets" : vanKind.length === 0 ? "nieuwst" : opties.naRustpunt ? "rustpunt" : "moeilijk";
+  const richten = opties.richten !== false;
+  const gericht = richten ? keus : [];
   const soort: RegelSoort | null = keuze.bron === "vandaag" ? "gemengd" : keuze.soort === "toetsen" ? null : keuze.soort;
 
   // De kaarten. Bij een les: de toetsen van "Zoek de toets" in die les, vooral de nieuwe (zoals "Extra").
@@ -158,13 +195,19 @@ export function maakPlan(keuze: OefenKeuze, open: Les[], alle: Les[], moeilijk: 
   let kaartToetsen = zoek ? zoek.toetsen : letters;
   // Met minder dan drie letters (alleen les 1) komt de spatiebalk erbij, zoals in les 1 zelf.
   if (kaartToetsen.length < 3 && geleerd.includes(" ") && !kaartToetsen.includes(" ")) kaartToetsen = [...kaartToetsen, " "];
-  const kaartNadruk = zoek ? zoek.nadruk : gericht.length > 0 ? gericht : undefined;
+  // De kaarten richten we alleen als dat de gerichte letters vaker toont dan gewoon door elkaar. Met
+  // weinig kaartletters (les 1 en 2) krijgen ze door elkaar al een derde of meer: richten zou ze dan
+  // minder vaak tonen (les 2: d en k van de helft naar een derde). Dan blijven de kaarten door elkaar.
+  const opKaart = gericht.filter((l) => kaartToetsen.includes(l));
+  const richtKaarten = opKaart.length > 0 && opKaart.length / kaartToetsen.length < EXTRA.aandeelGericht;
+  const kaartNadruk = zoek ? zoek.nadruk : richtKaarten ? opKaart : undefined;
 
   return {
     keuze,
     les,
     lessen: lessen.map((l) => l.id),
     gericht,
+    gekozen: { letters: keus, bron: reden, toegepast: richten },
     regels:
       soort === null
         ? null

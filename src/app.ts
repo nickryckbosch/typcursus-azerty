@@ -104,7 +104,7 @@ export class App {
     // Met `gericht` (na een rustpunt): de letters van "Dit oefenen we nog even", in plaats van wat de metingen zeggen.
     const moeilijk = gericht ?? kaartLetters(this.voortgang);
     const keuze = geldigeKeuze(gevraagd, open, this.lessen, moeilijk);
-    const plan = maakPlan(keuze, open, this.lessen, moeilijk);
+    const plan = maakPlan(keuze, open, this.lessen, moeilijk, { naRustpunt: gericht !== undefined });
     if (!plan) return this.naarStart();
     this.toon("oefenbeurt", (w) =>
       lesScherm(this, plan.les, w, {

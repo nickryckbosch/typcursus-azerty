@@ -168,7 +168,7 @@ describe("\"Extra\" bij een oudere les telt mee", () => {
     const lessen = LESSEN.filter((l) => l.id >= 1 && l.id <= 8);
     expect(moeilijkeLetters(v, LESSEN, geleerdeLetters(lessen))).toContain("e");
     // ter vergelijking: met het nummer van les 3 (zoals voordien) telt het niet, want de e is nieuw in les 3
-    const zoalsVoordien = { ...v, metingen: v.metingen.map((m) => ({ ...m, les: 3 })) };
+    const zoalsVoordien = { ...v, metingen: v.metingen.map((m) => ({ ...m, les: 3, meetLes: 3 })) };
     expect(moeilijkeLetters(zoalsVoordien, LESSEN, geleerdeLetters(lessen))).not.toContain("e");
   });
 
@@ -189,7 +189,8 @@ describe("\"Extra\" bij een oudere les telt mee", () => {
       const c = verwacht();
       if (c !== null) scherm.opToets?.(toets(c));
     }
-    expect(v.metingen.at(-1)).toMatchObject({ les: 3, blok: "eindoefening" });
+    // voor de moeilijke letters telt ze wel vanaf les 8 (projectdocument 110)
+    expect(v.metingen.at(-1)).toMatchObject({ les: 3, meetLes: 8, blok: "eindoefening" });
     scherm.opruimen?.();
   });
 });

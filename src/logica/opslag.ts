@@ -4,7 +4,7 @@
 // gegevens bevatten. De app werkt dan gewoon verder, zonder te bewaren.
 
 import { legeLesVoortgang, nieuweVoortgang, VERSIE, type Voortgang } from "./voortgang";
-import { leegTotaal, voegPogingToe, type PogingMeting } from "./metingen";
+import { leegTotaal, voegPogingToe, type GerichtBron, type PogingMeting } from "./metingen";
 import { leesTijden } from "./tijden";
 import { leesLessenOpenen } from "./instellingen";
 import { isDag, leesBeurten } from "./beurten";
@@ -74,6 +74,8 @@ function tellingen(x: unknown): Record<string, number> {
   return uit;
 }
 
+const GERICHT_BRONNEN: GerichtBron[] = ["moeilijk", "nieuwst", "rustpunt", "niets"];
+
 function leesPoging(x: unknown): PogingMeting | null {
   if (!isObject(x) || !isObject(x.toetsen)) return null;
   const toetsen: PogingMeting["toetsen"] = {};
@@ -99,6 +101,15 @@ function leesPoging(x: unknown): PogingMeting | null {
   // De stand bij de poging (projectdocument 34): oudere pogingen hebben ze niet.
   const openen = leesLessenOpenen(x.openen);
   if (openen) poging.openen = openen;
+  // Projectdocument 110: twee velden die erbij kwamen. Oudere pogingen hebben ze niet.
+  if (typeof x.meetLes === "number" && Number.isInteger(x.meetLes) && x.meetLes >= 0) poging.meetLes = x.meetLes;
+  if (isObject(x.gericht) && GERICHT_BRONNEN.includes(x.gericht.bron as GerichtBron)) {
+    poging.gericht = {
+      letters: Array.isArray(x.gericht.letters) ? x.gericht.letters.filter((l): l is string => typeof l === "string" && l.length > 0 && l.length <= 5) : [],
+      bron: x.gericht.bron as GerichtBron,
+      toegepast: x.gericht.toegepast !== false,
+    };
+  }
   return poging;
 }
 
