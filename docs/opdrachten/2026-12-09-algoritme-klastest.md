@@ -55,6 +55,18 @@ Opgesteld op 9 december 2026 (8.30 uur) door de projectchat (Opus), met Nick. Di
 8. Elke beurt van de oefenpagina bewaart welke letters gericht waren, en waarom.
 9. Een oude voortgang zonder de nieuwe velden werkt, en de oude pogingen tellen zoals voorheen.
 
+### Aanpassingen na de review (beslist door Nick op 9 december 2026)
+
+Een onafhankelijke review van de tak (pull request 81) vond twee punten. Nick zei ja tegen drie aanpassingen.
+
+1. **De kaarten "druk op de toets die je ziet":** richt ze alleen als de gerichte letters bij gewoon door elkaar minder dan een derde van de kaarten zouden krijgen; anders gewoon door elkaar, zoals voor de wijziging. Waarom: met weinig kaartletters gaf richten minder dan zonder richten (les 2: d en k van 50% naar 34%; les 1: f en j van 66% naar 57%). De oefenregels zijn in orde.
+2. **Een les die het kind nog nooit afwerkte:** die poging telt met haar eigen nummer. Alleen als de les al eens afgewerkt is (opnieuw doen), of bij Extra, de oefenpagina, een rustpunt en het verhaal, geldt de hoogste van de eigen les en de laatste afgewerkte les. Voorbeeld: in de stand "woord" was een kind ziek bij les 5, deed les 8 met de klas en haalt les 5 daarna voor het eerst in: de g en de h tellen nog niet.
+3. **Vier extra tests,** met de zin als testnaam:
+   - De beurt na een rustpunt bewaart als reden 'rustpunt'.
+   - Het slotscherm zegt niets over de nieuwste letters, en de beurt voor 'ging al beter' en de bolletjes blijft leeg.
+   - Een kind van les 1 of 2 krijgt zijn nieuwe letters minstens even vaak op de kaarten als zonder richten.
+   - Een kind dat een gemiste les voor het eerst inhaalt, krijgt de nieuwe letters van die les nog niet geteld.
+
 ### Niet in deze opdracht
 
 - De schakelaar per kind: in de opdracht voor de accounts.

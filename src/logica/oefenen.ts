@@ -146,7 +146,10 @@ export interface OefenPlan {
   gekozen: GerichtMeting;
   /** de bron van de oefenregels; null: alleen kaarten ("losse toetsen") */
   regels: RegelBron | null;
-  /** de toetsen op de kaarten, en welke daarvan vaker komen */
+  /**
+   * De toetsen op de kaarten, en welke daarvan vaker komen. Bij een gerichte beurt alleen als de gerichte
+   * letters door elkaar minder dan een derde van de kaarten zouden krijgen; anders undefined (door elkaar).
+   */
   kaartToetsen: string[];
   kaartNadruk: string[] | undefined;
   /** het aandeel van de kaarten uit kaartNadruk */
@@ -192,7 +195,12 @@ export function maakPlan(keuze: OefenKeuze, open: Les[], alle: Les[], moeilijk: 
   let kaartToetsen = zoek ? zoek.toetsen : letters;
   // Met minder dan drie letters (alleen les 1) komt de spatiebalk erbij, zoals in les 1 zelf.
   if (kaartToetsen.length < 3 && geleerd.includes(" ") && !kaartToetsen.includes(" ")) kaartToetsen = [...kaartToetsen, " "];
-  const kaartNadruk = zoek ? zoek.nadruk : gericht.length > 0 ? gericht : undefined;
+  // De kaarten richten we alleen als dat de gerichte letters vaker toont dan gewoon door elkaar. Met
+  // weinig kaartletters (les 1 en 2) krijgen ze door elkaar al een derde of meer: richten zou ze dan
+  // minder vaak tonen (les 2: d en k van de helft naar een derde). Dan blijven de kaarten door elkaar.
+  const opKaart = gericht.filter((l) => kaartToetsen.includes(l));
+  const richtKaarten = opKaart.length > 0 && opKaart.length / kaartToetsen.length < EXTRA.aandeelGericht;
+  const kaartNadruk = zoek ? zoek.nadruk : richtKaarten ? opKaart : undefined;
 
   return {
     keuze,

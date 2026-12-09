@@ -6,7 +6,8 @@
 // 2. Wat het kind typte in de eerste twee lessen van een letter, telt niet
 //    mee: toen was de letter nog nieuw. Elke poging telt vanaf de les waar het
 //    kind toen was (`meetLes`: de hoogste van de eigen les en de laatste
-//    afgewerkte les; projectdocument 110). Een oude poging zonder dat nummer
+//    afgewerkte les; een les die het kind nog nooit afwerkte: de eigen les;
+//    projectdocument 110). Een oude poging zonder dat nummer
 //    telt met het nummer van haar les.
 // 3. Een letter die in dat venster geen 30 keer gevraagd is, krijgt geen oordeel.
 // 4. Alleen fouten beslissen, niet de tijd.

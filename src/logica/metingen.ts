@@ -74,7 +74,8 @@ export interface PogingMeting {
   /**
    * De les die telt voor "Mijn moeilijke letters" (projectdocument 110,
    * wijziging 1): de hoogste van de eigen les en de laatste les die het kind
-   * afwerkte. Ontbreekt bij oudere pogingen: dan telt `les`.
+   * afwerkte; bij een les die het kind nog nooit afwerkte: de eigen les.
+   * Ontbreekt bij oudere pogingen: dan telt `les`.
    */
   meetLes?: number;
   /** soort blok: "reeks", "eindoefening", "zoek-toets", "spel", "extra", "machine" of "oefenen" (een hele beurt van de oefenpagina) */
@@ -100,10 +101,16 @@ export interface PogingMeting {
  * de eigen les en de laatste les die het kind afwerkte. Zo telt een oude les
  * opnieuw doen mee voor de letters van die les (de regel van de twee lessen
  * kijkt naar dit nummer), en tellen de nieuwe letters van de les van nu nog niet mee.
+ *
+ * Een uitzondering: een les die het kind nog nooit afwerkte, telt met haar
+ * eigen nummer. Een kind dat ziek was bij les 5, les 8 met de klas deed en les 5
+ * daarna voor het eerst inhaalt, leert de letters van les 5 nog: ze tellen nog niet mee.
+ *
  * @param laatsteAfgewerkt de laatste les die het kind afwerkte; undefined: nog geen
+ * @param eersteKeer het kind doet deze les en werkte ze nog nooit af (niet bij Extra, de oefenpagina, een rustpunt of het verhaal)
  */
-export function meetLesVan(eigenLes: number, laatsteAfgewerkt: number | undefined): number {
-  return Math.max(eigenLes, laatsteAfgewerkt ?? eigenLes);
+export function meetLesVan(eigenLes: number, laatsteAfgewerkt: number | undefined, eersteKeer = false): number {
+  return eersteKeer ? eigenLes : Math.max(eigenLes, laatsteAfgewerkt ?? eigenLes);
 }
 
 /** Wat overblijft van pogingen die niet meer volledig bewaard worden: de tellingen per toets. */

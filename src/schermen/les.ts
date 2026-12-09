@@ -12,7 +12,7 @@ import { beterDanVorige, bolletjesDezeWeek, voegBeurtToe, type Beurt } from "../
 import { regelsVanExtraBeurt } from "../logica/extraoefenen";
 import { OEFENEN } from "../logica/instellingen";
 import { oefenLessen, volgendStuk, type OefenPlan } from "../logica/oefenen";
-import { markeerLesdag, verderBij, zetBezigBij } from "../logica/voortgang";
+import { isExtraOpen, markeerLesdag, verderBij, zetBezigBij } from "../logica/voortgang";
 import { ActieveTijd, bewaarTijd, dagVan, Tijdmeter, type LesTijd } from "../logica/tijden";
 import type { BlokContext, BlokInstantie } from "../blokken/context";
 import { kleurVanVinger, shiftVoor, toetsVoorTeken } from "../logica/indeling";
@@ -119,6 +119,10 @@ export function lesScherm(app: App, les: Les, wortel: HTMLElement, opties: LesOp
   const verhaal = opties.verhaal;
   const oefenen = opties.oefenen;
   const rustpunt = opties.rustpunt;
+  // Doet het kind deze les voor het eerst (nog nooit tot het einde gedaan of afgewerkt)? Bepaald bij het
+  // openen van de les, zodat het voor de hele doorloop geldt, ook na de eindoefening. Dan tellen haar
+  // pogingen voor de moeilijke letters met hun eigen lesnummer (meetLesVan; docs/beslissingen.md, punt 80).
+  const eersteKeer = !extra && !verhaal && !oefenen && !rustpunt && !isExtraOpen(app.voortgang, les.id);
   // Bij een beurt van de oefenpagina komen de blokken er een voor een bij (zie oefenBlok).
   const blokken: Blok[] = rustpunt ? rustpunt.blokken : verhaal ? verhaal.blokken : oefenen ? [] : extra ? extraBlokken(app, les) : les.online;
   /** Telt dit scherm mee voor de les zelf? Niet bij extra oefenen, het verhaal, de oefenpagina of een rustpunt. */
@@ -492,9 +496,10 @@ export function lesScherm(app: App, les: Les, wortel: HTMLElement, opties: LesOp
       // de stempels en het leerkrachtscherm lezen dat. Voor de moeilijke letters krijgt elke poging een
       // tweede nummer, `meetLes`: de hoogste van de eigen les en de laatste afgewerkte les. Zo telt een
       // oude les opnieuw doen (of een machine wekken) mee voor de letters van die les (projectdocument 110).
+      // Een les die het kind voor het eerst doet (bv. een gemiste les inhalen) telt met haar eigen nummer.
       const laatste = oefenLessen(app.voortgang, app.lessen).at(-1)?.id;
       const lesNummer = extra && !rustpunt ? (laatste ?? les.id) : les.id;
-      const poging = vatSamen(regels, { les: lesNummer, meetLes: meetLesVan(les.id, laatste), blok: rustpunt ? "rustpunt" : extra ? "extra" : (blokken[index]?.type ?? ""), openen: app.voortgang.instellingen.lessenOpenen });
+      const poging = vatSamen(regels, { les: lesNummer, meetLes: meetLesVan(les.id, laatste, eersteKeer), blok: rustpunt ? "rustpunt" : extra ? "extra" : (blokken[index]?.type ?? ""), openen: app.voortgang.instellingen.lessenOpenen });
       voegPogingToe(app.voortgang, poging);
       app.bewaar();
       return nauwkeurigheidVan(poging);

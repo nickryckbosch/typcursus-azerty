@@ -7,15 +7,17 @@
 //          en anders op de nieuwste letters;
 // 8:       elke beurt van de oefenpagina bewaart welke letters gericht waren, en waarom;
 // 9:       een oude voortgang zonder de nieuwe velden werkt zoals voorheen.
+// Daarna vier zinnen na de review van 9 december (punt 80, "Na de review").
 
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { LESSEN, VERHAAL } from "../src/content";
 import type { Les } from "../src/content/types";
+import { App } from "../src/app";
 import "../src/blokken";
 import type { GerichtMeting, PogingMeting, ToetsMeting } from "../src/logica/metingen";
 import { moeilijkeLetters } from "../src/logica/moeilijk";
 import { geleerdeLetters, maakPlan, nieuwsteLetters, oefenLessen, standaardKeuze, volgendStuk, type OefenKeuze, type OefenPlan } from "../src/logica/oefenen";
-import { leesVoortgang, SLEUTEL, type Opslag } from "../src/logica/opslag";
+import { bewaarVoortgang, leesVoortgang, SLEUTEL, type Opslag } from "../src/logica/opslag";
 import type { Toeval } from "../src/logica/reeksen";
 import { tijdenVan } from "../src/logica/tijden";
 import { blokkenVan, lesVan, NIVEAUS } from "../src/logica/verhaal";
@@ -59,6 +61,7 @@ beforeEach(() => {
   vi.setSystemTime(new Date(2026, 11, 9, 9, 0, 0));
   wortel = document.createElement("div");
   document.body.replaceChildren(wortel);
+  localStorage.clear();
 });
 afterEach(() => vi.useRealTimers());
 
@@ -212,6 +215,22 @@ function aandelen(plan: OefenPlan): { items: number; kaarten: number; itemsFout:
   return { items: gerichteItems / items, kaarten: gerichteKaarten / kaarten, itemsFout };
 }
 
+/**
+ * Het aandeel kaarten "druk op de toets die je ziet" met een van deze letters, over 400 eerste
+ * kaartenreeksen. Twee plannen met dezelfde kaarten en dezelfde nadruk geven precies hetzelfde getal.
+ */
+function kaartAandeel(plan: OefenPlan, letters: string[]): number {
+  let kaarten = 0;
+  let metLetter = 0;
+  for (let zaad = 1; zaad <= 400; zaad++) {
+    const stuk = volgendStuk(plan, 0, toeval(zaad));
+    if (stuk.soort !== "kaarten") throw new Error("het eerste stuk van een beurt zijn kaarten");
+    kaarten += stuk.toetsen.length;
+    metLetter += stuk.toetsen.filter((x) => letters.includes(x)).length;
+  }
+  return metLetter / kaarten;
+}
+
 describe("\"Mijn oefening van vandaag\" (projectdocument 110, wijziging 2)", () => {
   it("Een kind zonder moeilijke letters krijgt in \"Mijn oefening van vandaag\" een derde op de nieuwe letters van zijn laatste les.", () => {
     for (const n of [3, 6, 10, 13]) {
@@ -224,8 +243,17 @@ describe("\"Mijn oefening van vandaag\" (projectdocument 110, wijziging 2)", () 
       expect(deel.items, `les ${n}`).toBeGreaterThan(0.22);
       expect(deel.items, `les ${n}`).toBeLessThan(0.42);
       expect(deel.itemsFout, `les ${n}`).toEqual([]);
-      // Ook de kaarten tonen de nieuwste letters vaker dan gewoon door elkaar.
-      expect(deel.kaarten, `les ${n}`).toBeGreaterThan(plan.gericht.length / plan.kaartToetsen.length);
+      // De kaarten: de nieuwste letters krijgen ongeveer een derde, en nooit minder dan gewoon door elkaar.
+      const zonder = maakPlan(vandaag, tot(n), LESSEN, [], { richten: false })!;
+      const gewoon = kaartAandeel(zonder, nieuw(n));
+      const nu = kaartAandeel(plan, nieuw(n));
+      expect(nu, `les ${n}`).toBeGreaterThanOrEqual(gewoon);
+      expect(nu, `les ${n}`).toBeGreaterThan(0.28);
+      expect(nu, `les ${n}`).toBeLessThan(0.4);
+      // Krijgen ze door elkaar al een derde (les 3: 2 van de 6 letters), dan blijven de kaarten door elkaar.
+      const alEenDerde = nieuw(n).length / plan.kaartToetsen.length >= 1 / 3;
+      expect(plan.kaartNadruk, `les ${n}`).toEqual(alEenDerde ? undefined : nieuw(n));
+      if (!alEenDerde) expect(nu, `les ${n}`).toBeGreaterThan(gewoon + 0.05);
     }
     // De andere keuzes veranderen niet: "Alle letters door elkaar" blijft nergens op gericht.
     expect(maakPlan({ ...vandaag, bron: "alles" }, tot(6), LESSEN, [])!.gericht).toEqual([]);
@@ -367,5 +395,159 @@ describe("oude gegevens", () => {
     expect(kapot.metingen).toHaveLength(1);
     expect(kapot.metingen[0].meetLes).toBeUndefined();
     expect(kapot.metingen[0].gericht).toBeUndefined();
+  });
+});
+
+// ---------- na de review van 9 december ----------
+
+describe("na de review van 9 december (docs/beslissingen.md, punt 80)", () => {
+  it("De beurt na een rustpunt bewaart als reden 'rustpunt'.", () => {
+    // Door de echte app: de knop op het slotscherm van een rustpunt roept naarOefenLetters op.
+    bewaarVoortgang(kindVanLes(8));
+    const app = new App(wortel);
+    app.naarOefenLetters(["d", "k"]);
+    window.dispatchEvent(toets("Enter")); // Start
+    for (let i = 0; i < 60; i++) {
+      vi.advanceTimersByTime(400);
+      const c = verwacht();
+      if (c !== null) window.dispatchEvent(toets(c));
+    }
+    const poging = app.voortgang.metingen.at(-1)!;
+    expect(poging.blok).toBe("oefenen");
+    expect(poging.gericht).toEqual({ letters: ["d", "k"], bron: "rustpunt", toegepast: true });
+    // Ook wat op het toestel bewaard is.
+    expect(leesVoortgang().metingen.at(-1)!.gericht).toEqual({ letters: ["d", "k"], bron: "rustpunt", toegepast: true });
+    // Ter vergelijking: "Mijn oefening van vandaag" zonder rustpunt bewaart de nieuwste letters.
+    app.naarOefenbeurt(vandaag);
+    window.dispatchEvent(toets("Enter"));
+    for (let i = 0; i < 20; i++) {
+      vi.advanceTimersByTime(400);
+      const c = verwacht();
+      if (c !== null) window.dispatchEvent(toets(c));
+    }
+    expect(app.voortgang.metingen.at(-1)!.gericht).toEqual({ letters: nieuw(8), bron: "nieuwst", toegepast: true });
+  });
+
+  it("Het slotscherm zegt niets over de nieuwste letters, en de beurt voor 'ging al beter' en de bolletjes blijft leeg.", () => {
+    const v = kindVanLes(8);
+    const letters = nieuw(8);
+    /** Een hele beurt "Mijn oefening van vandaag" tot het slotscherm; met `fout`: elke nieuwste letter eerst verkeerd. */
+    const heleBeurt = (fout: boolean) => {
+      const plan = maakPlan(vandaag, oefenLessen(v, LESSEN), LESSEN, [])!;
+      expect(plan.gekozen.bron).toBe("nieuwst");
+      const scherm = lesScherm(maakApp(v) as never, plan.les, wortel, { oefenen: { plan, moeilijk: [], titel: keuzeTitel(vandaag), terug: vi.fn(), nogEens: vi.fn() } });
+      scherm.opToets?.(toets("Enter")); // Start
+      for (let i = 0; i < 3000 && !wortel.querySelector(".oefenslot"); i++) {
+        vi.advanceTimersByTime(1000);
+        const c = verwacht();
+        if (c === null) continue;
+        if (fout && letters.includes(c)) scherm.opToets?.(toets(c === "f" ? "j" : "f"));
+        scherm.opToets?.(toets(c));
+      }
+      const slot = wortel.querySelector(".oefenslot");
+      expect(slot).not.toBeNull();
+      const zinnen = [...slot!.querySelectorAll(".oefenslot-zin")].map((z) => z.textContent);
+      scherm.opruimen?.();
+      wortel.replaceChildren();
+      return zinnen;
+    };
+    // Eerst een beurt met veel fouten op de nieuwste letters, dan een zonder fouten: ging het over de
+    // nieuwste letters, dan stond er nu "ging al beter".
+    const eerste = heleBeurt(true);
+    const tweede = heleBeurt(false);
+    for (const zinnen of [eerste, tweede]) {
+      expect(zinnen).toHaveLength(1); // alleen "Je oefende ... minuten."
+      expect(zinnen[0]).toMatch(/^Je oefende \d+ minuten\./);
+      expect(zinnen[0]).not.toMatch(/beter/);
+    }
+    // De beurt (voor "ging al beter" en de bolletjes) houdt geen nieuwste letters bij.
+    expect(v.beurten).toHaveLength(2);
+    for (const b of v.beurten) expect(b).toMatchObject({ bron: "vandaag", af: true, letters: [], toetsen: {} });
+    // De poging bewaart ze wel.
+    expect(v.metingen.filter((m) => m.blok === "oefenen").map((m) => m.gericht?.bron)).toEqual(["nieuwst", "nieuwst"]);
+  });
+
+  it("Een kind van les 1 of 2 krijgt zijn nieuwe letters minstens even vaak op de kaarten als zonder richten.", () => {
+    for (const n of [1, 2]) {
+      const plan = maakPlan(vandaag, tot(n), LESSEN, [])!;
+      const zonder = maakPlan(vandaag, tot(n), LESSEN, [], { richten: false })!;
+      // De beurt is gericht op de nieuwste letters (de oefenregels), maar de kaarten blijven door elkaar:
+      // met zo weinig letters krijgen de nieuwe letters zo al meer dan een derde.
+      expect(plan.gekozen, `les ${n}`).toEqual({ letters: nieuw(n), bron: "nieuwst", toegepast: true });
+      expect(plan.gericht, `les ${n}`).toEqual(nieuw(n));
+      expect(plan.kaartNadruk, `les ${n}`).toBeUndefined();
+      const nu = kaartAandeel(plan, nieuw(n));
+      expect(nu, `les ${n}`).toBeGreaterThanOrEqual(kaartAandeel(zonder, nieuw(n)));
+      expect(nu, `les ${n}`).toBeGreaterThan(0.45);
+    }
+    // Hetzelfde met moeilijke letters: de d en de k in les 2 krijgen niet minder kaarten dan door elkaar.
+    const metMoeilijk = maakPlan(vandaag, tot(2), LESSEN, ["d", "k"])!;
+    expect(metMoeilijk.kaartNadruk).toBeUndefined();
+    expect(kaartAandeel(metMoeilijk, ["d", "k"])).toBeGreaterThanOrEqual(kaartAandeel(maakPlan(vandaag, tot(2), LESSEN, ["d", "k"], { richten: false })!, ["d", "k"]));
+    // Vanaf het moment dat de gerichte letters door elkaar minder dan een derde krijgen, zijn de kaarten gericht.
+    const les8 = maakPlan(vandaag, tot(8), LESSEN, ["d", "k"])!;
+    expect(les8.kaartNadruk).toEqual(["d", "k"]);
+    expect(kaartAandeel(les8, ["d", "k"])).toBeGreaterThan(0.28);
+  });
+
+  it("Een kind dat een gemiste les voor het eerst inhaalt, krijgt de nieuwe letters van die les nog niet geteld.", () => {
+    // Stand "woord": het kind was ziek bij les 5, deed les 8 met de klas en haalt les 5 nu in.
+    const v = kindVanLes(8);
+    v.instellingen.lessenOpenen = "woord";
+    v.lessen["5"] = { ...v.lessen["5"], afgewerkt: false, eindeBereikt: false };
+    const letters = nieuw(5);
+    expect(letters.length).toBeGreaterThan(0);
+    /** De eindoefening van les 5, met twee fouten op een nieuwe letter. */
+    const doeLes5 = () => {
+      const index = les(5).online.findIndex((b) => b.type === "eindoefening");
+      const scherm = lesScherm(maakApp(v) as never, les(5), wortel, { startBlok: index });
+      scherm.opToets?.(toets("Enter")); // Start
+      let fouten = 0;
+      for (let i = 0; i < 600 && !wortel.querySelector(".stempels"); i++) {
+        vi.advanceTimersByTime(300);
+        const c = verwacht();
+        if (c === null) continue;
+        if (fouten < 2 && letters.includes(c)) {
+          scherm.opToets?.(toets(c === "f" ? "j" : "f"));
+          fouten++;
+        }
+        scherm.opToets?.(toets(c));
+      }
+      expect(wortel.querySelector(".stempels")).not.toBeNull();
+      scherm.opruimen?.();
+      wortel.replaceChildren();
+    };
+    doeLes5();
+    expect(v.lessen["5"].afgewerkt).toBe(true);
+    const eerste = v.metingen.length;
+    expect(eerste).toBeGreaterThan(0);
+    // De eerste keer: de poging telt met haar eigen nummer, niet met les 8.
+    expect(v.metingen.every((m) => m.les === 5 && m.meetLes === 5)).toBe(true);
+    // Dus tellen de nieuwe letters van les 5 nog niet: ook met heel veel fouten komen ze niet op de kaart.
+    const veelFouten = (meetLes: number) => ({
+      ...v,
+      metingen: Array.from({ length: 10 }, () => ({
+        ...v.metingen[0],
+        meetLes,
+        toetsen: Object.fromEntries(geleerdeLetters(tot(5)).map((x) => [x, { aantal: 40, fouten: letters.includes(x) ? 20 : 1, verkeerd: {}, tijdMediaanMs: 400, tijdMetingen: 20, langePauzes: 0 }])),
+      })),
+    });
+    for (const l of letters) expect(moeilijk(veelFouten(5), 8), l).not.toContain(l);
+    expect(moeilijk(veelFouten(8), 8).some((l) => letters.includes(l))).toBe(true);
+    // Doet het kind les 5 daarna opnieuw, dan is ze afgewerkt: die poging telt vanaf les 8.
+    doeLes5();
+    expect(v.metingen.slice(eerste).every((m) => m.les === 5 && m.meetLes === 8)).toBe(true);
+    // De gewone weg verandert niet: een kind van les 8 dat les 9 voor het eerst doet, telt met les 9.
+    const w = kindVanLes(8);
+    const index = les(9).online.findIndex((b) => b.type === "eindoefening");
+    const scherm = lesScherm(maakApp(w) as never, les(9), wortel, { startBlok: index });
+    scherm.opToets?.(toets("Enter"));
+    for (let i = 0; i < 600 && !wortel.querySelector(".stempels"); i++) {
+      vi.advanceTimersByTime(300);
+      const c = verwacht();
+      if (c !== null) scherm.opToets?.(toets(c));
+    }
+    expect(w.metingen.at(-1)).toMatchObject({ les: 9, meetLes: 9 });
+    scherm.opruimen?.();
   });
 });
