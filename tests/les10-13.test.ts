@@ -195,8 +195,8 @@ describe("les 10 tot 13: de woorden en de zinnen", () => {
       for (const woord of g.woorden) expect(les(id).nieuweToetsen.some((x) => woord.includes(x)), `les ${id}: "${woord}"`).toBe(true);
       expect(g.woorden.length, `les ${id}`).toBeGreaterThanOrEqual(50);
     }
-    // alle 806 woorden van de bank zijn nu typbaar (versie 3, projectdocument 59)
-    expect(bankTot(13).size).toBe(806);
+    // alle woorden van de bank zijn typbaar: 806 sinds versie 3 (projectdocument 59), 821 sinds versie 5 (projectdocument 112, stap 3)
+    expect(bankTot(13).size).toBe(821);
   });
 
   it("elke les oefent haar eigen woorden, en elke nieuwe letter komt overal voor", () => {

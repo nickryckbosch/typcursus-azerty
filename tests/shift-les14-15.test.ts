@@ -289,7 +289,8 @@ describe("les 14 en 15: de lesdata", () => {
 
   it("voornamen (projectdocument 69): de lijst van Nick, en de regels", () => {
     for (const naam of ["Fien", "Jef", "Loes", "Witse", "Flor", "Amir"]) expect(VOORNAMEN).toContain(naam);
-    expect(VOORNAMEN).toHaveLength(27);
+    // 31 sinds 9 december 2026: Quinten, Max, Felix en Alex erbij (projectdocument 112, stap 3; was 27)
+    expect(VOORNAMEN).toHaveLength(31);
     for (const naam of VOORNAMEN) {
       expect(naam, naam).toMatch(/^[A-Z][a-z]+$/);
       expect(controleerRegel(naam, les(14).geleerdeToetsen), naam).toEqual({ ok: true });
