@@ -12,6 +12,7 @@ import { DELEN, LESSEN, RUSTPUNTEN, t } from "../src/content";
 import { bewaarRustpunt } from "../src/logica/rustpunt";
 import { lesVoortgang, nieuweVoortgang, type Voortgang } from "../src/logica/voortgang";
 import { startScherm } from "../src/schermen/start";
+import { waarde } from "./stijl";
 
 const les = (id: number) => LESSEN.find((l) => l.id === id)!;
 
@@ -97,6 +98,29 @@ describe("de lijst: de weg naar de stad", () => {
     expect(w.querySelector(".lessen-kop h2")!.textContent).toBe("De weg naar de stad");
     expect(w.querySelector(".lessen-totaal")!.textContent).toBe("9 stempels");
     expect(w.querySelector(".lessen-kaart")!.getAttribute("aria-label")).toBe("De weg naar de stad");
+  });
+
+  it("het totaal heeft het stempelicoon (versiering), het getal vet in het blauw van een stempel, en blijft een zin voor een schermlezer (projectdocument 104, deel 4)", () => {
+    const { w } = start(gedaanTot(3, { 1: 2, 2: 3, 3: 1 }));
+    const totaal = w.querySelector<HTMLElement>(".lessen-totaal")!;
+    // het icoon: de gezette stempel uit de lijst, 30 px, iets scheef; een schermlezer slaat het over
+    const icoon = totaal.querySelector(".totaal-icoon")!;
+    expect(icoon.getAttribute("aria-hidden")).toBe("true");
+    const stempel = icoon.querySelector("svg.stempel-gezet")!;
+    expect(stempel.getAttribute("width")).toBe("30");
+    expect((stempel as SVGSVGElement).style.transform).toBe("rotate(-8deg)");
+    // het getal en het woord: gewone tekst, samen de zin "9 stempels"
+    expect(totaal.querySelector(".totaal-getal")!.textContent).toBe("9");
+    expect(totaal.querySelector(".totaal-woord")!.textContent!.trim()).toBe("stempels");
+    expect(totaal.textContent).toBe("9 stempels");
+    expect(totaal.querySelector("[aria-hidden='true'] .totaal-getal, .totaal-getal[aria-hidden]")).toBeNull();
+    // de stijl: het getal vet in de koptekst (20 px) in het blauw van een stempel; het woord blijft grijs in de leesletter
+    expect(waarde(".totaal-getal", "color")).toBe("var(--stempel)");
+    expect(waarde(".totaal-getal", "font-family")).toBe("var(--kop)");
+    expect(waarde(".totaal-getal", "font-size")).toBe("20px");
+    expect(Number(waarde(".totaal-getal", "font-weight"))).toBeGreaterThanOrEqual(700);
+    expect(waarde(".lessen-totaal", "color")).toBe("var(--zacht)");
+    expect(waarde(".lessen-totaal", "font-family")).toBe("var(--lees)");
   });
 
   it("een stempel is enkelvoud; nog niets is \"0 stempels\"", () => {
@@ -185,11 +209,23 @@ describe("de bovenbalk", () => {
     expect(w.querySelector(".start-kolom .modus-tabs")).toBeNull();
   });
 
+  it("het streepje tussen de tabbladen en Oefenbord: 1 px, 28 px hoog, in de lichte lijn; zonder tabbladen geen streepje (projectdocument 104, deel 5)", () => {
+    expect(waarde(".kop-streep", "width")).toBe("1px");
+    expect(waarde(".kop-streep", "height")).toBe("28px");
+    expect(waarde(".kop-streep", "background")).toBe("var(--lijn-licht)");
+    // zonder les met extra oefenen en zonder de proef van het verhaal staan er geen tabbladen, en dus ook geen streepje
+    const { w } = start(nieuweVoortgang());
+    expect(w.querySelector(".modus-tabs")).toBeNull();
+    expect(w.querySelector(".kop-streep")).toBeNull();
+  });
+
   it("links het logo, rechts samen de tabbladen en de knoppen; geen ondertitel en geen startzin meer (projectdocument 86; Nick, 4 december)", () => {
     const { w } = start(gedaanTot(3));
     const kop = w.querySelector(".start-kop")!;
     expect([...kop.children].map((c) => c.className)).toEqual(["start-merk", "start-rechts"]);
-    expect([...kop.querySelector(".start-rechts")!.children].map((c) => c.className)).toEqual(["modus-tabs", "start-knoppen"]);
+    // tussen de tabbladen en de knoppen een zacht streepje, versiering (projectdocument 104, deel 5)
+    expect([...kop.querySelector(".start-rechts")!.children].map((c) => c.className)).toEqual(["modus-tabs", "kop-streep", "start-knoppen"]);
+    expect(kop.querySelector(".kop-streep")!.getAttribute("aria-hidden")).toBe("true");
     // Oefenbord eerst, het luidsprekertje helemaal rechts
     const knoppen = [...kop.querySelectorAll(".start-knoppen .knop")];
     expect(knoppen[0].textContent).toBe(t("knop.oefenbord"));

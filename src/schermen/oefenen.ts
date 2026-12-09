@@ -20,11 +20,13 @@
 // zijn plaats en maat: kiezen verandert alleen een lijn of een woord. Is er
 // geen kaart "Mijn moeilijke letters", dan staat op haar plaats een leeg vak.
 //
-// Sinds 8 december 2026 (docs/beslissingen.md, 62 en 66): elke kaart, elke
-// keuze en de balk heeft een lichte lijn; wat gekozen is, heeft de inktlijn,
-// even dik als het kader van een kaart. "Mijn oefening van vandaag" (het etiket
-// in typemachineletters, geen geel vlak) is de blikvanger zolang ze gekozen is:
-// dan heeft ze ook de slagschaduw. Zo opent de pagina.
+// Sinds 8 december 2026, avond (docs/beslissingen.md, 68; projectdocument 104,
+// deel 3): "Mijn oefening van vandaag" heeft altijd de inktlijn met de
+// slagschaduw, gekozen of niet: ze is de blikvanger. De andere kaarten houden
+// hun lichte lijn. Een gekozen kaart krijgt geen extra lijn, maar het donkere
+// etiket "GEKOZEN" op haar bovenrand. Een keuzeknop heeft geen lijn maar een
+// licht vlak; gekozen is hij donker met witte letters. Minder inktlijnen, en
+// gekozen blijft duidelijk (Nick: "We gaan voor C.").
 
 import type { App, Scherm } from "../app";
 import { t, type TekstSleutel } from "../content";
@@ -34,7 +36,7 @@ import { kaartLetters, werkKaartBij } from "../logica/moeilijk";
 import { toetsChip } from "../weergave/chip";
 import { tekenInZin } from "../weergave/hulpzin";
 import { el } from "../weergave/dom";
-import { samen } from "../weergave/figuren";
+import { gekozenEtiket, samen } from "../weergave/figuren";
 import { spreek } from "../weergave/spraak";
 import { opsomming } from "../weergave/tekst";
 import { startKop } from "./start";
@@ -72,6 +74,7 @@ export function oefenScherm(app: App, wortel: HTMLElement): Scherm {
     el("span", { class: "etiket" }, t("oefenen.vandaagLabel")),
     el("span", { class: "kies-titel kies-titel-groot" }, t("oefenen.vandaagTitel")),
     el("span", { class: "kies-zin" }, moeilijk.length > 0 ? t("oefenen.vandaagZinLetters", { letters: opsomming(moeilijk) }) : t("oefenen.vandaagZin")),
+    gekozenEtiket(t("etiket.gekozen")),
   );
 
   const lesKnoppen = open.map((les) =>
@@ -110,6 +113,7 @@ export function oefenScherm(app: App, wortel: HTMLElement): Scherm {
     el("span", { class: "kies-titel" }, t("oefenen.lesTitel")),
     el("span", { class: "kies-zin" }, t("oefenen.lesZin")),
     el("span", { class: "les-knoppen" }, ...lesKolommen),
+    gekozenEtiket(t("etiket.gekozen")),
   );
 
   const allesKaart = el(
@@ -117,6 +121,7 @@ export function oefenScherm(app: App, wortel: HTMLElement): Scherm {
     { class: "kaart kaart-licht kies-kaart kies-alles", type: "button", onclick: () => kies({ bron: "alles" }) },
     el("span", { class: "kies-titel" }, t("oefenen.allesTitel")),
     el("span", { class: "kies-letters" }, ...letters.map((x) => toetsChip(x))),
+    gekozenEtiket(t("etiket.gekozen")),
   );
 
   // Zolang er geen moeilijke letter is (of te weinig metingen), staat de kaart
@@ -129,6 +134,7 @@ export function oefenScherm(app: App, wortel: HTMLElement): Scherm {
           el("span", { class: "kies-titel" }, t("oefenen.moeilijkTitel")),
           el("span", { class: "kies-zin" }, t("oefenen.moeilijkZin")),
           el("span", { class: "kies-letters" }, ...moeilijk.map((x) => toetsChip(x, "chip-groot"))),
+          gekozenEtiket(t("etiket.gekozen")),
         )
       : el("div", { class: "kies-leeg", "aria-hidden": "true" });
 

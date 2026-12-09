@@ -17,10 +17,12 @@
 // Het stempelen (docs/beslissingen.md, 63; projectdocument 93, keuze 21 en 35):
 // het scherm opent met alles op zijn plaats en drie lege stippelcirkels; na 0,4
 // seconde komt de eerste stempel neer (0,2 seconde), elke volgende 0,4 seconde
-// later. Een keer, alleen als het slotscherm opent na een oefening. Met een
-// zachte klank als het luidsprekertje aan staat; de voorleesstem wacht dan tot
-// de stempels er staan. Met "minder beweging" op het toestel staan de stempels
-// er meteen, zonder klank.
+// later. Een keer, alleen als het slotscherm opent na een oefening. De zachte
+// klank (met het luidsprekertje aan) is voorlopig uit (Nick, 8 december 2026;
+// beslissingen 74): de stem leest dan meteen. Staat de klank weer aan
+// (STEMPELKLANK in weergave/klank.ts), dan wacht de stem tot de stempels er
+// staan. Met "minder beweging" op het toestel staan de stempels er meteen,
+// zonder klank.
 
 import { t, lesNaam } from "../content";
 import type { AfsluiterBlok } from "../content/types";
@@ -28,7 +30,7 @@ import { heeftExtraOefenen } from "../logica/extraoefenen";
 import { isLesOpen, markeerAfgewerkt, markeerEindeBereikt, vraagtLescode } from "../logica/voortgang";
 import { el } from "../weergave/dom";
 import { stempelPlekken } from "../weergave/figuren";
-import { rustigToestel, speelStempelklank } from "../weergave/klank";
+import { KLANK, rustigToestel, speelStempelklank } from "../weergave/klank";
 import { slotscherm } from "./oefenscherm";
 import { isBeschikbaar } from ".";
 import type { BlokFunctie } from "./context";
@@ -109,7 +111,8 @@ export const afsluiter: BlokFunctie<AfsluiterBlok> = (blok, ctx) => {
   const beweeg = resultaat !== null && resultaat !== undefined && resultaat.sterren > 0 && !gestempeld.has(resultaat) && !rustigToestel();
   // De klank volgt het luidsprekertje (voorlezen aan). Dan wacht de stem tot de laatste stempel er staat:
   // de klank gaat nooit over de voorleesstem heen.
-  const metKlank = beweeg && app.voortgang.instellingen.voorlezen;
+  // Voorlopig speelt er geen klank (KLANK.aan is false; weergave/klank.ts): dan leest de stem meteen.
+  const metKlank = KLANK.aan && beweeg && app.voortgang.instellingen.voorlezen;
   if (resultaat) gestempeld.add(resultaat);
 
   if (resultaat) {

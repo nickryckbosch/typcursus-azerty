@@ -107,6 +107,29 @@ describe("het verhaaloverzicht, variant 4: de kaart links en de omslagen rechts 
   const gekozen = () => omslagen().filter((k) => k.getAttribute("aria-pressed") === "true");
   const kaart = () => wortel.querySelector<HTMLElement>(".verhaal-kaart")!;
 
+  it("bovenaan dezelfde bovenbalk als Lessen en Oefenen: het logo, de tabbladen met Verhaal geel, het streepje, Oefenbord en het luidsprekertje (projectdocument 104, deel 5)", () => {
+    const v = bijLes9();
+    v.instellingen.verhaalProef = true;
+    const app = maakApp(v);
+    verhaalScherm(app as never, wortel);
+    const balk = wortel.querySelector(".scherm-verhaal > .start-kop")!;
+    expect(balk).not.toBeNull();
+    expect(wortel.querySelector(".scherm-verhaal")!.classList.contains("scherm-start")).toBe(true);
+    // geen losse knop terug naar Lessen meer
+    expect(wortel.querySelector(".kop, .knop-terug")).toBeNull();
+    expect(balk.querySelector(".logo-naam")!.textContent).toBe(t("app.titel"));
+    const tabs = [...balk.querySelectorAll<HTMLButtonElement>(".modus-tab")];
+    expect(tabs.map((k) => k.firstChild!.textContent)).toEqual([t("start.tabLessen"), t("start.tabOefenen"), t("start.tabVerhaal")]);
+    // Verhaal is waar je bent: het gele tabblad
+    expect(tabs.filter((k) => k.getAttribute("aria-current") === "page")).toEqual([tabs[2]]);
+    expect(balk.querySelector(".kop-streep")).not.toBeNull();
+    expect(balk.querySelector(".start-knoppen .knop")!.textContent).toBe(t("knop.oefenbord"));
+    expect(balk.querySelector(".knop-voorlezen")).not.toBeNull();
+    // Lessen brengt je terug naar het startscherm
+    tabs[0].click();
+    expect(app.naarStart).toHaveBeenCalled();
+  });
+
   it("twee kolommen zonder buitenste kaart: links de grote kaart, rechts de kop, de zeven omslagen en het lied", () => {
     verhaalScherm(maakApp(bijLes9()) as never, wortel);
     const inhoud = wortel.querySelector(".verhaal-inhoud")!;
@@ -184,10 +207,17 @@ describe("het verhaaloverzicht, variant 4: de kaart links en de omslagen rechts 
     expect(omslagen()[3].querySelector(".weg-omslag.is-leeg .slot-icoon")).not.toBeNull();
   });
 
-  it("de stijl: een omslag heeft de lichte lijn, de gekozen omslag de inktlijn van \"gekozen\"; de grote kaart is de blikvanger; het lied heeft geen kader", () => {
+  it("de stijl: een omslag heeft de lichte lijn, ook gekozen, met het etiket GEKOZEN; de grote kaart is de blikvanger; het lied heeft geen kader", () => {
+    verhaalScherm(maakApp(bijLes9()) as never, wortel);
     expect(waarde(".weg-knop", "border")).toBe("1px solid var(--lijn-licht)");
-    expect(waarde('.weg-knop[aria-pressed="true"]::after', "border")).toBe("var(--ring)");
-    expect(regels('.weg-knop[aria-pressed="true"]').join("")).not.toMatch(/--kader|--accent|box-shadow/);
+    // de gekozen omslag: geen inktlijn meer, wel het etiket "GEKOZEN" op de bovenrand (projectdocument 104, deel 10)
+    expect(regels('.weg-knop[aria-pressed="true"]')).toHaveLength(0);
+    expect(regels('.weg-knop[aria-pressed="true"]::after')).toHaveLength(0);
+    expect(waarde('.weg-knop[aria-pressed="true"] .gekozen-etiket', "display")).toBe("inline-flex");
+    expect(waarde(".weg-knop .gekozen-etiket", "right")).toBe("8px");
+    for (const knop of omslagen()) expect(knop.querySelector(".gekozen-etiket")!.textContent).toBe("Gekozen");
+    // het etiket van een omslag in de tweede rij komt niet tegen de rij erboven: tussen de rijen is meer lucht dan het uitsteekt
+    expect(parseFloat(waarde(".weg", "row-gap")!)).toBeGreaterThan(12);
     expect(waarde(".weg-knop:focus-visible", "outline")).toBe("2px solid var(--accent)");
     expect(waarde(".weg", "grid-template-columns")).toBe("repeat(4, minmax(0, 1fr))");
     expect(waarde(".verhaal-kaart", "box-shadow")).toContain("var(--inkt)");
@@ -268,10 +298,12 @@ describe("het tandwiel op de omslag en de knop om meteen te wekken (projectdocum
     expect(wekKnop()).toBeNull();
     wortel.replaceChildren();
 
-    // hoofdstuk 3 is gelezen: de knop staat er, naast "Lees nog eens"
+    // hoofdstuk 3 is gelezen: de knop staat er, onderaan in de regel van de machine (projectdocument 104, deel 9);
+    // "Lees nog eens" staat alleen in zijn rij
     verhaalScherm(maakApp(metGelezen([1, 2, 3])) as never, wortel);
     omslagen()[2].click();
-    expect([...kaart().querySelector(".verhaal-knop-rij")!.children].map((k) => k.className)).toEqual(["knop knop-hoofd knop-verder knop-lees", "knop knop-tweede knop-wek"]);
+    expect([...kaart().querySelector(".verhaal-knop-rij")!.children].map((k) => k.className)).toEqual(["knop knop-hoofd knop-verder knop-lees"]);
+    expect([...kaart().querySelector(".verhaal-machine")!.children].map((k) => k.className)).toEqual(["machine-rond", "verhaal-machine-tekst", "knop knop-tweede knop-wek"]);
     // hoofdstuk 1 en 2: gelezen, zonder machine: geen knop
     for (const i of [0, 1]) {
       omslagen()[i].click();
@@ -289,21 +321,37 @@ describe("het tandwiel op de omslag en de knop om meteen te wekken (projectdocum
     expect(kaart().querySelectorAll(".knop-wek")).toHaveLength(1);
   });
 
-  it("de tekst: \"Wek de machine\" als ze nog slaapt, \"Wek nog eens\" als ze wakker is, met een klein tandwiel ervoor en de naam voor een schermlezer", () => {
+  it("de tekst draagt de naam van de machine: \"Wek de speurhond\" als ze nog slaapt, \"Wek de speurhond nog eens\" als ze wakker is, met een klein tandwiel ervoor (projectdocument 104, deel 9)", () => {
     verhaalScherm(maakApp(metGelezen([1, 2, 3])) as never, wortel);
     omslagen()[2].click();
-    const zichtbaar = () => wekKnop()!.querySelector(":scope > span:not(.verborgen)")!.textContent;
-    expect(zichtbaar()).toBe("Wek de machine");
+    expect(wekKnop()!.textContent).toBe("Wek de speurhond");
     expect(wekKnop()!.firstElementChild!.matches("svg.tandwiel")).toBe(true);
-    expect(wekKnop()!.querySelector(".verborgen")!.textContent).toBe("De speurhond");
+    // geen verborgen naam meer: de naam staat op de knop zelf
+    expect(wekKnop()!.querySelector(".verborgen")).toBeNull();
     wortel.replaceChildren();
     verhaalScherm(maakApp(metGelezen([1, 2, 3], { speurhond: 1 })) as never, wortel);
     omslagen()[2].click();
-    expect(zichtbaar()).toBe("Wek nog eens");
-    expect(wekKnop()!.querySelector(".verborgen")!.textContent).toBe("De speurhond");
-    // dezelfde woorden als de knop in het wek-vak van de strip
-    expect(t("verhaal.wek")).toBe(t("machine.wek"));
-    expect(t("verhaal.wekOpnieuw")).toBe(t("machine.wekOpnieuw"));
+    expect(wekKnop()!.textContent).toBe("Wek de speurhond nog eens");
+    // de tekst komt uit teksten.json, met de naam van de machine op haar plaats
+    expect(t("verhaal.wek", { machine: "de lantaarn" })).toBe("Wek de lantaarn");
+    expect(t("verhaal.wekOpnieuw", { machine: "de lantaarn" })).toBe("Wek de lantaarn nog eens");
+  });
+
+  it("elke machine: de knop draagt haar naam en past in de regel (de naam van de machine mag op twee regels)", () => {
+    const v = metGelezen([1, 2, 3, 4, 5, 6, 7]);
+    for (const l of LESSEN) v.lessen[String(l.id)] = { afgewerkt: true, pogingen: 1, mislukt: 0, besteNauwkeurigheid: 0.96, sterren: 2, snelheden: [], bezigBij: null, eindeBereikt: true, eersteDag: null, geopend: true };
+    verhaalScherm(maakApp(v) as never, wortel);
+    const namen: string[] = [];
+    for (const i of [2, 3, 4, 6]) {
+      omslagen()[i].click();
+      namen.push(wekKnop()!.textContent!);
+    }
+    expect(namen).toEqual(["Wek de speurhond", "Wek de lantaarn", "Wek de verkenner", "Wek de ridder"]);
+    // de regel van de machine is even hoog met of zonder knop, en met de naam op een of twee regels (gemeten in Chrome:
+    // 80 px op 1366 x 768, 78 px op 125 %, voor elk hoofdstuk; docs/beslissingen.md, 76)
+    expect(waarde(".verhaal-machine", "min-height")).toBe("calc(66px + clamp(8px, calc(1.6 * var(--vh)), 12px) + 2px)");
+    expect(waarde(".knop-wek", "min-height")).toBe("44px");
+    expect(waarde(".knop-wek", "margin-left")).toBe("auto");
   });
 
   it("\"Lees nog eens\" blijft de hoofdknop, met Enter; de knop om te wekken is een tweede knop met de dunne inktlijn", () => {
@@ -317,11 +365,8 @@ describe("het tandwiel op de omslag en de knop om meteen te wekken (projectdocum
     expect(kaart().querySelectorAll(".toets-in-tekst")).toHaveLength(1);
     expect(kaart().querySelector(".knop-lees .toets-in-tekst")).not.toBeNull();
     expect(document.activeElement).toBe(kaart().querySelector(".knop-lees"));
-    // naast elkaar, op een regel, even hoog; de kaart houdt haar maat (gemeten in Chrome: docs/beslissingen.md, 67)
-    expect(waarde(".verhaal-knop-rij", "display")).toBe("flex");
-    expect(regels(".verhaal-knop-rij").join("")).not.toMatch(/flex-wrap|flex-direction/);
+    // de knop om te wekken blijft op een regel
     expect(waarde(".knop-wek", "white-space")).toBe("nowrap");
-    expect(waarde(".knop-wek", "min-height")).toBe(waarde(".knop-lees", "min-height"));
   });
 
   it("een klik opent het hoofdstuk bij het blok van de machine; \"Lees nog eens\" begint bij de eerste strook", () => {

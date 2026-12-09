@@ -6,7 +6,7 @@
 // Fien en Jef staan altijd stil (docs/stijlgids.md, deel 1). Ze veranderen
 // alleen van houding bij de start (zwaai) en op het einde (duim of aanmoedigend).
 
-import { svg } from "./dom";
+import { el, svg } from "./dom";
 
 export type Uitdrukking = "zwaai" | "duim" | "blij" | "trots" | "nadenkend" | "aanmoedigend";
 
@@ -69,6 +69,23 @@ export function vinkje(grootte = 20): SVGSVGElement {
     "svg",
     { class: "vinkje", viewBox: "0 0 24 24", width: grootte, height: grootte, "aria-hidden": "true" },
     svg("path", { d: "M5 12l5 5L20 7" }),
+  );
+}
+
+/**
+ * Het etiket "✓ GEKOZEN" op de bovenrand van een gekozen kaart of omslag
+ * (projectdocument 104, deel 3 en 10; docs/beslissingen.md, 68): donker, met
+ * witte typemachineletters. Het vinkje is getekend (geen teken uit een
+ * lettertype). Het etiket is versiering: voor een schermlezer zegt de knop zelf
+ * dat hij gekozen is (aria-pressed). Het staat er altijd en is alleen zichtbaar
+ * bij wat gekozen is (stijl.css): er verspringt niets.
+ */
+export function gekozenEtiket(tekst: string): HTMLElement {
+  return el(
+    "span",
+    { class: "gekozen-etiket", "aria-hidden": "true" },
+    svg("svg", { class: "gekozen-vinkje", viewBox: "0 0 24 24", width: 12, height: 12, "aria-hidden": "true" }, svg("path", { d: "M5 12l5 5L20 7" })),
+    tekst,
   );
 }
 

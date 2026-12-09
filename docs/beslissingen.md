@@ -2406,6 +2406,8 @@ De telling van de nieuwe toetsen, voor en na (volledig, en kort):
 
 ## 66. De lijn van "gekozen" is even dik als het kader van een kaart, zonder rand erbuiten (8 december 2026)
 
+**Herzien op 8 december 2026, avond (punt 68 tot 70 en 77):** gekozen is geen inktlijn meer, maar een donker vlak (een rij een band, een kaart of omslag het etiket "GEKOZEN").
+
 Beslist door Nick op 8 december 2026 (12.02 tot 12.10 uur), na vier opmerkingen bij de app op main na pull request 75; de opdracht staat in projectdocument 102 (deel 3). **Herziet de dikte van de ring uit punt 60** (deel 3, "Gekozen is een ring") en uit projectdocument 93 (keuze 17): gekozen blijft een lijn in de inktkleur, maar niet meer 3 px binnen het vak.
 
 **Wat Nick zag:**
@@ -2460,7 +2462,7 @@ Beslist door Nick op 8 december 2026 (12.16 en 12.18 uur), na een proef die hij 
 - **Een schermlezer** hoort bij de omslag "Hier slaapt een machine." of "Hier is een machine wakker." (de omslag zelf is een prent zonder tekst).
 - **Waarom:** het tandwiel toont waar een kind tegen een machine kan typen, nog voor het een hoofdstuk kiest. Zonder tandwiel zie je dat pas na een klik op de omslag.
 
-**2. De knop om meteen te wekken.**
+**2. De knop om meteen te wekken.** (Herzien op 8 december 2026, avond, punt 76: de knop staat nu onderaan in de regel van de machine en draagt haar naam.)
 
 - Naast "Lees nog eens" op de kaart links staat een tweede knop. Ze staat er **alleen als het hoofdstuk een machine heeft en het kind de strip al een keer las** (het hoofdstuk is "gelezen"). Zo blijft gelden: eerst lezen, dan wekken.
 - **Een klik** opent het hoofdstuk bij het blok van de machine ("Hoe moeilijk wil je het?"), zonder de stroken ervoor (`app.naarHoofdstuk(h, blok)`, met het blok van het type "machine" uit `blokkenVan`). Wat na het wekken komt (de slotstrook), blijft zoals in de strip. De regels van het wekken zelf, de niveaus en het lied zijn niet veranderd.
@@ -2475,3 +2477,162 @@ Beslist door Nick op 8 december 2026 (12.16 en 12.18 uur), na een proef die hij 
 **Tests:** `tests/verhaal-scherm.test.ts`, acht nieuwe: alleen de omslagen van hoofdstuk 3, 4, 5 en 7 hebben een tandwiel; het is donker als de machine wakker is; een schermlezer hoort het; de knop staat er alleen bij een gelezen hoofdstuk met een machine; de tekst in de twee standen; "Lees nog eens" blijft de hoofdknop met Enter; een klik opent het hoofdstuk bij het blok van de machine; daar staat meteen "Hoe moeilijk wil je het?", en na het wekken komt de slotstrook.
 
 **Voor en na:** `docs/beelden/schermafbeeldingen/2026-12-08-document-102/` (beeld 05 tot 07).
+
+## 68. Wat je kunt kiezen, heeft een licht vlak zonder lijn; wat gekozen is, een donker vlak (8 december 2026, avond)
+
+Beslist door Nick op 8 december 2026 (19.16 tot 19.28 uur), na het nalopen van de app op main na pull request 77; de opmerkingen staan in projectdocument 103 (K3, K4, O2, O3 en O9), de opdracht in projectdocument 104 (de regel en deel 1). **Herziet punt 66** (gekozen is de inktlijn, even dik als het kader) **en punt 5 van projectdocument 102** ("Mijn oefening van vandaag" licht als ze niet gekozen is; zie punt 70).
+
+**De woorden van Nick:** "Kunnen de kaders ook zichtbaar zijn met de dunne lijn, zonder de inktlijn? Dan valt het beter op dat ze aangeklikt kunnen worden, nu is het gewoon tekst." (19.17 uur, over de delen op het startscherm). "Ik wil dus het witte/beige kadertje overal zonder lijn als ze niet aangeklikt zijn?" (19.22 uur). Hij wil niet dat het te veel inktlijnen worden en te druk wordt (19.16 uur). Uit twee varianten in de echte app koos hij variant 2: "Ik kies ook 2" (19.26 uur).
+
+**De regel:**
+
+1. **Wat je kunt kiezen en niet gekozen is:** een licht vlak, zonder lijn. Het vlak steekt net af van waar het op staat: op de pagina de roomkleur van een kaart (`--vlak`), binnen een kaart een iets donkerder beige (nieuw: `--vlak-knop`, `#F4EEE1`). Op de vraag van Nick (19.26 uur: "is de achtergrondkleur dan dezelfde als die van de lessen?"): bij de delen ja; op het tabblad Oefenen zou dat vlak onzichtbaar zijn in de kaart, daarom het tweede vlak.
+2. **Wat gekozen is (een kleine knop of een tabblad):** een donker vlak (de inktkleur) met witte letters, zonder lijn.
+3. **Uitzonderingen, met een reden:** een rij in de lessenlijst (punt 69) en een kaart of omslag om te kiezen (punt 70 en 77) krijgen geen donker vlak: dat is te zwaar voor zoveel inhoud, en de toetsjes, de stempels en de prenten verliezen hun kleur.
+4. **Niet veranderd:** het gele etiket "Hier ben je" en "Nu bezig" op het leerkrachtscherm (dat is "hier ben je", geen keuze; projectdocument 103, K5: Nick, 19.32 uur, "Prima."), de gele tabbladen Lessen, Oefenen en Verhaal in de bovenbalk, het gele luidsprekertje, de hoofdknop, de focusring (blauw, buiten het vak).
+5. **Waar:** de delen op het startscherm (deel 1 van projectdocument 104: een deel dat nog dicht is, heeft een vager vlak, de kaartkleur op 55 %, grijze letters en het slotje), de keuzeknoppen op het tabblad Oefenen (punt 70), en het leerkrachtscherm: de tabbladen (op de pagina, het vlak van een kaart), de groepen lessen en de standen in Instellingen (in een kaart, het tweede vlak). Een ingedrukte knop op het leerkrachtscherm is donker; ook de schakelaar "Proef van het verhaal uitzetten", die een knop met `aria-pressed` is. Een knop die iets doet ("Fiche", "Bekijk resultaten"), houdt de dunne inktlijn. Gezocht naar meer plekken met de lijn van "gekozen": er zijn er geen.
+6. **Hoe:** de laag boven het vak (`::after` met `border: var(--ring)`), `--ring` en `--eigen-rand` zijn weg (deel 10 van projectdocument 104).
+
+**Waarom:** minder inktlijnen. De dikke inktlijn met slagschaduw blijft de blikvanger (punt 60); "gekozen" heeft nu een eigen teken (een vlak of een etiket) dat niet met de blikvanger botst. Een licht vlak toont dat je op iets kunt klikken: de delen lazen als gewone tekst. Dezelfde regel op Lessen, Oefenen en het leerkrachtscherm: een kind leert ze een keer.
+
+**Steunt op:** eigen keuze van Nick (8 december 2026; projectdocument 103), uit varianten in de echte app (een kladkopie van main 6176ce0). Niet onderzocht en niet op een Chromebook bekeken. Het lichte vlak haalt tegen zijn ondergrond geen 3 op 1 (ongeveer 1,1 op 1): het toont dat je kunt klikken, wat gekozen is, is het donkere vlak (14,2 op 1 wit op inkt). In de klastest bekijken of kinderen de lichte vlakken als knop herkennen.
+
+**Tests:** `tests/gekozen-vlak.test.ts` (nieuw; vervangt `tests/gekozen-lijn.test.ts`), en aangepast: `tests/startscherm-rij.test.ts`, `tests/leerkracht-tabbladen.test.ts`.
+
+## 69. De gekozen rij in de lessenlijst: een beige band van rand tot rand, met een streepje (8 december 2026, avond)
+
+Beslist door Nick op 8 december 2026 (19.28 uur); projectdocument 103 (O2), projectdocument 104 (deel 2). **Herziet punt 66 voor de rij.**
+
+**De woorden van Nick:** "Nadenken over hoe de selectiebalk eruitziet bij lessen. De manier waarop hij nu rond de les staat, oogt niet mooi. Hij komt niet tot aan de zijkanten van het kader." (19.02 uur). Uit vier varianten: "Ik ging ook voor 2 kiezen." (19.28 uur). Op zijn vraag over de eerste en de laatste rij ("Die zijn namelijk groter met afgeronde hoek") zag hij dat de kaart de band afknipt in haar eigen hoek.
+
+- **Geen binnenmarge meer** in de lijst (was 6 px, en 4 px op een smal venster) en geen ronde hoeken op een rij: de gekozen rij loopt van rand tot rand. De kaart knipt de eerste en de laatste rij af in haar eigen ronde hoek (`overflow: hidden`). De eerste en de laatste rij zijn even hoog als de andere. De tekst staat op dezelfde plaats als voordien (de rij heeft 18 px binnenruimte in plaats van 6 + 12, en 12 in plaats van 4 + 8 op een smal venster).
+- **Gekozen:** een beige band (`--band`, `#ECE3CF`) met een donker streepje van 6 px links (de inktkleur), geen lijn eromheen. De rij met "Hier ben je" houdt haar etiket; is ze ook gekozen, dan heeft ze ook de band.
+- **Het streepje** staat tegen de linkerrand en houdt boven en onder 9 px vrij (rechts afgerond, 3 px). Gevraagd in 104: "Bekijk of het streepje in de hoek van de eerste en de laatste rij mooier recht blijft (iets van de rand af); kies wat het rustigst oogt en toon het." Getoond, telkens op de eerste en de laatste rij, op beide maten (`docs/beelden/schermafbeeldingen/2026-12-08-document-104/15-hoeken-streepje-drie-varianten.png`): **a** van rand tot rand (het streepje buigt mee in de hoek van de kaart, en oogt daar als een half rond lipje), **b** 3 px van de rand af (in de hoek nog net afgeknipt), **c** boven en onder ingekort (recht in de hoek, op elke rij even lang). Gekozen: **c**, eigen keuze van Claude bij het bouwen. Wil Nick liever a, dan is dat `top: 0; bottom: 0` in `.rij-knop.is-gekozen::before`.
+- **Onder de muis:** een heel licht vlak (`--rij-hover`, `#F7F2E6`), duidelijk lichter dan de band. Het vroegere `#F3EBD8` lag te dicht bij de band.
+- **De focusring** (blauw, 2 px) lag in de binnenmarge van 6 px; nu ligt hij binnen de rand van de rij (`outline-offset: -2px`), zodat de kaart hem niet wegknipt. De gekozen rij met de focus houdt haar band.
+
+**Waarom:** dezelfde gedachte als punt 68: een licht vlak dat afsteekt, zonder extra inktlijn. Het streepje maakt het duidelijk zonder de kleuren van de toetsjes en de stempels te raken. Een donker vlak (variant 3) is te zwaar voor een hele rij en de stempels verliezen hun blauw.
+
+**Steunt op:** eigen keuze van Nick (8 december 2026); de vorm van het streepje is een eigen keuze van Claude. Niet onderzocht.
+
+**Tests:** `tests/gekozen-vlak.test.ts` (de lijst zonder binnenmarge, de band, het streepje, hover lichter dan de band, de focusring binnen de rij); `tests/startscherm-rij.test.ts` rekent nog na dat geen titel afgekapt is op 1093 px.
+
+## 70. Het tabblad Oefenen: het etiket GEKOZEN en keuzeknoppen als vlak (8 december 2026, avond)
+
+Beslist door Nick op 8 december 2026 (19.20 uur: "We gaan voor C."), uit drie varianten in de echte app; projectdocument 103 (K3, K4 en O3), projectdocument 104 (deel 3). **Herziet punt 66 voor deze pagina en punt 5 van projectdocument 102.**
+
+**De woorden van Nick:** "Nadenken over het aanduiden op het tabblad Oefenen. Het oogt wel mooier als het kader er standaard staat bij Mijn oefening van vandaag, maar hoe maken we duidelijk dat het aangeduid is?" (19.03 uur).
+
+- **"Mijn oefening van vandaag"** heeft altijd de inktlijn met de slagschaduw, gekozen of niet. Van 8 december (pull request 77) tot deze avond had ze de lichte lijn zolang ze niet gekozen was.
+- **Een gekozen kaart** ("Mijn oefening van vandaag", "Een les", "Alle letters door elkaar", "Mijn moeilijke letters") krijgt geen extra lijn, maar een donker etiket **"✓ GEKOZEN"** op de bovenrand, rechts, half over de rand (12 px boven de rand, 16 px van rechts; de inktkleur, witte typemachineletters, 13 px, hoofdletters met letterafstand, een getekend vinkje). De kaarten die niet gekozen zijn, houden hun lichte lijn. Het etiket staat er altijd en is alleen zichtbaar op de gekozen kaart, zodat er niets verspringt; voor een schermlezer zegt de knop zelf dat hij gekozen is (`aria-pressed`), het etiket is versiering. De tekst staat in `teksten.json` (`etiket.gekozen`).
+- **Het etiket botst niet met de letters rechts boven in "Een les":** die staan nu 4 px lager dan de titel. Nagemeten: 9 px lucht op 1366 x 768, 4 px op 125 % (voordien zou het daar 0 px geweest zijn).
+- **De keuzeknoppen** (het lesnummer, "Wat typ je?", "Hoe lang?"): geen lijn, het iets donkerdere beige (`--vlak-knop`); gekozen het donkere vlak met witte letters. Een knop die niet kan: een vager vlak en grijze letters, zonder handje. De tekst in `src/stijl.css` over de lichte lijn "te kiezen door Nick (98, deel 3b)" is weg: beslist.
+
+**Waarom:** in variant A (zoals het was) betekende de inktlijn op deze pagina "gekozen", en had "Mijn oefening van vandaag" haar kader alleen als ze gekozen was; dat oogde minder mooi. Variant B (de dunne inktlijn rond alles wat je kiest) maakte gekozen en niet gekozen bijna niet meer uit elkaar te houden (1,5 px tegenover 2,5 px) en drukker. Variant C: minder inktlijnen, en gekozen blijft duidelijk.
+
+**Steunt op:** eigen keuze van Nick (8 december 2026). Niet onderzocht en niet op een Chromebook bekeken.
+
+**Tests:** `tests/oefenpagina.test.ts` (het etiket op elke kaart, alleen zichtbaar op de gekozen; "Mijn oefening van vandaag" altijd met de slagschaduw; een gekozen keuze donker; nergens geel); `tests/gekozen-vlak.test.ts`.
+
+## 71. Het totaal van de stempels: met het stempelicoon en het getal in blauw (8 december 2026, avond)
+
+Beslist door Nick op 8 december 2026 (19.22 uur: "Ik vond B ook het beste."), uit vier varianten in de echte app; projectdocument 103 (O10), projectdocument 104 (deel 4).
+
+**De woorden van Nick:** "Ook de 38 stempels staat er een beetje verloren. Kunnen we dit mooier uitwerken? Misschien met een stempel icoontje erbij." (19.18 uur).
+
+- Rechts naast "De weg naar de stad": de gezette stempel uit de lessenlijst (`stempelIcoon`, 30 px, -8 graden), dan het getal vet in de koptekst (Baloo 2, 20 px) in het blauw van een stempel (`--stempel`), dan het woord "stempels" in de leesletter, grijs (`--zacht`), zoals voordien. Bij een stempel: "1 stempel".
+- **Voor een schermlezer** blijft het een zin ("38 stempels"): het getal en het woord zijn gewone tekst, het icoon is versiering (`aria-hidden`). De zin komt uit `teksten.json` (`start.stempels`, `start.stempel`) met het getal op zijn plaats, zodat een andere taal een andere volgorde kan hebben.
+- **Op het tabblad Verhaal** staat geen totaal van de stempels, maar "3 van de 7 hoofdstukken gelezen". 104 vroeg dezelfde vorm "als het totaal daar staat": dat is niet zo, dus daar is niets veranderd.
+
+**Steunt op:** eigen keuze van Nick (8 december 2026). Niet onderzocht.
+
+**Tests:** `tests/startscherm.test.ts` (het icoon is versiering, het getal en het woord vormen de zin, het getal in het blauw van een stempel).
+
+## 72. Dezelfde bovenbalk op het tabblad Verhaal, en een zacht streepje tussen de tabbladen en Oefenbord (8 december 2026, avond)
+
+Gevraagd door Nick op 8 december 2026; projectdocument 103 (O1 en O8), projectdocument 104 (deel 5).
+
+**De woorden van Nick:** "Als ik op verhaal klik, verdwijnt de titelbalk en komt er alleen een knop terug naar lessen. Eigenlijk zou de bovenkant hetzelfde moeten blijven als bij oefenen en lessen." (19.01 uur). "In de mock-up stond ook een zacht verticaal of twee verticale streepjes tussen de tabs en oefenbord. Ik vond dat wel mooi." (19.15 uur).
+
+- **O1:** het tabblad Verhaal heeft dezelfde bovenbalk als Lessen en Oefenen (`startKop()`): het logo links; rechts de tabbladen Lessen, Oefenen, Verhaal (Verhaal geel: "hier ben je"), Oefenbord en het luidsprekertje. `startKop` en `modusTabs` kennen nu ook "verhaal". Het scherm gebruikt dezelfde kader als het startscherm (`.scherm-start`). Het past op 1366 x 768 en op 125 % zonder schuiven (punt 62; projectdocument 93, keuze 31). De titel "Het verhaal" (`verhaal.titel`) staat niet meer op het scherm; het merkje "nieuw" blijft op het tabblad Verhaal zolang er een nieuw hoofdstuk is.
+- **O8:** in de mock-up "B + rust" staat **een** streepje, tussen de tabbladen en de knoppen: 1 px breed, 28 px hoog, in de lichte lijn. Zo staat het er nu ook (`.kop-streep`, versiering), op elk scherm met de bovenbalk, en alleen als er tabbladen zijn.
+
+**Waarom:** een kind ziet op elk tabblad dezelfde balk en vindt de tabbladen altijd op dezelfde plaats. Het streepje scheidt waar je naartoe gaat (de tabbladen) van de knoppen.
+
+**Steunt op:** eigen keuze van Nick (8 december 2026). Niet onderzocht.
+
+**Tests:** `tests/verhaal-scherm.test.ts` (de bovenbalk met Verhaal geel, het streepje, Oefenbord en het luidsprekertje; Lessen brengt je terug); `tests/startscherm.test.ts` (het streepje, en zonder tabbladen geen streepje).
+
+## 73. "Zoek de toets" in een beurt van de oefenpagina: de knop Start in het midden (8 december 2026, avond)
+
+Gevraagd door Nick op 8 december 2026 (19.13 uur), met een schermafbeelding; projectdocument 103 (O7), projectdocument 104 (deel 6).
+
+**De woorden van Nick:** "Dit is ook een raar kader, want je ziet geen toets. Misschien startknop in het midden?"
+
+- Voor de start van een beurt stond bij "Druk op de toets die je ziet." een lege witte kaart met dikke inktlijn en slagschaduw in het midden, met de knop Start ernaast. Nu staat **de knop Start in het midden, op de plaats van de kaart**; na Start verschijnt de kaart daar.
+- **Er verspringt niets:** de kaart en de knop staan op elkaar (`.stapel`), de kaart is onzichtbaar maar neemt haar plaats in (punt 12c; projectdocument 14, K20). Enter start, zoals voordien; een ingehouden Enter niet.
+- **Andere blokken met een lege kaart voor de start:** er zijn er geen. In de les en bij Extra start "Zoek de toets" meteen (er is geen knop Start), en de lettercheck van een rustpunt toont meteen haar eerste letter. Alleen de eerste kaarten van een beurt op de oefenpagina wachten op Start (`metStart`).
+
+**Steunt op:** eigen keuze van Nick (8 december 2026). Niet onderzocht.
+
+**Tests:** `tests/oefenpagina.test.ts` (voor de start de knop zichtbaar en de kaart onzichtbaar op dezelfde plaats; na Enter omgekeerd; er komt niets bij en er gaat niets weg).
+
+## 74. De stempelklank voorlopig uit (8 december 2026, avond)
+
+Beslist door Nick op 8 december 2026 (19.05 uur); projectdocument 103 (O4), projectdocument 104 (deel 7). **Herziet punt 63 voor de klank.**
+
+**De woorden van Nick:** "Stempelanimatie is tof, maar het geluid ben ik nog niet van overtuigd. We houden het geluid bij, maar halen het even uit onze tool."
+
+- **De beweging van het stempelen blijft** (punt 63). **De klank speelt niet meer**, ook niet met het luidsprekertje aan; de stem leest dan meteen voor (ze wacht niet meer op de stempels).
+- **Het bestand en de code blijven bewaard** (`src/geluid/stempel.wav`, `scripts/maak-stempelklank.py`, `speelStempelklank`). Terugzetten is een regel: `STEMPELKLANK = true` in `src/weergave/klank.ts`. De tests van de klank zetten haar aan (`KLANK.aan`), zodat de code klaar blijft.
+- **De vraag welke instelling de klank volgt** (het luidsprekertje of een eigen knop; punt 1 van de vijf punten uit de bouw van projectdocument 98) vervalt voorlopig.
+
+**Steunt op:** eigen keuze van Nick (8 december 2026).
+
+**Tests:** `tests/stempels.test.ts` (de klank speelt niet, ook met het luidsprekertje aan; de stempels komen wel neer en de stem leest meteen); de tests van de klank zelf blijven, met de klank aangezet.
+
+## 75. Oefenregels 2: twee regels reeksjes, een duidelijke tekst en een tip over de beweging (8 december 2026, avond)
+
+Beslist door Nick op 8 december 2026 (19.12 en 19.16 uur); projectdocument 103 (O5, O6 en K1), projectdocument 104 (deel 8). **Bouwt verder op punt 65, wijziging 3.**
+
+**De woorden van Nick:** "Ik zag de regel, maar de opdracht is niet duidelijk. Het lijkt alsof je de regel eerst veel gaat oefenen en dan pas woorden en een zin krijgt." (19.10 uur, over "Eerst nog een keer de R en de U. Dan echte woorden en een zin."). "Is het ook mogelijk om twee regels nog eens te doen met de letters daar in plaats van een?" en na het advies van Claude: "Zet ze er maar bij." (19.12 uur). Over de tip in les 3: "Je mag je voorkeuren gebruiken." (19.16 uur).
+
+1. **Twee regels reeksjes:** in les 3 tot 13 begint Oefenregels 2 met twee regels reeksjes in plaats van een. De tweede regel heeft dezelfde vorm als regel A van punt 65 (wijziging 3): dezelfde twee groepjes als de eerste regel, in de volgorde 1 1 2 2 ("jnj jnj fbf fbf" na "jnj fbf jnj fbf"), zoals in Oefenregels 1. Geen nieuw groepje. Elf regels meer in de lessen (de lesinhoud telt nu 1627 items in plaats van 1616). De duur van de blokken in de lesdata is niet veranderd. **Een keuze bij het bouwen:** 104 zegt "in dezelfde vorm als de eerste en als in 100 (wijziging 3)"; gekozen is de vorm van regel A, omdat de regel zo niet gewoon dezelfde regel twee keer is en het blok dezelfde volgorde heeft als Oefenregels 1. Wil Nick liever twee keer dezelfde regel, dan is dat een verandering in de lesdata.
+2. **De tekst boven het blok:** "Eerst twee korte regels met de X en de Y. Dan echte woorden." met "en een zin" waar het blok een zin heeft, en de rest van de vroegere zin erachter waar die er was. Les 3: "Eerst twee korte regels met de E en de I. Dan echte woorden. Lees ze eerst, typ ze dan."; les 6: "… Dan echte woorden met de M."; les 9: "Eerst twee korte regels met de R en de U. Dan echte woorden en een zin." Het woord "kort" is bewust: het zegt dat het niet lang duurt. De regel uit punt 65 dat geen tekst een aantal regels noemt, geldt niet voor deze tekst: het aantal klopt met het blok, en een test kijkt dat na. De langste tekst (les 3, 87 tekens) staat op een regel, op 1366 x 768 en op 125 %.
+3. **De tip in les 3:** "Na de e en de i komt je middelvinger meteen terug naar je plek." (in plaats van "Lees eerst het woord. Typ het dan letter per letter."). **Een afwijking van 104:** daar staat "terug naar huis". In de lessen staat nooit "terug naar huis", want het huis is het hele toetsenbord (stijlgids, deel 9; `tests/inhoud.test.ts` bewaakt dat); "je plek" zegt hetzelfde in de woorden van de app (zoals de tip van de eindoefening in les 3: "Na de zolder altijd terug naar je plek."). Wil Nick toch "huis", dan moet die regel eerst weg.
+4. **De tips van les 4 tot 13** gaan al over de beweging of de bultjes ("Hou je wijsvingers op de bultjes.", "Na de u gaat je wijsvinger terug naar het bultje."): geen enkele vraagt nog om eerst een woord te lezen. Niets te melden.
+
+**Waarom:** eerst in blokken, dan mengen (Porter en Magill, 2010; projectdocument 99, hoofdstuk 9). Een regel van 15 tekens kost een kind van het vierde leerjaar ongeveer 15 tot 20 seconden; de tweede regel geeft de hand na het spel nog eens dezelfde beweging voor de woorden komen.
+
+**Steunt op:** **eigen keuze** (Nick) voor het aantal, met **onderzoek** als steun voor de richting (eerst in blokken, dan mengen), niet voor het aantal: hoeveel herhaling het best is, is nergens onderzocht. In de klastest nakijken of kinderen bij die regels afhaken of ze saai vinden; dan zijn ze makkelijk weer te schrappen.
+
+**Tests:** `tests/reeksjes-in-de-les.test.ts` (Oefenregels 2 begint met de regel "thuis, nieuw, thuis" en dan regel A; de tekst begint met "Eerst twee korte regels"; de tip in les 3; geen tip van les 3 tot 13 vraagt om een woord te lezen), `tests/inhoud.test.ts` (het aantal items).
+
+## 76. De knop om te wekken staat onderaan bij de machine, met haar naam (8 december 2026, avond)
+
+Beslist door Nick op 8 december 2026 (19.16 uur), op voorstel van Claude; projectdocument 103 (K2), projectdocument 104 (deel 9). **Herziet punt 67, deel 2, voor de plaats en de tekst van de knop.**
+
+- De knop om een machine meteen te wekken stond naast "Lees nog eens", zonder naam ("Wek de machine", "Wek nog eens"). Nu staat ze **rechts in de regel van de machine, onderaan de kaart** (bij de prent, de naam en de tandwielen van de machine) en draagt ze **de naam**: "Wek de speurhond" en "Wek de speurhond nog eens" (`verhaal.wek` en `verhaal.wekOpnieuw` met `{machine}`; de app zet de eerste letter van de naam klein: "De speurhond" wordt "de speurhond"). De verborgen naam voor een schermlezer is weg: hij staat op de knop zelf.
+- **"Lees nog eens"** staat alleen in zijn rij, als hoofdknop, met de getekende Enter-toets. Variant C (de Enter-toets weghalen) is niet gekozen.
+- **Het past** (de terugval B was niet nodig): de knop is 44 px hoog en met "nog eens" 202 px ("Wek de ridder nog eens") tot 233 px ("Wek de speurhond nog eens") breed, zonder "nog eens" smaller; de regel van de machine is 439 px breed, op 1366 x 768 en op 125 %. Nagemeten in Chrome voor hoofdstuk 3, 4, 5 en 7: de knop eindigt op de rechterrand van de regel, en geen scherm schuift.
+- **Een gevolg:** naast de knop komt de naam van de machine soms op twee regels ("De speurhond / is wakker", in twee even lange regels). Daarom is de regel van de machine nu altijd zo hoog als twee regels naam met de tandwielen eronder (80 px; op 125 % 78 px), met of zonder machine en met of zonder knop: er verspringt niets bij het kiezen van een ander hoofdstuk. Voordien was de regel 66 px; de kaart is dus 14 px hoger.
+
+**Waarom:** de knop hoort bij de machine: wie de regel "De speurhond is wakker" leest, ziet meteen hoe hij haar nog eens wekt. Met de naam weet een kind wat de knop doet.
+
+**Steunt op:** eigen keuze van Nick (8 december 2026). Niet onderzocht en niet op een Chromebook bekeken.
+
+**Tests:** `tests/verhaal-scherm.test.ts` (de knop staat in de regel van de machine, "Lees nog eens" alleen; de tekst met de naam, voor elke machine; de vaste hoogte van de regel).
+
+## 77. De gekozen omslag op het tabblad Verhaal: het etiket GEKOZEN (8 december 2026, avond)
+
+Projectdocument 103 (K4), projectdocument 104 (deel 10): "Dezelfde gedachte als deel 3: een gekozen omslag krijgt geen inktlijn meer." Voor de omslagen liet Nick de keuze aan de bouwchat, met voor en na. **Herziet punt 66 voor de omslag.**
+
+- Een gekozen omslag krijgt **hetzelfde etiket "✓ GEKOZEN"** als een gekozen kaart op het tabblad Oefenen (punt 70), op de bovenrand, 8 px van rechts (een omslag is smaller dan een kaart). De omslag houdt haar lichte lijn en haar maat; de titel wordt vet, zoals voordien. Het tandwiel op de omslag (punt 67) blijft.
+- **Tussen de twee rijen omslagen is 18 px** (was 8 tot 12 px): het etiket van een omslag in de tweede rij steekt 12 px boven haar rand uit en komt zo niet tegen de rij erboven. Tussen de kolommen blijft het zoals het was.
+- **Getoond naast een donkere band onder de omslag** (6 px in de inktkleur langs de onderrand, `docs/beelden/schermafbeeldingen/2026-12-08-document-104/16-omslagen-twee-varianten.png`). De band is iets stiller, maar bij zeven omslagen in een rooster minder duidelijk, en het is een ander teken dan op Oefenen. Gekozen: het etiket, een eigen keuze van Claude bij het bouwen: een teken voor "gekozen" op elke kaart, een kind leert het een keer. Wil Nick de band, dan is dat een kleine verandering in `src/stijl.css`.
+
+**Steunt op:** eigen keuze (Claude, binnen de regel van punt 68 en 70). Niet onderzocht en niet op een Chromebook bekeken.
+
+**Tests:** `tests/verhaal-scherm.test.ts` (geen inktlijn meer, het etiket op elke omslag en alleen zichtbaar op de gekozen, meer lucht tussen de rijen); `tests/gekozen-vlak.test.ts`.
+
+**Voor en na (punt 68 tot 77):** `docs/beelden/schermafbeeldingen/2026-12-08-document-104/` (de lijst staat in `LEESMIJ.md`).

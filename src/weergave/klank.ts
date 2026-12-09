@@ -2,6 +2,12 @@
 // van een les (docs/beslissingen.md, punt 63; Nick, 8 december 2026: "met een
 // zacht geluidje"). Het bestand zit in de repository (src/geluid), geen CDN.
 //
+// Voorlopig uit (docs/beslissingen.md, punt 74; projectdocument 103, O4). Nick,
+// 8 december 2026: "Stempelanimatie is tof, maar het geluid ben ik nog niet van
+// overtuigd. We houden het geluid bij, maar halen het even uit onze tool." De
+// beweging van het stempelen blijft. Het bestand en de code blijven bewaard:
+// terugzetten is een regel, STEMPELKLANK = true.
+//
 // Regels:
 // - Zacht en kort (0,18 seconde): stil genoeg voor een klas met vijfentwintig
 //   Chromebooks.
@@ -17,7 +23,12 @@
 import stempelBron from "../geluid/stempel.wav?no-inline";
 import { minderBeweging } from "./dom";
 
+/** Speelt de stempelklank? Voorlopig niet (zie bovenaan). Terugzetten: true. */
+export const STEMPELKLANK = false;
+
 export const KLANK = {
+  /** speelt de stempelklank (STEMPELKLANK); een test zet hem aan om de code van de klank na te lopen */
+  aan: STEMPELKLANK,
   /** hoe luid de app de klank speelt, van 0 tot 1; het toestel regelt de rest */
   sterkte: 0.5,
   /** null: volg het toestel (prefers-reduced-motion); true of false: voor een test */

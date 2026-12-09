@@ -23,7 +23,7 @@ import { staatVan } from "../logica/verhaal";
 import { isRustpuntGedaan, isRustpuntOpen, rustpuntAanDeBeurt, rustpuntVan } from "../logica/rustpunt";
 import { isExtraOpen, isLesOpen, legeLesVoortgang, lesAanDeBeurt, lesVoorLescode } from "../logica/voortgang";
 import { el, svg } from "../weergave/dom";
-import { samen, slotje, stempels, vinkje } from "../weergave/figuren";
+import { samen, slotje, stempelIcoon, stempels, vinkje } from "../weergave/figuren";
 import { titelprent } from "../weergave/prenten";
 import { voorleesKnop } from "../weergave/kop";
 import { toetsChip } from "../weergave/chip";
@@ -398,6 +398,30 @@ export function startScherm(app: App, wortel: HTMLElement): Scherm {
   /** Alle stempels samen: rechts van de kop "De weg naar de stad". */
   const totaal = app.lessen.filter((les) => toestand(les) === "klaar").reduce((som, les) => som + stempelsVan(les), 0);
 
+  /**
+   * Het totaal van de stempels (Nick, 8 december 2026, variant B; projectdocument
+   * 103, O10): het stempelicoon uit de lijst (30 px, iets scheef), het getal vet
+   * in het blauw van een stempel, en het woord in de leesletter, grijs. Het icoon
+   * is versiering; het getal en het woord blijven een zin ("38 stempels"), ook
+   * voor een schermlezer. De zin komt uit teksten.json, met het getal op zijn
+   * plaats: zo kan een andere taal een andere volgorde hebben.
+   */
+  function stempelTotaal(): HTMLElement {
+    const zin = t(totaal === 1 ? "start.stempel" : "start.stempels", { aantal: "\u0000" });
+    const [voor, na = ""] = zin.split("\u0000");
+    const icoon = stempelIcoon(true, 0, 30);
+    icoon.style.transform = "rotate(-8deg)";
+    const woord = (tekst: string) => (tekst.trim() ? el("span", { class: "totaal-woord" }, tekst) : null);
+    return el(
+      "span",
+      { class: "lessen-totaal stempel-totaal" },
+      el("span", { class: "totaal-icoon", "aria-hidden": "true" }, icoon),
+      woord(voor),
+      el("span", { class: "totaal-getal" }, String(totaal)),
+      woord(na),
+    );
+  }
+
   // ---------- tabbladen per deel ----------
 
   const lessenVan = (deel: Deel): Les[] => deel.lessen.map((id) => app.lessen.find((l) => l.id === id)).filter((l): l is Les => l !== undefined);
@@ -480,7 +504,7 @@ export function startScherm(app: App, wortel: HTMLElement): Scherm {
             "div",
             { class: "lessen-kop" },
             el("h2", {}, t("start.weg")),
-            el("span", { class: "lessen-totaal" }, t(totaal === 1 ? "start.stempel" : "start.stempels", { aantal: totaal })),
+            stempelTotaal(),
           ),
           // Zolang er maar een deel is, staat er geen tabblad: er valt niets te kiezen.
           DELEN.length > 1 ? tabs : null,
@@ -497,7 +521,8 @@ export function startScherm(app: App, wortel: HTMLElement): Scherm {
 }
 
 /**
- * De bovenbalk van het startscherm en van de oefenpagina, over de hele breedte
+ * De bovenbalk van het startscherm, de oefenpagina en het verhaal (sinds
+ * 8 december 2026; projectdocument 103, O1), over de hele breedte
  * met een inktlijn eronder: links het logo van Fien en Jef, rechts samen de
  * tabbladen Lessen, Oefenen en Verhaal, de knop Oefenbord en helemaal rechts
  * het luidsprekertje voor voorlezen (Nick, 4 december 2026). Niets meer
@@ -507,7 +532,8 @@ export function startScherm(app: App, wortel: HTMLElement): Scherm {
  * startzin hoort bij het begin van een les (Start, het houdingsblok). Het logo
  * is HTML: twee toetsen F en J met de naam (projectdocument 37, T12).
  */
-export function startKop(app: App, actief: "lessen" | "oefenen"): HTMLElement {
+export function startKop(app: App, actief: ModusTab): HTMLElement {
+  const tabs = modusTabs(app, actief);
   return el(
     "header",
     { class: "start-kop" },
@@ -515,7 +541,9 @@ export function startKop(app: App, actief: "lessen" | "oefenen"): HTMLElement {
     el(
       "div",
       { class: "start-rechts" },
-      modusTabs(app, actief),
+      tabs,
+      // Een zacht streepje tussen de tabbladen en de knoppen (projectdocument 103, O8; mock-up "B + rust").
+      tabs ? el("span", { class: "kop-streep", "aria-hidden": "true" }) : null,
       el(
         "div",
         { class: "start-knoppen" },
@@ -535,28 +563,23 @@ export function startKop(app: App, actief: "lessen" | "oefenen"): HTMLElement {
  * - Verhaal staat er alleen als de leerkracht de proef aanzette (projectdocument 39, V6).
  * - Is er alleen Lessen, dan staan er geen tabbladen: er valt niets te kiezen.
  */
-export function modusTabs(app: App, actief: "lessen" | "oefenen"): HTMLElement | null {
+export type ModusTab = "lessen" | "oefenen" | "verhaal";
+
+export function modusTabs(app: App, actief: ModusTab): HTMLElement | null {
   const metOefenen = oefenLessen(app.voortgang, app.lessen).length > 0;
   const metVerhaal = app.voortgang.instellingen.verhaalProef;
   if (!metOefenen && !metVerhaal) return null;
   const nieuw = metVerhaal && VERHAAL.hoofdstukken.some((h) => staatVan(h, app.voortgang) === "nieuw");
-  const tab = (naam: "lessen" | "oefenen", tekst: string, actie: () => void) =>
+  const tab = (naam: ModusTab, tekst: string, actie: () => void, ...extra: (Node | null)[]) =>
     naam === actief
-      ? el("button", { class: "modus-tab", type: "button", "aria-current": "page" }, tekst)
-      : el("button", { class: "modus-tab", type: "button", onclick: actie }, tekst);
+      ? el("button", { class: "modus-tab", type: "button", "aria-current": "page" }, tekst, ...extra)
+      : el("button", { class: "modus-tab", type: "button", onclick: actie }, tekst, ...extra);
   return el(
     "nav",
     { class: "modus-tabs", "aria-label": t("start.tabs") },
     tab("lessen", t("start.tabLessen"), () => app.naarStart()),
     metOefenen ? tab("oefenen", t("start.tabOefenen"), () => app.naarOefenen()) : null,
-    metVerhaal
-      ? el(
-          "button",
-          { class: "modus-tab", type: "button", onclick: () => app.naarVerhaal() },
-          t("start.tabVerhaal"),
-          nieuw ? el("span", { class: "merkje-nieuw" }, t("verhaal.nieuw")) : null,
-        )
-      : null,
+    metVerhaal ? tab("verhaal", t("start.tabVerhaal"), () => app.naarVerhaal(), nieuw ? el("span", { class: "merkje-nieuw" }, t("verhaal.nieuw")) : null) : null,
   );
 }
 

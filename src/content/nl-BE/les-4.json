@@ -131,9 +131,10 @@
       "type": "reeks",
       "titel": "Oefenregels 2",
       "duurMinuten": 3,
-      "tekst": "Eerst nog een keer de S en de L. Dan echte woorden.",
+      "tekst": "Eerst twee korte regels met de S en de L. Dan echte woorden.",
       "regels": [
         "sds lkl sds lkl",
+        "sds sds lkl lkl",
         "les lees lied lief",
         "ijs fles slee ski",
         "kleed keel deel elk"

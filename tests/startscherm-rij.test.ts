@@ -44,8 +44,8 @@ const kies = (w: HTMLElement, id: number) => rij(w, id).querySelector<HTMLButton
 
 afterEach(() => document.body.replaceChildren());
 
-describe("gekozen is de inktlijn, geel is \"hier ben je\" (keuze 17 en 23; projectdocument 102)", () => {
-  it("precies een rij is gekozen, ook na een klik op een andere rij, en ze heeft de lijn van \"gekozen\"", () => {
+describe("gekozen is een vlak, geel is \"hier ben je\" (keuze 17 en 23; projectdocument 104)", () => {
+  it("precies een rij is gekozen, ook na een klik op een andere rij, en ze heeft de beige band met het streepje", () => {
     const w = start(gedaanTot(3));
     const gekozen = () => [...w.querySelectorAll<HTMLElement>(".rij-knop.is-gekozen")];
     expect(gekozen()).toHaveLength(1);
@@ -56,11 +56,10 @@ describe("gekozen is de inktlijn, geel is \"hier ben je\" (keuze 17 en 23; proje
       expect(gekozen()[0].closest(".les-rij")).toBe(rij(w, id));
       expect(w.querySelectorAll('.rij-knop[aria-pressed="true"]')).toHaveLength(1);
     }
-    // de regel in de stijl: de inktlijn van "gekozen", even dik als het kader van een kaart, en geen geel vlak
-    // (projectdocument 102; docs/beslissingen.md, 66; tests/gekozen-lijn.test.ts kijkt de hele regel na)
-    expect(waarde(":root", "--ring")).toBe("var(--lijn) solid var(--inkt)");
-    expect(waarde(".rij-knop.is-gekozen::after", "border")).toBe("var(--ring)");
-    expect(regels(".rij-knop.is-gekozen").join("")).not.toMatch(/--kader|box-shadow/);
+    // de regel in de stijl: een beige band, geen lijn en geen geel (projectdocument 104, deel 2;
+    // docs/beslissingen.md, 68; tests/gekozen-vlak.test.ts kijkt de hele regel na)
+    expect(waarde(".rij-knop.is-gekozen", "background")).toBe("var(--band)");
+    expect(regels(".rij-knop.is-gekozen").join("")).not.toMatch(/--kader|box-shadow|border|outline/);
   });
 
   it("de les van nu heeft het etiket \"Hier ben je\" en geen gele achtergrond", () => {
@@ -80,17 +79,19 @@ describe("gekozen is de inktlijn, geel is \"hier ben je\" (keuze 17 en 23; proje
     expect(waarde(".les-rij.is-hier .rij-titel", "font-weight")).toBe("700");
   });
 
-  it("het gekozen deel heeft de lijn van \"gekozen\" en het vlak van een kaart, geen geel; de focusring is blauw en ligt buiten het vak", () => {
+  it("een deel heeft het vlak van een kaart zonder lijn, het gekozen deel een donker vlak met witte letters, geen geel; de focusring is blauw en ligt buiten het vak", () => {
     const w = start(gedaanTot(10));
     expect(w.querySelectorAll('.start-kolom .tab[aria-selected="true"]')).toHaveLength(1);
-    expect(waarde('.tab[aria-selected="true"]::after', "border")).toBe("var(--ring)");
-    expect(regels('.tab[aria-selected="true"]').join("")).not.toMatch(/--kader|box-shadow/);
-    // het vlak van een kaart, niet wit: zo hoort het gekozen deel bij de kaarten ernaast (Nick, 8 december 2026)
-    expect(waarde('.tab[aria-selected="true"]', "background-color")).toBe("var(--vlak)");
-    for (const selector of [".tab:focus-visible", ".rij-knop:focus-visible"]) {
-      expect(waarde(selector, "outline")).toBe("2px solid var(--accent)");
-      expect(px(waarde(selector, "outline-offset")!, 1366)).toBeGreaterThan(0);
-    }
+    // niet gekozen: het vlak van een kaart, zonder lijn (projectdocument 104, deel 1)
+    expect(waarde(".tab", "background")).toBe("var(--vlak)");
+    expect(waarde(".tab", "border")).toBe("0");
+    expect(waarde(".tab", "color")).toBe("var(--tekst)");
+    // gekozen: het donkere vlak met witte letters
+    expect(waarde('.tab[aria-selected="true"]', "background-color")).toBe("var(--inkt)");
+    expect(waarde('.tab[aria-selected="true"]', "color")).toBe("var(--wit)");
+    expect(regels('.tab[aria-selected="true"]').join("")).not.toMatch(/--kader|box-shadow|border/);
+    expect(waarde(".tab:focus-visible", "outline")).toBe("2px solid var(--accent)");
+    expect(px(waarde(".tab:focus-visible", "outline-offset")!, 1366)).toBeGreaterThan(0);
   });
 
   it("de lijstkaart heeft de lichte lijn; de grote kaart houdt de dikke lijn en de slagschaduw", () => {

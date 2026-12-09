@@ -287,7 +287,7 @@ Zie docs/beslissingen.md, punt 47. Rustpunt 1 komt na les 6, rustpunt 2 na les 9
 Zie `docs/beslissingen.md`, punt 65 (projectdocument 100).
 
 - [ ] **Oefenregels 1, les 3 tot 13:** staan er vier regels reeksjes voor de eerste woorden ("1 van 5")? Komt meteen na "jnj fbf jnj fbf" de regel "jnj jnj fbf fbf" (les 7)?
-- [ ] **Oefenregels 2, les 3 tot 13:** begint het blok na het spel met de regel reeksjes ("jnj fbf jnj fbf" in les 7), en komen daarna de woorden? Staat erboven "Eerst nog een keer de N en de B. Dan echte woorden en een zin.", op een regel?
+- [ ] **Oefenregels 2, les 3 tot 13 (bijgestuurd op 8 december 2026, avond; punt 75):** zie "De punten na de bouw van 8 december" onderaan.
 - [ ] **Met een kind:** blijft het steken bij de eerste regel met woorden van Oefenregels 1 (nu de vijfde regel)? Vindt het vier regels reeksjes na elkaar te veel?
 - [ ] **De eindoefening van les 10:** staat er "typt pyjama baby trein" als eerste regel? Kent een kind "pyjama" en "typt"? In les 13: "taxi extra mixen luxe"?
 - [ ] **De eindoefening van les 15:** vier regels, de eerste "Een, twee, drie." en de laatste "Kom, Jef. Het kaartje is klaar."? Past die laatste regel op een regel, met kleinere letters zoals de andere lange zinnen?
@@ -395,12 +395,59 @@ Zie `docs/beslissingen.md`, punt 65 (projectdocument 100).
 - [ ] Begrijpen ze de tips van Fien en Jef naast de oefenregels?
 - [ ] Hoe lang duurt het online deel van les 0 en les 1 samen? En van les 2 tot 5, elk apart? (Lees het af op het leerkrachtscherm, tabblad Dit toestel, en neem er een foto van; de tijd per stap staat achter "Meer cijfers".)
 
-## De lijn van "gekozen" (nieuw, 8 december 2026)
+## De lijn van "gekozen" (8 december 2026, middag; vervangen)
 
-Zie `docs/beslissingen.md`, punt 66 (projectdocument 102). Kijk dit na op een echt Chromebook: de meting is in Chrome op een gewone computer gedaan.
+Zie `docs/beslissingen.md`, punt 66 (projectdocument 102). **Vervangen door de regel van 8 december, avond (punt 68 tot 77): kijk "De punten na de bouw van 8 december" hieronder na, niet deze lijst.**
 
 - [ ] **Startscherm:** is de lijn rond het gekozen deel ("2 · Meer letters") en rond de gekozen rij even dik als het kader rond de prent links? Loopt er geen witte rand meer rond? Heeft het gekozen deel de kleur van de kaarten?
 - [ ] **Tabblad Oefenen:** is de lijn rond "Mijn oefening van vandaag" even dik als het kader links op het startscherm, met de slagschaduw? Kies "Een les": krijgt "Mijn oefening van vandaag" de lichte lijn zonder schaduw, en "Een les" de inktlijn? Verspringt er niets?
 - [ ] **Tabblad Verhaal:** is de lijn rond de gekozen omslag even dik als het kader van de grote kaart links?
 - [ ] **Met Tab:** staat de blauwe focusring nog buiten het vak, ook op een gekozen rij?
 - [ ] **Met de schaal op 125 %:** dezelfde vragen.
+
+## De punten na de bouw van 8 december (nieuw, 8 december 2026, avond)
+
+Zie `docs/beslissingen.md`, punt 68 tot 77 (projectdocumenten 103 en 104). De beelden voor en na staan in `docs/beelden/schermafbeeldingen/2026-12-08-document-104/`. Kijk het na op een echt Chromebook, op 100 % en met de schaal op 125 %: de beelden zijn in Chrome op een gewone computer gemaakt.
+
+**De regel van "gekozen"**
+
+- [ ] **Startscherm, de delen:** hebben de delen die niet gekozen zijn een licht vlak (de kleur van de kaart), zonder lijn? Zie je dat je erop kunt klikken? Is het gekozen deel donker met witte letters? Heeft "4 · Zinnen" (nog dicht) een vager vlak, grijze letters en het slotje?
+- [ ] **Startscherm, de rij:** kies een les die niet de les van nu is: loopt de beige band van de linker- tot de rechterrand van de kaart, met een donker streepje links? Kies de eerste en de laatste rij van een deel (bijvoorbeeld les 10 en rustpunt 3): volgt de band de ronde hoek van de kaart, en blijft het streepje recht? Zijn de eerste en de laatste rij even hoog als de andere?
+- [ ] **Onder de muis:** is een rij die niet gekozen is duidelijk lichter dan de band van de gekozen rij?
+- [ ] **Met Tab** op een rij: staat de blauwe focusring binnen de rij, volledig zichtbaar (ook op de eerste en de laatste rij)?
+- [ ] **"Hier ben je":** blijft het gele etiket staan als je een andere rij kiest? Kies de rij van nu: heeft ze het etiket en de band?
+- [ ] **Leerkrachtscherm (Ctrl + Shift + L):** zijn het gekozen tabblad, de gekozen groep lessen en de gekozen stand in Instellingen donker met witte letters, en de andere licht zonder lijn? Hebben "Fiche" en "Bekijk resultaten" nog hun dunne lijn? Is "Nu bezig" nog klein geel?
+
+**Het tabblad Oefenen**
+
+- [ ] Heeft "Mijn oefening van vandaag" altijd haar dikke lijn met de schaduw, ook als je "Een les" kiest?
+- [ ] Staat op de gekozen kaart het donkere etiket "✓ GEKOZEN" op de bovenrand, rechts? Staat het op geen enkele andere kaart? Kies "Een les" en een les: komt het etiket niet tegen de letters rechts boven (n, b)? Op 125 % ook?
+- [ ] Hebben de keuzeknoppen (lesnummer, "Wat typ je?", "Hoe lang?") een licht vlak zonder lijn, en is de gekozen knop donker met witte letters? Is een knop die niet kan (bijvoorbeeld "Zinnen" bij les 4) herkenbaar als niet te kiezen?
+- [ ] Verspringt er iets als je een andere kaart of knop kiest?
+
+**De stempels en de bovenbalk**
+
+- [ ] Staat rechts naast "De weg naar de stad" een stempel, het getal vet in het blauw, en het woord "stempels" in grijs? Na een les met precies een stempel in totaal: "1 stempel"?
+- [ ] Staat tussen de tabbladen en Oefenbord een zacht verticaal streepje, op Lessen, Oefenen en Verhaal?
+- [ ] **Tabblad Verhaal:** staat bovenaan dezelfde balk als op Lessen en Oefenen, met Verhaal geel? Brengt Lessen je terug naar het startscherm? Past alles zonder schuiven, ook op 125 %?
+
+**Het tabblad Verhaal**
+
+- [ ] Staat op de gekozen omslag het etiket "✓ GEKOZEN", en is er geen dikke lijn meer rond? Kies een omslag in de tweede rij (5, 6 of 7): komt het etiket niet tegen de rij erboven?
+- [ ] Hoofdstuk 3 gelezen: staat onderaan de kaart, rechts naast de speurhond, de knop "Wek de speurhond" (of "Wek de speurhond nog eens" als hij al wakker is)? Staat "Lees nog eens" alleen? Opent de knop het hoofdstuk bij "Hoe moeilijk wil je het?"
+- [ ] Kies een ander hoofdstuk (met en zonder machine, gelezen en niet gelezen): verspringt de kaart niet?
+
+**Zoek de toets in een beurt van de oefenpagina**
+
+- [ ] Kies "Een les", les 5, "Losse toetsen", en druk op Start: staat bij "Druk op de toets die je ziet." de knop Start in het midden, zonder lege kaart? Druk op Enter: verschijnt de kaart op die plaats, en verspringt er niets?
+
+**De stempelklank**
+
+- [ ] Zet het luidsprekertje aan en maak een les af: komen de stempels neer zonder geluid, en leest de stem meteen voor?
+
+**Oefenregels 2, les 3 tot 13**
+
+- [ ] Begint het blok na het spel met twee regels reeksjes ("frf juj frf juj" en "frf frf juj juj" in les 9), en komen daarna de woorden (en in les 7 tot 13 een zin)? Staat rechtsonder "1 van 6" (les 7 tot 13) of "1 van 5" (les 3 tot 6)?
+- [ ] Staat erboven "Eerst twee korte regels met de R en de U. Dan echte woorden en een zin." (les 9), op een regel? In les 3: "Eerst twee korte regels met de E en de I. Dan echte woorden. Lees ze eerst, typ ze dan.", ook op een regel op 125 %?
+- [ ] Zegt Jef in les 3 naast het blok: "Na de e en de i komt je middelvinger meteen terug naar je plek."?
+- [ ] **Met kinderen:** haken ze af bij de twee regels reeksjes, of vinden ze die saai? Dan zijn ze makkelijk weer te schrappen (punt 75).

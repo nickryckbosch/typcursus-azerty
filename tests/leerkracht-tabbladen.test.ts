@@ -240,7 +240,7 @@ describe("Instellingen", () => {
   });
 });
 
-describe("gekozen is de inktlijn, ook op het leerkrachtscherm (projectdocument 93, keuze 25, en 102; docs/beslissingen.md, 62 en 66)", () => {
+describe("gekozen is een donker vlak, ook op het leerkrachtscherm (projectdocument 93, keuze 25, en 104; docs/beslissingen.md, 62 en 68)", () => {
   it("het gekozen tabblad, de gekozen groep en de gekozen stand: precies een per rij, zonder hoofdknop en zonder geel", () => {
     const { w } = open(gedaanTot(4));
     expect(w.querySelectorAll('.lk-tab[aria-selected="true"]')).toHaveLength(1);
@@ -255,13 +255,20 @@ describe("gekozen is de inktlijn, ook op het leerkrachtscherm (projectdocument 9
     tabKnop(w, "instellingen").click();
     expect(w.querySelector(".lessen-openen .knop-hoofd")).toBeNull();
     expect(w.querySelectorAll('.lessen-openen .knop[aria-pressed="true"]')).toHaveLength(1);
-    // de stijl: de inktlijn van "gekozen", geen geel
-    for (const selector of ['.tab[aria-selected="true"]', '.scherm-leerkracht .knop[aria-pressed="true"]']) {
-      expect(waarde(`${selector}::after`, "border"), selector).toBe("var(--ring)");
+    // de stijl: een donker vlak met witte letters, zonder lijn en zonder geel (tests/gekozen-vlak.test.ts kijkt de hele regel na)
+    const kies = '.scherm-leerkracht .knop[aria-pressed]:not(.knop-voorlezen)';
+    const gekozen = '.scherm-leerkracht .knop[aria-pressed="true"]:not(.knop-voorlezen)';
+    for (const selector of ['.tab[aria-selected="true"]', gekozen]) {
+      expect(regels(selector).join(""), selector).toMatch(/background(-color)?:\s*var\(--inkt\)/);
+      expect(waarde(selector, "color"), selector).toBe("var(--wit)");
       expect(regels(selector).join(""), selector).not.toMatch(/--kader|box-shadow/);
     }
-    // het gekozen tabblad van het leerkrachtscherm blijft wit, zoals de knoppen ernaast
-    expect(waarde('.lk-tab[aria-selected="true"]', "background-color")).toBe("var(--wit)");
+    // niet gekozen: een licht vlak zonder lijn (in het paneel het iets donkerdere beige; de tabbladen op de pagina het vlak van een kaart)
+    expect(waarde(kies, "border-color")).toBe("transparent");
+    expect(waarde(kies, "background")).toBe("var(--vlak-knop)");
+    expect(waarde(".tab", "border")).toBe("0");
+    expect(waarde(".tab", "background")).toBe("var(--vlak)");
+    expect(regels(".lk-tab").join("")).not.toMatch(/border|background/);
     expect(waarde(".lk-paneel", "border")).toBe("1px solid var(--lijn-licht)");
   });
 
