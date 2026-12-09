@@ -311,6 +311,11 @@ export interface DicteeItem {
  */
 export interface Rustpunt {
   nummer: number;
+  /**
+   * De prent op de kaart van het startscherm: de naam van een bestand in
+   * src/beelden/titelprenten/ (zonder extensie). Leeg: Fien en Jef in lucht en gras.
+   */
+  titelprent?: string;
   /** na deze les komt het rustpunt */
   naLes: number;
   /** hoe lang het ongeveer duurt, als woord ("vijf") */

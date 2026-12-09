@@ -2653,3 +2653,21 @@ Gevraagd door Nick op 9 december 2026 (5.22 en 5.26 uur): "Kunnen we de prenten 
 **Tests:** `tests/titelprent.test.ts` (les 2 tot 16 tonen hun prent zonder leeg vak, elk een eigen prent; het lege vak wordt getest met een les zonder prent in de test zelf), `tests/les6-9.test.ts` en `tests/les10-13.test.ts` (de titelprent heet `les-<nummer>-...`).
 
 **Schermafbeeldingen:** `docs/beelden/schermafbeeldingen/2026-12-09-document-108/` (de intro van les 2, 6, 9, 12 en 16 en het startscherm met les 6 en 12, telkens op 1366 x 768 en op 125 %; de kaart op het startscherm voor les 6 tot 16 op 1093 x 560, voor en na).
+
+## 79. Een prent voor les 0, les 1 en de vier rustpunten; de stad netjes uitgeknipt (9 december 2026)
+
+Gevraagd door Nick op 9 december 2026: "We moeten nog prenten voor de rustpunten. Ook start en les 1." Hij keurde de zes prenten na drie rondes goed (6.48 tot 7.25 uur) en gaf de go om in te bouwen en samen te voegen. Achtergrond: projectdocument 109. Bronmateriaal: `docs/beelden/titelprenten-9-december/` (met README).
+
+- **Les 0 en les 1** krijgen het veld `titelprent` (`les-0-welkom`, `les-1-thuisrij`). Ze tonen hun prent op de kaart van het startscherm. Op de intro verandert niets: les 0 begint met de strip, en de intro van les 1 heeft haar eigen opbouw (Fien en Jef met elk een ballon).
+- **Een rustpunt heeft nu ook een prent.** Het type `Rustpunt` krijgt het veld `titelprent` (dezelfde map, `src/beelden/titelprenten/`), en `rustpunten.json` vult het in: `rustpunt-1-picknick`, `rustpunt-2-boomstam`, `rustpunt-3-hooibaal`, `rustpunt-4-uitzicht`. De kaart op het startscherm toont die prent, zowel als het rustpunt aan de beurt is als wanneer het kind de rij kiest. Zonder prent blijft het vak zoals voordien: Fien en Jef in lucht en gras. De schermen van het rustpunt zelf zijn niet veranderd.
+- **De stad opnieuw uitgeknipt.** In de vorige uitknip bleven een witte zoom rond de torens en papier tussen de spaken van het tandwiel staan. De titelprenten met de stad (les 3, 7 en 9 tot 14) zijn opnieuw samengezet met de nette uitknip; verder is er niets aan veranderd. `docs/beelden/titelprenten-9-december/figuren/torens.webp` is vervangen.
+- **Geen kleurcorrectie**, zoals in punt 78.
+- **De hond staat niet op de prent van les 0**: die is er op dat moment in het verhaal nog niet (Nick, 7.02 uur). Ze verschijnt pas in les 6.
+
+**Waarom:** met deze zes prenten heeft elke rij van "De weg naar de stad" een eigen prent: geen lege vakken meer op het startscherm. De rustpunten tonen samen de reis: thuis, langs de weg, op de boerderij, en op de heuvel met de stad voor het grijpen.
+
+**Steunt op:** vraag en goedkeuring van Nick (de zes prenten, de nette stad, inbouwen en samenvoegen). Niet onderzocht en niet op een Chromebook bekeken.
+
+**Tests:** `tests/titelprent.test.ts` (les 0 tot 16 tonen hun prent; de 17 lessen en de 4 rustpunten hebben elk een eigen prent), `tests/startscherm-rij.test.ts` (elke rij van elk deel toont op de kaart een eigen prent, nooit het lege vak), `tests/startscherm.test.ts` (het lege vak blijft getest, met een les zonder prent in de test zelf).
+
+**Schermafbeeldingen:** `docs/beelden/schermafbeeldingen/2026-12-09-document-109/` (de lijst staat in `LEESMIJ.md`).
