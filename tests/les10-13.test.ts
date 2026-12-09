@@ -103,7 +103,8 @@ describe("les 10 tot 13: de lesdata", () => {
       expect(eind.type === "eindoefening" && eind.doelNauwkeurigheid).toBe(0.9);
       expect(eind.type === "eindoefening" && eind.regelsKort?.length, `les ${id}: korte versie`).toBe(2);
       expect(isBeschikbaar(l), `les ${id}: elk blok is gebouwd`).toBe(true);
-      expect(l.titelprent).toBeUndefined();
+      // de titelprent van 9 december (projectdocument 108); de openingszin blijft leeg (die schrijft de projectchat)
+      expect(l.titelprent, `les ${id}: titelprent`).toMatch(new RegExp(`^les-${id}-`));
       expect(l.openingszin).toBeUndefined();
     }
   });

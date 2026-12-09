@@ -14,11 +14,13 @@ const opbouw = (e: Element): string => [...e.children].map((k) => k.className.sp
 
 describe("de titelprent", () => {
   const les2 = LESSEN.find((l) => l.id === 2)!;
-  // les 6 heeft nog geen titelprent (projectdocument 57: T2 tot T5 zijn er sinds 2 december)
-  const les6 = LESSEN.find((l) => l.id === 6)!;
+  // Sinds 9 december hebben les 2 tot 16 een titelprent (projectdocument 108).
+  // Een les zonder prent maken we daarom in de test zelf: zo blijft het lege
+  // vak getest, ook als er later voor elke les een prent is.
+  const zonderPrent = { ...les2, titelprent: undefined } as Les;
 
-  it("les 2 tot 5 tonen hun prent, zonder leeg vak", () => {
-    for (const id of [2, 3, 4, 5]) {
+  it("les 2 tot 16 tonen hun prent, zonder leeg vak", () => {
+    for (let id = 2; id <= 16; id++) {
       const les = LESSEN.find((l) => l.id === id)!;
       const vak = maakTitelprent(les).querySelector(".titelprent-vak")!;
       expect(vak.classList.contains("is-leeg"), `les ${id}`).toBe(false);
@@ -26,8 +28,14 @@ describe("de titelprent", () => {
     }
   });
 
+  it("les 2 tot 16 hebben elk hun eigen prent", () => {
+    const namen = LESSEN.filter((l) => l.id >= 2 && l.id <= 16).map((l) => l.titelprent);
+    expect(namen.length).toBe(15);
+    expect(new Set(namen).size).toBe(15);
+  });
+
   it("toont zonder prent het lege vak met Fien en Jef erin, zonder tekst", () => {
-    const blok = maakTitelprent(les6);
+    const blok = maakTitelprent(zonderPrent);
     const vak = blok.querySelector(".titelprent-vak")!;
     expect(vak.classList.contains("is-leeg")).toBe(true);
     expect(vak.querySelector("img")?.getAttribute("alt")).toBe("Fien en Jef");
@@ -53,7 +61,7 @@ describe("de titelprent", () => {
     const blok = maakTitelprent({ ...les2, titelprent: "bestaat-niet" } as Les);
     expect(blok.querySelector(".titelprent-vak")!.classList.contains("is-leeg")).toBe(true);
     expect(opbouw(blok)).toBe(opbouw(maakTitelprent(les2)));
-    expect(opbouw(blok)).toBe(opbouw(maakTitelprent(les6)));
+    expect(opbouw(blok)).toBe(opbouw(maakTitelprent(zonderPrent)));
   });
 });
 
