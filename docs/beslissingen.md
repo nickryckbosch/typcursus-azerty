@@ -2636,3 +2636,20 @@ Projectdocument 103 (K4), projectdocument 104 (deel 10): "Dezelfde gedachte als 
 **Tests:** `tests/verhaal-scherm.test.ts` (geen inktlijn meer, het etiket op elke omslag en alleen zichtbaar op de gekozen, meer lucht tussen de rijen); `tests/gekozen-vlak.test.ts`.
 
 **Voor en na (punt 68 tot 77):** `docs/beelden/schermafbeeldingen/2026-12-08-document-104/` (de lijst staat in `LEESMIJ.md`).
+
+## 78. De titelprenten van 9 december in de app, zonder kleurcorrectie (9 december 2026)
+
+Gevraagd door Nick op 9 december 2026 (5.22 en 5.26 uur): "Kunnen we de prenten nu gaan importeren in onze app? Je doet er toch geen kleurcorrecties meer op zoals voordien hé?" Opdracht: projectdocument 108. Achtergrond: projectdocumenten 105, 106 en 107 (de tekenronde, de prenten in lagen, de hoge resolutie). Bronmateriaal: `docs/beelden/titelprenten-9-december/` (met README).
+
+- **Les 2 tot 16 hebben elk een titelprent** in `src/beelden/titelprenten/` (810 x 540, webp: het vak van 405 x 270 op dubbele resolutie). Les 2 tot 5 vervangen de prenten van 2 december (zelfde namen, nieuwe tekeningen). Les 6 tot 16 krijgen in hun lesdata het veld `titelprent` (`les-6-iedereen-thuis` tot `les-16-door-elkaar`; de lijst staat in `prentenlijst.md`, T2 tot T16). De lege vakken van les 6 tot 16 zijn weg; het mechanisme zelf (`src/weergave/prenten.ts`) is niet veranderd.
+- **Geen kleurcorrectie meer.** Geen filter, tint, verloop of contrastaanpassing op de titelprenten, in de code noch in de CSS. Het oude afwerkingsscript (`scripts/afwerk-prenten.py`, projectdocument 94) wordt voor deze prenten niet gebruikt. De prenten zijn op licht, fris papier getekend en zo goedgekeurd door Nick; dat sluit aan bij punt 14 van projectdocument 90 (geen vergeeld papier meer voor nieuwe prenten).
+- **De kaart op het startscherm** toont de titelprent van de les van nu. Het vak is daar breder dan 3 op 2, op een lager venster veel breder (492 x 225 op 1093 x 560), dus valt er boven en onder iets weg. Met de oude uitlijning (`object-position: 50% 30%`, meer weg van onder) vielen op een laag venster hoofden half weg in les 6 (Jef ligt op de grond), 11 (Fien hurkt op de steiger), 13 (Jef bukt) en 16 (Jef zit bij de rugzak). **Nu 50% 70%**: er valt meer weg van boven (lucht, dak, de lamp in les 15) en minder van onder. Nagekeken voor les 2 tot 16 op 1366 x 768, 1093 x 614, 1093 x 560 en 910 x 512: alle hoofden en de torens blijven in beeld. Op het laagste venster (910 x 512) komt het haar van Fien in les 2 tot net onder de bovenrand en valt de bovenkant van de wegwijzer in les 13 weg.
+- **De intro** houdt haar vak van 3 op 2: daar valt niets weg. Op een lager venster wordt de prent kleiner (405 x 270 op 1366 x 768, 290 x 193 op 1093 x 614, 238 x 159 op 1093 x 560).
+
+**Waarom:** de prenten waren de laatste plaatshouders in de lessen; met de torens die elke les groter worden, ziet een kind zonder woorden dat Fien en Jef dichter bij de stad komen (punt 64). De uitlijning op het startscherm verschuift omdat in de nieuwe prenten de figuren vaker laag in het beeld zitten, liggen of hurken; boven staat meestal lucht.
+
+**Steunt op:** vraag en goedkeuring van Nick (de prenten, geen kleurcorrectie); eigen keuze (Claude) voor de uitlijning van 70%, getoond met voor en na. Niet onderzocht en niet op een Chromebook bekeken.
+
+**Tests:** `tests/titelprent.test.ts` (les 2 tot 16 tonen hun prent zonder leeg vak, elk een eigen prent; het lege vak wordt getest met een les zonder prent in de test zelf), `tests/les6-9.test.ts` en `tests/les10-13.test.ts` (de titelprent heet `les-<nummer>-...`).
+
+**Schermafbeeldingen:** `docs/beelden/schermafbeeldingen/2026-12-09-document-108/` (de intro van les 2, 6, 9, 12 en 16 en het startscherm met les 6 en 12, telkens op 1366 x 768 en op 125 %; de kaart op het startscherm voor les 6 tot 16 op 1093 x 560, voor en na).

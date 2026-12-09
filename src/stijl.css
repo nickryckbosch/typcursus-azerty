@@ -884,8 +884,11 @@ button {
   width: 100%;
   height: 100%;
   object-fit: cover;
-  /* wordt het vak lager, dan valt er eerder van onder weg dan van de hoofden */
-  object-position: 50% 30%;
+  /* Wordt het vak lager, dan valt er meer van boven weg (lucht, dak) dan van
+     onder. Met 30% vielen op een laag venster hoofden weg in les 6, 11, 13 en
+     16 (zittende of hurkende figuren onderaan); met 70% blijven op 1093 x 560
+     en 910 x 512 alle hoofden en de torens in beeld (projectdocument 108). */
+  object-position: 50% 70%;
   display: block;
 }
 
@@ -4210,8 +4213,11 @@ html.als-dia #app {
 }
 
 .verhaal-prent .omslag-beeld {
-  /* wordt het vak lager, dan valt er eerder van onder weg dan van de hoofden */
-  object-position: 50% 30%;
+  /* Wordt het vak lager, dan valt er meer van boven weg (lucht, dak) dan van
+     onder. Met 30% vielen op een laag venster hoofden weg in les 6, 11, 13 en
+     16 (zittende of hurkende figuren onderaan); met 70% blijven op 1093 x 560
+     en 910 x 512 alle hoofden en de torens in beeld (projectdocument 108). */
+  object-position: 50% 70%;
 }
 
 /* "HOOFDSTUK 3", in typemachineletters (.etiket), linksboven op de prent. */
