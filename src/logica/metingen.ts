@@ -41,9 +41,42 @@ export interface ToetsMeting {
   langePauzes: number;
 }
 
+/** Waarom een beurt van de oefenpagina op bepaalde letters gericht was (projectdocument 110). */
+export type GerichtBron = "moeilijk" | "nieuwst" | "rustpunt" | "niets";
+
+/**
+ * Welke letters het algoritme voor een beurt van de oefenpagina koos, en waarom
+ * (projectdocument 110, wijziging 3). Zo is in de klastest bij elk kind te zien
+ * of het algoritme de juiste letters koos.
+ */
+export interface GerichtMeting {
+  /** de letters die het algoritme koos; leeg bij bron "niets" */
+  letters: string[];
+  /**
+   * - "moeilijk": de moeilijke letters van het kind (de kaart);
+   * - "nieuwst": de nieuwe letters van de laatste afgewerkte les met nieuwe letters;
+   * - "rustpunt": de letters van "Dit oefenen we nog even" na een rustpunt;
+   * - "niets": de beurt was nergens op gericht (bv. "Een les" of "Alle letters").
+   */
+  bron: GerichtBron;
+  /**
+   * Was de beurt ook echt op die letters gericht? Nu altijd true. Komt er later
+   * een schakelaar per kind die uit staat, dan is dit false: de letters zijn dan
+   * wat het algoritme gekozen zou hebben, maar de beurt was niet gericht.
+   */
+  toegepast: boolean;
+}
+
 /** De samenvatting van een poging van een oefening. */
 export interface PogingMeting {
+  /** de les waar de poging bij hoort: het slot, de stempels en het leerkrachtscherm lezen dit nummer */
   les: number;
+  /**
+   * De les die telt voor "Mijn moeilijke letters" (projectdocument 110,
+   * wijziging 1): de hoogste van de eigen les en de laatste les die het kind
+   * afwerkte. Ontbreekt bij oudere pogingen: dan telt `les`.
+   */
+  meetLes?: number;
   /** soort blok: "reeks", "eindoefening", "zoek-toets", "spel", "extra", "machine" of "oefenen" (een hele beurt van de oefenpagina) */
   blok: string;
   /** lokale datum en tijd, bv. "2026-12-01T09:15:00" */
@@ -58,6 +91,19 @@ export interface PogingMeting {
    * voor de standen bestonden.
    */
   openen?: LessenOpenen;
+  /** alleen bij blok "oefenen": de letters waarop de beurt gericht was, en waarom (projectdocument 110) */
+  gericht?: GerichtMeting;
+}
+
+/**
+ * Het nummer van de les dat telt voor "Mijn moeilijke letters": de hoogste van
+ * de eigen les en de laatste les die het kind afwerkte. Zo telt een oude les
+ * opnieuw doen mee voor de letters van die les (de regel van de twee lessen
+ * kijkt naar dit nummer), en tellen de nieuwe letters van de les van nu nog niet mee.
+ * @param laatsteAfgewerkt de laatste les die het kind afwerkte; undefined: nog geen
+ */
+export function meetLesVan(eigenLes: number, laatsteAfgewerkt: number | undefined): number {
+  return Math.max(eigenLes, laatsteAfgewerkt ?? eigenLes);
 }
 
 /** Wat overblijft van pogingen die niet meer volledig bewaard worden: de tellingen per toets. */
@@ -97,7 +143,7 @@ function telOp(doel: Record<string, number>, bron: Record<string, number>): void
  * Vat een poging samen. Elke TypOefening is een regel: de eerste positie van
  * elke regel heeft geen tijd (er is geen vorige aanslag).
  */
-export function vatSamen(regels: TypOefening[], info: { les: number; blok: string; datum?: string; openen?: LessenOpenen }): PogingMeting {
+export function vatSamen(regels: TypOefening[], info: { les: number; blok: string; datum?: string; openen?: LessenOpenen; meetLes?: number; gericht?: GerichtMeting }): PogingMeting {
   const toetsen: Record<string, ToetsMeting> = {};
   const tijden: Record<string, number[]> = {};
   let posities = 0;
@@ -138,7 +184,9 @@ export function vatSamen(regels: TypOefening[], info: { les: number; blok: strin
     toetsen[toets].tijdMetingen = lijst.length;
   }
   const poging: PogingMeting = { les: info.les, blok: info.blok, datum: info.datum ?? datumNu(), posities, meteenJuist, toetsen };
+  if (info.meetLes !== undefined) poging.meetLes = info.meetLes;
   if (info.openen) poging.openen = info.openen;
+  if (info.gericht) poging.gericht = { letters: [...info.gericht.letters], bron: info.gericht.bron, toegepast: info.gericht.toegepast };
   return poging;
 }
 

@@ -2671,3 +2671,32 @@ Gevraagd door Nick op 9 december 2026: "We moeten nog prenten voor de rustpunten
 **Tests:** `tests/titelprent.test.ts` (les 0 tot 16 tonen hun prent; de 17 lessen en de 4 rustpunten hebben elk een eigen prent), `tests/startscherm-rij.test.ts` (elke rij van elk deel toont op de kaart een eigen prent, nooit het lege vak), `tests/startscherm.test.ts` (het lege vak blijft getest, met een les zonder prent in de test zelf).
 
 **Schermafbeeldingen:** `docs/beelden/schermafbeeldingen/2026-12-09-document-109/` (de lijst staat in `LEESMIJ.md`).
+
+## 80. Het algoritme voor de klastest: elke poging telt mee, de nieuwste letters, en bewaren wat gericht was (9 december 2026)
+
+Beslist door Nick op 9 december 2026. Achtergrond: projectdocument 30 (adaptief oefenen) en projectdocument 110 (de opdracht; ook in `docs/opdrachten/2026-12-09-algoritme-klastest.md`). Dit vult punt 53 (de regel voor "Mijn moeilijke letters") en punt 54 ("Extra" telt mee) aan. Er verandert niets op een scherm.
+
+**Waarom nu:** Nick (7.26 uur): "Is het niet goed om een algoritme te doen voor klastesten? Dan kunnen we nagaan wat werkt." De klastest wacht toch op de accounts, en de metingen komen dan vanzelf in de database. Bouwen we het algoritme pas na de klastest, dan is er een tweede klastest nodig om te zien of het iets oplevert. Wel eenvoudig: alleen het hart van document 30 (A1). Hoe meer er tegelijk verandert, hoe minder we kunnen zeggen wat werkte.
+
+- **1. Elke poging telt mee vanaf de les waar het kind nu is.** Een poging krijgt naast `les` een tweede nummer, `meetLes`: de hoogste van de eigen les en de laatste les die het kind afwerkte (`meetLesVan` in `src/logica/metingen.ts`; de laatste in `oefenLessen(...)`). De regel voor de moeilijke letters (`src/logica/moeilijk.ts`) leest `meetLes`, en valt terug op `les` bij een oude poging zonder dat nummer. Dat geldt voor elke poging: een les (opnieuw) doen, een rustpunt, het verhaal (blok "machine"), "Extra" en de oefenpagina.
+  - **Waarom:** Nick (8.24 uur): "En wat als het kind 'opnieuw' blijft doen ipv extra oefenen omdat het extra stempels wil?" Een kind dat een oude les opnieuw doet, oefent de letters van die les. Telde dat niet mee, dan mist het algoritme net bij dat kind veel. Er is geen nieuwe grens nodig: de regel van de twee lessen (punt 53, regel 2) doet het werk. Een kind dat de les van nu opnieuw doet, leert de nieuwe letters nog: de eigen les is dan ook de les van nu, dus die letters tellen nog niet mee.
+  - **Wat per les leest, blijft `les` lezen:** het slot, de stempels, de tijd en de snelheid per les op het leerkrachtscherm, en "Dagen extra geoefend". Daar verandert niets.
+  - **"Extra" en de oefenpagina** houden in `les` de laatste afgewerkte les, zoals in punt 54. Hun `meetLes` is hetzelfde nummer. We hebben ze niet omgebouwd naar "eigen les in `les`": dat zou oude en nieuwe pogingen een ander nummer geven in `les`, zonder dat het iets oplevert.
+- **2. "Mijn oefening van vandaag" zonder moeilijke letters: een derde op de nieuwste letters.** Heeft het kind geen moeilijke letters, dan richt de beurt een derde van de items en de kaarten op de nieuwe letters van de laatste afgewerkte les die nieuwe letters heeft (`nieuwsteLetters` en `maakPlan` in `src/logica/oefenen.ts`). Alleen a tot z: geen spatie, Shift, komma of punt. Een kind van les 14, 15 of 16 krijgt dus de w en de x van les 13. Met moeilijke letters: zoals voordien, alleen die letters (er wordt niet bijgevuld als er maar een is). Na een rustpunt: zoals voordien. De andere keuzes ("Een les", "Alle letters door elkaar", "Mijn moeilijke letters") veranderen niet. Het slotscherm zegt niets over de nieuwste letters.
+  - **Waarom:** zo heeft elk kind een gerichte beurt, ook een kind zonder zwakke letters (document 30, hoofdstuk 5b, punt 4: geen leeg scherm en geen "je bent klaar"). De nieuwste letters vragen het meest oefening; "eerst de moeilijke letters, anders de nieuwste" was al voorgesteld in document 75b en 77.
+- **3. Elke beurt van de oefenpagina bewaart welke letters gericht waren, en waarom.** Een poging van blok "oefenen" krijgt het veld `gericht`: de letters (`letters`), de reden (`bron`: "moeilijk", "nieuwst", "rustpunt" of "niets") en `toegepast` (was de beurt ook echt op die letters gericht; nu altijd waar).
+  - **Klaar voor de schakelaar per kind:** `maakPlan` kent al "niet richten". De beurt is dan nergens op gericht, maar het plan onthoudt wat het algoritme gekozen zou hebben, en de poging bewaart dat met `toegepast: false`. Niemand in de app gebruikt dat nu: de schakelaar zelf is er nog niet.
+  - **Waarom:** in de klastest willen we bij elk kind zien of het algoritme de juiste letters koos, ook bij de kinderen waar het niets aan het oefenen verandert (document 78: de metingen gaan naar de database).
+  - **De beurt zelf** (`beurten`, voor "ging al beter" en de bolletjes) houdt in `letters` alleen de moeilijke letters of die van een rustpunt, zoals voordien; de nieuwste letters staan alleen bij de poging.
+- **Oude gegevens:** een voortgang zonder de nieuwe velden werkt. Oude pogingen krijgen geen `meetLes` en geen `gericht` en tellen zoals voorheen. Een kapotte waarde in een van de twee velden valt weg; de poging blijft.
+
+**Bewust niet in deze stap:**
+
+- **De schakelaar per kind** (het algoritme aan of uit): die komt met de accounts, op de aparte loginpagina voor de leerkracht (Nick, 8.27 uur).
+- **"Extra" bij een les richten op de moeilijke letters:** "Extra" blijft "drie kwart uit de les".
+- **A2 tot A5 van document 30:** de hulp per toets afbouwen (A2), weggezakte letters (A3), de gerichte les na een rustpunt volgens de metingen (A4) en het tempo van Letterregen (A5).
+- **De aanduiding voor de leerkracht** (welke letter, sinds wanneer): wacht op de accounts (document 77).
+
+**Steunt op:** de beslissingen van Nick van 9 december 2026 en projectdocumenten 30 en 110. Niet getest met kinderen: of het algoritme de juiste letters kiest, moet de klastest tonen (daarvoor dient punt 3).
+
+**Tests:** `tests/algoritme-klastest.test.ts`: de negen zinnen van document 110, elk als test met de zin als naam. `tests/extra-en-drie-sterren.test.ts` is bijgewerkt (een les opnieuw doen houdt `les`, en krijgt het meetnummer van de les van nu).

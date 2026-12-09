@@ -4,7 +4,10 @@
 // De regel in gewone taal:
 // 1. De app kijkt per letter naar de laatste 40 keer dat ze gevraagd werd.
 // 2. Wat het kind typte in de eerste twee lessen van een letter, telt niet
-//    mee: toen was de letter nog nieuw.
+//    mee: toen was de letter nog nieuw. Elke poging telt vanaf de les waar het
+//    kind toen was (`meetLes`: de hoogste van de eigen les en de laatste
+//    afgewerkte les; projectdocument 110). Een oude poging zonder dat nummer
+//    telt met het nummer van haar les.
 // 3. Een letter die in dat venster geen 30 keer gevraagd is, krijgt geen oordeel.
 // 4. Alleen fouten beslissen, niet de tijd.
 // 5. Op de kaart komen: minstens 7 fouten, en minstens dubbel zo vaak fout als
@@ -71,8 +74,8 @@ function nieuwIn(lessen: Les[]): Map<string, number> {
 
 /**
  * De laatste keren dat een letter gevraagd werd: van de nieuwste poging terug,
- * tot het venster vol is. Een poging telt alleen als ze bij een les hoort op
- * plaats `vanaf` of later. Staat de letter in de oudste poging vaker dan er nog
+ * tot het venster vol is. Een poging telt alleen als haar meetnummer (`meetLes`,
+ * bij een oude poging `les`) een les is op plaats `vanaf` of later. Staat de letter in de oudste poging vaker dan er nog
  * plaats is, dan telt die poging voor dat deel mee (de fouten naar verhouding):
  * een poging is een samenvatting, de volgorde van de aanslagen is niet bewaard.
  */
@@ -80,7 +83,7 @@ function venster(metingen: MetingenOpslag, letter: string, vanaf: number, plaats
   const uit: Venster = { aantal: 0, fouten: 0, verkeerd: {} };
   for (let i = metingen.metingen.length - 1; i >= 0 && uit.aantal < OEFENEN.venster; i--) {
     const poging = metingen.metingen[i];
-    const plaats = plaatsVan.get(poging.les);
+    const plaats = plaatsVan.get(poging.meetLes ?? poging.les);
     if (plaats === undefined || plaats < vanaf) continue;
     const m = poging.toetsen[letter];
     if (!m || m.aantal <= 0) continue;
