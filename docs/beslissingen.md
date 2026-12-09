@@ -1740,7 +1740,7 @@ Beslist door Nick op 3 december 2026 (projectdocumenten 74 tot 77). Alleen de re
 
 - **De kaart van nu** (`moeilijkeKaart`): per letter sinds welke dag ze op de kaart staat. Nodig voor punt 6, en later voor de aanduiding voor de leerkracht.
 - **Een logboek van de kaart** (`moeilijkLogboek`): telkens als er andere letters op de kaart staan, een regel met de datum, het uur en de letters; hoogstens de laatste 100. Ook als de kaart leeg wordt. Nodig om na een test te zien wat de regel deed (document 78).
-- De kaart wordt op een plek bijgewerkt (`werkKaartBij`), op twee momenten: bij het openen van de oefenpagina en bij de start van "Mijn oefening van vandaag". Wie de letters alleen nodig heeft, leest de kaart (`kaartLetters`). Twee keer na elkaar bijwerken geeft hetzelfde. Een beurt na een rustpunt (de letters van "Dit oefenen we nog even") verandert de kaart niet.
+- De kaart wordt op een plek bijgewerkt (`werkKaartBij`), op twee momenten: bij het openen van de oefenpagina en bij de start van "Mijn oefening van vandaag" (aangevuld door punt 81: ook op het slotscherm van een les, "Extra", een rustpunt en het verhaal). Wie de letters alleen nodig heeft, leest de kaart (`kaartLetters`). Twee keer na elkaar bijwerken geeft hetzelfde. Een beurt na een rustpunt (de letters van "Dit oefenen we nog even") verandert de kaart niet.
 - Een bestaande voortgang zonder kaart blijft werken: de kaart begint leeg.
 
 **Een beurt op de oefenpagina hoort bij de laatste les die het kind deed.** Vroeger bewaarde een beurt het nummer van de gekozen les (bij "Een les": les 2, ook voor een kind dat al in les 8 zit). Met punt 2 zouden de letters van die beurt dan niet meetellen. Een beurt bewaart nu de hoogste les waar extra oefenen open is (`src/schermen/les.ts`). Pogingen van voor deze wijziging houden hun oude nummer.
@@ -2709,3 +2709,26 @@ Beslist door Nick op 9 december 2026. Achtergrond: projectdocument 30 (adaptief 
 **Steunt op:** de beslissingen van Nick van 9 december 2026 en projectdocumenten 30 en 110. Niet getest met kinderen: of het algoritme de juiste letters kiest, moet de klastest tonen (daarvoor dient punt 3).
 
 **Tests:** `tests/algoritme-klastest.test.ts`: de negen zinnen van document 110, elk als test met de zin als naam. Na de review kwamen er vier zinnen bij: de beurt na een rustpunt bewaart als reden "rustpunt" (door de echte app); het slotscherm zegt niets over de nieuwste letters; een kind van les 1 of 2 krijgt zijn nieuwe letters minstens even vaak op de kaarten als zonder richten; en een gemiste les voor het eerst inhalen telt de nieuwe letters van die les nog niet. `tests/extra-en-drie-sterren.test.ts` is bijgewerkt (een les opnieuw doen houdt `les`, en krijgt het meetnummer van de les van nu).
+
+## 81. De kaart "Mijn moeilijke letters" na elke les bijwerken (9 december 2026)
+
+Beslist door Nick op 9 december 2026 (10.27 uur). Achtergrond: projectdocument 111 (het naspelen met kinderen die beter worden) en projectdocument 112, hoofdstuk 3 (de opdracht; ook in `docs/opdrachten/2026-12-09-kaart-na-elke-les.md`). Dit vult punt 53 aan ("een plek en twee momenten"): de plek blijft dezelfde (`werkKaartBij`), er komen momenten bij. Er verandert niets op een scherm.
+
+- **Nieuw:** de kaart wordt ook bijgewerkt telkens als een les, een beurt "Extra", een rustpunt of het verhaal (een machine wekken) bewaard is en het slotscherm komt. Met dezelfde functie `werkKaartBij`, met de letters van de open lessen (zoals op de oefenpagina), en daarna bewaren als de kaart veranderde (`werkKaartBijOpSlot` in `src/schermen/les.ts`).
+  - **Een les en "Extra":** bij de afsluiter (het slotscherm met de stempels, of de korte afsluiter van "Extra"). Ook als de eindoefening niet gehaald is: het kind heeft dan toch getypt en het is bewaard.
+  - **Een rustpunt:** bij het slot van het rustpunt ("Klaar").
+  - **Het verhaal:** als de machine haar slot toont (wakker of papier op). In het verhaal bewaart alleen de machine wat het kind typte, een keer, net voor haar slot.
+- **Zoals voorheen:** de oefenpagina openen en "Mijn oefening van vandaag" werken de kaart bij; de andere keuzes van de oefenpagina en de beurt na een rustpunt lezen de kaart zoals ze is. Het logboek krijgt alleen een regel als er andere letters op de kaart komen.
+- **Op het scherm verandert niets.** Het slotscherm toont de kaart niet en zegt niets nieuws. Het leerkrachtscherm toont de kaart nu niet.
+- **Waarom:** in het naspelen (document 111, kind J) zag de regel de zwakke letter in 75% van de lessen, maar de kaart toonde ze in 33%: de kaart werd alleen bijgewerkt als het kind de oefenpagina opende. De kaart moet bij elk kind bij zijn voor de aanduiding voor de leerkracht en voor wat er later in de database komt (document 112, stap 6 en 8).
+- **Tegen:** de kaart verandert op een moment dat het kind ze niet ziet. Dat is geen probleem: het kind ziet de kaart pas op de oefenpagina, en daar werd ze toch al bijgewerkt.
+
+**Eigen keuzes bij het bouwen:**
+
+- **Pas als het slotscherm er staat.** De kaart wordt bijgewerkt nadat het slotscherm getekend is, niet bij elke bewaarde poging tijdens de les. Zo telt de les die net afgewerkt is mee bij "de letters van de open lessen" (de afsluiter werkt de les af), en komt er geen regel in het logboek voor een letter die halverwege een les even op de kaart zou komen.
+- **Een beurt van de oefenpagina zelf** werkt de kaart op haar slotscherm niet bij: dat stond niet in de opdracht, en wie terug naar de oefenpagina gaat, krijgt de kaart daar toch bijgewerkt.
+- **Wie een les halverwege stopt,** krijgt geen slotscherm en dus nog geen nieuwe kaart. Wat het kind typte, is wel bewaard en telt de volgende keer mee.
+
+**Steunt op:** projectdocumenten 111 (kind J, voorstel 3) en 112; eigen keuze.
+
+**Tests:** `tests/kaart-na-elke-les.test.ts`: de vijf zinnen van document 112, hoofdstuk 3, elk als test met de zin als naam, door het echte lesscherm (zin 5 door de echte app). Een kind van les 7 doet les 8 tot 16 zonder ooit de oefenpagina te openen: na elke les klopt de kaart met de regel, de zwakke e komt erop en gaat er weer af. Het slotscherm van een les is precies hetzelfde, of de kaart er nu verandert of niet.
