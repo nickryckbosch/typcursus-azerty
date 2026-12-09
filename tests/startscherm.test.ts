@@ -61,12 +61,20 @@ describe("de grote kaart: de les van nu", () => {
   });
 
   it("een les zonder titelprent: lucht en gras met Fien en Jef, zoals op de intro", () => {
-    const { w } = start(gedaanTot(0));
-    const vak = w.querySelector(".verder-prent")!;
-    expect(vak.classList.contains("is-leeg")).toBe(true);
-    expect(vak.querySelector("img.figuur-samen")).not.toBeNull();
-    expect(vak.querySelector(".titelprent-beeld")).toBeNull();
-    expect(vak.querySelector(".verder-etiket")!.textContent).toBe("Les 1");
+    // Sinds 9 december heeft elke les een prent (projectdocument 109): de test
+    // haalt die van les 1 even weg, zodat het lege vak getest blijft.
+    const oud = les(1).titelprent;
+    les(1).titelprent = undefined;
+    try {
+      const { w } = start(gedaanTot(0));
+      const vak = w.querySelector(".verder-prent")!;
+      expect(vak.classList.contains("is-leeg")).toBe(true);
+      expect(vak.querySelector("img.figuur-samen")).not.toBeNull();
+      expect(vak.querySelector(".titelprent-beeld")).toBeNull();
+      expect(vak.querySelector(".verder-etiket")!.textContent).toBe("Les 1");
+    } finally {
+      les(1).titelprent = oud;
+    }
   });
 
   it("een nieuw kind: \"Begin met Start\"", () => {

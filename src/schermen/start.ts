@@ -102,11 +102,12 @@ export function startScherm(app: App, wortel: HTMLElement): Scherm {
    * Het vak met de prent, 3 op 2, met linksboven een etiket in typemachineletters
    * ("LES 4", "RUSTPUNT 1"; zonder nul voor het nummer). In de pagina staat
    * "Les 4": de hoofdletters zet de stijl (.etiket).
-   * Heeft de les geen titelprent, of is er geen les (een rustpunt, alles klaar),
-   * dan staan Fien en Jef in lucht en gras, zoals op de intro zonder prent.
+   * Een les of een rustpunt toont zijn titelprent. Heeft het er (nog) geen, of
+   * is er niets aan de beurt (alles klaar), dan staan Fien en Jef in lucht en
+   * gras, zoals op de intro zonder prent.
    */
-  function prentVak(les: Les | undefined, etiket: string | null, pose: "wijzen" | "trots"): HTMLElement {
-    const prent = les ? titelprent(les.titelprent, les.titel) : undefined;
+  function prentVak(bron: { titelprent?: string; titel: string } | undefined, etiket: string | null, pose: "wijzen" | "trots"): HTMLElement {
+    const prent = bron ? titelprent(bron.titelprent, bron.titel) : undefined;
     return el(
       "div",
       { class: prent ? "verder-prent" : "verder-prent is-leeg" },
@@ -148,7 +149,7 @@ export function startScherm(app: App, wortel: HTMLElement): Scherm {
     let kaart: Kaart;
     if (rustpuntNu) {
       const naam = t("rustpunt.naam", { nummer: rustpuntNu.nummer });
-      kaart = { prent: prentVak(undefined, naam, "wijzen"), titel: t("rustpunt.rijTitel"), etiket: naam, rest: [el("p", { class: "verder-uitleg" }, t("rustpunt.kaartUitleg"))], knoppen };
+      kaart = { prent: prentVak({ titelprent: rustpuntNu.titelprent, titel: naam }, naam, "wijzen"), titel: t("rustpunt.rijTitel"), etiket: naam, rest: [el("p", { class: "verder-uitleg" }, t("rustpunt.kaartUitleg"))], knoppen };
       knoppen.push(hoofdKnop(t("rustpunt.start"), () => app.naarRustpunt(rustpuntNu), true));
     } else if (!beurt) {
       // Alle lessen zijn klaar. Deed het kind ook het laatste rustpunt, dan kan het zijn reispas bekijken.
@@ -239,7 +240,7 @@ export function startScherm(app: App, wortel: HTMLElement): Scherm {
     } else {
       knoppen.push(slotZin(t("les.na", { les: lesNaam(naLes.id, true) })));
     }
-    return { prent: prentVak(undefined, naam, gedaan ? "trots" : "wijzen"), titel: t("rustpunt.rijTitel"), etiket: naam, rest, knoppen };
+    return { prent: prentVak({ titelprent: rustpunt.titelprent, titel: naam }, naam, gedaan ? "trots" : "wijzen"), titel: t("rustpunt.rijTitel"), etiket: naam, rest, knoppen };
   }
 
   // De kaart bestaat een keer; bij een andere keuze wisselt haar inhoud. De

@@ -1,6 +1,7 @@
 [
   {
     "nummer": 1,
+    "titelprent": "rustpunt-1-picknick",
     "naLes": 6,
     "minuten": "vijf",
     "fien": "Je kent al twaalf letters. Knap!",
@@ -20,6 +21,7 @@
   },
   {
     "nummer": 2,
+    "titelprent": "rustpunt-2-boomstam",
     "naLes": 9,
     "minuten": "zes",
     "fien": "Je kent al achttien letters. Knap!",
@@ -39,6 +41,7 @@
   },
   {
     "nummer": 3,
+    "titelprent": "rustpunt-3-hooibaal",
     "naLes": 13,
     "minuten": "zeven",
     "fien": "Je kent nu alle letters. Knap!",
@@ -58,6 +61,7 @@
   },
   {
     "nummer": 4,
+    "titelprent": "rustpunt-4-uitzicht",
     "naLes": 16,
     "minuten": "negen",
     "reispas": true,

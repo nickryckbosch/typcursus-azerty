@@ -5,7 +5,7 @@
 // prent en met en zonder openingszin, zodat er later niets verspringt.
 
 import { describe, expect, it } from "vitest";
-import { LESSEN } from "../src/content";
+import { LESSEN, RUSTPUNTEN } from "../src/content";
 import type { Les, StripBlok } from "../src/content/types";
 import { maakTitelprent } from "../src/blokken/intro";
 import { voorleestekst } from "../src/blokken/strip";
@@ -14,13 +14,13 @@ const opbouw = (e: Element): string => [...e.children].map((k) => k.className.sp
 
 describe("de titelprent", () => {
   const les2 = LESSEN.find((l) => l.id === 2)!;
-  // Sinds 9 december hebben les 2 tot 16 een titelprent (projectdocument 108).
+  // Sinds 9 december hebben les 0 tot 16 een titelprent (projectdocumenten 108 en 109).
   // Een les zonder prent maken we daarom in de test zelf: zo blijft het lege
   // vak getest, ook als er later voor elke les een prent is.
   const zonderPrent = { ...les2, titelprent: undefined } as Les;
 
-  it("les 2 tot 16 tonen hun prent, zonder leeg vak", () => {
-    for (let id = 2; id <= 16; id++) {
+  it("les 0 tot 16 tonen hun prent, zonder leeg vak", () => {
+    for (let id = 0; id <= 16; id++) {
       const les = LESSEN.find((l) => l.id === id)!;
       const vak = maakTitelprent(les).querySelector(".titelprent-vak")!;
       expect(vak.classList.contains("is-leeg"), `les ${id}`).toBe(false);
@@ -28,10 +28,11 @@ describe("de titelprent", () => {
     }
   });
 
-  it("les 2 tot 16 hebben elk hun eigen prent", () => {
-    const namen = LESSEN.filter((l) => l.id >= 2 && l.id <= 16).map((l) => l.titelprent);
-    expect(namen.length).toBe(15);
-    expect(new Set(namen).size).toBe(15);
+  it("les 0 tot 16 en de vier rustpunten hebben elk hun eigen prent", () => {
+    const namen = [...LESSEN.filter((l) => l.id >= 0 && l.id <= 16).map((l) => l.titelprent), ...RUSTPUNTEN.map((r) => r.titelprent)];
+    expect(namen.length).toBe(21);
+    expect(namen.every(Boolean)).toBe(true);
+    expect(new Set(namen).size).toBe(21);
   });
 
   it("toont zonder prent het lege vak met Fien en Jef erin, zonder tekst", () => {

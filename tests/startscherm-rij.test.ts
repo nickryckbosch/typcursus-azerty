@@ -215,3 +215,24 @@ describe("geen titel in de lijst is afgekapt (keuze 33: wordt het krap, dan krim
     });
   }
 });
+
+describe("de prent op de kaart (projectdocument 109)", () => {
+  it("elke les en elk rustpunt toont zijn eigen prent, nooit het lege vak", () => {
+    const w = start(gedaanTot(16));
+    const gezien = new Set<string>();
+    for (const deel of DELEN) {
+      w.querySelector<HTMLButtonElement>(`.tab[data-deel="${deel.nummer}"]`)!.click();
+      for (const knop of [...w.querySelectorAll<HTMLButtonElement>(".rij-knop")]) {
+        knop.click();
+        const vak = w.querySelector<HTMLElement>(".verder-prent")!;
+        const etiket = vak.querySelector(".verder-etiket")!.textContent;
+        expect(vak.classList.contains("is-leeg"), etiket ?? "").toBe(false);
+        const beeld = vak.querySelector<HTMLImageElement>("img.titelprent-beeld")!;
+        expect(beeld, etiket ?? "").not.toBeNull();
+        gezien.add(beeld.getAttribute("src")!);
+      }
+    }
+    // 17 lessen en 4 rustpunten, elk met een andere prent
+    expect(gezien.size).toBe(LESSEN.length + RUSTPUNTEN.length);
+  });
+});
