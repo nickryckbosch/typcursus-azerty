@@ -202,6 +202,7 @@
       "id": 4,
       "titel": "Verder langs de zandweg",
       "zin": "Het wordt donker op de zandweg. Verderop flikkert een licht.",
+      "omslag": "omslag-4-zandweg",
       "naLes": 9,
       "machine": "lantaarn",
       "stroken": [
@@ -287,6 +288,7 @@
       "id": 5,
       "titel": "Voor de wegwijzer",
       "zin": "De wegwijzer wijst de verkeerde kant op. Wie heeft hem gedraaid?",
+      "omslag": "omslag-5-wegwijzer",
       "naLes": 13,
       "machine": "verkenner",
       "stroken": [
@@ -368,6 +370,7 @@
       "id": 6,
       "titel": "Het kaartje",
       "zin": "Fien en Jef sturen een kaartje. Maar hoe raakt het daar?",
+      "omslag": "omslag-6-kaartje",
       "naLes": 15,
       "stroken": [
         {
@@ -424,6 +427,7 @@
       "id": 7,
       "titel": "De brug",
       "zin": "Midden op de brug staat een ridder van ijzer. Hij beweegt niet.",
+      "omslag": "omslag-7-brug",
       "naLes": 16,
       "machine": "ridder",
       "stroken": [
