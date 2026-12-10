@@ -476,6 +476,15 @@ export interface Hoofdstuk {
   zin?: string;
   /** de naam van het bestand in src/beelden/verhaal/ (zonder extensie) */
   omslag?: string;
+  /**
+   * Hoe hoog de omslag op de grote kaart van het tabblad Verhaal staat: de
+   * verticale object-position in procent (0 = de bovenkant blijft, 100 = de
+   * onderkant blijft). Zonder veld: 70, zoals de titelprenten (projectdocument
+   * 108). Lager voor een omslag waar boven iets belangrijks staat (de ridder,
+   * de vliegende verkenner, de borden van de wegwijzer; projectdocument 115).
+   * De kleine omslagen rechts blijven gecentreerd.
+   */
+  omslagHoogte?: number;
   /** het hoofdstuk gaat open als deze les tot het einde gedaan is */
   naLes: number;
   /**

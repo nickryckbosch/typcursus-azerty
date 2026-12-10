@@ -84,4 +84,19 @@ describe("de omslagen van hoofdstuk 1 tot 7", () => {
     expect(waarde(".omslag-beeld", "height")).toBe("100%");
     expect(waarde(".verhaal-prent .omslag-beeld", "object-position")).toBe("50% 70%");
   });
+
+  it("de grote kaart: hoofdstuk 5, 6 en 7 hebben een eigen hoogte (de borden, de verkenner, de ridder), de andere volgen de CSS (projectdocument 115)", () => {
+    const wortel = document.createElement("div");
+    document.body.replaceChildren(wortel);
+    verhaalScherm(maakApp(true) as never, wortel);
+    const knoppen = [...wortel.querySelectorAll<HTMLButtonElement>(".weg .weg-knop")];
+    const hoogte = knoppen.map((knop) => {
+      knop.click();
+      return wortel.querySelector<HTMLImageElement>(".verhaal-prent img.omslag-beeld")!.style.objectPosition;
+    });
+    expect(hoogte).toEqual(["", "", "", "", "50% 55%", "50% 40%", "50% 35%"]);
+    // de kleine omslagen rechts blijven gecentreerd: geen eigen hoogte
+    for (const knop of knoppen) expect(knop.querySelector<HTMLImageElement>(".weg-omslag img")!.style.objectPosition).toBe("");
+    for (const h of VERHAAL.hoofdstukken) if (h.omslagHoogte !== undefined) expect(h.omslagHoogte).toBeGreaterThanOrEqual(0), expect(h.omslagHoogte).toBeLessThanOrEqual(100);
+  });
 });
