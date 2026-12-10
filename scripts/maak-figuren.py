@@ -44,7 +44,7 @@ DOEL = Path("src/beelden")
 
 KINDEREN = ["fien", "jef"]
 HOUDINGEN = ["zwaai", "duim", "blij", "trots", "aanmoedigend", "nadenkend"]
-SAMEN = ["zwaaien", "wijzen", "trots"]
+SAMEN = ["zwaaien", "wijzen", "trots", "oefenen"]
 SAMEN_LIJF = ["trots"]
 
 VERHOUDING_FIEN = 350 / 360  # lichaamslengte van Fien tegenover Jef, zoals in de vorige reeks

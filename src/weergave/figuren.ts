@@ -43,10 +43,12 @@ export function jef(uitdrukking: Uitdrukking = "zwaai", hoogte = standaardHoogte
  * naar de kijker (docs/beslissingen.md, 24). "zwaaien": welkom
  * (startscherm); "wijzen": een van de twee wijst naar buiten (intro; sinds de prenten
  * van 2 december wijst Jef); "trots":
- * een duim omhoog (slotscherm). Met lijf = true
+ * een duim omhoog (slotscherm); "oefenen": de oefenpagina, Fien houdt een
+ * kaartje vast en Jef wijst met een open hand naar de kaarten (sinds 10 december
+ * 2026, in de nieuwe kleren; projectdocument 116 en 117). Met lijf = true
  * het bovenlijf, zoals de gezichtjes op een slotscherm.
  */
-export type Samen = "zwaaien" | "wijzen" | "trots";
+export type Samen = "zwaaien" | "wijzen" | "trots" | "oefenen";
 
 export function samen(soort: Samen, hoogte: number, lijf = false): HTMLImageElement {
   const img = document.createElement("img");

@@ -2772,3 +2772,21 @@ Gevraagd door Nick op 9 december 2026 (18.10 uur); zijn keuzes per hoofdstuk sta
 **Tests:** `tests/omslagen.test.ts`: hoofdstuk 1 tot 7 hebben een omslag in `verhaal.json` (met hun nummer in de naam, elk een andere); elk bestand bestaat in `src/beelden/verhaal/`; met alles open tonen de kleine omslagen en de grote kaart voor elk hoofdstuk een prent; een gesloten hoofdstuk houdt het slotje; de prent op de grote kaart vult haar vak; hoofdstuk 5, 6 en 7 hebben hun eigen hoogte en de kleine omslagen blijven gecentreerd. Geen bestaande test verwachtte dat hoofdstuk 4 tot 7 geen omslag hadden.
 
 **Schermafbeeldingen:** `docs/beelden/schermafbeeldingen/2026-12-10-document-115/` (het tabblad Verhaal met elk hoofdstuk gekozen op 1366 x 768, hoofdstuk 4, 6 en 7 op 125 %, het welkomstscherm in Start, de grote kaart voor en na het herstel op 1093 x 614 en 910 x 512, de kleine omslagen gecentreerd en op 70%, de berekende uitlijningen 70, 55 en 45%, en de grote kaart van alle hoofdstukken op de vier vensters).
+
+## 84. Fien en Jef op de oefenpagina in de nieuwe kleren (10 december 2026)
+
+Gevraagd door Nick op 10 december 2026 (05.49 uur: "Als volgende stap wil ik de fien en jef vervangen die op de oefenpagina staan."); hij koos voorstel B om 06.24 uur ("B is goed."). Achtergrond en opdracht: projectdocumenten 116 en 117.
+
+**Wat:** de oefenpagina toont een nieuwe prent `samen-oefenen.png` in plaats van `samen-zwaaien.png`: Fien houdt een leeg kaartje voor zich, Jef wijst met een open hand naar rechts, naar de kaarten. Nieuw in `src/weergave/figuren.ts`: de soort `"oefenen"` in het type `Samen`. In `src/schermen/oefenen.ts` wordt `samen("zwaaien", 320)` nu `samen("oefenen", 320)`. De lescode (`src/schermen/lescode.ts`) houdt `samen-zwaaien`; geen andere schermen veranderen, geen kleurcorrectie.
+
+**Waarom:** de figuren op de oefenpagina droegen nog de oude kleren (grijsbeige trui met schildje, beige cargoshort). De nieuwe prent volgt de kleren A uit projectdocument 106 en het modelblad P2. Fien en Jef kijken hier naar de kijker, een uitzondering op de regel LEVEN (106): op de kaart "Mijn oefening van vandaag" kiezen zij voor het kind en spreken ze het kind aan ("Wij kozen iets voor jou.").
+
+**Uitknippen:** het origineel uit ChatGPT (1024 x 1536, licht papier) staat in `docs/beelden/samen/samen-oefenen-origineel.png`, de transparante versie op dezelfde maat in `docs/beelden/samen/samen-oefenen.png`, de scripts in `scripts/knip-samen-oefenen/`. Het papier aan de rand gaat weg, ook tussen de staart en het hoofd van Fien en tussen de broekspijpen van Jef, en de witte stukjes tussen de lokken aan de buitenrand van het haar van Fien. Het kaartje, de ogen, de tanden, de koordjes, de sokken en de witte glanslijnen midden in het haar blijven staan. De versie van 720 hoog is gemaakt zoals in `scripts/maak-figuren.py` (samen()); "oefenen" staat nu ook in de lijst `SAMEN` van dat script.
+
+**Nagekeken op 1366 x 768 en 125 % (1093 x 614):** de ballon blijft boven de figuren, er verspringt niets, de voeten staan op dezelfde lijn als voordien (onderkant 741 px op 1366 x 768, zoals de oude prent), de open hand van Jef blijft ruim links van de kaarten (287 tegenover 346 px). De nieuwe prent is iets smaller dan de oude (534 tegenover 577 px breed op 720 hoog).
+
+**Steunt op:** keuze van Nick, 10 december 2026. Niet op een Chromebook bekeken.
+
+**Tests:** `tests/samen-oefenen.test.ts`: de prent staat bij de andere prenten van Fien en Jef samen; `samen("oefenen")` toont ze als hele figuur; de oefenpagina toont ze en de lescode houdt de zwaaiende prent.
+
+**Schermafbeeldingen:** `docs/beelden/schermafbeeldingen/2026-12-10-document-117/` (de oefenpagina voor en na, op 1366 x 768 en op 125 %).

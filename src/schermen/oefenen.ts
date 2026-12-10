@@ -207,7 +207,7 @@ export function oefenScherm(app: App, wortel: HTMLElement): Scherm {
       el(
         "main",
         { class: "start-inhoud" },
-        el("aside", { class: "start-figuren" }, ballon, el("div", { class: "figuren" }, samen("zwaaien", 320))),
+        el("aside", { class: "start-figuren" }, ballon, el("div", { class: "figuren" }, samen("oefenen", 320))),
         el(
           "div",
           { class: "start-kolom oefen-kolom" },
