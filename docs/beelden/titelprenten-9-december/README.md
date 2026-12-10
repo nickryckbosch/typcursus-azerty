@@ -44,5 +44,6 @@ Deze map is bronmateriaal. Hoe de prenten in de app komen, staat in projectdocum
 - **Geen kleurcorrectie.** De prenten zijn op licht fris papier getekend en zo goedgekeurd. Het oude afwerkingsscript (projectdocument 94) en andere filters, tinten of contrastaanpassingen mogen er niet meer op.
 - **Les 2 tot 5 vervangen de prenten van 2 december** (zelfde namen, nieuwe kleren, nieuwe tekeningen).
 - **De hond staat niet op de prent van les 0**: die komt pas in les 6.
+- **Jef op de welkomstprent (les 0) is op 9 december opnieuw getekend** omdat hij scheel keek (projectdocument 114). `titelprenten/les-0-welkom`, `groot/les-0-welkom` en `figuren/jef-L0` zijn op 10 december vervangen door de versie uit `docs/beelden/omslagen-9-december/` (projectdocument 115).
 - **De torens van Tokkelstad** staan vanaf les 7 aan de horizon en worden elke les groter. In les 3 en 15 staan ze door het raam, in les 16 achter de brug, in les 8 niet (geen horizon). In de rustpunten: niet in rustpunt 1, klein in 2, groter in 3, groot in 4.
 - Prenten hebben nooit tekst en niets dat naar een godsdienst verwijst. Fien staat meestal links en Jef rechts. In les 12 lopen ze allebei de prent in (op de rug gezien).

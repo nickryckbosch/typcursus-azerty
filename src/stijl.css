@@ -4201,6 +4201,11 @@ html.als-dia #app {
   min-height: 100px;
   overflow: hidden;
   display: grid;
+  /* Een rij en een kolom zo groot als het vak: zo vult de prent (height: 100%)
+     het vak en werkt object-position hieronder. Zonder deze regel was de rij
+     zo hoog als de prent (327 px), stond de prent bovenaan en viel altijd de
+     onderkant weg, met de hoofden van Fien en Jef (projectdocument 115). */
+  grid-template: minmax(0, 1fr) / minmax(0, 1fr);
   place-items: center;
   background: #ece3cc;
   border-bottom: var(--lijn) solid var(--inkt);

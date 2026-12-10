@@ -186,6 +186,9 @@ export function verhaalScherm(app: App, wortel: HTMLElement, gekozenId?: number)
     const s = staat(h);
     const open = isOpen(h);
     const prent = open ? omslagprent(h.omslag, "") : undefined;
+    // Een eigen hoogte per hoofdstuk (projectdocument 115): op een laag venster blijft zo
+    // het hoofd van de ridder of de vliegende verkenner in beeld. Zonder veld geldt de CSS (70%).
+    if (prent && h.omslagHoogte !== undefined) prent.style.objectPosition = `50% ${h.omslagHoogte}%`;
     const nieuwePrent = el(
       "div",
       { class: prent ? "verhaal-prent" : "verhaal-prent is-leeg" },
