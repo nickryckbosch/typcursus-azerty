@@ -31,7 +31,8 @@ describe("lesinhoud", () => {
       }
     }
     // 1627 sinds projectdocument 104, deel 8: een tweede regel reeksjes in Oefenregels 2 van les 3 tot 13 (11 regels meer)
-    expect(aantal).toBe(1627);
+    // 1653 sinds projectdocument 112, stap 3: woorden en zinnen met de q en de x, bakt en speelt, en vier voornamen (26 meer)
+    expect(aantal).toBe(1653);
   });
 
   it("voldoet aan de regelcontrole: hoogstens 4 keer dezelfde vinger en 7 letters dezelfde hand na elkaar", () => {

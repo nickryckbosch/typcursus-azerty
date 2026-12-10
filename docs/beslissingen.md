@@ -2733,6 +2733,25 @@ Beslist door Nick op 9 december 2026 (10.27 uur). Achtergrond: projectdocument 1
 
 **Tests:** `tests/kaart-na-elke-les.test.ts`: de vijf zinnen van document 112, hoofdstuk 3, elk als test met de zin als naam, door het echte lesscherm (zin 5 door de echte app). Een kind van les 7 doet les 8 tot 16 zonder ooit de oefenpagina te openen: na elke les klopt de kaart met de regel, de zwakke e komt erop en gaat er weer af. Het slotscherm van een les is precies hetzelfde, of de kaart er nu verandert of niet.
 
+## 82. Meer woorden en zinnen met de q en de x: woordenbank versie 5 (9 december 2026)
+
+Beslist door Nick op 9 december 2026 (11.43 uur: "Al je voorstellen zijn goed."). Achtergrond: projectdocument 111 (het naspelen) en projectdocument 112, stap 3 (de opdracht; ook in `docs/opdrachten/2026-12-09-woorden-q-en-x.md`). Dit vult punt 45 (woordenbank versie 3) en versie 4 (de namen van les 14 tot 16) aan.
+
+- **Waarom:** in het naspelen bleek dat de q en de x bijna nooit in de oefenregels voorkomen: de q alleen in "quiz" (les 11), de x in zes woorden en een zin van les 13. In het Nederlands staat na de q altijd een u, en de u komt pas in les 9. In les 6, waar de q nieuw is, kan dus geen woord met een q staan: woorden met een q kunnen pas vanaf les 9.
+- **Wat erbij kwam** (in de woordenbank `tests/woordenbank.ts` en in de lesdata, de woorden in hun lijst en de zinnen bij de zinnen van de les):
+  - **Les 9:** aquarel, aquarium, squash. Zinnen: "ik speel squash", "maak een aquarel".
+  - **Les 11:** equator. Zin: "de quiz is leuk".
+  - **Les 12:** quiche, aquaduct. Zin: "mama bakt een quiche".
+  - **Les 13:** lynx, pixel, saxofoon, excursie, experiment, examen, box. Zinnen: "we gaan op excursie", "een pixel is heel klein", "wie speelt saxofoon".
+  - **Voornamen (vanaf les 14):** Quinten, Max, Felix en Alex in `VOORNAMEN`, en in de woordenlijst van les 14 na de andere voornamen (zoals de bestaande). Geen nieuwe zinnen met deze namen.
+- **Twee gewone woorden erbij in de bank:** "bakt" en "speelt" stonden niet in de woordenbank en zijn nodig voor de zinnen van les 12 en 13. Ze staan bij les 10, de vroegste les waar ze kunnen (de t). Omdat de woordenlijst van les 6 tot 13 gelijk is aan haar deel van de bank (punt 45), staan ze ook in de woordenlijst van les 10.
+- **Weggelaten:** "de lynx loopt in de sneeuw" (les 13) telt 26 tekens. Een zin van les 7 tot 13 is hoogstens 25 tekens, zodat ze op een regel van extra oefenen past (`EXTRA.maxLengte`; punt 45). De zin is niet veranderd, alleen weggelaten; het woord "lynx" staat er wel in.
+- **Niet veranderd:** de oefenregels, het spel en de eindoefening van de lessen. De nieuwe woorden en zinnen komen in extra oefenen en op de oefenpagina, die uit de lijsten van de les kiezen.
+
+**Steunt op:** projectdocumenten 111 en 112 (stap 3); de vaste regels van de woordenbank (punt 45).
+
+**Tests:** `tests/woorden-q-en-x.test.ts` (de nieuwe woorden en zinnen op hun plek, geen q voor les 9, de vier voornamen in geen zin). Tellers: de lesinhoud telt 1653 items (was 1627; `tests/inhoud.test.ts`), de woordenbank 821 woorden (was 806; `tests/les6-9.test.ts` en `tests/les10-13.test.ts`), `VOORNAMEN` 31 namen (was 27; `tests/shift-les14-15.test.ts`).
+
 ## 83. De omslagen van het verhaal en de welkomstprent met de nieuwe Jef in de app (10 december 2026)
 
 Gevraagd door Nick op 9 december 2026 (18.10 uur); zijn keuzes per hoofdstuk staan in projectdocument 114, de opdracht in projectdocument 115. Bronmateriaal: `docs/beelden/omslagen-9-december/` (met README, pull request 85). Nummer 83 en niet 82: pull request 84 (woorden met de q en de x) gebruikt 82.
