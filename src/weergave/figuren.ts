@@ -3,6 +3,13 @@
 // bronprent in die map, voeg de naam toe in dat script, voer het uit, en voeg
 // de naam toe aan Uitdrukking.
 //
+// Sinds 11 december 2026 dragen alle losse figuren de nieuwe kleren (kleren A,
+// projectdocument 106). Duim, blij, trots, aanmoedigend en nadenkend zijn nieuw
+// getekend; "trots" is nu een vuist in de lucht met de andere hand op de heup,
+// zodat het duidelijk anders is dan de duim. "zwaai" komt uit de welkomstprent
+// (fien-L0 en jef-L0 B). Projectdocumenten 118 tot 120. De spelstroken houden
+// voorlopig de oude zwaaifiguren (src/spellen/strook-basis.ts).
+//
 // Fien en Jef staan altijd stil (docs/stijlgids.md, deel 1). Ze veranderen
 // alleen van houding bij de start (zwaai) en op het einde (duim of aanmoedigend).
 
@@ -47,6 +54,11 @@ export function jef(uitdrukking: Uitdrukking = "zwaai", hoogte = standaardHoogte
  * kaartje vast en Jef wijst met een open hand naar de kaarten (sinds 10 december
  * 2026, in de nieuwe kleren; projectdocument 116 en 117). Met lijf = true
  * het bovenlijf, zoals de gezichtjes op een slotscherm.
+ *
+ * Zwaaien, wijzen en trots zijn sinds 11 december 2026 nieuw getekend in de
+ * nieuwe kleren (projectdocumenten 118 tot 120); zo dragen nu alle vier de
+ * prenten samen de nieuwe kleren. Op de prent "trots" steken ze allebei een
+ * duim omhoog; de vuist in de lucht is alleen voor de losse figuur trots.
  */
 export type Samen = "zwaaien" | "wijzen" | "trots" | "oefenen";
 

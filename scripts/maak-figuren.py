@@ -3,14 +3,25 @@
 Gebruik (vanuit de hoofdmap van het project, Python 3 met Pillow):
     python3 scripts/maak-figuren.py
 
-Sinds 2 december 2026 komen zwaai, blij, duim, nadenkend en aanmoedigend, en de
-drie prenten samen, uit docs/beelden/prenten-2-december/figuren/ (gekopieerd naar
-de invoermappen hieronder). Trots is nog de prent van 30 november.
+Sinds 11 december 2026 komen alle bronnen uit de tekenronde van die dag, in de
+nieuwe kleren (kleren A, projectdocument 106; tekenronde: projectdocument 119):
+- duim, blij, trots, aanmoedigend en nadenkend, voor Fien en voor Jef: nieuw
+  getekend in ChatGPT, meteen op een transparante achtergrond (originelen
+  1024 x 1536), dus er hoeft niets uitgeknipt te worden. Trots is een vuist in
+  de lucht met de andere hand op de heup, zodat het anders is dan de duim;
+- zwaai: Fien en Jef uit de welkomstprent (fien-L0 en jef-L0 B), zonder nieuwe
+  tekening;
+- de prenten samen zwaaien, wijzen en trots: nieuw getekend, ook transparant.
+  Samen oefenen is van 10 december (projectdocument 117).
+De spelstroken gebruiken dit script niet meer: zij houden voorlopig de oude
+zwaaifiguren in src/beelden/fien-strook.png en jef-strook.png (projectdocument
+120). Die worden hier niet gemaakt en niet overschreven.
+Van 2 tot 10 december kwamen de bronnen uit docs/beelden/prenten-2-december/figuren/,
+trots uit de houdingenbladen van 30 november (scripts/knip-houdingen.py).
 
 Invoer:  docs/beelden/figuren/<kind>-<houding>.webp
          (twaalf bronprenten, elk een hele figuur op een doorzichtige
-         achtergrond; sinds 30 november geknipt uit de houdingenbladen met
-         scripts/knip-houdingen.py, strak bijgesneden)
+         achtergrond, strak bijgesneden)
          docs/beelden/samen/samen-<soort>.png (Fien en Jef samen, zie samen())
 Uitvoer: src/beelden/<kind>-<houding>.png en src/beelden/samen-<soort>.png
 
@@ -25,7 +36,7 @@ Wat het script doet:
   een houding wisselt (K20).
 - Fien is iets kleiner dan Jef (VERHOUDING_FIEN). De bronprenten zijn apart
   gemaakt en zeggen daar niets over; de verhouding is die van de vorige reeks.
-- "zwaai" wordt de hele figuur (startscherm, strook van een spel). De andere
+- "zwaai" wordt de hele figuur (bv. de start van een rustpunt). De andere
   houdingen worden op de helft afgesneden, ter hoogte van de zak van de trui:
   een gezichtje met bovenlijf naast de oefening.
 - De prenten zijn dubbel zo groot als de vorige reeks (720 en 600 pixels hoog

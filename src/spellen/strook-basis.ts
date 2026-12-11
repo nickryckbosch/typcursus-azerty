@@ -20,8 +20,12 @@
 // docs/beelden/prenten-2-december/raster/ helpen), niet op een placeholder.
 
 import { svg } from "../weergave/dom";
-import fienZwaai from "../beelden/fien-zwaai.png";
-import jefZwaai from "../beelden/jef-zwaai.png";
+// De spelstroken houden voorlopig de oude zwaaifiguren (fien-strook.png en
+// jef-strook.png, in de oude kleren), tot de tekenronde van de spelstroken
+// (projectdocument 120). De losse figuren elders in de app dragen sinds
+// 11 december 2026 de nieuwe kleren.
+import fienZwaai from "../beelden/fien-strook.png";
+import jefZwaai from "../beelden/jef-strook.png";
 import hondStaand from "../beelden/spel/hond-staand.webp";
 import hondZittend from "../beelden/spel/hond-zittend.webp";
 import hondSnuffelend from "../beelden/spel/hond-snuffelend.webp";
@@ -54,7 +58,7 @@ export const BAND_BOVEN = (DECOR.hoogte - BAND_HOOGTE) / 2;
 /** De lijn van het decor en de stukken, zoals op de prenten (stijlgids, deel 8). */
 export const LIJN = "#1f1f1f";
 
-// Breedte gedeeld door hoogte van de zwaaiprenten (scripts/maak-figuren.py).
+// Breedte gedeeld door hoogte van de oude zwaaiprenten (fien-strook.png en jef-strook.png).
 export const FIEN_BREEDTE = 297 / 720;
 export const JEF_BREEDTE = 277 / 720;
 /** De hond is ongeveer zo hoog als de heup van Jef. */

@@ -20,8 +20,9 @@
 
 import { t } from "../content";
 import { svg } from "../weergave/dom";
-import fienZwaai from "../beelden/fien-zwaai.png";
-import jefZwaai from "../beelden/jef-zwaai.png";
+// voorlopig de oude zwaaifiguren, zoals in strook-basis.ts (projectdocument 120)
+import fienZwaai from "../beelden/fien-strook.png";
+import jefZwaai from "../beelden/jef-strook.png";
 import decor from "../beelden/spel/beek/decor.webp";
 import steen1 from "../beelden/spel/beek/stapsteen-1.webp";
 import steen2 from "../beelden/spel/beek/stapsteen-2.webp";
