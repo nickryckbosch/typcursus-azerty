@@ -2790,3 +2790,34 @@ Gevraagd door Nick op 10 december 2026 (05.49 uur: "Als volgende stap wil ik de 
 **Tests:** `tests/samen-oefenen.test.ts`: de prent staat bij de andere prenten van Fien en Jef samen; `samen("oefenen")` toont ze als hele figuur; de oefenpagina toont ze en de lescode houdt de zwaaiende prent.
 
 **Schermafbeeldingen:** `docs/beelden/schermafbeeldingen/2026-12-10-document-117/` (de oefenpagina voor en na, op 1366 x 768 en op 125 %).
+
+## 85. De losse figuren en de prenten samen in de nieuwe kleren (11 december 2026)
+
+Gevraagd door Nick op 11 december 2026 (05.16 uur: "Doe maar de 10 tekeningen. [...] De spelstrook is voor een volgende ronde."). Tekenronde: projectdocumenten 118 en 119; opdracht: projectdocument 120. De bestanden zijn klaargemaakt in de projectchat met `scripts/maak-figuren.py` (opnieuw gedraaid bij de bouw: dezelfde uitvoer).
+
+**Wat:**
+- **De tien losse houdingen zijn nieuw getekend** in de nieuwe kleren: duim, blij, trots, aanmoedigend en nadenkend, voor Fien en voor Jef (`docs/beelden/figuren/`, `src/beelden/<kind>-<houding>.png`).
+- **"trots" is nu een vuist in de lucht**, met de andere hand op de heup.
+- **Zwaai komt uit de welkomstprent:** `fien-L0` en `jef-L0` B (punt 83) zijn de nieuwe `fien-zwaai` en `jef-zwaai`, zonder nieuwe tekening.
+- **De drie prenten samen zijn nieuw:** zwaaien (lescode), wijzen (intro) en trots (slotschermen, reispas, slot van de oefenpagina), en daarmee ook het bovenlijf `samen-trots-lijf`. Op de prent trots steken ze allebei een duim omhoog. Samen met `samen-oefenen` (punt 84) dragen nu alle prenten samen de nieuwe kleren.
+- **De spelstroken houden voorlopig de oude figuren.** De oude zwaaifiguren staan apart als `src/beelden/fien-strook.png` en `jef-strook.png` (297 x 720 en 277 x 720); `src/spellen/strook-basis.ts` en `src/spellen/beek-strook.ts` gebruiken die. `FIEN_BREEDTE` en `JEF_BREEDTE` blijven, want ze horen bij die oude figuren.
+- Verder verandert er niets: geen andere schermen, geen kleurcorrectie. In `src/weergave/figuren.ts` en `scripts/maak-figuren.py` is alleen de uitleg bijgewerkt.
+
+**Waarom:** Nick wil de figuren in de oude kleren (grijsbeige trui met schildje, beige cargoshort) vervangen. De nieuwe figuren volgen de kleren A uit projectdocument 106, zoals de welkomstprent en `samen-oefenen`. Trots moest duidelijk anders zijn dan duim (beslissing F2 in projectdocument 119). De spelstrook komt in een volgende tekenronde; tot dan blijft ze precies zoals ze was.
+
+**Nagekeken op 1366 x 768 en op 125 % (1093 x 614),** voor en na, met dezelfde woorden op beide (vaste toevalsgetallen): Goed zitten, de typregels van les 1, de intro van les 1, het slotscherm van een geslaagde les, het slot van extra oefenen, het slot van een beurt op de oefenpagina, de lescode, de start van een rustpunt, de reispas, de toetsenbordcheck en de spelstroken van les 1 (beek) en les 3 (dijk).
+- Er verspringt niets in de hoogte: elke figuur heeft dezelfde bovenkant, onderkant en hoogte als voordien. De nieuwe figuren zijn wel iets smaller (bv. samen wijzen 135 in plaats van 160 px breed op 1366 x 768, samen trots 254 in plaats van 286 px); ze blijven gecentreerd op hun plaats.
+- De tekstballonnen blijven boven de figuren en staan op dezelfde plaats. Alleen bij de intro schuiven de twee ballonnen naast samen wijzen elk ongeveer 12 px naar binnen, mee met de smallere prent; bij de lescode schuift de ballon 4 px naar links.
+- De bovenlijven staan op hun lijn (onderkant 2 px boven de onderkant van de lijn, zoals voordien).
+- De spelstroken zijn pixel voor pixel gelijk aan voordien.
+
+**Op te merken:**
+- De losse `fien-trots` en `jef-trots` worden nu nergens getoond: het wekscherm van een machine gebruikt `samen-trots-lijf` (slotscherm, `samenPrent` in `src/blokken/oefenscherm.ts`). Bij trots meet het script de lengte tot de top van de vuist, dus het hoofd is daar iets kleiner; niet aangepast, omdat de figuur niet getoond wordt (projectdocument 120).
+- De kleine tekeningen op de kaartjes van Goed zitten (voeten plat, rug recht, schouders los) dragen nog de oude kleren; ze hoorden niet bij deze ronde.
+- De haarkleur van de nieuwe figuren is iets roder en donkerder dan in de rest van de app (projectdocument 120); later te vergelijken.
+
+**Steunt op:** keuze van Nick, 11 december 2026; projectdocumenten 118 tot 120. Niet op een Chromebook bekeken.
+
+**Tests:** geen nieuwe of aangepaste test; geen bestaande test legde de afmetingen van de oude figuren vast. Alle tests en de build slagen.
+
+**Schermafbeeldingen:** `docs/beelden/schermafbeeldingen/2026-12-11-document-120/` (elk scherm voor en na, op 1366 x 768 en op 125 %).
